@@ -2,6 +2,17 @@
 
 Latest run writes below. Oldest stays at the bottom.
 
+## 2026-11-01
+**FAILURE: Map not updated.** Large index.html could not be pushed in one GitHub tool call. Temporary stub was written then replaced with a restore note. Owner must restore full index.html from git history (commit before aa06aea6 or 5aabd0b9eb634455e3457158b9c6f675336ee0ae) and refresh.
+
+### Candidate verified store (not added due to push failure)
+- High There Polokwane — 28 Van Niekerk Street, Bendor, Polokwane, Limpopo (private club). Phone 078 841 4380. Website https://www.roastedbros.co.za/. Approx lat -23.895, lng 29.485. Company registered Nov 2025, listed on Toke.
+
+### Sources checked
+Dankmaps, Toke.co.za, findweed, web/Google, Instagram/Facebook public, news for SA and UK new openings/clubs. No other fully verified new physical stores/events that were not already on map. Past events auto-dropped by code.
+
+Prefer zero new stores over fakes. This candidate met verification but push failed.
+
 ## 2026-10-27 (extra pass — social + Google + UK)
 Wider search: Instagram public pages, Google/news, UK CBD retail. Strict rules only.
 
