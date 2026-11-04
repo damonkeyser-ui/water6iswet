@@ -1,7 +1,6 @@
 # Monday map updates
 
-Private map: https://damonkeyser-ui.github.io/water6iswet/  
-Live file: `index.html` only.
+**Live map:** Netlify only (GitHub is storage/backups — not the map).
 
 ## When
 Every Monday **09:00 SAST**. Automation: water6iswet Monday map update.
@@ -26,6 +25,11 @@ Search all of these for **new** physical shops (and events) in **South Africa an
 **UK extras**
 - cannabias.io/lounges, cbd-maps.com, cannabishealthnews.co.uk/directory  
 
+**Grow facilities (cultivation only)**
+- https://www.sahpra.org.za/cannabis-cultivation-licences/  
+- CIPC / company registry addresses for SAHPRA-listed cultivators  
+- Official facility sites that publish a farm / site address  
+
 If a **new directory site** appears that week, use it and add it to this list next run.
 
 ## Add a store only if
@@ -35,7 +39,15 @@ If a **new directory site** appears that week, use it and add it to this list ne
 - Not a duplicate of existing `name` + `city`  
 - Prefer phone / website / Instagram / hours when public  
 
-**Types:** Dispensary · Private Club · CBD Shop · Grow Shop · Headshop  
+**Types:** Dispensary · Private Club · CBD Shop · Grow Shop · Headshop · **Grow Facility**
+
+### Grow Facility (extra rules)
+- **Cannabis cultivation only** (SAHPRA / licensed medicinal grow, export facility, farm)  
+- **Not** retail Grow Shops (lights, nutrients, seeds)  
+- **Not** shops that only use “farm” in the brand name  
+- Must have a **public farm/site address** (CIPC, SAHPRA-linked, or official site)  
+- Prefer zero over “address on request” or HQ-only city name  
+- Type string: `Grow Facility` · tag: `Grow Facility` · map colour: sky (`#0284c7`) — do not reuse green/blue/amber/purple/red  
 
 New shops: next integer `id`, `isNew: true`, existing STORES schema.
 
@@ -43,9 +55,8 @@ New shops: next integer `id`, `isNew: true`, existing STORES schema.
 Upcoming only. Drop the morning after the date (`liveEvents()`).
 
 ## Do not change
-Map UI, colours, coverage, visited, hide, Near. Do not wipe `index.html`.  
+Map UI (except data + allowed type colours above), coverage, visited, hide, Near. Do not wipe the live Netlify deploy of unrelated UI.  
 Visited data stays on the owner’s device unless they export it.
 
-## Commit
-`Weekly update: N new stores, M new events (YYYY-MM-DD)`  
-Log what was added in `WEEKLY_UPDATE.md`.
+## Commit / deploy
+Log what was added in `WEEKLY_UPDATE.md`. Deploy the live map to **Netlify**. GitHub holds backups and this rules file only.
