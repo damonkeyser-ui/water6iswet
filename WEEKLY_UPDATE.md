@@ -2,6 +2,9 @@
 
 Latest run writes below. Oldest stays at the bottom.
 
+## 2026-11-05
+**No new verified stores today.** Full map restored to GitHub main and deployed to Netlify after previous stub overwrite. Sources checked: dankmaps.co.za, toke.co.za (social clubs, head shops, recently verified), findweed.co.za, web/Google/news for SA/UK new openings (Cape Town, Johannesburg, Durban, Pretoria, Gqeberha, UK London/Manchester), Instagram/Facebook public pages, Quicket/Eventbrite-style for events. Candidates like Cloud Nine Headshop, High Society Umhlanga, Seknd Nature branches, Dis-Can already on map. Green Pharma is GMP manufacturing facility (not retail). Prefer zero over any unverified. Cannabis Health Symposium London 2026 still upcoming (26 Nov).
+
 ## 2026-11-02
 **Map updated: 2 new stores, 1 new event.** Commit: https://github.com/damonkeyser-ui/water6iswet/commit/b1cfd5baf121a20fbf1c3797cf4e9ae705d61ee2
 
