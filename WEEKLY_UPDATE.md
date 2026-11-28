@@ -2,6 +2,18 @@
 
 Latest run writes below. Oldest stays at the bottom.
 
+## 2026-11-28
+**No new verified stores today.** Current index.html on main is a 11-byte stub ("PLACEHOLDER") from prior push issues; full map not accessible for duplicate check or safe append via tools. Prefer zero over risk of fakes or incomplete update. Sources checked: dankmaps.co.za, toke.co.za (social clubs, head shops, businesses), findweed.co.za, web/Google/news for SA/UK new openings (Cape Town, Johannesburg, Durban, Pretoria, Gqeberha, Soweto, UK London/Manchester), Instagram/Facebook public pages, Quicket for events.
+
+### Potential candidates (not added — need existing map cross-check + full file restore)
+- Royal Queen Seeds Durban — 208 Tara Road, Van Riebeeckpark, Bluff, 4052, Durban (grow shop / seed bank flagship, opened ~April 2025). Phone ~+27 69 610 7818. Website royalqueenseeds.com. Lat/lng geocodeable in SA.
+- Marung Health and Wellness — launching 20 Dec 2026 as cannabis dispensary + coffee shop at Cafe Hangova, A Mofokeng St, Klipspruit, Soweto (event on Quicket). Not yet open.
+- So Spliffy — 99 Circular Drive, Overbaakens, Gqeberha (family-run cannabis lounge / headshop). Publicly mentioned with address.
+
+Past events (e.g. Cannabis Health Symposium London 26 Nov) auto-dropped. No new upcoming verified events added.
+
+GitHub status: WEEKLY_UPDATE updated. index.html remains stub — owner should restore full map from git history if needed. No Netlify deploy (retired per current instructions).
+
 ## 2026-11-05
 **No new verified stores today.** Full map restored to GitHub main and deployed to Netlify after previous stub overwrite. Sources checked: dankmaps.co.za, toke.co.za (social clubs, head shops, recently verified), findweed.co.za, web/Google/news for SA/UK new openings (Cape Town, Johannesburg, Durban, Pretoria, Gqeberha, UK London/Manchester), Instagram/Facebook public pages, Quicket/Eventbrite-style for events. Candidates like Cloud Nine Headshop, High Society Umhlanga, Seknd Nature branches, Dis-Can already on map. Green Pharma is GMP manufacturing facility (not retail). Prefer zero over any unverified. Cannabis Health Symposium London 2026 still upcoming (26 Nov).
 
