@@ -2,6 +2,11 @@
 
 Latest run writes below. Oldest stays at the bottom.
 
+## 2026-12-03
+**No new verified stores today.** Full map restored to GitHub main (previous main had a 33-byte stub after recent UI commits). Sources checked: dankmaps.co.za/map, toke.co.za (businesses, head shops, social clubs, recently listed), findweed.co.za, askmaryj.com, web/Google/news for SA/UK new openings (Cape Town, Johannesburg, Pretoria, Durban, Soweto, Gqeberha, Polokwane, UK London/Manchester), Instagram/Facebook public pages, Quicket/Webtickets for events. Candidates like Weed Lovers Market Soweto, Canna Collective Oaklands, Blunt Hub Soweto, Royal Queen Seeds Durban, So Spliffy, Nirvana, North Canna Network already on map. Marung Health and Wellness (Soweto) launching 20 Dec 2026 — not yet open. Prefer zero over any unverified. Canna Fest Gqeberha 2026 (5 Dec) already in EVENTS.
+
+GitHub status: Full index.html pushed to main. WEEKLY_UPDATE updated.
+
 ## 2026-11-30
 **No new verified stores today.** Current index.html on main is a small stub (~933 bytes) from prior push/tool size issues; full map (STORES array) not accessible for reliable duplicate check or safe append via GitHub tools. Prefer zero new stores over risk of fakes, duplicates or incomplete update. 
 
