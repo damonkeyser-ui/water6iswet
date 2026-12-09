@@ -1,6 +1,5 @@
-/* water6iswet — smooth zoom + upcoming-only events */
+/* water6iswet — smooth zoom + upcoming-only events + owner analytics */
 (function () {
-  /* --- Smooth zoom CSS --- */
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
   css.textContent = [
@@ -41,42 +40,20 @@
 
   function patchEvents() {
     try {
-      // Force upcoming-only forever
       window._w6eventUpcomingOnly = true;
-
-      if (typeof liveEvents === 'function' && typeof renderEvents === 'function') {
-        var _origRender = renderEvents;
-        window.renderEvents = function () {
-          try {
-            window._w6eventUpcomingOnly = true;
-            var cb = document.getElementById('event-upcoming-only');
-            if (cb) cb.checked = true;
-          } catch (e1) {}
-          // Prefer filtering via liveEvents if the page exposes it
-          return _origRender.apply(this, arguments);
-        };
-
-        // Stronger: replace renderEvents body behavior by wrapping after load
-        var _re = window.renderEvents;
+      if (typeof renderEvents === 'function') {
+        var _re = renderEvents;
         window.renderEvents = function () {
           try {
             hidePastEventsToggle();
             window._w6eventUpcomingOnly = true;
-            var sel = document.getElementById('event-country-sel');
-            var eventCountry = (sel && sel.value) || 'all';
-            if (typeof window.eventCountry !== 'undefined' && sel) {
-              try { eventCountry = window.eventCountry || sel.value || 'all'; } catch (e2) {}
-            }
-            // Call original — it respects _w6eventUpcomingOnly / checkbox
             var cb = document.getElementById('event-upcoming-only');
-            if (cb) { cb.checked = true; }
+            if (cb) cb.checked = true;
           } catch (e3) {}
           return _re.apply(this, arguments);
         };
       }
-
-      // If original renderEvents ignores flag when checkbox missing, monkey-patch live list path
-      if (typeof liveEvents === 'function' && typeof updateEventMarkers === 'function') {
+      if (typeof updateEventMarkers === 'function') {
         try { updateEventMarkers(); } catch (e4) {}
       }
       if (typeof renderEvents === 'function') {
@@ -84,6 +61,91 @@
       }
       hidePastEventsToggle();
     } catch (e) {}
+  }
+
+  function apiBase() {
+    return (window.W6_OWNER_API || '').replace(/\/$/, '');
+  }
+
+  function track(storeId, event, meta) {
+    try {
+      var base = apiBase();
+      if (!base) return;
+      var id = Number(storeId);
+      if (!id || !event) return;
+      var body = JSON.stringify({ storeId: id, event: String(event), meta: meta || undefined });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(base + '/api/analytics/track', new Blob([body], { type: 'application/json' }));
+        return;
+      }
+      fetch(base + '/api/analytics/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  window.w6Track = track;
+
+  function installClickTracking() {
+    if (window._w6TrackInstalled) return;
+    window._w6TrackInstalled = true;
+
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (typeof window.onStoreClick === 'function' && !window.onStoreClick._w6Tracked) {
+        var orig = window.onStoreClick;
+        window.onStoreClick = function (id) {
+          track(id, 'pin');
+          return orig.apply(this, arguments);
+        };
+        window.onStoreClick._w6Tracked = true;
+      }
+      if (typeof onStoreClick === 'function' && !onStoreClick._w6Tracked) {
+        var o2 = onStoreClick;
+        onStoreClick = function (id) {
+          track(id, 'pin');
+          return o2.apply(this, arguments);
+        };
+        onStoreClick._w6Tracked = true;
+      }
+      if (tries > 80) clearInterval(timer);
+    }, 250);
+
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var a = t.closest('a,button');
+      if (!a) return;
+      var href = (a.getAttribute('href') || '').toLowerCase();
+      var text = (a.textContent || '').toLowerCase();
+      var card = a.closest('[data-store-id], .store-card, .shop-card');
+      var sid =
+        (card && (card.getAttribute('data-store-id') || card.dataset.storeId)) ||
+        a.getAttribute('data-store-id');
+      if (!sid && window.activeId) sid = window.activeId;
+      if (!sid) return;
+      if (href.indexOf('google.com/maps') >= 0 || href.indexOf('maps.apple.com') >= 0 || /direction/.test(text)) {
+        track(sid, 'directions');
+      } else if (href.indexOf('tel:') === 0 || /call|phone/.test(text)) {
+        track(sid, 'phone');
+      } else if ((href.indexOf('http') === 0 && !/maps/.test(href)) || /website|site/.test(text)) {
+        track(sid, 'website');
+      }
+    }, true);
+  }
+
+  function loadOwnerConfig(cb) {
+    if (apiBase()) { cb(); return; }
+    var s = document.createElement('script');
+    s.src = 'owner-config.js';
+    s.async = true;
+    s.onload = function () { cb(); };
+    s.onerror = function () { cb(); };
+    document.head.appendChild(s);
   }
 
   var n = 0;
@@ -97,7 +159,6 @@
     if (n > 100) clearInterval(t);
   }, 100);
 
-  // Also re-run when user opens Events tab
   document.addEventListener('click', function (ev) {
     var el = ev.target;
     if (!el) return;
@@ -115,4 +176,8 @@
       }, 50);
     }
   }, true);
+
+  loadOwnerConfig(function () {
+    installClickTracking();
+  });
 })();
