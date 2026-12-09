@@ -1,12 +1,13 @@
 {
-  "name": "water6iswet-owner-backend",
+  "name": "water6-owner-backend",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
+  "main": "server.mjs",
   "scripts": {
     "start": "node server.mjs"
   },
-  "engines": {
-    "node": ">=18"
+  "dependencies": {
+    "express": "^4.21.0",
+    "cors": "^2.8.5"
   }
 }
