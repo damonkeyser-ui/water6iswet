@@ -1,5 +1,5 @@
 /** Shared API helper for owner portal */
-const API_BASE = ''; // same origin when served by the backend
+const API_BASE = '';
 
 async function api(method, path, body) {
   const headers = { Accept: 'application/json' };

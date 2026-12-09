@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Owner login · water6iswet</title>
+  <link rel="stylesheet" href="owner.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>water<span>6</span>iswet</h1>
+    <p class="sub">Store owner portal</p>
+
+    <div class="tabs">
+      <button type="button" class="tab on" data-tab="login">Log in</button>
+      <button type="button" class="tab" data-tab="register">Register</button>
+    </div>
+
+    <form id="login-form" class="form">
+      <label>Email <input type="email" name="email" required autocomplete="username" /></label>
+      <label>Password <input type="password" name="password" required minlength="8" autocomplete="current-password" /></label>
+      <button type="submit" class="btn">Log in</button>
+      <p class="err" id="login-err" hidden></p>
+    </form>
+
+    <form id="register-form" class="form" hidden>
+      <label>Name <input type="text" name="name" autocomplete="name" /></label>
+      <label>Email <input type="email" name="email" required autocomplete="username" /></label>
+      <label>Password <input type="password" name="password" required minlength="8" autocomplete="new-password" /></label>
+      <button type="submit" class="btn">Create account</button>
+      <p class="err" id="register-err" hidden></p>
+    </form>
+  </main>
+  <script src="owner.js"></script>
+  <script>
+    if (localStorage.getItem('w6_owner_token')) location.href = 'dashboard.html';
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        const tab = btn.dataset.tab;
+        document.getElementById('login-form').hidden = tab !== 'login';
+        document.getElementById('register-form').hidden = tab !== 'register';
+      });
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const err = document.getElementById('login-err');
+      err.hidden = true;
+      try {
+        const data = await api('POST', '/api/auth/login', {
+          email: fd.get('email'),
+          password: fd.get('password'),
+        });
+        localStorage.setItem('w6_owner_token', data.token);
+        localStorage.setItem('w6_owner', JSON.stringify(data.owner));
+        location.href = 'dashboard.html';
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.hidden = false;
+      }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const err = document.getElementById('register-err');
+      err.hidden = true;
+      try {
+        const data = await api('POST', '/api/auth/register', {
+          name: fd.get('name'),
+          email: fd.get('email'),
+          password: fd.get('password'),
+        });
+        localStorage.setItem('w6_owner_token', data.token);
+        localStorage.setItem('w6_owner', JSON.stringify(data.owner));
+        location.href = 'dashboard.html';
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
