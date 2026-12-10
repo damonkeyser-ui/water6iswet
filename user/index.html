@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Your account · water6iswet</title>
+  <link rel="stylesheet" href="user.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="brand"><span class="mark">W6</span> water<span style="color:var(--primary)">6</span>iswet</div>
+      <h1 id="heading">Your map</h1>
+      <p class="sub">Save shops, track visits, and personalise the map.</p>
+      <div class="seg">
+        <button type="button" class="on" data-tab="login">Log in</button>
+        <button type="button" data-tab="register">Sign up</button>
+      </div>
+      <form id="login-form">
+        <div class="field"><label>Email</label><input type="email" required value="you@example.com" /></div>
+        <div class="field"><label>Password</label><input type="password" required minlength="6" value="water6" /></div>
+        <button class="btn block" type="submit">Continue</button>
+      </form>
+      <form id="register-form" hidden>
+        <div class="field"><label>Name</label><input type="text" placeholder="Your name" /></div>
+        <div class="field"><label>Email</label><input type="email" required /></div>
+        <div class="field"><label>Password</label><input type="password" required minlength="6" /></div>
+        <button class="btn block" type="submit">Create account</button>
+      </form>
+      <p class="hint">Demo: you@example.com / water6</p>
+      <p class="hint" style="margin-top:0.5rem"><a href="../" style="color:var(--primary);font-weight:700">← Back to map</a></p>
+      <p class="hint" style="margin-top:0.35rem"><a href="../owner/" style="color:var(--muted)">Shop owner? Open owner studio →</a></p>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('.seg button').forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll('.seg button').forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        const t = b.dataset.tab;
+        document.getElementById('login-form').hidden = t !== 'login';
+        document.getElementById('register-form').hidden = t !== 'register';
+        document.getElementById('heading').textContent = t === 'login' ? 'Your map' : 'Create account';
+      };
+    });
+    function go() {
+      try {
+        localStorage.setItem('w6_user', JSON.stringify({ email: 'you@example.com', name: 'You', plan: 'free' }));
+      } catch (_) {}
+      location.href = 'dashboard.html';
+    }
+    document.getElementById('login-form').onsubmit = (e) => { e.preventDefault(); go(); };
+    document.getElementById('register-form').onsubmit = (e) => { e.preventDefault(); go(); };
+  </script>
+</body>
+</html>
