@@ -7,75 +7,43 @@
   <link rel="stylesheet" href="owner.css" />
 </head>
 <body>
-  <div class="login-page">
+  <div class="login-wrap">
     <div class="login-card">
-      <div class="login-brand">
-        <div class="cube">W6</div>
-        <span>water<span style="color:var(--primary)">6</span>iswet</span>
-      </div>
-      <h1 id="heading">Welcome back</h1>
-      <p class="sub">Owner studio for pin analytics, deals and events.</p>
+      <div class="brand"><span class="mark">W6</span> water<span style="color:var(--primary)">6</span>iswet</div>
+      <h1 id="heading">Owner monitor</h1>
+      <p class="sub">Analytics, deals and events for your map pin.</p>
       <div class="tabs">
         <button type="button" class="on" data-tab="login">Log in</button>
         <button type="button" data-tab="register">Register</button>
       </div>
       <form id="login-form">
-        <div class="field">
-          <label>Email</label>
-          <input type="email" name="email" required autocomplete="username" value="owner@greenleaf.club" />
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" name="password" required minlength="6" autocomplete="current-password" value="greenleaf" />
-        </div>
-        <button class="btn-primary" type="submit">Enter studio</button>
-        <p class="err" id="login-err" hidden></p>
+        <div class="field"><label>Email</label><input type="email" required value="owner@greenleaf.club" /></div>
+        <div class="field"><label>Password</label><input type="password" required minlength="6" value="greenleaf" /></div>
+        <button class="btn" type="submit" style="width:100%;height:40px">Enter monitor</button>
       </form>
       <form id="register-form" hidden>
-        <div class="field">
-          <label>Name</label>
-          <input type="text" name="name" autocomplete="name" />
-        </div>
-        <div class="field">
-          <label>Email</label>
-          <input type="email" name="email" required autocomplete="username" />
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" name="password" required minlength="6" autocomplete="new-password" />
-        </div>
-        <button class="btn-primary" type="submit">Create account</button>
-        <p class="err" id="register-err" hidden></p>
+        <div class="field"><label>Name</label><input type="text" /></div>
+        <div class="field"><label>Email</label><input type="email" required /></div>
+        <div class="field"><label>Password</label><input type="password" required minlength="6" /></div>
+        <button class="btn" type="submit" style="width:100%;height:40px">Create account</button>
       </form>
       <p class="hint">Demo: owner@greenleaf.club / greenleaf</p>
     </div>
   </div>
   <script>
     document.querySelectorAll('.tabs button').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.onclick = () => {
         document.querySelectorAll('.tabs button').forEach((b) => b.classList.remove('on'));
         btn.classList.add('on');
-        const tab = btn.dataset.tab;
-        document.getElementById('login-form').hidden = tab !== 'login';
-        document.getElementById('register-form').hidden = tab !== 'register';
-        document.getElementById('heading').textContent = tab === 'login' ? 'Welcome back' : 'Create account';
-      });
+        const t = btn.dataset.tab;
+        document.getElementById('login-form').hidden = t !== 'login';
+        document.getElementById('register-form').hidden = t !== 'register';
+        document.getElementById('heading').textContent = t === 'login' ? 'Owner monitor' : 'Create account';
+      };
     });
-    function goStudio() {
-      try {
-        localStorage.setItem('w6_owner_token', 'demo');
-        localStorage.setItem('w6_owner', JSON.stringify({ email: 'owner@greenleaf.club', name: 'Owner' }));
-      } catch (_) {}
-      location.href = 'dashboard.html';
-    }
-    document.getElementById('login-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      goStudio();
-    });
-    document.getElementById('register-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      goStudio();
-    });
+    function go() { location.href = 'dashboard.html'; }
+    document.getElementById('login-form').onsubmit = (e) => { e.preventDefault(); go(); };
+    document.getElementById('register-form').onsubmit = (e) => { e.preventDefault(); go(); };
   </script>
 </body>
 </html>
