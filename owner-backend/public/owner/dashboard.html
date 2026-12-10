@@ -3,164 +3,190 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Owner monitor · water6iswet</title>
+  <title>Owner studio · water6iswet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="owner.css" />
 </head>
 <body>
-  <header class="topnav">
-    <div class="brand"><span class="mark">W6</span> water<span style="color:var(--primary)">6</span>iswet</div>
-    <nav class="nav-pills">
-      <button type="button" class="on" data-view="main">Main</button>
-      <button type="button" data-view="deals">Deals</button>
-      <button type="button" data-view="events">Events</button>
-      <button type="button" data-view="listing">Listing</button>
-      <button type="button" data-view="ads">Ads</button>
-      <button type="button" data-view="plan">Plan</button>
-    </nav>
-    <span class="live"><i></i> LIVE</span>
-    <span class="chip on">Studio</span>
-    <div class="top-spacer"></div>
-    <input class="search" placeholder="Search shop signals…" />
-    <a class="chip" href="admin.html">Admin</a>
-    <a class="chip" href="index.html">Log out</a>
-    <span class="avatar">G</span>
-  </header>
-  <div class="shell">
-    <div class="col">
-      <section class="stage">
-        <div class="stage-h">
+  <div class="backdrop" id="backdrop"></div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><div class="cube">W6</div><span>water<span style="color:var(--primary)">6</span>iswet</span></div>
+      <div class="side-section">Menu</div>
+      <nav>
+        <a class="nav-item active" data-view="dashboard" href="#"><span class="n">Dashboard</span><span class="s">Overview · live traffic</span></a>
+        <a class="nav-item" data-view="analytics" href="#"><span class="n">Analytics</span><span class="s">Pins · paths · conversion</span></a>
+        <a class="nav-item" data-view="deals" href="#"><span class="n">Deals</span><span class="s">Weekly offers on shop card</span></a>
+        <a class="nav-item" data-view="events" href="#"><span class="n">Events</span><span class="s">Shows on Events + Visited</span></a>
+        <a class="nav-item" data-view="listing" href="#"><span class="n">Listing</span><span class="s">Hours · phone · website</span></a>
+        <a class="nav-item" data-view="ads" href="#"><span class="n">Ads</span><span class="s">Paid pin promotion</span></a>
+        <a class="nav-item" data-view="plan" href="#"><span class="n">Plan</span><span class="s">Listed · Studio · Promote</span></a>
+      </nav>
+      <div class="side-section">Shop</div>
+      <div class="shop-block"><strong>Greenleaf Club</strong><span>Rosebank · Private club</span></div>
+      <div class="side-foot">
+        <a href="admin.html">Admin claims</a>
+        <a href="index.html">Log out</a>
+        <a href="https://water6iswet.pages.dev" target="_blank" rel="noopener">Open public map</a>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:0.65rem">
+          <button class="menu-toggle" id="menuBtn" aria-label="Menu">☰</button>
           <div>
-            <h1>Shop situation</h1>
-            <div class="meta" id="clock">—</div>
-          </div>
-          <div class="range" id="range">
-            <button type="button">1H</button>
-            <button type="button">6H</button>
-            <button type="button">24H</button>
-            <button type="button" class="on">7D</button>
-            <button type="button">ALL</button>
+            <h1 id="pageTitle">Welcome back</h1>
+            <p class="sub" id="pageSub">Owner studio · live map traffic · Studio plan</p>
           </div>
         </div>
-        <div class="map-area">
-          <div class="pin">
-            <div class="blob"></div>
-            <div class="pin-card">
-              <strong>Greenleaf Club</strong>
-              <div class="sub">Rosebank · Private club · Open</div>
-              <div class="row">
-                <span class="tag green">Live pin</span>
-                <span class="tag blue">Studio</span>
-                <span class="tag">Verified</span>
+        <div class="top-actions">
+          <span class="pill"><i></i> Live on map</span>
+          <span class="avatar">G</span>
+        </div>
+      </header>
+      <div class="content">
+        <section class="view" id="view-dashboard">
+          <div class="kpis">
+            <div class="kpi"><div class="l">Pin taps</div><div class="v">284</div><div class="d">+18% vs last week</div><div class="hint">Opens of your pin</div></div>
+            <div class="kpi"><div class="l">Directions</div><div class="v">96</div><div class="d">+9% vs last week</div><div class="hint">Route button presses</div></div>
+            <div class="kpi"><div class="l">Website</div><div class="v">61</div><div class="d">+4% vs last week</div><div class="hint">Outbound link clicks</div></div>
+            <div class="kpi"><div class="l">Phone</div><div class="v">28</div><div class="d down">−3% vs last week</div><div class="hint">Call button taps</div></div>
+          </div>
+          <div class="grid-main">
+            <div class="panel">
+              <div class="panel-h"><h2>Your pins on the map</h2><span class="meta">Tap a pin for click breakdown</span></div>
+              <div class="map-wrap"><div id="ownerMap"></div><div class="map-hint">Tap a green pin</div></div>
+              <div class="pin-detail" id="pinDetail">
+                <h3>Select a pin</h3>
+                <p style="font-size:0.82rem;color:var(--muted);margin-top:0.25rem">Click a marker to see taps, directions, website and phone for that shop.</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h2>Activity feed</h2><span class="tag green">Live</span></div>
+              <div class="feed">
+                <div class="item"><div class="tags"><span class="tag green">Pin</span><span class="tag">Rosebank</span></div><p>12 people opened directions from Greenleaf Club</p><time>2 hours ago</time></div>
+                <div class="item"><div class="tags"><span class="tag">Listing</span></div><p>Hours viewed 40 times yesterday</p><time>Yesterday</time></div>
+                <div class="item"><div class="tags"><span class="tag amber">Deal</span></div><p>“Weekday 10% off” opened 9 times</p><time>Yesterday</time></div>
+                <div class="item"><div class="tags"><span class="tag green">Verified</span></div><p>Physical storefront listing confirmed</p><time>3 days ago</time></div>
+                <div class="item"><div class="tags"><span class="tag">Website</span></div><p>Website link tapped 14 times from the shop card</p><time>3 days ago</time></div>
+                <div class="item"><div class="tags"><span class="tag">Phone</span></div><p>Call button used 6 times this week</p><time>5 days ago</time></div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="kpis">
-          <div class="kpi"><div class="l">Pin taps</div><div class="v">284</div><div class="d">+18% vs prior</div></div>
-          <div class="kpi"><div class="l">Directions</div><div class="v">96</div><div class="d">+9% vs prior</div></div>
-          <div class="kpi"><div class="l">Website</div><div class="v">61</div><div class="d">+4% vs prior</div></div>
-          <div class="kpi"><div class="l">Phone</div><div class="v">28</div><div class="d down">−3% vs prior</div></div>
-        </div>
-      </section>
-      <section class="panel view" id="view-main">
-        <div class="panel-h"><h2>Signal mix · 7 days</h2><div class="tools"><span class="tag green">Cached</span></div></div>
-        <div class="panel-b">
-          <svg width="100%" height="90" viewBox="0 0 320 90" preserveAspectRatio="none">
-            <polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="0,70 25,62 50,65 75,48 100,52 125,40 150,44 175,30 200,36 225,28 250,32 275,22 300,28 320,20"/>
-            <polyline fill="none" stroke="#2563eb" stroke-width="1.8" opacity="0.7" points="0,75 25,72 50,70 75,68 100,64 125,60 150,58 175,55 200,50 225,52 250,48 275,46 300,44 320,42"/>
-          </svg>
-          <div style="display:flex;gap:1rem;font-size:0.72rem;color:var(--muted);font-weight:700;margin-top:0.25rem">
-            <span style="color:#16a34a">■ Pin taps</span>
-            <span style="color:#2563eb">■ Directions</span>
+          <div class="grid-3">
+            <div class="panel">
+              <div class="panel-h"><h2>Pin taps · 14 days</h2></div>
+              <div class="panel-b"><div class="bars" id="pinBars"></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h2>Conversion</h2><span class="meta">From pin open</span></div>
+              <div class="panel-b">
+                <div class="mk-row"><span class="n">→ Directions</span><span class="p">33.8%</span><span class="ch up">+1.2%</span></div>
+                <div class="mk-row"><span class="n">→ Website</span><span class="p">21.5%</span><span class="ch up">+0.4%</span></div>
+                <div class="mk-row"><span class="n">→ Phone</span><span class="p">9.9%</span><span class="ch dn">−0.6%</span></div>
+                <div class="mk-row"><span class="n">Bounce</span><span class="p">34.8%</span><span class="ch dn">−0.8%</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h2>Channel strength</h2><span class="meta">7D share</span></div>
+              <div class="panel-b">
+                <div class="rank">
+                  <div class="rank-row"><div class="top"><span>Pin taps</span><span>284</span></div><div class="bar-track"><i style="width:92%"></i></div></div>
+                  <div class="rank-row"><div class="top"><span>Directions</span><span>96</span></div><div class="bar-track"><i style="width:62%"></i></div></div>
+                  <div class="rank-row"><div class="top"><span>Website</span><span>61</span></div><div class="bar-track"><i style="width:40%"></i></div></div>
+                  <div class="rank-row"><div class="top"><span>Phone</span><span>28</span></div><div class="bar-track"><i style="width:18%"></i></div></div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-      <section class="panel view" id="view-deals" hidden>
-        <div class="panel-h"><h2>Deals this week</h2></div>
-        <div class="list" id="dealList"></div>
-        <form class="form" id="dealForm">
-          <input name="title" placeholder="Deal title" required />
-          <input name="detail" placeholder="Details" />
-          <button class="btn" type="submit">Post deal</button>
-        </form>
-      </section>
-      <section class="panel view" id="view-events" hidden>
-        <div class="panel-h"><h2>Events</h2></div>
-        <div class="list" id="eventList"></div>
-        <form class="form" id="eventForm">
-          <input name="title" placeholder="Event name" required />
-          <input name="when" placeholder="When" />
-          <button class="btn" type="submit">Add event</button>
-        </form>
-      </section>
-      <section class="panel view" id="view-listing" hidden>
-        <div class="panel-h"><h2>Listing</h2></div>
-        <form class="form" id="listForm">
-          <input name="name" value="Greenleaf Club" />
-          <input name="hours" value="Mon–Sat 10:00–19:00" />
-          <input name="phone" value="+27 11 555 0142" />
-          <input name="website" value="https://greenleaf.example" />
-          <textarea>Private members club. Walk-in after check-in.</textarea>
-          <button class="btn" type="submit">Save listing</button>
-          <p id="listSaved" style="color:var(--primary);font-size:0.8rem;font-weight:700;display:none">Saved</p>
-        </form>
-      </section>
-      <section class="panel view" id="view-ads" hidden>
-        <div class="panel-h"><h2>Paid ads</h2><span class="tag amber">Awaiting gateway</span></div>
-        <div class="list" id="adList"></div>
-        <form class="form" id="adForm">
-          <input name="headline" placeholder="Ad headline" required />
-          <button class="btn" type="submit">Submit ad · pay later</button>
-        </form>
-      </section>
-      <section class="panel view" id="view-plan" hidden>
-        <div class="panel-h"><h2>Subscription tiers</h2></div>
-        <div class="panel-b" style="display:grid;gap:0.55rem">
-          <div style="border:1px solid var(--border);border-radius:8px;padding:0.7rem"><strong>Listed · R0</strong><div style="color:var(--muted);font-size:0.8rem">Claim shop, edit hours</div></div>
-          <div style="border:1px solid var(--primary);border-radius:8px;padding:0.7rem;background:var(--primary-soft)"><strong>Studio · R299/mo</strong><div style="color:var(--muted);font-size:0.8rem">Analytics, deals, events · current</div></div>
-          <div style="border:1px solid var(--border);border-radius:8px;padding:0.7rem"><strong>Promote · R799/mo</strong><div style="color:var(--muted);font-size:0.8rem">Studio + paid pin ads</div></div>
-          <p style="font-size:0.75rem;color:var(--muted)">Payment gateway plugs in later. Nothing is charged here.</p>
-        </div>
-      </section>
-    </div>
-    <div class="col">
-      <section class="panel" style="flex:1">
-        <div class="panel-h"><h2>Activity feed</h2><div class="tools"><span class="dot-live"></span><span class="tag">Live</span></div></div>
-        <div class="feed">
-          <div class="item"><div class="tags"><span class="tag green">Pin</span><span class="tag">Rosebank</span></div><p>12 people opened directions from your pin this morning</p><time>2 hours ago</time></div>
-          <div class="item"><div class="tags"><span class="tag blue">Listing</span></div><p>Hours viewed 40 times yesterday</p><time>Yesterday</time></div>
-          <div class="item"><div class="tags"><span class="tag amber">Deal</span></div><p>“Weekday 10% off” opened 9 times</p><time>Yesterday</time></div>
-          <div class="item"><div class="tags"><span class="tag green">Verified</span></div><p>Physical storefront listing confirmed</p><time>3 days ago</time></div>
-          <div class="item"><div class="tags"><span class="tag">Website</span></div><p>Website link tapped 14 times from the shop card</p><time>3 days ago</time></div>
-        </div>
-      </section>
-    </div>
-    <div class="col col-right">
-      <section class="panel">
-        <div class="panel-h"><h2>Channel strength</h2><span class="tag">7D</span></div>
-        <div class="rank">
-          <div class="rank-row"><div class="top"><span class="name">Pin taps</span><span class="score">284</span></div><div class="bar"><i style="width:92%"></i></div></div>
-          <div class="rank-row"><div class="top"><span class="name">Directions</span><span class="score">96</span></div><div class="bar"><i style="width:62%"></i></div></div>
-          <div class="rank-row"><div class="top"><span class="name">Website</span><span class="score">61</span></div><div class="bar"><i style="width:40%"></i></div></div>
-          <div class="rank-row"><div class="top"><span class="name">Phone</span><span class="score">28</span></div><div class="bar"><i style="width:18%"></i></div></div>
-        </div>
-      </section>
-      <section class="panel">
-        <div class="panel-h"><h2>Conversion</h2></div>
-        <div class="mk">
-          <div class="mk-row"><span class="n">Pin → Directions</span><span class="p">33.8%</span><span class="ch up">+1.2%</span></div>
-          <div class="mk-row"><span class="n">Pin → Website</span><span class="p">21.5%</span><span class="ch up">+0.4%</span></div>
-          <div class="mk-row"><span class="n">Pin → Call</span><span class="p">9.9%</span><span class="ch dn">−0.6%</span></div>
-        </div>
-      </section>
-      <section class="panel">
-        <div class="panel-h"><h2>Shop brief</h2><span class="tag amber">Sample</span></div>
-        <div class="panel-b" style="font-size:0.82rem;color:var(--muted);line-height:1.45">Traffic is concentrated on pin opens and directions. Deals are being opened from the card. Phone is the weakest path this week.</div>
-      </section>
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-h"><h2>Peak hours</h2><span class="meta">When people open your pin</span></div>
+              <div class="panel-b"><div class="bars" id="hourBars" style="height:100px"></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h2>Shop brief</h2><span class="tag amber">Sample</span></div>
+              <div class="panel-b" style="font-size:0.86rem;color:var(--muted);line-height:1.5">Traffic is concentrated on pin opens and directions. Deals are being opened from the card. Phone is the weakest path this week — consider a call-focused deal or clearer hours on the listing.</div>
+            </div>
+          </div>
+        </section>
+        <section class="view" id="view-analytics" hidden>
+          <div class="kpis">
+            <div class="kpi"><div class="l">Sessions</div><div class="v">412</div><div class="d">+11%</div><div class="hint">Map sessions that saw your pin</div></div>
+            <div class="kpi"><div class="l">Unique viewers</div><div class="v">301</div><div class="d">+7%</div><div class="hint">Approx. unique devices</div></div>
+            <div class="kpi"><div class="l">Avg. dwell</div><div class="v">18s</div><div class="d">+2s</div><div class="hint">Time on shop card</div></div>
+            <div class="kpi"><div class="l">Saved / visited</div><div class="v">47</div><div class="d">+5</div><div class="hint">Added to Visited</div></div>
+          </div>
+          <div class="grid-main">
+            <div class="panel">
+              <div class="panel-h"><h2>Funnel</h2><span class="meta">Pin → action</span></div>
+              <div class="panel-b">
+                <div class="rank">
+                  <div class="rank-row"><div class="top"><span>Saw pin cluster</span><span>1,240</span></div><div class="bar-track"><i style="width:100%"></i></div></div>
+                  <div class="rank-row"><div class="top"><span>Opened pin</span><span>284</span></div><div class="bar-track"><i style="width:23%"></i></div></div>
+                  <div class="rank-row"><div class="top"><span>Took an action</span><span>185</span></div><div class="bar-track"><i style="width:15%"></i></div></div>
+                  <div class="rank-row"><div class="top"><span>Directions or call</span><span>124</span></div><div class="bar-track"><i style="width:10%"></i></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h2>Sources</h2></div>
+              <div class="panel-b">
+                <div class="mk-row"><span class="n">Map browse</span><span class="p">68%</span><span class="ch up">+2%</span></div>
+                <div class="mk-row"><span class="n">Search in list</span><span class="p">19%</span><span class="ch up">+1%</span></div>
+                <div class="mk-row"><span class="n">Near me</span><span class="p">9%</span><span class="ch">0%</span></div>
+                <div class="mk-row"><span class="n">Shared link</span><span class="p">4%</span><span class="ch dn">−1%</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="view" id="view-deals" hidden>
+          <div class="panel">
+            <div class="panel-h"><h2>Deals this week</h2><span class="meta">Shown on the public shop card</span></div>
+            <div class="list" id="dealList"></div>
+            <form class="form" id="dealForm"><input name="title" placeholder="Deal title" required /><input name="detail" placeholder="Details" /><button class="btn" type="submit">Post deal</button></form>
+          </div>
+        </section>
+        <section class="view" id="view-events" hidden>
+          <div class="panel">
+            <div class="panel-h"><h2>Events</h2><span class="meta">Events tab + Visited</span></div>
+            <div class="list" id="eventList"></div>
+            <form class="form" id="eventForm"><input name="title" placeholder="Event name" required /><input name="when" placeholder="When" /><button class="btn" type="submit">Add event</button></form>
+          </div>
+        </section>
+        <section class="view" id="view-listing" hidden>
+          <div class="panel">
+            <div class="panel-h"><h2>Listing details</h2></div>
+            <form class="form" id="listForm">
+              <input name="name" value="Greenleaf Club" /><input name="hours" value="Mon–Sat 10:00–19:00" />
+              <input name="phone" value="+27 11 555 0142" /><input name="website" value="https://greenleaf.example" />
+              <textarea>Private members club. Walk-in after check-in.</textarea>
+              <button class="btn" type="submit">Save listing</button>
+              <p id="listSaved" style="color:var(--primary);font-size:0.8rem;font-weight:700;display:none">Saved</p>
+            </form>
+          </div>
+        </section>
+        <section class="view" id="view-ads" hidden>
+          <div class="panel">
+            <div class="panel-h"><h2>Paid ads</h2><span class="tag amber">Awaiting gateway</span></div>
+            <div class="list" id="adList"></div>
+            <form class="form" id="adForm"><input name="headline" placeholder="Ad headline" required /><button class="btn" type="submit">Submit ad · pay later</button></form>
+          </div>
+        </section>
+        <section class="view" id="view-plan" hidden>
+          <div class="grid-3">
+            <div class="panel"><div class="panel-b"><strong>Listed · R0</strong><p style="color:var(--muted);font-size:0.82rem;margin-top:0.35rem">Claim shop. Edit hours and phone.</p></div></div>
+            <div class="panel" style="border-color:var(--primary)"><div class="panel-b"><span class="tag green">Current</span><strong style="display:block;margin-top:0.4rem">Studio · R299/mo</strong><p style="color:var(--muted);font-size:0.82rem;margin-top:0.35rem">Analytics, deals, events on Visited.</p></div></div>
+            <div class="panel"><div class="panel-b"><strong>Promote · R799/mo</strong><p style="color:var(--muted);font-size:0.82rem;margin-top:0.35rem">Studio + paid pin ads on the map.</p></div></div>
+          </div>
+          <p style="font-size:0.8rem;color:var(--muted)">Payment gateway plugs in later. Nothing is charged in this preview.</p>
+        </section>
+      </div>
     </div>
   </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
   <script>
-    const KEY = 'w6-owner-wm-v1';
+    const KEY = 'w6-owner-dark-v1';
     let state = (() => {
       try {
         return Object.assign({
@@ -171,67 +197,84 @@
       } catch { return { deals: [], events: [], ads: [], plan: 'studio' }; }
     })();
     function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-    function tick() { document.getElementById('clock').textContent = new Date().toUTCString().replace('GMT', 'UTC'); }
-    tick(); setInterval(tick, 1000);
-    document.getElementById('range').onclick = (e) => {
-      if (e.target.tagName !== 'BUTTON') return;
-      document.querySelectorAll('#range button').forEach((b) => b.classList.remove('on'));
-      e.target.classList.add('on');
+    const shops = [
+      { id: 1, name: 'Greenleaf Club', type: 'Private club', city: 'Rosebank', lat: -26.145, lng: 28.041, pin: 284, dir: 96, web: 61, call: 28 },
+      { id: 2, name: 'Greenleaf Annex', type: 'Dispensary', city: 'Sandton', lat: -26.107, lng: 28.056, pin: 112, dir: 41, web: 29, call: 9 },
+      { id: 3, name: 'Greenleaf CBD', type: 'Head shop', city: 'Johannesburg CBD', lat: -26.204, lng: 28.047, pin: 67, dir: 22, web: 18, call: 5 },
+    ];
+    const days = ['M','T','W','T','F','S','S','M','T','W','T','F','S','S'];
+    const pinSeries = [18,22,19,28,24,31,27,33,29,36,32,30,34,28];
+    const hourSeries = [4,6,9,14,18,22,28,31,26,20,16,12,9,7,5];
+    function bars(el, data, labels) {
+      const max = Math.max(...data, 1);
+      el.innerHTML = data.map((v, i) => `<div class="b" style="height:${Math.round((v / max) * 100)}%">${labels ? `<span>${labels[i] || ''}</span>` : ''}</div>`).join('');
+    }
+    bars(document.getElementById('pinBars'), pinSeries, days);
+    bars(document.getElementById('hourBars'), hourSeries, null);
+    const map = L.map('ownerMap', { zoomControl: true, attributionControl: false }).setView([-26.15, 28.04], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+    const icon = L.divIcon({
+      className: '',
+      html: '<div style="width:16px;height:16px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,0.28);border:2px solid #0b0f0c"></div>',
+      iconSize: [16, 16], iconAnchor: [8, 8],
+    });
+    function showPin(s) {
+      document.getElementById('pinDetail').innerHTML = `<h3>${s.name}</h3><p style="font-size:0.8rem;color:var(--muted);margin-top:0.15rem">${s.type} · ${s.city}</p><div class="row"><span class="stat-chip">Pin taps <b>${s.pin}</b></span><span class="stat-chip">Directions <b>${s.dir}</b></span><span class="stat-chip">Website <b>${s.web}</b></span><span class="stat-chip">Phone <b>${s.call}</b></span></div>`;
+    }
+    shops.forEach((s) => {
+      const m = L.marker([s.lat, s.lng], { icon }).addTo(map);
+      m.bindPopup(`<strong>${s.name}</strong><br/><span style="color:#8fa894">${s.city}</span>`);
+      m.on('click', () => showPin(s));
+    });
+    showPin(shops[0]);
+    setTimeout(() => map.invalidateSize(), 200);
+    const titles = {
+      dashboard: ['Welcome back', 'Owner studio · live map traffic · Studio plan'],
+      analytics: ['Analytics', 'Pins · paths · conversion · sources'],
+      deals: ['Deals', 'Weekly offers shown on the public shop card'],
+      events: ['Events', 'Appear under Events and on Visited'],
+      listing: ['Listing', 'Hours · phone · website · about'],
+      ads: ['Ads', 'Paid pin promotion · payment later'],
+      plan: ['Plan', 'Listed · Studio · Promote tiers'],
     };
     function show(view) {
-      document.querySelectorAll('.nav-pills button').forEach((b) => b.classList.toggle('on', b.dataset.view === view));
-      document.querySelectorAll('.view').forEach((el) => {
-        if (el.id === 'view-' + view) el.hidden = false;
-        else if (el.id && el.id.startsWith('view-')) el.hidden = true;
-      });
-      const main = document.getElementById('view-main');
-      if (main) main.hidden = view !== 'main';
+      document.querySelectorAll('.view').forEach((el) => { el.hidden = el.id !== 'view-' + view; });
+      document.querySelectorAll('.nav-item').forEach((a) => a.classList.toggle('active', a.dataset.view === view));
+      const t = titles[view] || [view, ''];
+      document.getElementById('pageTitle').textContent = t[0];
+      document.getElementById('pageSub').textContent = t[1];
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('show');
+      if (view === 'dashboard') setTimeout(() => map.invalidateSize(), 80);
     }
-    document.querySelectorAll('.nav-pills button').forEach((b) => { b.onclick = () => show(b.dataset.view); });
+    document.querySelectorAll('.nav-item').forEach((a) => { a.onclick = (e) => { e.preventDefault(); show(a.dataset.view); }; });
+    document.getElementById('menuBtn').onclick = () => {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('backdrop').classList.toggle('show');
+    };
+    document.getElementById('backdrop').onclick = () => {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('show');
+    };
     function renderDeals() {
       const box = document.getElementById('dealList');
-      box.innerHTML = state.deals.length
-        ? state.deals.map((d) => `<div class="list-row"><div><strong>${d.title}</strong><div class="meta">${d.detail || ''}</div></div><button class="btn ghost" data-rm="${d.id}">Remove</button></div>`).join('')
-        : '<p style="color:var(--muted);font-size:0.85rem;padding:0.5rem 0">No deals yet.</p>';
+      box.innerHTML = state.deals.length ? state.deals.map((d) => `<div class="list-row"><div><strong>${d.title}</strong><div class="meta">${d.detail || ''}</div></div><button class="btn ghost" data-rm="${d.id}">Remove</button></div>`).join('') : '<p style="color:var(--muted);font-size:0.85rem">No deals yet.</p>';
       box.querySelectorAll('[data-rm]').forEach((x) => x.onclick = () => { state.deals = state.deals.filter((d) => d.id !== x.dataset.rm); save(); renderDeals(); });
     }
     function renderEvents() {
       const box = document.getElementById('eventList');
-      box.innerHTML = state.events.length
-        ? state.events.map((e) => `<div class="list-row"><div><strong>${e.title}</strong><div class="meta">${e.when || ''}</div></div><button class="btn ghost" data-rm="${e.id}">Remove</button></div>`).join('')
-        : '<p style="color:var(--muted);font-size:0.85rem;padding:0.5rem 0">No events yet.</p>';
+      box.innerHTML = state.events.length ? state.events.map((e) => `<div class="list-row"><div><strong>${e.title}</strong><div class="meta">${e.when || ''}</div></div><button class="btn ghost" data-rm="${e.id}">Remove</button></div>`).join('') : '<p style="color:var(--muted);font-size:0.85rem">No events yet.</p>';
       box.querySelectorAll('[data-rm]').forEach((x) => x.onclick = () => { state.events = state.events.filter((e) => e.id !== x.dataset.rm); save(); renderEvents(); });
     }
     function renderAds() {
       const box = document.getElementById('adList');
-      box.innerHTML = state.ads.length
-        ? state.ads.map((a) => `<div class="list-row"><div><strong>${a.headline}</strong><div class="meta">7 days</div></div><span class="tag amber">Awaiting payment</span></div>`).join('')
-        : '<p style="color:var(--muted);font-size:0.85rem;padding:0.5rem 0">No ads yet.</p>';
+      box.innerHTML = state.ads.length ? state.ads.map((a) => `<div class="list-row"><div><strong>${a.headline}</strong><div class="meta">7 days</div></div><span class="tag amber">Awaiting payment</span></div>`).join('') : '<p style="color:var(--muted);font-size:0.85rem">No ads yet.</p>';
     }
     renderDeals(); renderEvents(); renderAds();
-    document.getElementById('dealForm').onsubmit = (e) => {
-      e.preventDefault(); const f = new FormData(e.target);
-      state.deals.unshift({ id: crypto.randomUUID(), title: f.get('title'), detail: f.get('detail') });
-      save(); e.target.reset(); renderDeals();
-    };
-    document.getElementById('eventForm').onsubmit = (e) => {
-      e.preventDefault(); const f = new FormData(e.target);
-      state.events.unshift({ id: crypto.randomUUID(), title: f.get('title'), when: f.get('when') });
-      save(); e.target.reset(); renderEvents();
-    };
-    document.getElementById('adForm').onsubmit = (e) => {
-      e.preventDefault();
-      if (state.plan !== 'promote') { alert('Promote plan required for ads.'); return; }
-      const f = new FormData(e.target);
-      state.ads.unshift({ id: crypto.randomUUID(), headline: f.get('headline') });
-      save(); e.target.reset(); renderAds();
-    };
-    document.getElementById('listForm').onsubmit = (e) => {
-      e.preventDefault();
-      const el = document.getElementById('listSaved');
-      el.style.display = 'block';
-      setTimeout(() => el.style.display = 'none', 1400);
-    };
+    document.getElementById('dealForm').onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target); state.deals.unshift({ id: crypto.randomUUID(), title: f.get('title'), detail: f.get('detail') }); save(); e.target.reset(); renderDeals(); };
+    document.getElementById('eventForm').onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target); state.events.unshift({ id: crypto.randomUUID(), title: f.get('title'), when: f.get('when') }); save(); e.target.reset(); renderEvents(); };
+    document.getElementById('adForm').onsubmit = (e) => { e.preventDefault(); if (state.plan !== 'promote') { alert('Promote plan required for ads.'); return; } const f = new FormData(e.target); state.ads.unshift({ id: crypto.randomUUID(), headline: f.get('headline') }); save(); e.target.reset(); renderAds(); };
+    document.getElementById('listForm').onsubmit = (e) => { e.preventDefault(); const el = document.getElementById('listSaved'); el.style.display = 'block'; setTimeout(() => el.style.display = 'none', 1400); };
   </script>
 </body>
 </html>
