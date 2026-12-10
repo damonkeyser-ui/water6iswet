@@ -21,24 +21,27 @@
     '<circle cx="12" cy="8" r="4"/>' +
     '</svg>';
 
-  function studioHref() {
-    return (window.W6_OWNER_STUDIO || '/owner/').replace(/\/?$/, '/') + 'dashboard.html';
+  function userHref() {
+    var base = (window.W6_USER_STUDIO || '/user/').replace(/\/?$/, '/');
+    return base + 'dashboard.html';
   }
 
   function injectProfile() {
     try {
       var existing = document.getElementById('w6-profile-btn');
       if (existing) {
-        existing.href = studioHref();
+        existing.href = userHref();
+        existing.title = 'Your account';
+        existing.setAttribute('aria-label', 'Your account');
         existing.innerHTML = PROFILE_SVG;
         return;
       }
 
       var a = document.createElement('a');
       a.id = 'w6-profile-btn';
-      a.href = studioHref();
-      a.title = 'Owner profile';
-      a.setAttribute('aria-label', 'Owner profile');
+      a.href = userHref();
+      a.title = 'Your account';
+      a.setAttribute('aria-label', 'Your account');
       a.innerHTML = PROFILE_SVG;
 
       var headerRight =
@@ -183,7 +186,7 @@
   }
 
   function loadOwnerConfig(cb) {
-    if (apiBase()) { cb(); return; }
+    if (window.W6_USER_STUDIO || apiBase()) { cb(); return; }
     var s = document.createElement('script');
     s.src = 'owner-config.js';
     s.async = true;
@@ -233,7 +236,6 @@
     injectProfile();
   }
 
-  // Keep trying a bit — header can render late
   setTimeout(injectProfile, 500);
   setTimeout(injectProfile, 1500);
   setTimeout(injectProfile, 3000);
