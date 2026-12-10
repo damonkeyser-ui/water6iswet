@@ -1,4 +1,4 @@
-/* water6iswet — smooth zoom + upcoming-only events + owner analytics + profile */
+/* water6iswet — smooth zoom + upcoming-only events + owner analytics + profile icon */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
@@ -8,20 +8,52 @@
     '.leaflet-proxy{transition:transform .55s cubic-bezier(.25,.1,.25,1)!important}',
     'label:has(#event-upcoming-only){display:none!important}',
     '#event-upcoming-only{display:none!important}',
-    '#w6-profile-btn{position:fixed;top:12px;right:12px;z-index:1200;width:40px;height:40px;border-radius:999px;border:1px solid #243028;background:#0d1612;color:#22c55e;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;text-decoration:none}',
-    '#w6-profile-btn:hover{background:#121c17;border-color:#22c55e}'
+    '#w6-profile-btn{display:inline-flex!important;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;border-radius:999px;border:1px solid #243028;background:#0d1612;color:#22c55e;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;text-decoration:none;flex-shrink:0;margin-left:0.35rem;position:relative;z-index:4000}',
+    '#w6-profile-btn:hover{background:#121c17;border-color:#22c55e}',
+    '#w6-profile-btn svg{width:20px;height:20px;display:block}',
+    '#w6-profile-btn.w6-float{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:10050!important;margin:0}'
   ].join('');
   document.head.appendChild(css);
 
+  var PROFILE_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M20 21a8 8 0 0 0-16 0"/>' +
+    '<circle cx="12" cy="8" r="4"/>' +
+    '</svg>';
+
+  function studioHref() {
+    return (window.W6_OWNER_STUDIO || '/owner/').replace(/\/?$/, '/') + 'dashboard.html';
+  }
+
   function injectProfile() {
-    if (document.getElementById('w6-profile-btn')) return;
-    var a = document.createElement('a');
-    a.id = 'w6-profile-btn';
-    a.href = (window.W6_OWNER_STUDIO || '/owner/');
-    a.title = 'Owner studio';
-    a.setAttribute('aria-label', 'Owner studio');
-    a.textContent = 'W6';
-    document.body.appendChild(a);
+    try {
+      var existing = document.getElementById('w6-profile-btn');
+      if (existing) {
+        existing.href = studioHref();
+        existing.innerHTML = PROFILE_SVG;
+        return;
+      }
+
+      var a = document.createElement('a');
+      a.id = 'w6-profile-btn';
+      a.href = studioHref();
+      a.title = 'Owner profile';
+      a.setAttribute('aria-label', 'Owner profile');
+      a.innerHTML = PROFILE_SVG;
+
+      var headerRight =
+        document.querySelector('.header-right') ||
+        document.querySelector('.header .nav') ||
+        document.querySelector('header .header-right') ||
+        document.querySelector('.header');
+
+      if (headerRight) {
+        headerRight.appendChild(a);
+      } else {
+        a.classList.add('w6-float');
+        document.body.appendChild(a);
+      }
+    } catch (e) {}
   }
 
   function patchMap(map) {
@@ -169,7 +201,7 @@
       patchEvents();
       clearInterval(t);
     }
-    if (n > 100) clearInterval(t);
+    if (n > 120) clearInterval(t);
   }, 100);
 
   document.addEventListener('click', function (ev) {
@@ -200,4 +232,9 @@
   } else {
     injectProfile();
   }
+
+  // Keep trying a bit — header can render late
+  setTimeout(injectProfile, 500);
+  setTimeout(injectProfile, 1500);
+  setTimeout(injectProfile, 3000);
 })();
