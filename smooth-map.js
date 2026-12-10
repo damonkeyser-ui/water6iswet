@@ -1,4 +1,4 @@
-/* water6iswet — smooth zoom + upcoming-only events + owner analytics */
+/* water6iswet — smooth zoom + upcoming-only events + owner analytics + profile */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
@@ -7,9 +7,22 @@
     '.leaflet-pan-anim .leaflet-map-pane{transition:transform .45s cubic-bezier(.25,.1,.25,1)!important}',
     '.leaflet-proxy{transition:transform .55s cubic-bezier(.25,.1,.25,1)!important}',
     'label:has(#event-upcoming-only){display:none!important}',
-    '#event-upcoming-only{display:none!important}'
+    '#event-upcoming-only{display:none!important}',
+    '#w6-profile-btn{position:fixed;top:12px;right:12px;z-index:1200;width:40px;height:40px;border-radius:999px;border:1px solid #243028;background:#0d1612;color:#22c55e;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;text-decoration:none}',
+    '#w6-profile-btn:hover{background:#121c17;border-color:#22c55e}'
   ].join('');
   document.head.appendChild(css);
+
+  function injectProfile() {
+    if (document.getElementById('w6-profile-btn')) return;
+    var a = document.createElement('a');
+    a.id = 'w6-profile-btn';
+    a.href = (window.W6_OWNER_STUDIO || '/owner/');
+    a.title = 'Owner studio';
+    a.setAttribute('aria-label', 'Owner studio');
+    a.textContent = 'W6';
+    document.body.appendChild(a);
+  }
 
   function patchMap(map) {
     if (!map || map._w6Smooth) return;
@@ -92,7 +105,6 @@
   function installClickTracking() {
     if (window._w6TrackInstalled) return;
     window._w6TrackInstalled = true;
-
     var tries = 0;
     var timer = setInterval(function () {
       tries++;
@@ -152,6 +164,7 @@
   var t = setInterval(function () {
     n++;
     if (window.map) patchMap(window.map);
+    injectProfile();
     if (typeof renderEvents === 'function') {
       patchEvents();
       clearInterval(t);
@@ -179,5 +192,12 @@
 
   loadOwnerConfig(function () {
     installClickTracking();
+    injectProfile();
   });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectProfile);
+  } else {
+    injectProfile();
+  }
 })();
