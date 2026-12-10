@@ -1,60 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Owner dashboard · water6iswet</title>
-  <link rel="stylesheet" href="owner.css" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Owner studio · water6iswet</title>
+<link rel="stylesheet" href="owner.css"/>
 </head>
 <body>
-  <header class="top">
-    <div><strong>Owner portal</strong></div>
-    <a class="btn ghost" href="index.html">Log out</a>
-  </header>
-  <main class="wrap">
-    <section class="card">
-      <h2>Claim a store</h2>
-      <p class="sub">Use the store number from the map. Admin must approve.</p>
-      <form id="claim-form" class="form">
-        <label>Store id <input type="number" name="storeId" required min="1" /></label>
-        <label>Your name <input type="text" name="name" required /></label>
-        <label>Email <input type="email" name="email" /></label>
-        <label>Phone <input type="text" name="phone" /></label>
-        <button type="submit" class="btn">Request claim</button>
-        <p class="err" id="claim-err" hidden></p>
-        <p class="ok" id="claim-ok" hidden></p>
-      </form>
-    </section>
-  </main>
-  <script>
-    document.getElementById('claim-form').onsubmit = async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const err = document.getElementById('claim-err');
-      const ok = document.getElementById('claim-ok');
-      err.hidden = true;
-      ok.hidden = true;
-      try {
-        const res = await fetch('/api/claim', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            storeId: String(fd.get('storeId')),
-            name: fd.get('name'),
-            email: fd.get('email'),
-            phone: fd.get('phone'),
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || res.statusText);
-        ok.textContent = 'Claim submitted — waiting for admin approval';
-        ok.hidden = false;
-        e.target.reset();
-      } catch (ex) {
-        err.textContent = ex.message;
-        err.hidden = false;
-      }
-    };
-  </script>
+<div class="backdrop" id="backdrop"></div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="side-brand"><div class="cube">W6</div><span>water<span style="color:var(--primary)">6</span>iswet</span></div>
+  <div class="side-section">Menu</div>
+  <nav>
+    <a class="nav-item active" data-view="dashboard" href="#">Dashboard</a>
+    <a class="nav-item" data-view="analytics" href="#">Analytics</a>
+    <a class="nav-item" data-view="deals" href="#">Deals</a>
+    <a class="nav-item" data-view="events" href="#">Events</a>
+    <a class="nav-item" data-view="listing" href="#">Listing</a>
+    <a class="nav-item" data-view="ads" href="#">Ads</a>
+    <a class="nav-item" data-view="plan" href="#">Plan</a>
+  </nav>
+  <div class="side-section">Shop</div>
+  <div style="padding:.35rem .7rem;font-size:.85rem;font-weight:600">Greenleaf Club</div>
+  <div style="padding:0 .7rem;font-size:.78rem;color:var(--muted)">Rosebank · Private club</div>
+  <div class="side-foot">
+    <a href="admin.html">Admin claims</a>
+    <a href="index.html">Log out</a>
+    <a href="https://water6iswet.pages.dev" target="_blank" rel="noopener">Open public map</a>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:.65rem">
+    <button class="menu-toggle" id="menuBtn" aria-label="Menu">☰</button>
+    <div><h1 id="pageTitle">Welcome back</h1><p class="muted">Owner studio · live map traffic</p></div>
+  </div>
+  <div class="top-actions">
+    <span class="pill"><span style="width:7px;height:7px;border-radius:50%;background:var(--primary)"></span> Live on map</span>
+    <span class="avatar">G</span>
+  </div>
+</header>
+<div class="content">
+<section id="view-dashboard">
+  <div class="hero">
+    <div>
+      <h2>Explore your pin performance</h2>
+      <p>Every tap on your pin, directions, website and phone is counted. Post weekly deals and events — they show on the public shop card and Visited tab.</p>
+    </div>
+    <div class="hero-glow"><span></span></div>
+  </div>
+  <div class="grid-4">
+    <div class="stat"><div class="label">Pin taps</div><div class="value">284</div><div class="delta">+18% vs last week</div></div>
+    <div class="stat"><div class="label">Directions</div><div class="value">96</div><div class="delta">+9% vs last week</div></div>
+    <div class="stat"><div class="label">Website</div><div class="value">61</div><div class="delta">+4% vs last week</div></div>
+    <div class="stat"><div class="label">Phone calls</div><div class="value">28</div><div class="delta down">−3% vs last week</div></div>
+  </div>
+  <div class="grid-3">
+    <div class="feature"><div class="ico">★</div><h4>Post a weekly deal</h4><p>Shoppers see it on your card when they tap the pin.</p><button class="cta" data-goto="deals">Manage deals →</button></div>
+    <div class="feature"><div class="ico">📅</div><h4>Add an event</h4><p>Events appear under Events and on Visited for saved shops.</p><button class="cta" data-goto="events">Manage events →</button></div>
+    <div class="feature"><div class="ico">↗</div><h4>Run a paid ad</h4><p>Promote your pin. Payment gateway connects later.</p><button class="cta" data-goto="ads">Create ad →</button></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel"><div class="panel-head"><h3>Pin taps · 14 days</h3><button class="link" data-goto="analytics">View</button></div><div class="bars" id="pinBars"></div></div>
+    <div class="panel"><div class="panel-head"><h3>Recent activity</h3></div><div class="activity-list" id="activity"></div></div>
+  </div>
+</section>
+<section id="view-analytics" hidden>
+  <div class="grid-4">
+    <div class="stat"><div class="label">Pin taps</div><div class="value">284</div></div>
+    <div class="stat"><div class="label">Directions</div><div class="value">96</div></div>
+    <div class="stat"><div class="label">Website</div><div class="value">61</div></div>
+    <div class="stat"><div class="label">Phone</div><div class="value">28</div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h3>Traffic mix</h3></div><div class="bars" id="mixBars"></div>
+  <p style="margin-top:1.4rem;font-size:.85rem;color:var(--muted)">Sample analytics. When map tracking is fully wired these update from real taps.</p></div>
+</section>
+<section id="view-deals" hidden>
+  <div class="panel"><div class="panel-head"><h3>Deals this week</h3></div>
+  <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem">Shown on the public shop card.</p>
+  <div id="dealList"></div>
+  <form class="form-row" id="dealForm" style="margin-top:1rem"><input name="title" placeholder="Deal title" required/><input name="detail" placeholder="Details"/><button class="btn-sm" type="submit">Post deal</button></form></div>
+</section>
+<section id="view-events" hidden>
+  <div class="panel"><div class="panel-head"><h3>Events</h3></div>
+  <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem">Show under Events and Visited.</p>
+  <div id="eventList"></div>
+  <form class="form-row" id="eventForm" style="margin-top:1rem"><input name="title" placeholder="Event name" required/><input name="when" placeholder="When"/><button class="btn-sm" type="submit">Add event</button></form></div>
+</section>
+<section id="view-listing" hidden>
+  <div class="panel"><div class="panel-head"><h3>Listing details</h3></div>
+  <form class="form-row" id="listForm">
+    <input name="name" value="Greenleaf Club"/><input name="hours" value="Mon–Sat 10:00–19:00"/>
+    <input name="phone" value="+27 11 555 0142"/><input name="website" value="https://greenleaf.example"/>
+    <textarea name="about">Private members club. Walk-in after check-in.</textarea>
+    <button class="btn-sm" type="submit">Save listing</button>
+    <p id="listSaved" style="color:var(--primary);display:none">Saved</p>
+  </form></div>
+</section>
+<section id="view-ads" hidden>
+  <div class="panel"><div class="panel-head"><h3>Paid ads</h3></div>
+  <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem">Awaiting payment until your gateway is connected.</p>
+  <div id="adList"></div>
+  <form class="form-row" id="adForm" style="margin-top:1rem"><input name="headline" placeholder="Ad headline" required/><button class="btn-sm" type="submit">Submit ad · pay later</button></form></div>
+</section>
+<section id="view-plan" hidden>
+  <div class="grid-3">
+    <div class="feature"><h4>Listed</h4><p style="color:var(--primary);font-weight:700">R0</p><p>Claim shop. Edit hours and phone.</p><button class="cta plan-pick" data-plan="free">Select</button></div>
+    <div class="feature" style="border-color:var(--primary)"><span class="badge">Current</span><h4 style="margin-top:.5rem">Studio</h4><p style="color:var(--primary);font-weight:700">R299 / mo</p><p>Analytics, deals, events.</p><button class="cta plan-pick" data-plan="studio">Select</button></div>
+    <div class="feature"><h4>Promote</h4><p style="color:var(--primary);font-weight:700">R799 / mo</p><p>Studio + paid pin ads.</p><button class="cta plan-pick" data-plan="promote">Select</button></div>
+  </div>
+  <p style="font-size:.85rem;color:var(--muted)">Payment gateway plugs in later. Nothing is charged in this preview.</p>
+</section>
+</div></div></div>
+<script>
+const KEY='w6-owner-dash-v1';
+let state=(()=>{try{return Object.assign({deals:[{id:'1',title:'Weekday 10% off',detail:'Members · Mon–Thu before 14:00'}],events:[{id:'1',title:'Members night',when:'Fri 18:00'}],ads:[],plan:'studio'},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return{deals:[],events:[],ads:[],plan:'studio'}}})();
+const days=['M','T','W','T','F','S','S','M','T','W','T','F','S','S'];
+const pinSeries=[18,22,19,28,24,31,27,33,29,36,32,30,34,28];
+function bars(el,data){const m=Math.max(...data,1);el.innerHTML=data.map((v,i)=>`<div class="bar" style="height:${Math.round(v/m*100)}%"><span>${days[i]||''}</span></div>`).join('')}
+bars(document.getElementById('pinBars'),pinSeries);
+bars(document.getElementById('mixBars'),[40,22,18,12,8,15,20,28,24,30,26,22,18,14]);
+document.getElementById('activity').innerHTML=[['12 people opened directions from Rosebank','2h ago'],['Your hours were viewed 40 times','Yesterday'],['Deal opened 9 times','Yesterday'],['Listing verified','3d ago']].map(([t,d])=>`<div class="activity"><span class="dot"></span><div><p>${t}</p><time>${d}</time></div></div>`).join('');
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function renderDeals(){const b=document.getElementById('dealList');b.innerHTML=state.deals.length?state.deals.map(d=>`<div class="list-item"><div><strong>${d.title}</strong><div class="meta">${d.detail||''}</div></div><button class="btn-ghost" data-rm="${d.id}">Remove</button></div>`).join(''):'<p style="color:var(--muted)">No deals yet.</p>';b.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{state.deals=state.deals.filter(d=>d.id!==x.dataset.rm);save();renderDeals()})}
+function renderEvents(){const b=document.getElementById('eventList');b.innerHTML=state.events.length?state.events.map(e=>`<div class="list-item"><div><strong>${e.title}</strong><div class="meta">${e.when||''}</div></div><button class="btn-ghost" data-rm="${e.id}">Remove</button></div>`).join(''):'<p style="color:var(--muted)">No events yet.</p>';b.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{state.events=state.events.filter(e=>e.id!==x.dataset.rm);save();renderEvents()})}
+function renderAds(){const b=document.getElementById('adList');b.innerHTML=state.ads.length?state.ads.map(a=>`<div class="list-item"><div><strong>${a.headline}</strong><div class="meta">7 days</div></div><span class="badge warn">Awaiting payment</span></div>`).join(''):'<p style="color:var(--muted)">No ads yet.</p>'}
+renderDeals();renderEvents();renderAds();
+document.getElementById('dealForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.deals.unshift({id:crypto.randomUUID(),title:f.get('title'),detail:f.get('detail')});save();e.target.reset();renderDeals()};
+document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.events.unshift({id:crypto.randomUUID(),title:f.get('title'),when:f.get('when')});save();e.target.reset();renderEvents()};
+document.getElementById('adForm').onsubmit=e=>{e.preventDefault();if(state.plan!=='promote'){alert('Promote plan required');return}const f=new FormData(e.target);state.ads.unshift({id:crypto.randomUUID(),headline:f.get('headline')});save();e.target.reset();renderAds()};
+document.getElementById('listForm').onsubmit=e=>{e.preventDefault();const el=document.getElementById('listSaved');el.style.display='block';setTimeout(()=>el.style.display='none',1500)};
+document.querySelectorAll('.plan-pick').forEach(b=>b.onclick=()=>{state.plan=b.dataset.plan;save()});
+const titles={dashboard:'Welcome back',analytics:'Analytics',deals:'Deals',events:'Events',listing:'Listing',ads:'Ads',plan:'Plan'};
+function show(v){document.querySelectorAll('[id^=view-]').forEach(s=>s.hidden=true);const el=document.getElementById('view-'+v);if(el)el.hidden=false;document.getElementById('pageTitle').textContent=titles[v]||v;document.querySelectorAll('.nav-item').forEach(a=>a.classList.toggle('active',a.dataset.view===v));document.getElementById('sidebar').classList.remove('open');document.getElementById('backdrop').classList.remove('show')}
+document.querySelectorAll('.nav-item').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.view)});
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>show(b.dataset.goto));
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('backdrop').classList.toggle('show')};
+document.getElementById('backdrop').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('backdrop').classList.remove('show')};
+</script>
 </body>
 </html>
