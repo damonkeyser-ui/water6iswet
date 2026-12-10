@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Owner dashboard · water6iswet</title>
+  <link rel="stylesheet" href="owner.css" />
+</head>
+<body>
+  <header class="top">
+    <div><strong>Owner portal</strong></div>
+    <a class="btn ghost" href="index.html">Log out</a>
+  </header>
+  <main class="wrap">
+    <section class="card">
+      <h2>Claim a store</h2>
+      <p class="sub">Use the store number from the map. Admin must approve.</p>
+      <form id="claim-form" class="form">
+        <label>Store id <input type="number" name="storeId" required min="1" /></label>
+        <label>Your name <input type="text" name="name" required /></label>
+        <label>Email <input type="email" name="email" /></label>
+        <label>Phone <input type="text" name="phone" /></label>
+        <button type="submit" class="btn">Request claim</button>
+        <p class="err" id="claim-err" hidden></p>
+        <p class="ok" id="claim-ok" hidden></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.getElementById('claim-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const err = document.getElementById('claim-err');
+      const ok = document.getElementById('claim-ok');
+      err.hidden = true;
+      ok.hidden = true;
+      try {
+        const res = await fetch('/api/claim', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            storeId: String(fd.get('storeId')),
+            name: fd.get('name'),
+            email: fd.get('email'),
+            phone: fd.get('phone'),
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || res.statusText);
+        ok.textContent = 'Claim submitted — waiting for admin approval';
+        ok.hidden = false;
+        e.target.reset();
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.hidden = false;
+      }
+    };
+  </script>
+</body>
+</html>
