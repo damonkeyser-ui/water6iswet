@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Your account · water6iswet</title>
   <link rel="stylesheet" href="user.css" />
+  <script src="../owner-config.js"></script>
+  <script src="../auth-client.js"></script>
 </head>
 <body>
   <div class="shell">
@@ -17,7 +19,7 @@
     </header>
     <div class="hero">
       <h1 id="hello">Hey</h1>
-      <p>Your visits, saved shops, and map preferences — not the owner tools.</p>
+      <p id="role-line">Your visits, saved shops, and preferences.</p>
     </div>
     <div class="tabs" id="tabs">
       <button type="button" class="on" data-view="home">Home</button>
@@ -39,36 +41,26 @@
             <a class="btn" href="../">Open map</a>
             <button class="btn ghost" type="button" data-go="visited">See visited</button>
             <button class="btn ghost" type="button" data-go="saved">See saved</button>
+            <a class="btn ghost" id="owner-link" href="../owner/" style="display:none">Owner studio</a>
+            <a class="btn ghost" id="master-link" href="../owner/admin.html" style="display:none">Master admin</a>
           </div>
         </div>
         <div class="card">
           <h2>Recent activity</h2>
           <div class="list" id="recent"></div>
         </div>
-        <div class="card">
-          <h2>Shop owner?</h2>
-          <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.65rem">Manage pins, deals and analytics in the owner studio.</p>
-          <a class="btn ghost" href="../owner/">Owner studio →</a>
-        </div>
       </section>
       <section class="view" id="view-visited" hidden>
-        <div class="card">
-          <h2>Visited shops</h2>
-          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.65rem">From this browser when the map has visit data.</p>
-          <div class="list" id="visited-list"></div>
-        </div>
+        <div class="card"><h2>Visited shops</h2><div class="list" id="visited-list"></div></div>
       </section>
       <section class="view" id="view-saved" hidden>
-        <div class="card">
-          <h2>Saved / favourites</h2>
-          <div class="list" id="saved-list"></div>
-        </div>
+        <div class="card"><h2>Saved / favourites</h2><div class="list" id="saved-list"></div></div>
       </section>
       <section class="view" id="view-prefs" hidden>
         <div class="card">
           <h2>Profile</h2>
           <div class="field"><label>Display name</label><input id="pref-name" /></div>
-          <div class="field"><label>Email</label><input id="pref-email" type="email" /></div>
+          <div class="field"><label>Email</label><input id="pref-email" type="email" disabled /></div>
           <div class="field">
             <label>Default country on map</label>
             <select id="pref-country">
@@ -78,94 +70,106 @@
             </select>
           </div>
           <div class="field">
-            <label><input type="checkbox" id="pref-near" style="width:auto;height:auto;margin-right:0.4rem" /> Prefer Near me when location is allowed</label>
+            <label><input type="checkbox" id="pref-near" style="width:auto;height:auto;margin-right:0.4rem" /> Prefer Near me</label>
           </div>
           <button class="btn" type="button" id="save-prefs">Save preferences</button>
-          <p id="prefs-ok" style="color:var(--primary);font-size:0.82rem;font-weight:700;margin-top:0.5rem;display:none">Saved on this device</p>
+          <p id="prefs-ok" style="color:var(--primary);font-size:0.82rem;font-weight:700;margin-top:0.5rem;display:none">Synced to cloud</p>
         </div>
       </section>
       <section class="view" id="view-plan" hidden>
         <div class="card">
           <h2>Your plan</h2>
-          <div class="tier" data-plan="free"><strong>Explorer</strong><div class="price">Free</div><p>Use the map, mark visited, save favourites on this device.</p></div>
-          <div class="tier" data-plan="plus"><strong>Plus</strong><div class="price">R49 / mo</div><p>Cloud sync for visited &amp; saved, more favourites, early event alerts.</p></div>
-          <div class="tier" data-plan="pro"><strong>Pro</strong><div class="price">R99 / mo</div><p>Everything in Plus, custom themes and priority support.</p></div>
-          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem">Payment gateway connects later. Tapping a tier only previews it here.</p>
+          <div class="tier" data-plan="free"><strong>Explorer</strong><div class="price">Free</div><p>Map, visited, favourites.</p></div>
+          <div class="tier" data-plan="plus"><strong>Plus</strong><div class="price">R49 / mo</div><p>Cloud sync + event alerts.</p></div>
+          <div class="tier" data-plan="pro"><strong>Pro</strong><div class="price">R99 / mo</div><p>Plus + themes + priority support.</p></div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem">Payment gateway later. Plan choice is stored on your account.</p>
         </div>
       </section>
     </div>
     <p class="foot"><a href="../">← Back to map</a></p>
   </div>
   <script>
-    const KEY = 'w6_user_dash_v1';
-    function loadUser() { try { return JSON.parse(localStorage.getItem('w6_user') || '{}'); } catch { return {}; } }
-    function loadDash() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } }
-    function saveDash(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
-    let user = loadUser();
-    if (!user.email) location.href = 'index.html';
-    let dash = Object.assign({
-      name: user.name || 'You', email: user.email || '', country: 'ZA', near: true,
-      plan: user.plan || 'free', visited: [], saved: [], recent: [],
-    }, loadDash());
-    try {
-      const vis = JSON.parse(localStorage.getItem('visited') || localStorage.getItem('w6_visited') || '[]');
-      if (Array.isArray(vis) && vis.length && !dash.visited.length) {
-        dash.visited = vis.slice(0, 40).map((v, i) => ({
-          id: String(v.id || v.storeId || i),
-          name: v.name || v.title || ('Shop ' + (v.id || i)),
-          city: v.city || v.suburb || '',
-          when: v.when || v.date || 'Recently',
-        }));
-      }
-    } catch (_) {}
-    try {
-      const fav = JSON.parse(localStorage.getItem('favourites') || localStorage.getItem('w6_favs') || '[]');
-      if (Array.isArray(fav) && fav.length && !dash.saved.length) {
-        dash.saved = fav.slice(0, 40).map((v, i) => ({
-          id: String(v.id || i), name: v.name || ('Saved ' + (i + 1)), city: v.city || '',
-        }));
-      }
-    } catch (_) {}
-    if (!dash.recent.length) {
-      dash.recent = [{ text: 'Opened the map', when: 'Today' }, { text: 'Profile ready on this device', when: 'Just now' }];
-    }
-    document.getElementById('hello').textContent = 'Hey, ' + (dash.name || 'there');
-    document.getElementById('kpi-visited').textContent = String(dash.visited.length);
-    document.getElementById('kpi-saved').textContent = String(dash.saved.length);
-    document.getElementById('kpi-plan').textContent = ({ free: 'Free', plus: 'Plus', pro: 'Pro' })[dash.plan] || 'Free';
+    let user = null;
+    let dash = { visited: [], saved: [], prefs: {}, recent: [] };
     function renderList(el, items, emptyMsg) {
-      if (!items.length) { el.innerHTML = '<p class="empty">' + emptyMsg + '</p>'; return; }
+      if (!items || !items.length) { el.innerHTML = '<p class="empty">' + emptyMsg + '</p>'; return; }
       el.innerHTML = items.map((it) =>
-        '<div class="row"><div><strong>' + (it.name || it.text) + '</strong>' +
+        '<div class="row"><div><strong>' + (it.name || it.text || 'Item') + '</strong>' +
         (it.city || it.when ? '<div class="meta">' + [it.city, it.when].filter(Boolean).join(' · ') + '</div>' : '') +
         '</div><span class="tag green">Map</span></div>'
       ).join('');
     }
-    renderList(document.getElementById('visited-list'), dash.visited, 'No visits on this device yet. Mark shops as visited on the map.');
-    renderList(document.getElementById('saved-list'), dash.saved, 'No favourites yet. Save shops from the map shop card.');
-    renderList(document.getElementById('recent'), dash.recent, 'No activity yet.');
-    document.getElementById('pref-name').value = dash.name || '';
-    document.getElementById('pref-email').value = dash.email || '';
-    document.getElementById('pref-country').value = dash.country || 'all';
-    document.getElementById('pref-near').checked = !!dash.near;
+    function paint() {
+      document.getElementById('hello').textContent = 'Hey, ' + (user.name || 'there');
+      document.getElementById('role-line').textContent =
+        user.role === 'master' ? 'Master account · full site control' :
+        user.role === 'owner' ? 'Owner account · shop tools available' :
+        'User account · visits and saves sync to the cloud';
+      document.getElementById('kpi-visited').textContent = String((dash.visited || []).length);
+      document.getElementById('kpi-saved').textContent = String((dash.saved || []).length);
+      document.getElementById('kpi-plan').textContent = ({ free: 'Free', plus: 'Plus', pro: 'Pro' })[user.plan || 'free'] || 'Free';
+      document.getElementById('owner-link').style.display = (user.role === 'owner' || user.role === 'master') ? '' : 'none';
+      document.getElementById('master-link').style.display = user.role === 'master' ? '' : 'none';
+      renderList(document.getElementById('visited-list'), dash.visited, 'No visits yet.');
+      renderList(document.getElementById('saved-list'), dash.saved, 'No favourites yet.');
+      renderList(document.getElementById('recent'), dash.recent || [{ text: 'Signed in', when: 'Just now' }], 'No activity.');
+      document.getElementById('pref-name').value = user.name || '';
+      document.getElementById('pref-email').value = user.email || '';
+      document.getElementById('pref-country').value = (dash.prefs && dash.prefs.country) || 'ZA';
+      document.getElementById('pref-near').checked = !!(dash.prefs && dash.prefs.near);
+      document.querySelectorAll('.tier').forEach((t) => {
+        t.classList.toggle('on', t.dataset.plan === (user.plan || 'free'));
+      });
+    }
+    (async function init() {
+      user = await W6Auth.me();
+      if (!user) { location.href = 'index.html'; return; }
+      try {
+        const data = await W6Auth.getUserData();
+        dash.visited = data.visited || [];
+        dash.saved = data.saved || [];
+        dash.prefs = data.prefs || {};
+        dash.recent = [{ text: 'Cloud sync connected', when: 'Just now' }];
+      } catch (_) {
+        dash.recent = [{ text: 'Signed in (offline cache)', when: 'Just now' }];
+      }
+      try {
+        if (!dash.visited.length) {
+          const vis = JSON.parse(localStorage.getItem('visited') || localStorage.getItem('w6_visited') || '[]');
+          if (Array.isArray(vis) && vis.length) {
+            dash.visited = vis.slice(0, 40).map((v, i) => ({
+              id: String(v.id || i), name: v.name || ('Shop ' + i), city: v.city || '', when: 'Local'
+            }));
+            await W6Auth.putUserData({ visited: dash.visited });
+          }
+        }
+      } catch (_) {}
+      paint();
+    })();
     document.querySelectorAll('.tier').forEach((t) => {
-      t.classList.toggle('on', t.dataset.plan === dash.plan);
-      t.onclick = () => {
-        dash.plan = t.dataset.plan; saveDash(dash);
-        document.querySelectorAll('.tier').forEach((x) => x.classList.toggle('on', x.dataset.plan === dash.plan));
-        document.getElementById('kpi-plan').textContent = ({ free: 'Free', plus: 'Plus', pro: 'Pro' })[dash.plan];
+      t.onclick = async () => {
+        user.plan = t.dataset.plan;
+        try { await W6Auth.putUserData({ plan: user.plan, prefs: dash.prefs }); } catch (_) {}
+        paint();
       };
     });
-    document.getElementById('save-prefs').onclick = () => {
-      dash.name = document.getElementById('pref-name').value.trim() || dash.name;
-      dash.email = document.getElementById('pref-email').value.trim() || dash.email;
-      dash.country = document.getElementById('pref-country').value;
-      dash.near = document.getElementById('pref-near').checked;
-      saveDash(dash);
-      try { localStorage.setItem('w6_user', JSON.stringify({ email: dash.email, name: dash.name, plan: dash.plan })); } catch (_) {}
-      document.getElementById('hello').textContent = 'Hey, ' + dash.name;
-      const ok = document.getElementById('prefs-ok'); ok.style.display = 'block';
-      setTimeout(() => { ok.style.display = 'none'; }, 1500);
+    document.getElementById('save-prefs').onclick = async () => {
+      user.name = document.getElementById('pref-name').value.trim() || user.name;
+      dash.prefs = {
+        name: user.name,
+        country: document.getElementById('pref-country').value,
+        near: document.getElementById('pref-near').checked,
+      };
+      try {
+        await W6Auth.request('/api/user/profile', { method: 'PATCH', body: { name: user.name } });
+        await W6Auth.putUserData({ prefs: dash.prefs });
+        const ok = document.getElementById('prefs-ok');
+        ok.style.display = 'block';
+        setTimeout(() => { ok.style.display = 'none'; }, 1500);
+      } catch (e) {
+        alert(e.message || 'Save failed');
+      }
+      paint();
     };
     function show(view) {
       document.querySelectorAll('.view').forEach((el) => { el.hidden = el.id !== 'view-' + view; });
@@ -173,8 +177,8 @@
     }
     document.querySelectorAll('#tabs button').forEach((b) => { b.onclick = () => show(b.dataset.view); });
     document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => show(b.dataset.go); });
-    document.getElementById('logout').onclick = () => {
-      try { localStorage.removeItem('w6_user'); } catch (_) {}
+    document.getElementById('logout').onclick = async () => {
+      await W6Auth.logout();
       location.href = 'index.html';
     };
   </script>
