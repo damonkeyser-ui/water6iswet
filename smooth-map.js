@@ -1,4 +1,4 @@
-/* water6iswet — smooth zoom + upcoming-only events + owner analytics + profile icon */
+/* water6iswet — smooth zoom + events + analytics + role-aware profile */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
@@ -21,38 +21,57 @@
     '<circle cx="12" cy="8" r="4"/>' +
     '</svg>';
 
-  function userHref() {
-    var base = (window.W6_USER_STUDIO || '/user/').replace(/\/?$/, '/');
-    return base + 'dashboard.html';
+  function loadScript(src) {
+    return new Promise(function (resolve) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(true); };
+      s.onerror = function () { resolve(false); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function profileHref() {
+    try {
+      var user = null;
+      if (window.W6Auth && W6Auth.getUser) user = W6Auth.getUser();
+      if (!user) {
+        try { user = JSON.parse(localStorage.getItem('w6_auth_user') || 'null'); } catch (e) {}
+      }
+      if (!user) return (window.W6_USER_STUDIO || '/user/');
+      if (user.role === 'master') return '/owner/admin.html';
+      if (user.role === 'owner') return (window.W6_OWNER_STUDIO || '/owner/') + 'dashboard.html';
+      return (window.W6_USER_STUDIO || '/user/') + 'dashboard.html';
+    } catch (e) {
+      return '/user/';
+    }
   }
 
   function injectProfile() {
     try {
+      var href = profileHref();
       var existing = document.getElementById('w6-profile-btn');
       if (existing) {
-        existing.href = userHref();
+        existing.href = href;
         existing.title = 'Your account';
         existing.setAttribute('aria-label', 'Your account');
         existing.innerHTML = PROFILE_SVG;
         return;
       }
-
       var a = document.createElement('a');
       a.id = 'w6-profile-btn';
-      a.href = userHref();
+      a.href = href;
       a.title = 'Your account';
       a.setAttribute('aria-label', 'Your account');
       a.innerHTML = PROFILE_SVG;
-
       var headerRight =
         document.querySelector('.header-right') ||
         document.querySelector('.header .nav') ||
         document.querySelector('header .header-right') ||
         document.querySelector('.header');
-
-      if (headerRight) {
-        headerRight.appendChild(a);
-      } else {
+      if (headerRight) headerRight.appendChild(a);
+      else {
         a.classList.add('w6-float');
         document.body.appendChild(a);
       }
@@ -101,12 +120,8 @@
           return _re.apply(this, arguments);
         };
       }
-      if (typeof updateEventMarkers === 'function') {
-        try { updateEventMarkers(); } catch (e4) {}
-      }
-      if (typeof renderEvents === 'function') {
-        try { renderEvents(); } catch (e5) {}
-      }
+      try { if (typeof updateEventMarkers === 'function') updateEventMarkers(); } catch (e4) {}
+      try { if (typeof renderEvents === 'function') renderEvents(); } catch (e5) {}
       hidePastEventsToggle();
     } catch (e) {}
   }
@@ -134,7 +149,6 @@
       }).catch(function () {});
     } catch (e) {}
   }
-
   window.w6Track = track;
 
   function installClickTracking() {
@@ -185,14 +199,14 @@
     }, true);
   }
 
-  function loadOwnerConfig(cb) {
-    if (window.W6_USER_STUDIO || apiBase()) { cb(); return; }
-    var s = document.createElement('script');
-    s.src = 'owner-config.js';
-    s.async = true;
-    s.onload = function () { cb(); };
-    s.onerror = function () { cb(); };
-    document.head.appendChild(s);
+  async function boot() {
+    if (!window.W6_OWNER_API) await loadScript('owner-config.js');
+    if (!window.W6Auth) await loadScript('auth-client.js');
+    installClickTracking();
+    injectProfile();
+    if (window.W6Auth && W6Auth.me) {
+      try { await W6Auth.me(); injectProfile(); } catch (e) {}
+    }
   }
 
   var n = 0;
@@ -225,17 +239,11 @@
     }
   }, true);
 
-  loadOwnerConfig(function () {
-    installClickTracking();
-    injectProfile();
-  });
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectProfile);
+    document.addEventListener('DOMContentLoaded', function () { boot(); injectProfile(); });
   } else {
-    injectProfile();
+    boot();
   }
-
   setTimeout(injectProfile, 500);
   setTimeout(injectProfile, 1500);
   setTimeout(injectProfile, 3000);
