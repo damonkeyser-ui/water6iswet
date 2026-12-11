@@ -6,6 +6,20 @@
   <title>Owner studio · water6iswet</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="owner.css" />
+  <style>
+    @media(max-width:860px){.bnav{display:flex!important}.content{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px))!important}}
+    .bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,16,14,.98);border-top:1px solid var(--border);padding:.35rem .35rem calc(.4rem + env(safe-area-inset-bottom,0px));gap:.15rem}
+    .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.12rem;padding:.4rem .15rem;font-size:.6rem;font-weight:700;color:var(--muted);border-radius:10px;background:transparent;border:none}
+    .bnav button.on{color:#052e16;background:var(--primary)}
+    .benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+    @media(max-width:520px){.benefit-grid{grid-template-columns:1fr}}
+    .b-card{background:rgba(0,0,0,.2);border:1px solid var(--border-soft,#1c2822);border-radius:12px;padding:.7rem}
+    .b-card strong{display:block;font-size:.84rem;margin-bottom:.2rem}
+    .b-card span{font-size:.75rem;color:var(--muted);line-height:1.35}
+    .side-foot a.nav-strong{color:var(--primary)!important;font-weight:700}
+  </style>
+  <script src="../owner-config.js"></script>
+  <script src="../auth-client.js"></script>
 </head>
 <body>
   <div class="backdrop" id="backdrop"></div>
@@ -14,96 +28,71 @@
       <div class="side-brand"><div class="cube">W6</div><span>water<span style="color:var(--primary)">6</span>iswet</span></div>
       <div class="side-section">Menu</div>
       <nav>
-        <a class="nav-item active" data-view="dashboard" href="#"><span class="n">Dashboard</span><span class="s">Overview · live traffic</span></a>
-        <a class="nav-item" data-view="analytics" href="#"><span class="n">Analytics</span><span class="s">Pins · paths · conversion</span></a>
-        <a class="nav-item" data-view="deals" href="#"><span class="n">Deals</span><span class="s">Weekly offers on shop card</span></a>
-        <a class="nav-item" data-view="events" href="#"><span class="n">Events</span><span class="s">Shows on Events + Visited</span></a>
-        <a class="nav-item" data-view="listing" href="#"><span class="n">Listing</span><span class="s">Hours · phone · website</span></a>
-        <a class="nav-item" data-view="ads" href="#"><span class="n">Ads</span><span class="s">Paid pin promotion</span></a>
-        <a class="nav-item" data-view="plan" href="#"><span class="n">Plan</span><span class="s">Listed · Studio · Promote</span></a>
+        <a class="nav-item active" data-view="dashboard" href="#"><span class="n">Dashboard</span><span class="s">Overview · traffic</span></a>
+        <a class="nav-item" data-view="analytics" href="#"><span class="n">Analytics</span><span class="s">Pins · conversion</span></a>
+        <a class="nav-item" data-view="deals" href="#"><span class="n">Deals</span><span class="s">On shop card</span></a>
+        <a class="nav-item" data-view="events" href="#"><span class="n">Events</span><span class="s">Events + Visited</span></a>
+        <a class="nav-item" data-view="listing" href="#"><span class="n">Listing</span><span class="s">Hours · phone</span></a>
+        <a class="nav-item" data-view="tools" href="#"><span class="n">Owner tools</span><span class="s">Share · tips</span></a>
+        <a class="nav-item" data-view="ads" href="#"><span class="n">Ads</span><span class="s">Paid promotion</span></a>
+        <a class="nav-item" data-view="plan" href="#"><span class="n">Plan</span><span class="s">Studio · Promote</span></a>
       </nav>
       <div class="side-section">Shop</div>
-      <div class="shop-block"><strong>Greenleaf Club</strong><span>Rosebank · Private club</span></div>
+      <div class="shop-block"><strong id="shop-name">Your shop</strong><span id="shop-meta">Claimed listing</span></div>
       <div class="side-foot">
-        <a href="https://water6-owner.onrender.com/owner/admin.html">Admin claims</a>
-        <a href="index.html">Log out</a>
-        <a href="../">Open public map</a>
+        <a class="nav-strong" href="../">← Public map</a>
+        <a href="../user/dashboard.html">My user account</a>
+        <a href="admin.html" id="admin-link" style="display:none">Master claims</a>
+        <a href="#" id="logout-link">Log out</a>
       </div>
     </aside>
     <div class="main">
       <header class="topbar">
-        <div style="display:flex;align-items:center;gap:0.65rem">
+        <div style="display:flex;align-items:center;gap:0.55rem">
           <button class="menu-toggle" id="menuBtn" aria-label="Menu">☰</button>
-          <div>
-            <h1 id="pageTitle">Welcome back</h1>
-            <p class="sub" id="pageSub">Owner studio · live map traffic · Studio plan</p>
-          </div>
+          <div><h1 id="pageTitle">Welcome back</h1><p class="sub" id="pageSub">Owner studio · live map traffic</p></div>
         </div>
-        <div class="top-actions">
-          <span class="pill"><i></i> Live on map</span>
-          <span class="avatar">G</span>
-        </div>
+        <div class="top-actions"><a class="pill" href="../">Map</a><span class="pill"><i></i> Live</span><span class="avatar" id="avatar">O</span></div>
       </header>
       <div class="content">
         <section class="view" id="view-dashboard">
           <div class="kpis">
-            <div class="kpi"><div class="l">Pin taps</div><div class="v">284</div><div class="d">+18% vs last week</div><div class="hint">Opens of your pin</div></div>
-            <div class="kpi"><div class="l">Directions</div><div class="v">96</div><div class="d">+9% vs last week</div><div class="hint">Route button presses</div></div>
-            <div class="kpi"><div class="l">Website</div><div class="v">61</div><div class="d">+4% vs last week</div><div class="hint">Outbound link clicks</div></div>
-            <div class="kpi"><div class="l">Phone</div><div class="v">28</div><div class="d down">−3% vs last week</div><div class="hint">Call button taps</div></div>
+            <div class="kpi"><div class="l">Pin taps</div><div class="v" id="k-pin">—</div><div class="hint">Opens of your pin</div></div>
+            <div class="kpi"><div class="l">Directions</div><div class="v" id="k-dir">—</div><div class="hint">Route button</div></div>
+            <div class="kpi"><div class="l">Website</div><div class="v" id="k-web">—</div><div class="hint">Link clicks</div></div>
+            <div class="kpi"><div class="l">Phone</div><div class="v" id="k-call">—</div><div class="hint">Call taps</div></div>
           </div>
           <div class="grid-main">
             <div class="panel">
-              <div class="panel-h"><h2>Your pins on the map</h2><span class="meta">Tap a pin for click breakdown</span></div>
-              <div class="map-wrap"><div id="ownerMap"></div><div class="map-hint">Tap a green pin</div></div>
-              <div class="pin-detail" id="pinDetail"><h3>Select a pin</h3><p style="font-size:0.82rem;color:var(--muted);margin-top:0.25rem">Click a marker for taps, directions, website and phone.</p></div>
+              <div class="panel-h"><h2>Your pins</h2><span class="meta">Tap for breakdown</span></div>
+              <div class="map-wrap"><div id="ownerMap"></div><div class="map-hint">Green pin = your shop</div></div>
+              <div class="pin-detail" id="pinDetail"><h3>Select a pin</h3></div>
             </div>
-            <div class="panel">
-              <div class="panel-h"><h2>Activity feed</h2><span class="tag green">Live</span></div>
-              <div class="feed">
-                <div class="item"><div class="tags"><span class="tag green">Pin</span></div><p>12 people opened directions from Greenleaf Club</p><time>2 hours ago</time></div>
-                <div class="item"><div class="tags"><span class="tag">Listing</span></div><p>Hours viewed 40 times yesterday</p><time>Yesterday</time></div>
-                <div class="item"><div class="tags"><span class="tag amber">Deal</span></div><p>“Weekday 10% off” opened 9 times</p><time>Yesterday</time></div>
-                <div class="item"><div class="tags"><span class="tag green">Verified</span></div><p>Physical storefront listing confirmed</p><time>3 days ago</time></div>
-              </div>
-            </div>
+            <div class="panel"><div class="panel-h"><h2>Activity</h2><span class="tag green">Live</span></div><div class="feed" id="feed"></div></div>
           </div>
-          <div class="grid-3">
-            <div class="panel"><div class="panel-h"><h2>Pin taps · 14 days</h2></div><div class="panel-b"><div class="bars" id="pinBars"></div></div></div>
-            <div class="panel"><div class="panel-h"><h2>Conversion</h2></div><div class="panel-b">
-              <div class="mk-row"><span class="n">→ Directions</span><span class="p">33.8%</span><span class="ch up">+1.2%</span></div>
-              <div class="mk-row"><span class="n">→ Website</span><span class="p">21.5%</span><span class="ch up">+0.4%</span></div>
-              <div class="mk-row"><span class="n">→ Phone</span><span class="p">9.9%</span><span class="ch dn">−0.6%</span></div>
+          <div class="panel" style="margin-bottom:0.75rem">
+            <div class="panel-h"><h2>Owner benefits</h2></div>
+            <div class="panel-b"><div class="benefit-grid">
+              <div class="b-card"><strong>See who engages</strong><span>Pin opens, directions, website & phone taps.</span></div>
+              <div class="b-card"><strong>Weekly deals</strong><span>Offers on the public shop card.</span></div>
+              <div class="b-card"><strong>Events on the map</strong><span>Show under Events / Visited.</span></div>
+              <div class="b-card"><strong>Listing control</strong><span>Hours, phone, website updates.</span></div>
+              <div class="b-card"><strong>Share link</strong><span>Send customers to your pin.</span></div>
+              <div class="b-card"><strong>Promote later</strong><span>Paid pin boosts on Promote.</span></div>
             </div></div>
-            <div class="panel"><div class="panel-h"><h2>Channel strength</h2></div><div class="panel-b"><div class="rank">
-              <div class="rank-row"><div class="top"><span>Pin taps</span><span>284</span></div><div class="bar-track"><i style="width:92%"></i></div></div>
-              <div class="rank-row"><div class="top"><span>Directions</span><span>96</span></div><div class="bar-track"><i style="width:62%"></i></div></div>
-              <div class="rank-row"><div class="top"><span>Website</span><span>61</span></div><div class="bar-track"><i style="width:40%"></i></div></div>
-              <div class="rank-row"><div class="top"><span>Phone</span><span>28</span></div><div class="bar-track"><i style="width:18%"></i></div></div>
-            </div></div></div>
-          </div>
-          <div class="grid-2">
-            <div class="panel"><div class="panel-h"><h2>Peak hours</h2></div><div class="panel-b"><div class="bars" id="hourBars" style="height:100px"></div></div></div>
-            <div class="panel"><div class="panel-h"><h2>Shop brief</h2><span class="tag amber">Sample</span></div>
-              <div class="panel-b" style="font-size:0.86rem;color:var(--muted);line-height:1.5">Traffic is concentrated on pin opens and directions. Phone is the weakest path this week.</div>
-            </div>
           </div>
         </section>
         <section class="view" id="view-analytics" hidden>
           <div class="kpis">
-            <div class="kpi"><div class="l">Sessions</div><div class="v">412</div><div class="d">+11%</div></div>
-            <div class="kpi"><div class="l">Unique viewers</div><div class="v">301</div><div class="d">+7%</div></div>
-            <div class="kpi"><div class="l">Avg. dwell</div><div class="v">18s</div><div class="d">+2s</div></div>
-            <div class="kpi"><div class="l">Saved / visited</div><div class="v">47</div><div class="d">+5</div></div>
+            <div class="kpi"><div class="l">Total</div><div class="v" id="a-total">0</div></div>
+            <div class="kpi"><div class="l">Pin</div><div class="v" id="a-pin">0</div></div>
+            <div class="kpi"><div class="l">Directions</div><div class="v" id="a-dir">0</div></div>
+            <div class="kpi"><div class="l">Web+Phone</div><div class="v" id="a-other">0</div></div>
           </div>
-          <div class="panel"><div class="panel-h"><h2>Funnel</h2></div><div class="panel-b"><div class="rank">
-            <div class="rank-row"><div class="top"><span>Saw pin cluster</span><span>1,240</span></div><div class="bar-track"><i style="width:100%"></i></div></div>
-            <div class="rank-row"><div class="top"><span>Opened pin</span><span>284</span></div><div class="bar-track"><i style="width:23%"></i></div></div>
-            <div class="rank-row"><div class="top"><span>Took an action</span><span>185</span></div><div class="bar-track"><i style="width:15%"></i></div></div>
-          </div></div></div>
+          <div class="panel"><div class="panel-h"><h2>Recent tracking</h2></div><div class="list" id="a-recent"></div></div>
         </section>
         <section class="view" id="view-deals" hidden>
-          <div class="panel"><div class="panel-h"><h2>Deals this week</h2></div><div class="list" id="dealList"></div>
+          <div class="panel"><div class="panel-h"><h2>Deals</h2></div><div class="list" id="dealList"></div>
             <form class="form" id="dealForm"><input name="title" placeholder="Deal title" required /><input name="detail" placeholder="Details" /><button class="btn" type="submit">Post deal</button></form>
           </div>
         </section>
@@ -115,61 +104,114 @@
         <section class="view" id="view-listing" hidden>
           <div class="panel"><div class="panel-h"><h2>Listing</h2></div>
             <form class="form" id="listForm">
-              <input name="name" value="Greenleaf Club" /><input name="hours" value="Mon–Sat 10:00–19:00" />
-              <input name="phone" value="+27 11 555 0142" /><input name="website" value="https://greenleaf.example" />
-              <textarea>Private members club.</textarea>
+              <input id="list-name" placeholder="Shop name" /><input placeholder="Hours" /><input placeholder="Phone" /><input placeholder="Website" />
+              <textarea placeholder="About"></textarea>
               <button class="btn" type="submit">Save listing</button>
               <p id="listSaved" style="color:var(--primary);display:none">Saved</p>
             </form>
           </div>
         </section>
+        <section class="view" id="view-tools" hidden>
+          <div class="panel"><div class="panel-h"><h2>Share your pin</h2></div>
+            <div class="panel-b">
+              <input id="share-url" readonly style="width:100%;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--bg);padding:0 .7rem;margin-bottom:.5rem" />
+              <button class="btn" type="button" id="copy-share">Copy link</button>
+              <p id="copy-ok" style="color:var(--primary);display:none;margin-top:.4rem">Copied</p>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:.75rem"><div class="panel-h"><h2>Tips</h2></div>
+            <div class="panel-b" style="font-size:.85rem;color:var(--muted);line-height:1.5">Keep hours & phone accurate. Post one weekly deal. Add weekend events. Share your pin on Instagram / WhatsApp.</div>
+          </div>
+        </section>
         <section class="view" id="view-ads" hidden>
-          <div class="panel"><div class="panel-h"><h2>Paid ads</h2><span class="tag amber">Awaiting gateway</span></div>
+          <div class="panel"><div class="panel-h"><h2>Paid ads</h2><span class="tag amber">Later</span></div>
             <div class="list" id="adList"></div>
             <form class="form" id="adForm"><input name="headline" placeholder="Ad headline" required /><button class="btn" type="submit">Submit ad</button></form>
           </div>
         </section>
         <section class="view" id="view-plan" hidden>
           <div class="grid-3">
-            <div class="panel"><div class="panel-b"><strong>Listed · R0</strong><p style="color:var(--muted);font-size:0.82rem;margin-top:0.35rem">Claim shop.</p></div></div>
-            <div class="panel" style="border-color:var(--primary)"><div class="panel-b"><span class="tag green">Current</span><strong style="display:block;margin-top:0.4rem">Studio · R299/mo</strong></div></div>
+            <div class="panel"><div class="panel-b"><strong>Listed · R0</strong></div></div>
+            <div class="panel" style="border-color:var(--primary)"><div class="panel-b"><span class="tag green">Current</span><strong style="display:block;margin-top:.35rem">Studio · R299/mo</strong></div></div>
             <div class="panel"><div class="panel-b"><strong>Promote · R799/mo</strong></div></div>
           </div>
         </section>
       </div>
     </div>
   </div>
+  <nav class="bnav" id="bnav">
+    <button type="button" class="on" data-view="dashboard">Home</button>
+    <button type="button" data-view="analytics">Stats</button>
+    <button type="button" data-view="deals">Deals</button>
+    <button type="button" data-view="listing">Listing</button>
+    <button type="button" data-view="tools">Tools</button>
+  </nav>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
   <script>
-    const KEY='w6-owner-dark-v1';
-    let state=(()=>{try{return Object.assign({deals:[{id:'1',title:'Weekday 10% off',detail:'Members · Mon–Thu before 14:00'}],events:[{id:'1',title:'Members night',when:'Fri 18:00'}],ads:[],plan:'studio'},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return{deals:[],events:[],ads:[],plan:'studio'}}})();
-    function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-    const shops=[{id:1,name:'Greenleaf Club',type:'Private club',city:'Rosebank',lat:-26.145,lng:28.041,pin:284,dir:96,web:61,call:28},{id:2,name:'Greenleaf Annex',type:'Dispensary',city:'Sandton',lat:-26.107,lng:28.056,pin:112,dir:41,web:29,call:9},{id:3,name:'Greenleaf CBD',type:'Head shop',city:'Johannesburg CBD',lat:-26.204,lng:28.047,pin:67,dir:22,web:18,call:5}];
-    const days=['M','T','W','T','F','S','S','M','T','W','T','F','S','S'];
-    const pinSeries=[18,22,19,28,24,31,27,33,29,36,32,30,34,28];
-    const hourSeries=[4,6,9,14,18,22,28,31,26,20,16,12,9,7,5];
-    function bars(el,data,labels){const max=Math.max(...data,1);el.innerHTML=data.map((v,i)=>`<div class="b" style="height:${Math.round(v/max*100)}%">${labels?`<span>${labels[i]||''}</span>`:''}</div>`).join('')}
-    bars(document.getElementById('pinBars'),pinSeries,days);
-    bars(document.getElementById('hourBars'),hourSeries,null);
+    const KEY='w6-owner-dark-v2';
+    let user=null;
+    let state=(()=>{try{return Object.assign({deals:[{id:'1',title:'Weekday 10% off',detail:'Members'}],events:[{id:'1',title:'Members night',when:'Fri 18:00'}],ads:[],plan:'studio'},JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{return{deals:[],events:[],ads:[],plan:'studio'};}})();
+    function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+    (async function boot(){
+      user=await W6Auth.me();
+      if(user){
+        document.getElementById('avatar').textContent=(user.name||'O').slice(0,1).toUpperCase();
+        document.getElementById('shop-name').textContent=user.name||'Owner';
+        document.getElementById('shop-meta').textContent=user.role+' · '+(user.email||'');
+        document.getElementById('list-name').value=user.name||'';
+        if(user.role==='master') document.getElementById('admin-link').style.display='';
+        try{
+          const sum=await W6Auth.request('/api/analytics/summary');
+          const c=sum.counts||{};
+          document.getElementById('k-pin').textContent=c.pin||0;
+          document.getElementById('k-dir').textContent=c.directions||0;
+          document.getElementById('k-web').textContent=c.website||0;
+          document.getElementById('k-call').textContent=c.phone||0;
+          document.getElementById('a-total').textContent=sum.total||0;
+          document.getElementById('a-pin').textContent=c.pin||0;
+          document.getElementById('a-dir').textContent=c.directions||0;
+          document.getElementById('a-other').textContent=(c.website||0)+(c.phone||0);
+          const recent=sum.recent||[];
+          document.getElementById('a-recent').innerHTML=recent.length?recent.map(r=>`<div class="list-row"><div><strong>${r.event}</strong><div class="meta">Store ${r.storeId}</div></div></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No events yet.</p>';
+          document.getElementById('feed').innerHTML=recent.slice(0,6).map(r=>`<div class="item"><div class="tags"><span class="tag green">${r.event}</span></div><p>Store ${r.storeId}</p></div>`).join('')||'<div class="item"><p style="color:var(--muted)">Waiting for traffic…</p></div>';
+        }catch(_){
+          ['k-pin','k-dir','k-web','k-call'].forEach(id=>document.getElementById(id).textContent='0');
+          document.getElementById('feed').innerHTML='<div class="item"><p>Traffic appears after map taps</p></div>';
+        }
+      }
+    })();
     const map=L.map('ownerMap',{zoomControl:true,attributionControl:false}).setView([-26.15,28.04],12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
     const icon=L.divIcon({className:'',html:'<div style="width:16px;height:16px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,0.28);border:2px solid #0b0f0c"></div>',iconSize:[16,16],iconAnchor:[8,8]});
-    function showPin(s){document.getElementById('pinDetail').innerHTML=`<h3>${s.name}</h3><p style="font-size:0.8rem;color:var(--muted);margin-top:0.15rem">${s.type} · ${s.city}</p><div class="row"><span class="stat-chip">Pin taps <b>${s.pin}</b></span><span class="stat-chip">Directions <b>${s.dir}</b></span><span class="stat-chip">Website <b>${s.web}</b></span><span class="stat-chip">Phone <b>${s.call}</b></span></div>`}
-    shops.forEach(s=>{const m=L.marker([s.lat,s.lng],{icon}).addTo(map);m.bindPopup(`<strong>${s.name}</strong><br/>${s.city}`);m.on('click',()=>showPin(s))});
-    showPin(shops[0]);setTimeout(()=>map.invalidateSize(),200);
-    const titles={dashboard:['Welcome back','Owner studio · live map traffic · Studio plan'],analytics:['Analytics','Pins · paths · conversion'],deals:['Deals','Weekly offers on shop card'],events:['Events','Events + Visited'],listing:['Listing','Hours · phone · website'],ads:['Ads','Paid pin promotion'],plan:['Plan','Listed · Studio · Promote']};
-    function show(view){document.querySelectorAll('.view').forEach(el=>{el.hidden=el.id!=='view-'+view});document.querySelectorAll('.nav-item').forEach(a=>a.classList.toggle('active',a.dataset.view===view));const t=titles[view]||[view,''];document.getElementById('pageTitle').textContent=t[0];document.getElementById('pageSub').textContent=t[1];document.getElementById('sidebar').classList.remove('open');document.getElementById('backdrop').classList.remove('show');if(view==='dashboard')setTimeout(()=>map.invalidateSize(),80)}
-    document.querySelectorAll('.nav-item').forEach(a=>{a.onclick=e=>{e.preventDefault();show(a.dataset.view)}});
-    document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('backdrop').classList.toggle('show')};
-    document.getElementById('backdrop').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('backdrop').classList.remove('show')};
-    function renderDeals(){const box=document.getElementById('dealList');box.innerHTML=state.deals.length?state.deals.map(d=>`<div class="list-row"><div><strong>${d.title}</strong><div class="meta">${d.detail||''}</div></div><button class="btn ghost" data-rm="${d.id}">Remove</button></div>`).join(''):'<p style="color:var(--muted)">No deals yet.</p>';box.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{state.deals=state.deals.filter(d=>d.id!==x.dataset.rm);save();renderDeals()})}
-    function renderEvents(){const box=document.getElementById('eventList');box.innerHTML=state.events.length?state.events.map(e=>`<div class="list-row"><div><strong>${e.title}</strong><div class="meta">${e.when||''}</div></div><button class="btn ghost" data-rm="${e.id}">Remove</button></div>`).join(''):'<p style="color:var(--muted)">No events yet.</p>';box.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{state.events=state.events.filter(e=>e.id!==x.dataset.rm);save();renderEvents()})}
-    function renderAds(){const box=document.getElementById('adList');box.innerHTML=state.ads.length?state.ads.map(a=>`<div class="list-row"><div><strong>${a.headline}</strong></div><span class="tag amber">Awaiting payment</span></div>`).join(''):'<p style="color:var(--muted)">No ads yet.</p>'}
+    L.marker([-26.145,28.041],{icon}).addTo(map);
+    setTimeout(()=>map.invalidateSize(),250);
+    document.getElementById('share-url').value=location.origin+'/';
+    document.getElementById('copy-share').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('share-url').value);const o=document.getElementById('copy-ok');o.style.display='block';setTimeout(()=>o.style.display='none',1200);}catch(_){}};
+    const titles={dashboard:['Welcome back','Owner studio'],analytics:['Analytics','Live tracking'],deals:['Deals','Shop card'],events:['Events','Map events'],listing:['Listing','Hours · phone'],tools:['Owner tools','Share · tips'],ads:['Ads','Promotion'],plan:['Plan','Studio · Promote']};
+    function show(view){
+      document.querySelectorAll('.view').forEach(el=>{el.hidden=el.id!=='view-'+view});
+      document.querySelectorAll('.nav-item').forEach(a=>a.classList.toggle('active',a.dataset.view===view));
+      document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+      const t=titles[view]||[view,''];
+      document.getElementById('pageTitle').textContent=t[0];
+      document.getElementById('pageSub').textContent=t[1];
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('show');
+      if(view==='dashboard')setTimeout(()=>map.invalidateSize(),80);
+    }
+    document.querySelectorAll('.nav-item').forEach(a=>{a.onclick=e=>{e.preventDefault();show(a.dataset.view);};});
+    document.querySelectorAll('#bnav button').forEach(b=>{b.onclick=()=>show(b.dataset.view);});
+    document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('backdrop').classList.toggle('show');};
+    document.getElementById('backdrop').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('backdrop').classList.remove('show');};
+    function renderDeals(){const box=document.getElementById('dealList');box.innerHTML=state.deals.length?state.deals.map(d=>`<div class="list-row"><div><strong>${d.title}</strong><div class="meta">${d.detail||''}</div></div><button class="btn ghost" data-rm="${d.id}">Remove</button></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No deals.</p>';box.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{state.deals=state.deals.filter(d=>d.id!==x.dataset.rm);save();renderDeals();});}
+    function renderEvents(){const box=document.getElementById('eventList');box.innerHTML=state.events.length?state.events.map(e=>`<div class="list-row"><div><strong>${e.title}</strong><div class="meta">${e.when||''}</div></div><button class="btn ghost" data-rm="${e.id}">Remove</button></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No events.</p>';box.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{state.events=state.events.filter(e=>e.id!==x.dataset.rm);save();renderEvents();});}
+    function renderAds(){document.getElementById('adList').innerHTML=state.ads.length?state.ads.map(a=>`<div class="list-row"><strong>${a.headline}</strong><span class="tag amber">Pending</span></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No ads.</p>';}
     renderDeals();renderEvents();renderAds();
-    document.getElementById('dealForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.deals.unshift({id:crypto.randomUUID(),title:f.get('title'),detail:f.get('detail')});save();e.target.reset();renderDeals()};
-    document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.events.unshift({id:crypto.randomUUID(),title:f.get('title'),when:f.get('when')});save();e.target.reset();renderEvents()};
-    document.getElementById('adForm').onsubmit=e=>{e.preventDefault();if(state.plan!=='promote'){alert('Promote plan required');return}const f=new FormData(e.target);state.ads.unshift({id:crypto.randomUUID(),headline:f.get('headline')});save();e.target.reset();renderAds()};
-    document.getElementById('listForm').onsubmit=e=>{e.preventDefault();const el=document.getElementById('listSaved');el.style.display='block';setTimeout(()=>el.style.display='none',1400)};
+    document.getElementById('dealForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.deals.unshift({id:crypto.randomUUID(),title:f.get('title'),detail:f.get('detail')});save();e.target.reset();renderDeals();};
+    document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.events.unshift({id:crypto.randomUUID(),title:f.get('title'),when:f.get('when')});save();e.target.reset();renderEvents();};
+    document.getElementById('adForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.ads.unshift({id:crypto.randomUUID(),headline:f.get('headline')});save();e.target.reset();renderAds();};
+    document.getElementById('listForm').onsubmit=e=>{e.preventDefault();const el=document.getElementById('listSaved');el.style.display='block';setTimeout(()=>el.style.display='none',1400);};
+    document.getElementById('logout-link').onclick=async(e)=>{e.preventDefault();if(window.W6Auth)await W6Auth.logout();location.href='../user/';};
   </script>
 </body>
 </html>
