@@ -1,4 +1,4 @@
-/* water6iswet — smooth zoom + events + analytics + role-aware profile */
+/* water6iswet — smooth map + role profile (mobile-safe) */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
@@ -8,10 +8,11 @@
     '.leaflet-proxy{transition:transform .55s cubic-bezier(.25,.1,.25,1)!important}',
     'label:has(#event-upcoming-only){display:none!important}',
     '#event-upcoming-only{display:none!important}',
-    '#w6-profile-btn{display:inline-flex!important;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;border-radius:999px;border:1px solid #243028;background:#0d1612;color:#22c55e;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;text-decoration:none;flex-shrink:0;margin-left:0.35rem;position:relative;z-index:4000}',
-    '#w6-profile-btn:hover{background:#121c17;border-color:#22c55e}',
-    '#w6-profile-btn svg{width:20px;height:20px;display:block}',
-    '#w6-profile-btn.w6-float{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:10050!important;margin:0}'
+    '#w6-profile-btn{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;border-radius:999px;border:1px solid #243028;background:#0d1612;color:#22c55e;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer;text-decoration:none;flex-shrink:0;margin-left:0.35rem;position:relative;z-index:10060!important;pointer-events:auto!important}',
+    '#w6-profile-btn:hover,#w6-profile-btn:active{background:#121c17;border-color:#22c55e}',
+    '#w6-profile-btn svg{width:22px;height:22px;display:block;pointer-events:none}',
+    '#w6-profile-btn.w6-float{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important;margin:0!important}',
+    '@media (max-width:900px){#w6-profile-btn{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important;margin:0!important}}'
   ].join('');
   document.head.appendChild(css);
 
@@ -23,6 +24,7 @@
 
   function loadScript(src) {
     return new Promise(function (resolve) {
+      if (document.querySelector('script[src="' + src + '"]')) return resolve(true);
       var s = document.createElement('script');
       s.src = src;
       s.async = true;
@@ -30,6 +32,10 @@
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
     });
+  }
+
+  function isMobile() {
+    return window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
   }
 
   function profileHref() {
@@ -57,6 +63,10 @@
         existing.title = 'Your account';
         existing.setAttribute('aria-label', 'Your account');
         existing.innerHTML = PROFILE_SVG;
+        if (isMobile()) {
+          existing.classList.add('w6-float');
+          if (existing.parentElement !== document.body) document.body.appendChild(existing);
+        }
         return;
       }
       var a = document.createElement('a');
@@ -65,6 +75,11 @@
       a.title = 'Your account';
       a.setAttribute('aria-label', 'Your account');
       a.innerHTML = PROFILE_SVG;
+      if (isMobile()) {
+        a.classList.add('w6-float');
+        document.body.appendChild(a);
+        return;
+      }
       var headerRight =
         document.querySelector('.header-right') ||
         document.querySelector('.header .nav') ||
@@ -218,8 +233,11 @@
       patchEvents();
       clearInterval(t);
     }
-    if (n > 120) clearInterval(t);
+    if (n > 150) clearInterval(t);
   }, 100);
+
+  window.addEventListener('resize', function () { injectProfile(); });
+  window.addEventListener('orientationchange', function () { setTimeout(injectProfile, 200); });
 
   document.addEventListener('click', function (ev) {
     var el = ev.target;
@@ -244,7 +262,8 @@
   } else {
     boot();
   }
-  setTimeout(injectProfile, 500);
-  setTimeout(injectProfile, 1500);
-  setTimeout(injectProfile, 3000);
+  setTimeout(injectProfile, 300);
+  setTimeout(injectProfile, 1000);
+  setTimeout(injectProfile, 2500);
+  setTimeout(injectProfile, 5000);
 })();
