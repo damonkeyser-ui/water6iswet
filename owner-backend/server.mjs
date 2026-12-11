@@ -3,94 +3,320 @@ import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+import crypto from 'crypto';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 8787;
 const ADMIN_KEY = process.env.ADMIN_KEY || 'mysecret123';
+const MASTER_EMAILS = (process.env.MASTER_EMAILS || 'damonkeyser@gmail.com')
+  .split(',')
+  .map((s) => s.trim().toLowerCase())
+  .filter(Boolean);
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+const DB_FILE = path.join(DATA_DIR, 'db.json');
 
-app.use(cors());
-app.use(express.json());
-
-// Serve the owner portal files
+app.use(cors({ origin: true, credentials: true }));
+app.use(express.json({ limit: '256kb' }));
 app.use('/owner', express.static(path.join(__dirname, 'public/owner')));
 
-// Simple in-memory storage (resets when the server restarts)
-let claims = [];
-let stores = {};
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(String(password), salt, 32).toString('hex');
+  return `${salt}:${hash}`;
+}
+function checkPassword(password, stored) {
+  const [salt, hash] = String(stored || '').split(':');
+  if (!salt || !hash) return false;
+  const next = crypto.scryptSync(String(password), salt, 32).toString('hex');
+  try {
+    return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(next, 'hex'));
+  } catch {
+    return false;
+  }
+}
+function newToken() {
+  return crypto.randomBytes(24).toString('hex');
+}
+function publicUser(u) {
+  return {
+    id: u.id,
+    email: u.email,
+    name: u.name,
+    role: u.role,
+    plan: u.plan || 'free',
+    storeIds: u.storeIds || [],
+  };
+}
+function emptyDb() {
+  return { users: [], sessions: {}, claims: [], stores: {}, analytics: [], userData: {} };
+}
+function loadDb() {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (fs.existsSync(DB_FILE)) {
+      return { ...emptyDb(), ...JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) };
+    }
+  } catch (e) {
+    console.error('loadDb', e.message);
+  }
+  return emptyDb();
+}
+function saveDb() {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(DB_FILE, JSON.stringify(db));
+  } catch (e) {
+    console.error('saveDb', e.message);
+  }
+}
 
-// Health check
+let db = loadDb();
+
+function ensureMasterSeed() {
+  const email = MASTER_EMAILS[0];
+  if (!email) return;
+  if (db.users.some((u) => u.email === email)) return;
+  const pass = process.env.MASTER_PASSWORD || 'masterwater6';
+  db.users.push({
+    id: 'master-1',
+    email,
+    name: 'Master',
+    role: 'master',
+    plan: 'pro',
+    passwordHash: hashPassword(pass),
+    storeIds: [],
+    createdAt: new Date().toISOString(),
+  });
+  saveDb();
+  console.log('Seeded master account:', email);
+}
+ensureMasterSeed();
+
+function resolveRole(email) {
+  const e = String(email || '').toLowerCase();
+  if (MASTER_EMAILS.includes(e)) return 'master';
+  return 'user';
+}
+
+function authUser(req) {
+  const h = req.headers.authorization || '';
+  const token = h.startsWith('Bearer ') ? h.slice(7) : req.headers['x-session-token'];
+  if (!token) return null;
+  const sess = db.sessions[token];
+  if (!sess) return null;
+  if (sess.expiresAt && Date.now() > sess.expiresAt) {
+    delete db.sessions[token];
+    return null;
+  }
+  return db.users.find((u) => u.id === sess.userId) || null;
+}
+
+function requireAuth(req, res) {
+  const u = authUser(req);
+  if (!u) {
+    res.status(401).json({ error: 'Login required' });
+    return null;
+  }
+  return u;
+}
+
 app.get('/api/health', (req, res) => {
+  res.json({ ok: true, auth: true, users: db.users.length });
+});
+
+app.post('/api/auth/register', (req, res) => {
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const password = String(req.body?.password || '');
+  const name = String(req.body?.name || '').trim() || email.split('@')[0];
+  if (!email || !email.includes('@')) return res.status(400).json({ error: 'Valid email required' });
+  if (password.length < 6) return res.status(400).json({ error: 'Password min 6 characters' });
+  if (db.users.some((u) => u.email === email)) {
+    return res.status(400).json({ error: 'Email already registered' });
+  }
+  const role = resolveRole(email);
+  const user = {
+    id: crypto.randomBytes(8).toString('hex'),
+    email,
+    name,
+    role,
+    plan: role === 'master' ? 'pro' : 'free',
+    passwordHash: hashPassword(password),
+    storeIds: [],
+    createdAt: new Date().toISOString(),
+  };
+  db.users.push(user);
+  const token = newToken();
+  db.sessions[token] = { userId: user.id, expiresAt: Date.now() + 30 * 864e5 };
+  saveDb();
+  res.json({ token, user: publicUser(user) });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const password = String(req.body?.password || '');
+  const user = db.users.find((u) => u.email === email);
+  if (!user || !checkPassword(password, user.passwordHash)) {
+    return res.status(401).json({ error: 'Invalid email or password' });
+  }
+  if (MASTER_EMAILS.includes(email) && user.role !== 'master') {
+    user.role = 'master';
+  }
+  const token = newToken();
+  db.sessions[token] = { userId: user.id, expiresAt: Date.now() + 30 * 864e5 };
+  saveDb();
+  res.json({ token, user: publicUser(user) });
+});
+
+app.post('/api/auth/logout', (req, res) => {
+  const h = req.headers.authorization || '';
+  const token = h.startsWith('Bearer ') ? h.slice(7) : req.headers['x-session-token'];
+  if (token) delete db.sessions[token];
+  saveDb();
   res.json({ ok: true });
 });
 
-// Owner registers / claims a store
-app.post('/api/claim', (req, res) => {
-  const { storeId, name, email, phone } = req.body;
-  if (!storeId || !name) {
-    return res.status(400).json({ error: 'storeId and name required' });
-  }
+app.get('/api/auth/me', (req, res) => {
+  const u = requireAuth(req, res);
+  if (!u) return;
+  res.json({ user: publicUser(u) });
+});
 
-  const existing = claims.find(c => c.storeId === storeId);
-  if (existing) {
+app.get('/api/user/data', (req, res) => {
+  const u = requireAuth(req, res);
+  if (!u) return;
+  const data = db.userData[u.id] || { visited: [], saved: [], prefs: {} };
+  res.json(data);
+});
+
+app.put('/api/user/data', (req, res) => {
+  const u = requireAuth(req, res);
+  if (!u) return;
+  const body = req.body || {};
+  const cur = db.userData[u.id] || { visited: [], saved: [], prefs: {} };
+  if (Array.isArray(body.visited)) cur.visited = body.visited.slice(0, 200);
+  if (Array.isArray(body.saved)) cur.saved = body.saved.slice(0, 200);
+  if (body.prefs && typeof body.prefs === 'object') cur.prefs = { ...cur.prefs, ...body.prefs };
+  db.userData[u.id] = cur;
+  if (body.prefs?.name) u.name = String(body.prefs.name).slice(0, 80);
+  if (body.plan && ['free', 'plus', 'pro'].includes(body.plan) && u.role !== 'master') {
+    u.plan = body.plan;
+  }
+  saveDb();
+  res.json(cur);
+});
+
+app.patch('/api/user/profile', (req, res) => {
+  const u = requireAuth(req, res);
+  if (!u) return;
+  if (req.body?.name) u.name = String(req.body.name).trim().slice(0, 80);
+  saveDb();
+  res.json({ user: publicUser(u) });
+});
+
+app.post('/api/claim', (req, res) => {
+  const u = authUser(req);
+  const { storeId, name, email, phone } = req.body || {};
+  if (!storeId || !name) return res.status(400).json({ error: 'storeId and name required' });
+  if (db.claims.find((c) => c.storeId === storeId && c.status !== 'rejected')) {
     return res.status(400).json({ error: 'This store is already claimed or pending' });
   }
-
   const claim = {
     id: Date.now().toString(),
-    storeId,
-    name,
-    email: email || '',
-    phone: phone || '',
+    storeId: String(storeId),
+    name: String(name),
+    email: String(email || u?.email || '').toLowerCase(),
+    phone: String(phone || ''),
+    userId: u?.id || null,
     status: 'pending',
-    createdAt: new Date().toISOString()
+    createdAt: new Date().toISOString(),
   };
-
-  claims.push(claim);
+  db.claims.push(claim);
+  saveDb();
   res.json({ success: true, claim });
 });
 
-// Admin: list pending claims
 app.get('/api/admin/claims', (req, res) => {
   const key = req.headers['x-admin-key'] || req.query.key;
-  if (key !== ADMIN_KEY) {
+  const u = authUser(req);
+  if (key !== ADMIN_KEY && u?.role !== 'master') {
     return res.status(401).json({ error: 'Unauthorized' });
   }
-  res.json(claims.filter(c => c.status === 'pending'));
+  res.json(db.claims.filter((c) => c.status === 'pending'));
 });
 
-// Admin: approve a claim
 app.post('/api/admin/approve', (req, res) => {
   const key = req.headers['x-admin-key'] || req.query.key;
-  if (key !== ADMIN_KEY) {
+  const u = authUser(req);
+  if (key !== ADMIN_KEY && u?.role !== 'master') {
     return res.status(401).json({ error: 'Unauthorized' });
   }
-
-  const { claimId } = req.body;
-  const claim = claims.find(c => c.id === claimId);
-  if (!claim) {
-    return res.status(404).json({ error: 'Claim not found' });
-  }
-
+  const { claimId } = req.body || {};
+  const claim = db.claims.find((c) => c.id === claimId);
+  if (!claim) return res.status(404).json({ error: 'Claim not found' });
   claim.status = 'approved';
-  stores[claim.storeId] = claim;
+  db.stores[claim.storeId] = claim;
+  if (claim.email) {
+    const owner = db.users.find((x) => x.email === claim.email);
+    if (owner && owner.role === 'user') owner.role = 'owner';
+    if (owner) {
+      if (!owner.storeIds) owner.storeIds = [];
+      if (!owner.storeIds.includes(claim.storeId)) owner.storeIds.push(claim.storeId);
+    }
+  }
+  if (claim.userId) {
+    const owner = db.users.find((x) => x.id === claim.userId);
+    if (owner && owner.role === 'user') owner.role = 'owner';
+    if (owner) {
+      if (!owner.storeIds) owner.storeIds = [];
+      if (!owner.storeIds.includes(claim.storeId)) owner.storeIds.push(claim.storeId);
+    }
+  }
+  saveDb();
   res.json({ success: true });
 });
 
-// Get store info (for owners after approval)
 app.get('/api/store/:storeId', (req, res) => {
-  const store = stores[req.params.storeId];
-  if (!store) {
-    return res.status(404).json({ error: 'Store not found or not approved' });
-  }
+  const store = db.stores[req.params.storeId];
+  if (!store) return res.status(404).json({ error: 'Store not found or not approved' });
   res.json(store);
 });
 
-// Fallback
+app.post('/api/analytics/track', (req, res) => {
+  const { storeId, event, meta } = req.body || {};
+  if (!storeId || !event) return res.status(400).json({ error: 'storeId and event required' });
+  db.analytics.push({
+    storeId: Number(storeId) || storeId,
+    event: String(event),
+    meta: meta || null,
+    at: new Date().toISOString(),
+  });
+  if (db.analytics.length > 5000) db.analytics = db.analytics.slice(-4000);
+  saveDb();
+  res.json({ ok: true });
+});
+
+app.get('/api/analytics/summary', (req, res) => {
+  const u = requireAuth(req, res);
+  if (!u) return;
+  const storeId = req.query.storeId;
+  let rows = db.analytics;
+  if (u.role === 'owner') {
+    const ids = (u.storeIds || []).map(String);
+    rows = rows.filter((r) => ids.includes(String(r.storeId)));
+  } else if (u.role !== 'master') {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+  if (storeId) rows = rows.filter((r) => String(r.storeId) === String(storeId));
+  const counts = {};
+  for (const r of rows) counts[r.event] = (counts[r.event] || 0) + 1;
+  res.json({ counts, total: rows.length, recent: rows.slice(-30).reverse() });
+});
+
 app.get('/', (req, res) => {
-  res.send('Water6 Owner Backend is running');
+  res.send('Water6 backend · auth + owner + analytics');
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`Server on ${PORT} · masters: ${MASTER_EMAILS.join(', ')}`);
 });
