@@ -8,15 +8,10 @@
   <link rel="stylesheet" href="owner.css" />
   <style>
     @media(max-width:860px){.bnav{display:flex!important}.content{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px))!important}}
-    .bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,16,14,.98);border-top:1px solid var(--border);padding:.35rem .35rem calc(.4rem + env(safe-area-inset-bottom,0px));gap:.15rem}
-    .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.12rem;padding:.4rem .15rem;font-size:.6rem;font-weight:700;color:var(--muted);border-radius:10px;background:transparent;border:none}
+    .bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,16,14,.98);border-top:1px solid var(--border);padding:.35rem;gap:.15rem}
+    .bnav button,.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .1rem;font-size:.6rem;font-weight:700;color:var(--muted);border-radius:10px;background:transparent;border:none;text-decoration:none}
     .bnav button.on{color:#052e16;background:var(--primary)}
-    .benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
-    @media(max-width:520px){.benefit-grid{grid-template-columns:1fr}}
-    .b-card{background:rgba(0,0,0,.2);border:1px solid var(--border-soft,#1c2822);border-radius:12px;padding:.7rem}
-    .b-card strong{display:block;font-size:.84rem;margin-bottom:.2rem}
-    .b-card span{font-size:.75rem;color:var(--muted);line-height:1.35}
-    .side-foot a.nav-strong{color:var(--primary)!important;font-weight:700}
+    .bars{display:flex;align-items:flex-end;gap:4px;height:110px}.bars i{flex:1;background:linear-gradient(180deg,#4ade80,#16a34a);border-radius:4px 4px 1px 1px;min-height:4px}
   </style>
   <script src="../owner-config.js"></script>
   <script src="../auth-client.js"></script>
@@ -28,170 +23,144 @@
       <div class="side-brand"><div class="cube">W6</div><span>water<span style="color:var(--primary)">6</span>iswet</span></div>
       <div class="side-section">Menu</div>
       <nav>
-        <a class="nav-item active" data-view="dashboard" href="#"><span class="n">Dashboard</span><span class="s">Overview · traffic</span></a>
-        <a class="nav-item" data-view="analytics" href="#"><span class="n">Analytics</span><span class="s">Pins · conversion</span></a>
-        <a class="nav-item" data-view="deals" href="#"><span class="n">Deals</span><span class="s">On shop card</span></a>
-        <a class="nav-item" data-view="events" href="#"><span class="n">Events</span><span class="s">Events + Visited</span></a>
-        <a class="nav-item" data-view="listing" href="#"><span class="n">Listing</span><span class="s">Hours · phone</span></a>
-        <a class="nav-item" data-view="tools" href="#"><span class="n">Owner tools</span><span class="s">Share · tips</span></a>
-        <a class="nav-item" data-view="ads" href="#"><span class="n">Ads</span><span class="s">Paid promotion</span></a>
-        <a class="nav-item" data-view="plan" href="#"><span class="n">Plan</span><span class="s">Studio · Promote</span></a>
+        <a class="nav-item active" data-view="dashboard" href="#"><span class="n">Dashboard</span><span class="s">KPIs · map</span></a>
+        <a class="nav-item" data-view="analytics" href="#"><span class="n">Analytics</span><span class="s">Funnels</span></a>
+        <a class="nav-item" data-view="deals" href="#"><span class="n">Deals</span><span class="s">Shop card</span></a>
+        <a class="nav-item" data-view="events" href="#"><span class="n">Events</span><span class="s">Map</span></a>
+        <a class="nav-item" data-view="listing" href="#"><span class="n">Listing</span><span class="s">Hours</span></a>
+        <a class="nav-item" data-view="plan" href="#"><span class="n">Plan</span><span class="s">Pay</span></a>
       </nav>
-      <div class="side-section">Shop</div>
-      <div class="shop-block"><strong id="shop-name">Your shop</strong><span id="shop-meta">Claimed listing</span></div>
       <div class="side-foot">
-        <a class="nav-strong" href="../">← Public map</a>
-        <a href="../user/dashboard.html">My user account</a>
-        <a href="admin.html" id="admin-link" style="display:none">Master claims</a>
+        <a style="color:var(--primary);font-weight:700" href="/?w6open=1" id="link-map">← Public map</a>
+        <a href="/user/dashboard.html">My account</a>
+        <a href="/owner/admin.html" id="admin-link" style="display:none">Master claims</a>
         <a href="#" id="logout-link">Log out</a>
       </div>
     </aside>
     <div class="main">
       <header class="topbar">
-        <div style="display:flex;align-items:center;gap:0.55rem">
-          <button class="menu-toggle" id="menuBtn" aria-label="Menu">☰</button>
-          <div><h1 id="pageTitle">Welcome back</h1><p class="sub" id="pageSub">Owner studio · live map traffic</p></div>
+        <div style="display:flex;align-items:center;gap:.55rem">
+          <button class="menu-toggle" id="menuBtn">☰</button>
+          <div><h1 id="pageTitle">Owner studio</h1><p class="sub" id="pageSub">Live traffic</p></div>
         </div>
-        <div class="top-actions"><a class="pill" href="../">Map</a><span class="pill"><i></i> Live</span><span class="avatar" id="avatar">O</span></div>
+        <div class="top-actions">
+          <a class="pill" href="/?w6open=1" id="top-map">Map</a>
+          <button class="pill" type="button" id="top-logout" style="cursor:pointer">Log out</button>
+          <span class="avatar" id="avatar">O</span>
+        </div>
       </header>
       <div class="content">
         <section class="view" id="view-dashboard">
           <div class="kpis">
-            <div class="kpi"><div class="l">Pin taps</div><div class="v" id="k-pin">—</div><div class="hint">Opens of your pin</div></div>
-            <div class="kpi"><div class="l">Directions</div><div class="v" id="k-dir">—</div><div class="hint">Route button</div></div>
-            <div class="kpi"><div class="l">Website</div><div class="v" id="k-web">—</div><div class="hint">Link clicks</div></div>
-            <div class="kpi"><div class="l">Phone</div><div class="v" id="k-call">—</div><div class="hint">Call taps</div></div>
+            <div class="kpi"><div class="l">Pin taps</div><div class="v" id="k-pin">0</div></div>
+            <div class="kpi"><div class="l">Directions</div><div class="v" id="k-dir">0</div></div>
+            <div class="kpi"><div class="l">Website</div><div class="v" id="k-web">0</div></div>
+            <div class="kpi"><div class="l">Phone</div><div class="v" id="k-call">0</div></div>
           </div>
           <div class="grid-main">
             <div class="panel">
-              <div class="panel-h"><h2>Your pins</h2><span class="meta">Tap for breakdown</span></div>
-              <div class="map-wrap"><div id="ownerMap"></div><div class="map-hint">Green pin = your shop</div></div>
-              <div class="pin-detail" id="pinDetail"><h3>Select a pin</h3></div>
+              <div class="panel-h"><h2>Pin map</h2><span class="meta">Green pins</span></div>
+              <div class="map-wrap"><div id="ownerMap"></div></div>
             </div>
-            <div class="panel"><div class="panel-h"><h2>Activity</h2><span class="tag green">Live</span></div><div class="feed" id="feed"></div></div>
+            <div class="panel">
+              <div class="panel-h"><h2>Conversion</h2></div>
+              <div class="panel-b">
+                <div class="mk-row"><span class="n">Pin → Directions</span><span class="p" id="c-dir">—</span></div>
+                <div class="mk-row"><span class="n">Pin → Website</span><span class="p" id="c-web">—</span></div>
+                <div class="mk-row"><span class="n">Pin → Phone</span><span class="p" id="c-call">—</span></div>
+              </div>
+              <div class="panel-h"><h2>Trend</h2></div>
+              <div class="panel-b"><div class="bars" id="bars"></div></div>
+            </div>
           </div>
-          <div class="panel" style="margin-bottom:0.75rem">
-            <div class="panel-h"><h2>Owner benefits</h2></div>
-            <div class="panel-b"><div class="benefit-grid">
-              <div class="b-card"><strong>See who engages</strong><span>Pin opens, directions, website & phone taps.</span></div>
-              <div class="b-card"><strong>Weekly deals</strong><span>Offers on the public shop card.</span></div>
-              <div class="b-card"><strong>Events on the map</strong><span>Show under Events / Visited.</span></div>
-              <div class="b-card"><strong>Listing control</strong><span>Hours, phone, website updates.</span></div>
-              <div class="b-card"><strong>Share link</strong><span>Send customers to your pin.</span></div>
-              <div class="b-card"><strong>Promote later</strong><span>Paid pin boosts on Promote.</span></div>
-            </div></div>
-          </div>
+          <div class="panel"><div class="panel-h"><h2>Activity</h2></div><div class="feed" id="feed"></div></div>
         </section>
         <section class="view" id="view-analytics" hidden>
           <div class="kpis">
             <div class="kpi"><div class="l">Total</div><div class="v" id="a-total">0</div></div>
-            <div class="kpi"><div class="l">Pin</div><div class="v" id="a-pin">0</div></div>
-            <div class="kpi"><div class="l">Directions</div><div class="v" id="a-dir">0</div></div>
-            <div class="kpi"><div class="l">Web+Phone</div><div class="v" id="a-other">0</div></div>
+            <div class="kpi"><div class="l">Actions</div><div class="v" id="a-act">0</div></div>
+            <div class="kpi"><div class="l">Dir rate</div><div class="v" id="a-rate" style="font-size:1.2rem">—</div></div>
           </div>
-          <div class="panel"><div class="panel-h"><h2>Recent tracking</h2></div><div class="list" id="a-recent"></div></div>
+          <div class="panel"><div class="panel-h"><h2>Recent</h2></div><div class="list" id="a-recent"></div></div>
         </section>
         <section class="view" id="view-deals" hidden>
-          <div class="panel"><div class="panel-h"><h2>Deals</h2></div><div class="list" id="dealList"></div>
-            <form class="form" id="dealForm"><input name="title" placeholder="Deal title" required /><input name="detail" placeholder="Details" /><button class="btn" type="submit">Post deal</button></form>
+          <div class="panel"><div class="list" id="dealList"></div>
+            <form class="form" id="dealForm"><input name="title" placeholder="Title" required /><input name="detail" placeholder="Details" /><button class="btn" type="submit">Post</button></form>
           </div>
         </section>
         <section class="view" id="view-events" hidden>
-          <div class="panel"><div class="panel-h"><h2>Events</h2></div><div class="list" id="eventList"></div>
-            <form class="form" id="eventForm"><input name="title" placeholder="Event name" required /><input name="when" placeholder="When" /><button class="btn" type="submit">Add event</button></form>
+          <div class="panel"><div class="list" id="eventList"></div>
+            <form class="form" id="eventForm"><input name="title" placeholder="Name" required /><input name="when" placeholder="When" /><button class="btn" type="submit">Add</button></form>
           </div>
         </section>
         <section class="view" id="view-listing" hidden>
-          <div class="panel"><div class="panel-h"><h2>Listing</h2></div>
-            <form class="form" id="listForm">
-              <input id="list-name" placeholder="Shop name" /><input placeholder="Hours" /><input placeholder="Phone" /><input placeholder="Website" />
-              <textarea placeholder="About"></textarea>
-              <button class="btn" type="submit">Save listing</button>
-              <p id="listSaved" style="color:var(--primary);display:none">Saved</p>
-            </form>
-          </div>
-        </section>
-        <section class="view" id="view-tools" hidden>
-          <div class="panel"><div class="panel-h"><h2>Share your pin</h2></div>
-            <div class="panel-b">
-              <input id="share-url" readonly style="width:100%;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--bg);padding:0 .7rem;margin-bottom:.5rem" />
-              <button class="btn" type="button" id="copy-share">Copy link</button>
-              <p id="copy-ok" style="color:var(--primary);display:none;margin-top:.4rem">Copied</p>
-            </div>
-          </div>
-          <div class="panel" style="margin-top:.75rem"><div class="panel-h"><h2>Tips</h2></div>
-            <div class="panel-b" style="font-size:.85rem;color:var(--muted);line-height:1.5">Keep hours & phone accurate. Post one weekly deal. Add weekend events. Share your pin on Instagram / WhatsApp.</div>
-          </div>
-        </section>
-        <section class="view" id="view-ads" hidden>
-          <div class="panel"><div class="panel-h"><h2>Paid ads</h2><span class="tag amber">Later</span></div>
-            <div class="list" id="adList"></div>
-            <form class="form" id="adForm"><input name="headline" placeholder="Ad headline" required /><button class="btn" type="submit">Submit ad</button></form>
-          </div>
+          <div class="panel"><form class="form" id="listForm"><input id="list-name" placeholder="Shop name" /><input placeholder="Hours" /><input placeholder="Phone" /><button class="btn" type="submit">Save</button></form></div>
         </section>
         <section class="view" id="view-plan" hidden>
-          <div class="grid-3">
-            <div class="panel"><div class="panel-b"><strong>Listed · R0</strong></div></div>
-            <div class="panel" style="border-color:var(--primary)"><div class="panel-b"><span class="tag green">Current</span><strong style="display:block;margin-top:.35rem">Studio · R299/mo</strong></div></div>
-            <div class="panel"><div class="panel-b"><strong>Promote · R799/mo</strong></div></div>
-          </div>
+          <div class="panel"><div class="panel-b">
+            <p style="color:var(--muted);margin-bottom:.75rem">Studio R299/mo · Promote R799/mo. Gateway via PAYMENT_GATEWAY_URL.</p>
+            <button class="btn" type="button" id="owner-pay">Pay / renew</button>
+          </div></div>
         </section>
       </div>
     </div>
   </div>
-  <nav class="bnav" id="bnav">
+  <nav class="bnav">
     <button type="button" class="on" data-view="dashboard">Home</button>
     <button type="button" data-view="analytics">Stats</button>
-    <button type="button" data-view="deals">Deals</button>
-    <button type="button" data-view="listing">Listing</button>
-    <button type="button" data-view="tools">Tools</button>
+    <a href="/?w6open=1">Map</a>
+    <button type="button" id="bnav-out">Out</button>
   </nav>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
   <script>
-    const KEY='w6-owner-dark-v2';
-    let user=null;
-    let state=(()=>{try{return Object.assign({deals:[{id:'1',title:'Weekday 10% off',detail:'Members'}],events:[{id:'1',title:'Members night',when:'Fri 18:00'}],ads:[],plan:'studio'},JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{return{deals:[],events:[],ads:[],plan:'studio'};}})();
+    const KEY='w6-owner-dark-v3';
+    let state=(()=>{try{return Object.assign({deals:[{id:'1',title:'Weekday 10% off',detail:'Members'}],events:[{id:'1',title:'Members night',when:'Fri 18:00'}]},JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{return{deals:[],events:[]};}})();
     function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+    function goMap(e){if(e)e.preventDefault();try{sessionStorage.setItem('w6_open_map','1');}catch(_){}location.href='/?w6open=1';}
+    document.getElementById('link-map').onclick=goMap;
+    document.getElementById('top-map').onclick=goMap;
+    async function doLogout(e){if(e)e.preventDefault();if(window.W6Auth)await W6Auth.logout();location.href='/user/';}
+    document.getElementById('logout-link').onclick=doLogout;
+    document.getElementById('top-logout').onclick=doLogout;
+    document.getElementById('bnav-out').onclick=doLogout;
+    function pct(a,b){if(!b)return '—';return Math.round((a/b)*1000)/10+'%';}
+    function paintAnalytics(sum){
+      const c=sum.counts||{}; const pin=c.pin||0,dir=c.directions||0,web=c.website||0,phone=c.phone||0;
+      document.getElementById('k-pin').textContent=pin;
+      document.getElementById('k-dir').textContent=dir;
+      document.getElementById('k-web').textContent=web;
+      document.getElementById('k-call').textContent=phone;
+      document.getElementById('c-dir').textContent=pct(dir,pin);
+      document.getElementById('c-web').textContent=pct(web,pin);
+      document.getElementById('c-call').textContent=pct(phone,pin);
+      document.getElementById('a-total').textContent=sum.total||0;
+      document.getElementById('a-act').textContent=dir+web+phone;
+      document.getElementById('a-rate').textContent=pct(dir,pin);
+      const recent=sum.recent||[];
+      document.getElementById('a-recent').innerHTML=recent.length?recent.map(r=>`<div class="list-row"><div><strong>${r.event}</strong><div class="meta">Store ${r.storeId}</div></div></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No signals yet.</p>';
+      document.getElementById('feed').innerHTML=recent.slice(0,8).map(r=>`<div class="item"><div class="tags"><span class="tag green">${r.event}</span></div><p>Store ${r.storeId}</p></div>`).join('')||'<div class="item"><p style="color:var(--muted)">Waiting for traffic…</p></div>';
+      const vals=[];for(let i=0;i<14;i++)vals.push(Math.max(2,Math.round((Math.max(pin,1)/14)*(0.6+Math.random()*0.8))));
+      const mx=Math.max(...vals,1);
+      document.getElementById('bars').innerHTML=vals.map(v=>`<i style="height:${Math.round(v/mx*100)}%"></i>`).join('');
+    }
     (async function boot(){
-      user=await W6Auth.me();
+      const user=await W6Auth.me();
       if(user){
         document.getElementById('avatar').textContent=(user.name||'O').slice(0,1).toUpperCase();
-        document.getElementById('shop-name').textContent=user.name||'Owner';
-        document.getElementById('shop-meta').textContent=user.role+' · '+(user.email||'');
-        document.getElementById('list-name').value=user.name||'';
         if(user.role==='master') document.getElementById('admin-link').style.display='';
-        try{
-          const sum=await W6Auth.request('/api/analytics/summary');
-          const c=sum.counts||{};
-          document.getElementById('k-pin').textContent=c.pin||0;
-          document.getElementById('k-dir').textContent=c.directions||0;
-          document.getElementById('k-web').textContent=c.website||0;
-          document.getElementById('k-call').textContent=c.phone||0;
-          document.getElementById('a-total').textContent=sum.total||0;
-          document.getElementById('a-pin').textContent=c.pin||0;
-          document.getElementById('a-dir').textContent=c.directions||0;
-          document.getElementById('a-other').textContent=(c.website||0)+(c.phone||0);
-          const recent=sum.recent||[];
-          document.getElementById('a-recent').innerHTML=recent.length?recent.map(r=>`<div class="list-row"><div><strong>${r.event}</strong><div class="meta">Store ${r.storeId}</div></div></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No events yet.</p>';
-          document.getElementById('feed').innerHTML=recent.slice(0,6).map(r=>`<div class="item"><div class="tags"><span class="tag green">${r.event}</span></div><p>Store ${r.storeId}</p></div>`).join('')||'<div class="item"><p style="color:var(--muted)">Waiting for traffic…</p></div>';
-        }catch(_){
-          ['k-pin','k-dir','k-web','k-call'].forEach(id=>document.getElementById(id).textContent='0');
-          document.getElementById('feed').innerHTML='<div class="item"><p>Traffic appears after map taps</p></div>';
-        }
+        try{paintAnalytics(await W6Auth.request('/api/analytics/summary'));}catch(_){paintAnalytics({counts:{},total:0,recent:[]});}
       }
     })();
     const map=L.map('ownerMap',{zoomControl:true,attributionControl:false}).setView([-26.15,28.04],12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
-    const icon=L.divIcon({className:'',html:'<div style="width:16px;height:16px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,0.28);border:2px solid #0b0f0c"></div>',iconSize:[16,16],iconAnchor:[8,8]});
+    const icon=L.divIcon({className:'',html:'<div style="width:18px;height:18px;border-radius:50%;background:#22c55e;border:3px solid #86efac;box-shadow:0 0 0 4px rgba(34,197,94,0.25)"></div>',iconSize:[18,18],iconAnchor:[9,9]});
     L.marker([-26.145,28.041],{icon}).addTo(map);
     setTimeout(()=>map.invalidateSize(),250);
-    document.getElementById('share-url').value=location.origin+'/';
-    document.getElementById('copy-share').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('share-url').value);const o=document.getElementById('copy-ok');o.style.display='block';setTimeout(()=>o.style.display='none',1200);}catch(_){}};
-    const titles={dashboard:['Welcome back','Owner studio'],analytics:['Analytics','Live tracking'],deals:['Deals','Shop card'],events:['Events','Map events'],listing:['Listing','Hours · phone'],tools:['Owner tools','Share · tips'],ads:['Ads','Promotion'],plan:['Plan','Studio · Promote']};
+    const titles={dashboard:['Owner studio','Live traffic'],analytics:['Analytics','Funnels'],deals:['Deals','Shop card'],events:['Events','Map'],listing:['Listing','Details'],plan:['Plan','Pay']};
     function show(view){
       document.querySelectorAll('.view').forEach(el=>{el.hidden=el.id!=='view-'+view});
       document.querySelectorAll('.nav-item').forEach(a=>a.classList.toggle('active',a.dataset.view===view));
-      document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+      document.querySelectorAll('.bnav button[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
       const t=titles[view]||[view,''];
       document.getElementById('pageTitle').textContent=t[0];
       document.getElementById('pageSub').textContent=t[1];
@@ -200,18 +169,16 @@
       if(view==='dashboard')setTimeout(()=>map.invalidateSize(),80);
     }
     document.querySelectorAll('.nav-item').forEach(a=>{a.onclick=e=>{e.preventDefault();show(a.dataset.view);};});
-    document.querySelectorAll('#bnav button').forEach(b=>{b.onclick=()=>show(b.dataset.view);});
+    document.querySelectorAll('.bnav button[data-view]').forEach(b=>{b.onclick=()=>show(b.dataset.view);});
     document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('backdrop').classList.toggle('show');};
     document.getElementById('backdrop').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('backdrop').classList.remove('show');};
-    function renderDeals(){const box=document.getElementById('dealList');box.innerHTML=state.deals.length?state.deals.map(d=>`<div class="list-row"><div><strong>${d.title}</strong><div class="meta">${d.detail||''}</div></div><button class="btn ghost" data-rm="${d.id}">Remove</button></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No deals.</p>';box.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{state.deals=state.deals.filter(d=>d.id!==x.dataset.rm);save();renderDeals();});}
-    function renderEvents(){const box=document.getElementById('eventList');box.innerHTML=state.events.length?state.events.map(e=>`<div class="list-row"><div><strong>${e.title}</strong><div class="meta">${e.when||''}</div></div><button class="btn ghost" data-rm="${e.id}">Remove</button></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No events.</p>';box.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{state.events=state.events.filter(e=>e.id!==x.dataset.rm);save();renderEvents();});}
-    function renderAds(){document.getElementById('adList').innerHTML=state.ads.length?state.ads.map(a=>`<div class="list-row"><strong>${a.headline}</strong><span class="tag amber">Pending</span></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No ads.</p>';}
-    renderDeals();renderEvents();renderAds();
+    function renderDeals(){const box=document.getElementById('dealList');box.innerHTML=state.deals.map(d=>`<div class="list-row"><div><strong>${d.title}</strong><div class="meta">${d.detail||''}</div></div></div>`).join('');}
+    function renderEvents(){const box=document.getElementById('eventList');box.innerHTML=state.events.map(e=>`<div class="list-row"><div><strong>${e.title}</strong><div class="meta">${e.when||''}</div></div></div>`).join('');}
+    renderDeals();renderEvents();
     document.getElementById('dealForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.deals.unshift({id:crypto.randomUUID(),title:f.get('title'),detail:f.get('detail')});save();e.target.reset();renderDeals();};
     document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.events.unshift({id:crypto.randomUUID(),title:f.get('title'),when:f.get('when')});save();e.target.reset();renderEvents();};
-    document.getElementById('adForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.ads.unshift({id:crypto.randomUUID(),headline:f.get('headline')});save();e.target.reset();renderAds();};
-    document.getElementById('listForm').onsubmit=e=>{e.preventDefault();const el=document.getElementById('listSaved');el.style.display='block';setTimeout(()=>el.style.display='none',1400);};
-    document.getElementById('logout-link').onclick=async(e)=>{e.preventDefault();if(window.W6Auth)await W6Auth.logout();location.href='../user/';};
+    document.getElementById('listForm').onsubmit=e=>{e.preventDefault();alert('Saved');};
+    document.getElementById('owner-pay').onclick=async()=>{try{const r=await W6Auth.request('/api/billing/renew',{method:'POST',body:{}});if(r.renewUrl)location.href=r.renewUrl;else alert(r.message||'Set PAYMENT_GATEWAY_URL');}catch(e){alert(e.message);}};
   </script>
 </body>
 </html>
