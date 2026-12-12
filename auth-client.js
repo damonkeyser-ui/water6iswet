@@ -1,4 +1,4 @@
-/* Shared auth client for water6iswet map / user / owner */
+/* Shared auth + subscription client */
 (function (global) {
   var API = (global.W6_OWNER_API || 'https://water6-owner.onrender.com').replace(/\/$/, '');
   var TOKEN_KEY = 'w6_auth_token';
@@ -16,12 +16,20 @@
       else localStorage.removeItem(TOKEN_KEY);
       if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
       else localStorage.removeItem(USER_KEY);
-      if (user) localStorage.setItem('w6_user', JSON.stringify({ email: user.email, name: user.name, plan: user.plan, role: user.role }));
+      if (user) {
+        localStorage.setItem('w6_user', JSON.stringify({
+          email: user.email, name: user.name, plan: user.plan, role: user.role,
+          subscriptionStatus: user.subscriptionStatus, subscriptionEndsAt: user.subscriptionEndsAt
+        }));
+      }
     } catch (_) {}
   }
   function getUser() {
     try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; }
   }
+  function isLoggedIn() { return !!getToken() && !!getUser(); }
+  function mapUrl() { return '/?w6open=1'; }
+
   async function request(path, opts) {
     opts = opts || {};
     var headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
@@ -42,6 +50,7 @@
     }
     return data;
   }
+
   async function register(email, password, name) {
     var data = await request('/api/auth/register', { method: 'POST', body: { email: email, password: password, name: name } });
     setSession(data.token, data.user);
@@ -69,19 +78,37 @@
   }
   async function getUserData() { return request('/api/user/data'); }
   async function putUserData(payload) { return request('/api/user/data', { method: 'PUT', body: payload }); }
+
+  function needsPayment(user) {
+    if (!user) return true;
+    if (user.role === 'master') return false;
+    if ((user.plan || 'free') === 'free') return false;
+    var st = user.subscriptionStatus || 'active';
+    if (st === 'active') return false;
+    return true;
+  }
+
   function dashboardForRole(role) {
     if (role === 'master') return '/owner/admin.html';
     if (role === 'owner') return '/owner/dashboard.html';
     return '/user/dashboard.html';
   }
+
   function goAfterLogin(user) {
-    var path = dashboardForRole(user && user.role);
-    location.href = path;
+    try { sessionStorage.setItem('w6_just_logged_in', '1'); } catch (_) {}
+    location.href = mapUrl();
   }
+
+  function goMap() {
+    try { sessionStorage.setItem('w6_open_map', '1'); } catch (_) {}
+    location.href = mapUrl();
+  }
+
   global.W6Auth = {
     apiBase: apiBase, getToken: getToken, getUser: getUser, setSession: setSession,
-    register: register, login: login, logout: logout, me: me,
-    getUserData: getUserData, putUserData: putUserData,
-    dashboardForRole: dashboardForRole, goAfterLogin: goAfterLogin, request: request,
+    isLoggedIn: isLoggedIn, register: register, login: login, logout: logout, me: me,
+    getUserData: getUserData, putUserData: putUserData, needsPayment: needsPayment,
+    dashboardForRole: dashboardForRole, goAfterLogin: goAfterLogin, goMap: goMap,
+    mapUrl: mapUrl, request: request,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
