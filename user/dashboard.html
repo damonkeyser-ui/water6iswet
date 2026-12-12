@@ -11,136 +11,118 @@
 <body>
   <div class="shell">
     <header class="top">
-      <a class="brand" href="../"><span class="mark">W6</span> water<span style="color:var(--primary)">6</span>iswet</a>
+      <a class="brand" href="/?w6open=1" id="brand-map"><span class="mark">W6</span> water<span style="color:var(--primary)">6</span>iswet</a>
       <div class="top-actions">
-        <a class="btn ghost sm" href="../">Map</a>
+        <a class="btn sm" href="/?w6open=1">Map</a>
         <button class="btn ghost sm" type="button" id="logout">Log out</button>
       </div>
     </header>
     <div class="hero">
       <h1 id="hello">Hey</h1>
-      <p id="role-line">Visits, saves and alerts — synced when online.</p>
+      <p id="role-line">Account · subscription · activity</p>
       <span class="role-pill" id="role-pill">User</span>
     </div>
     <div class="tabs" id="tabs">
       <button type="button" class="on" data-view="home">Home</button>
       <button type="button" data-view="visited">Visited</button>
       <button type="button" data-view="saved">Saved</button>
-      <button type="button" data-view="alerts">Alerts</button>
-      <button type="button" data-view="prefs">Prefs</button>
       <button type="button" data-view="plan">Plan</button>
+      <button type="button" data-view="prefs">Prefs</button>
     </div>
     <div class="pad">
       <section class="view" id="view-home">
         <div class="kpis">
           <div class="kpi"><div class="l">Visited</div><div class="v" id="kpi-visited">0</div></div>
           <div class="kpi"><div class="l">Saved</div><div class="v" id="kpi-saved">0</div></div>
-          <div class="kpi"><div class="l">Plan</div><div class="v" id="kpi-plan" style="font-size:1.05rem">Free</div></div>
+          <div class="kpi"><div class="l">Sub</div><div class="v" id="kpi-sub" style="font-size:1rem">Active</div></div>
         </div>
         <div class="card">
           <h2>Quick actions</h2>
           <div class="actions">
-            <a class="btn" href="../">Open map</a>
-            <button class="btn ghost" type="button" data-go="visited">Visited</button>
-            <button class="btn ghost" type="button" data-go="saved">Saved</button>
-            <button class="btn ghost" type="button" data-go="alerts">Alerts</button>
-            <a class="btn ghost" id="owner-link" href="../owner/dashboard.html" style="display:none">Owner studio</a>
-            <a class="btn ghost" id="master-link" href="../owner/admin.html" style="display:none">Master admin</a>
+            <a class="btn" href="/?w6open=1">Open map</a>
+            <button class="btn ghost" type="button" data-go="plan">Subscription</button>
+            <a class="btn ghost" id="owner-link" href="/owner/dashboard.html" style="display:none">Owner studio</a>
+            <a class="btn ghost" id="master-link" href="/owner/admin.html" style="display:none">Master admin</a>
+            <button class="btn ghost" type="button" id="logout2">Log out</button>
           </div>
-        </div>
-        <div class="card">
-          <h2>Why use an account</h2>
-          <div class="benefit"><div class="ico">★</div><div><strong>Saved shops</strong><span>Favourites across devices when signed in</span></div></div>
-          <div class="benefit"><div class="ico">✓</div><div><strong>Visited history</strong><span>Track places you’ve been</span></div></div>
-          <div class="benefit"><div class="ico">🔔</div><div><strong>Event alerts</strong><span>Events near you (Plus+)</span></div></div>
-          <div class="benefit"><div class="ico">📍</div><div><strong>Near me defaults</strong><span>Remember country & Near preference</span></div></div>
         </div>
         <div class="card"><h2>Recent</h2><div class="list" id="recent"></div></div>
       </section>
-      <section class="view" id="view-visited" hidden><div class="card"><h2>Visited shops</h2><div class="list" id="visited-list"></div></div></section>
-      <section class="view" id="view-saved" hidden><div class="card"><h2>Saved / favourites</h2><div class="list" id="saved-list"></div></div></section>
-      <section class="view" id="view-alerts" hidden>
-        <div class="card">
-          <h2>Alerts</h2>
-          <div class="field"><label><input type="checkbox" id="al-events" style="width:auto;height:auto;margin-right:.4rem" checked /> New events near me</label></div>
-          <div class="field"><label><input type="checkbox" id="al-deals" style="width:auto;height:auto;margin-right:.4rem" /> Weekly deals from saved shops</label></div>
-          <div class="field"><label><input type="checkbox" id="al-new" style="width:auto;height:auto;margin-right:.4rem" /> New verified shops in my city</label></div>
-          <button class="btn" type="button" id="save-alerts">Save alert prefs</button>
-          <p id="alerts-ok" style="color:var(--primary);font-size:.8rem;font-weight:700;margin-top:.5rem;display:none">Saved</p>
-        </div>
-        <div class="card"><h2>Coming up</h2><div class="list"><div class="row"><div><strong>Members nights & pop-ups</strong><div class="meta">When shops post events</div></div><span class="tag amber">Soon</span></div></div></div>
-      </section>
+      <section class="view" id="view-visited" hidden><div class="card"><h2>Visited</h2><div class="list" id="visited-list"></div></div></section>
+      <section class="view" id="view-saved" hidden><div class="card"><h2>Saved</h2><div class="list" id="saved-list"></div></div></section>
       <section class="view" id="view-prefs" hidden>
         <div class="card">
           <h2>Profile</h2>
-          <div class="field"><label>Display name</label><input id="pref-name" /></div>
+          <div class="field"><label>Name</label><input id="pref-name" /></div>
           <div class="field"><label>Email</label><input id="pref-email" type="email" disabled /></div>
-          <div class="field"><label>Default country</label><select id="pref-country"><option value="all">All</option><option value="ZA">South Africa</option><option value="UK">United Kingdom</option></select></div>
-          <div class="field"><label><input type="checkbox" id="pref-near" style="width:auto;height:auto;margin-right:.4rem" /> Prefer Near me</label></div>
-          <button class="btn" type="button" id="save-prefs">Save preferences</button>
-          <p id="prefs-ok" style="color:var(--primary);font-size:.8rem;font-weight:700;margin-top:.5rem;display:none">Synced to cloud</p>
+          <button class="btn" type="button" id="save-prefs">Save</button>
+        </div>
+        <div class="card">
+          <h2>Session</h2>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:.6rem">Stay signed in while your plan is active. Log out any time.</p>
+          <button class="btn ghost" type="button" id="logout3">Log out</button>
         </div>
       </section>
       <section class="view" id="view-plan" hidden>
         <div class="card">
-          <h2>Your plan</h2>
-          <div class="tier" data-plan="free"><strong>Explorer</strong><div class="price">Free</div><p>Map, visited, favourites.</p></div>
-          <div class="tier" data-plan="plus"><strong>Plus</strong><div class="price">R49 / mo</div><p>Alerts, more saves, early event pings.</p></div>
-          <div class="tier" data-plan="pro"><strong>Pro</strong><div class="price">R99 / mo</div><p>Plus + themes + priority support.</p></div>
+          <h2>Subscription</h2>
+          <p id="sub-detail" style="font-size:.85rem;color:var(--muted);margin-bottom:.75rem"></p>
+          <div class="tier" data-plan="free"><strong>Explorer</strong><div class="price">Free</div><p>Map access</p></div>
+          <div class="tier" data-plan="plus"><strong>Plus</strong><div class="price">R49 / mo</div><p>Alerts · more saves</p></div>
+          <div class="tier" data-plan="pro"><strong>Pro</strong><div class="price">R99 / mo</div><p>Plus · priority</p></div>
+          <button class="btn block" type="button" id="btn-pay" style="margin-top:.5rem">Pay / renew with gateway</button>
+          <p style="font-size:.75rem;color:var(--muted);margin-top:.45rem">Attach PAYMENT_GATEWAY_URL on Render.</p>
         </div>
       </section>
     </div>
-    <p class="foot"><a href="../">← Back to map</a></p>
+    <p class="foot"><a href="/?w6open=1">Open map</a> · <button type="button" id="logout4" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer">Log out</button></p>
   </div>
-  <nav class="bnav" id="bnav">
-    <a href="../"><span class="ico">🗺</span>Map</a>
+  <nav class="bnav">
+    <a href="/?w6open=1"><span class="ico">🗺</span>Map</a>
     <button type="button" class="on" data-view="home"><span class="ico">⌂</span>Home</button>
-    <button type="button" data-view="visited"><span class="ico">✓</span>Visited</button>
-    <button type="button" data-view="saved"><span class="ico">★</span>Saved</button>
     <button type="button" data-view="plan"><span class="ico">◇</span>Plan</button>
+    <button type="button" id="bnav-logout"><span class="ico">⎋</span>Out</button>
   </nav>
   <script>
     let user=null,dash={visited:[],saved:[],prefs:{},recent:[]};
-    function renderList(el,items,emptyMsg){if(!items||!items.length){el.innerHTML='<p class="empty">'+emptyMsg+'</p>';return;}el.innerHTML=items.map(it=>'<div class="row"><div><strong>'+(it.name||it.text||'Item')+'</strong>'+(it.city||it.when?'<div class="meta">'+[it.city,it.when].filter(Boolean).join(' · ')+'</div>':'')+'</div><span class="tag green">Map</span></div>').join('');}
+    function goMap(e){if(e)e.preventDefault();try{sessionStorage.setItem('w6_open_map','1');}catch(_){}location.href='/?w6open=1';}
+    document.querySelectorAll('a[href="/?w6open=1"]').forEach(a=>a.addEventListener('click',goMap));
+    async function doLogout(){await W6Auth.logout();location.href='/user/';}
+    ['logout','logout2','logout3','logout4','bnav-logout'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=doLogout;});
+    function renderList(el,items,empty){if(!items||!items.length){el.innerHTML='<p class="empty">'+empty+'</p>';return;}el.innerHTML=items.map(it=>'<div class="row"><div><strong>'+(it.name||it.text||'Item')+'</strong></div><span class="tag green">Map</span></div>').join('');}
     function paint(){
       document.getElementById('hello').textContent='Hey, '+(user.name||'there');
       const role=user.role||'user';
       document.getElementById('role-pill').textContent=role;
-      document.getElementById('role-line').textContent=role==='master'?'Master · site control + claims':role==='owner'?'Owner · shop studio available':'User · visits & saves sync to the cloud';
       document.getElementById('kpi-visited').textContent=String((dash.visited||[]).length);
       document.getElementById('kpi-saved').textContent=String((dash.saved||[]).length);
-      document.getElementById('kpi-plan').textContent=({free:'Free',plus:'Plus',pro:'Pro'})[user.plan||'free']||'Free';
+      document.getElementById('kpi-sub').textContent=user.subscriptionStatus||'active';
       document.getElementById('owner-link').style.display=(role==='owner'||role==='master')?'':'none';
       document.getElementById('master-link').style.display=role==='master'?'':'none';
-      renderList(document.getElementById('visited-list'),dash.visited,'No visits yet — mark shops on the map.');
-      renderList(document.getElementById('saved-list'),dash.saved,'No favourites yet.');
-      renderList(document.getElementById('recent'),dash.recent||[{text:'Signed in',when:'Just now'}],'No activity.');
+      renderList(document.getElementById('visited-list'),dash.visited,'No visits yet.');
+      renderList(document.getElementById('saved-list'),dash.saved,'No saves yet.');
+      renderList(document.getElementById('recent'),dash.recent,'No activity.');
       document.getElementById('pref-name').value=user.name||'';
       document.getElementById('pref-email').value=user.email||'';
-      document.getElementById('pref-country').value=(dash.prefs&&dash.prefs.country)||'ZA';
-      document.getElementById('pref-near').checked=!!(dash.prefs&&dash.prefs.near);
-      document.getElementById('al-events').checked=dash.prefs?.alEvents!==false;
-      document.getElementById('al-deals').checked=!!dash.prefs?.alDeals;
-      document.getElementById('al-new').checked=!!dash.prefs?.alNew;
+      const ends=user.subscriptionEndsAt?new Date(user.subscriptionEndsAt).toLocaleDateString():'—';
+      document.getElementById('sub-detail').textContent='Plan: '+(user.plan||'free')+' · Status: '+(user.subscriptionStatus||'active')+' · Ends: '+ends;
       document.querySelectorAll('.tier').forEach(t=>t.classList.toggle('on',t.dataset.plan===(user.plan||'free')));
     }
     function show(view){
       document.querySelectorAll('.view').forEach(el=>{el.hidden=el.id!=='view-'+view});
-      document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
-      document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+      document.querySelectorAll('#tabs button,.bnav button[data-view]').forEach(b=>{if(b.dataset.view)b.classList.toggle('on',b.dataset.view===view);});
     }
     (async function init(){
       user=await W6Auth.me();
-      if(!user){location.href='index.html';return;}
-      try{const data=await W6Auth.getUserData();dash.visited=data.visited||[];dash.saved=data.saved||[];dash.prefs=data.prefs||{};dash.recent=[{text:'Cloud sync connected',when:'Just now'}];}catch(_){dash.recent=[{text:'Signed in',when:'Just now'}];}
-      try{if(!dash.visited.length){const vis=JSON.parse(localStorage.getItem('visited')||localStorage.getItem('w6_visited')||'[]');if(Array.isArray(vis)&&vis.length){dash.visited=vis.slice(0,40).map((v,i)=>({id:String(v.id||i),name:v.name||('Shop '+i),city:v.city||'',when:'Local'}));await W6Auth.putUserData({visited:dash.visited});}}}catch(_){}
+      if(!user){location.href='/user/';return;}
+      try{const data=await W6Auth.getUserData();dash.visited=data.visited||[];dash.saved=data.saved||[];dash.prefs=data.prefs||{};dash.recent=[{text:'Signed in',when:'Just now'}];}catch(_){dash.recent=[{text:'Signed in',when:'Just now'}];}
       paint();
+      if(location.hash==='#plan')show('plan');
     })();
-    document.querySelectorAll('.tier').forEach(t=>{t.onclick=async()=>{user.plan=t.dataset.plan;try{await W6Auth.putUserData({plan:user.plan,prefs:dash.prefs});}catch(_){}paint();};});
-    document.getElementById('save-prefs').onclick=async()=>{user.name=document.getElementById('pref-name').value.trim()||user.name;dash.prefs={...dash.prefs,name:user.name,country:document.getElementById('pref-country').value,near:document.getElementById('pref-near').checked};try{await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:user.name}});await W6Auth.putUserData({prefs:dash.prefs});const ok=document.getElementById('prefs-ok');ok.style.display='block';setTimeout(()=>ok.style.display='none',1500);}catch(e){alert(e.message||'Save failed');}paint();};
-    document.getElementById('save-alerts').onclick=async()=>{dash.prefs={...dash.prefs,alEvents:document.getElementById('al-events').checked,alDeals:document.getElementById('al-deals').checked,alNew:document.getElementById('al-new').checked};try{await W6Auth.putUserData({prefs:dash.prefs});const ok=document.getElementById('alerts-ok');ok.style.display='block';setTimeout(()=>ok.style.display='none',1500);}catch(e){alert(e.message);}};
-    document.querySelectorAll('#tabs button,[data-go],#bnav button').forEach(b=>{if(b.dataset.view||b.dataset.go)b.onclick=()=>show(b.dataset.view||b.dataset.go);});
-    document.getElementById('logout').onclick=async()=>{await W6Auth.logout();location.href='index.html';};
+    document.querySelectorAll('#tabs button,.bnav button[data-view],[data-go]').forEach(b=>{b.onclick=()=>show(b.dataset.view||b.dataset.go);});
+    document.querySelectorAll('.tier').forEach(t=>{t.onclick=async()=>{user.plan=t.dataset.plan;try{await W6Auth.putUserData({plan:user.plan});user=(await W6Auth.me())||user;}catch(_){}paint();};});
+    document.getElementById('save-prefs').onclick=async()=>{user.name=document.getElementById('pref-name').value.trim()||user.name;try{await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:user.name}});}catch(e){alert(e.message);}paint();};
+    document.getElementById('btn-pay').onclick=async()=>{try{const r=await W6Auth.request('/api/billing/renew',{method:'POST',body:{}});if(r.renewUrl){location.href=r.renewUrl;return;}alert(r.message||'Set PAYMENT_GATEWAY_URL on Render');user=r.user||await W6Auth.me();paint();}catch(e){alert(e.message);}};
   </script>
 </body>
 </html>
