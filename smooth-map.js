@@ -1,171 +1,180 @@
-/* water6iswet — smooth map + role profile (mobile-safe) */
+/* water6iswet — auth gate, map open, logout, tracking */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
   css.textContent = [
     '.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .55s cubic-bezier(.25,.1,.25,1)!important}',
     '.leaflet-pan-anim .leaflet-map-pane{transition:transform .45s cubic-bezier(.25,.1,.25,1)!important}',
-    '.leaflet-proxy{transition:transform .55s cubic-bezier(.25,.1,.25,1)!important}',
     'label:has(#event-upcoming-only){display:none!important}',
     '#event-upcoming-only{display:none!important}',
-    '#w6-profile-btn{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;border-radius:999px;border:1px solid #243028;background:#0d1612;color:#22c55e;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer;text-decoration:none;flex-shrink:0;margin-left:0.35rem;position:relative;z-index:10060!important;pointer-events:auto!important}',
-    '#w6-profile-btn:hover,#w6-profile-btn:active{background:#121c17;border-color:#22c55e}',
+    '#w6-profile-btn,#w6-logout-btn{display:inline-flex!important;align-items:center;justify-content:center;height:40px;min-width:40px;border-radius:999px;border:1px solid #243028;background:#0d1612;color:#22c55e;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer;text-decoration:none;flex-shrink:0;margin-left:0.3rem;z-index:2147483000!important;pointer-events:auto!important;font-size:11px;font-weight:800;padding:0 10px;font-family:system-ui,sans-serif}',
+    '#w6-profile-btn{width:40px;padding:0}',
     '#w6-profile-btn svg{width:22px;height:22px;display:block;pointer-events:none}',
-    '#w6-profile-btn.w6-float{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important;margin:0!important}',
-    '@media (max-width:900px){#w6-profile-btn{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important;margin:0!important}}'
+    '#w6-logout-btn{color:#8fa894}',
+    '#w6-logout-btn:hover{color:#e8f0e9;border-color:#22c55e}',
+    '#w6-auth-bar{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important;display:flex;align-items:center;gap:6px}',
+    '#w6-paywall{position:fixed;inset:0;z-index:2147483640;background:rgba(11,15,12,.92);display:none;align-items:center;justify-content:center;padding:1.25rem;font-family:system-ui,sans-serif}',
+    '#w6-paywall.show{display:flex}',
+    '#w6-paywall .box{max-width:380px;width:100%;background:#101815;border:1px solid #243028;border-radius:16px;padding:1.25rem;color:#e8f0e9}',
+    '#w6-paywall h2{font-size:1.2rem;margin:0 0 .4rem}',
+    '#w6-paywall p{color:#8fa894;font-size:.88rem;margin:0 0 1rem;line-height:1.4}',
+    '#w6-paywall .btn{display:inline-flex;height:40px;align-items:center;justify-content:center;padding:0 1rem;border-radius:999px;background:#22c55e;color:#052e16;font-weight:800;border:none;cursor:pointer;width:100%;margin-bottom:.45rem}',
+    '#w6-paywall .btn.ghost{background:transparent;color:#8fa894;border:1px solid #243028}'
   ].join('');
   document.head.appendChild(css);
 
-  var PROFILE_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M20 21a8 8 0 0 0-16 0"/>' +
-    '<circle cx="12" cy="8" r="4"/>' +
-    '</svg>';
+  var PROFILE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>';
 
   function loadScript(src) {
     return new Promise(function (resolve) {
       if (document.querySelector('script[src="' + src + '"]')) return resolve(true);
       var s = document.createElement('script');
-      s.src = src;
-      s.async = true;
+      s.src = src; s.async = true;
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
     });
   }
-
-  function isMobile() {
-    return window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+  function qs(name) {
+    try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; }
   }
-
+  function openMapNow() {
+    try {
+      if (typeof window.enterSite === 'function') window.enterSite();
+      else if (typeof window.__w6start === 'function') window.__w6start();
+      else if (typeof window.__w6revealApp === 'function') window.__w6revealApp();
+    } catch (e) {}
+  }
   function profileHref() {
     try {
-      var user = null;
-      if (window.W6Auth && W6Auth.getUser) user = W6Auth.getUser();
-      if (!user) {
-        try { user = JSON.parse(localStorage.getItem('w6_auth_user') || 'null'); } catch (e) {}
-      }
-      if (!user) return (window.W6_USER_STUDIO || '/user/');
+      var user = (window.W6Auth && W6Auth.getUser && W6Auth.getUser()) || null;
+      if (!user) { try { user = JSON.parse(localStorage.getItem('w6_auth_user') || 'null'); } catch (e) {} }
+      if (!user) return '/user/';
       if (user.role === 'master') return '/owner/admin.html';
-      if (user.role === 'owner') return (window.W6_OWNER_STUDIO || '/owner/') + 'dashboard.html';
-      return (window.W6_USER_STUDIO || '/user/') + 'dashboard.html';
-    } catch (e) {
-      return '/user/';
-    }
+      if (user.role === 'owner') return '/owner/dashboard.html';
+      return '/user/dashboard.html';
+    } catch (e) { return '/user/'; }
   }
-
-  function injectProfile() {
+  function injectChrome() {
     try {
-      var href = profileHref();
-      var existing = document.getElementById('w6-profile-btn');
-      if (existing) {
-        existing.href = href;
-        existing.title = 'Your account';
-        existing.setAttribute('aria-label', 'Your account');
-        existing.innerHTML = PROFILE_SVG;
-        if (isMobile()) {
-          existing.classList.add('w6-float');
-          if (existing.parentElement !== document.body) document.body.appendChild(existing);
+      var bar = document.getElementById('w6-auth-bar');
+      if (!bar) { bar = document.createElement('div'); bar.id = 'w6-auth-bar'; document.body.appendChild(bar); }
+      var user = null;
+      try {
+        if (window.W6Auth && W6Auth.getUser) user = W6Auth.getUser();
+        if (!user) user = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
+      } catch (e) {}
+      var profile = document.getElementById('w6-profile-btn');
+      if (!profile) {
+        profile = document.createElement('a');
+        profile.id = 'w6-profile-btn';
+        profile.innerHTML = PROFILE_SVG;
+        bar.appendChild(profile);
+      }
+      profile.href = profileHref();
+      profile.title = user ? 'Account' : 'Log in';
+      var logout = document.getElementById('w6-logout-btn');
+      if (user) {
+        if (!logout) {
+          logout = document.createElement('button');
+          logout.id = 'w6-logout-btn';
+          logout.type = 'button';
+          logout.textContent = 'Log out';
+          bar.appendChild(logout);
+          logout.addEventListener('click', async function () {
+            try { if (window.W6Auth) await W6Auth.logout(); } catch (e) {}
+            location.href = '/user/';
+          });
         }
+        logout.style.display = 'inline-flex';
+      } else if (logout) logout.style.display = 'none';
+    } catch (e) {}
+  }
+  function showPaywall() {
+    var el = document.getElementById('w6-paywall');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'w6-paywall';
+      el.innerHTML = '<div class="box"><h2>Subscription needs attention</h2><p id="w6-pay-msg">Renew to keep access.</p><button class="btn" type="button" id="w6-pay-renew">Try renew / pay</button><button class="btn ghost" type="button" id="w6-pay-account">Account & plans</button><button class="btn ghost" type="button" id="w6-pay-logout">Log out</button></div>';
+      document.body.appendChild(el);
+      document.getElementById('w6-pay-account').onclick = function () { location.href = '/user/dashboard.html#plan'; };
+      document.getElementById('w6-pay-logout').onclick = async function () {
+        try { if (window.W6Auth) await W6Auth.logout(); } catch (e) {}
+        location.href = '/user/';
+      };
+      document.getElementById('w6-pay-renew').onclick = async function () {
+        try {
+          var r = await W6Auth.request('/api/billing/renew', { method: 'POST', body: {} });
+          if (r.ok) { el.classList.remove('show'); return; }
+          if (r.renewUrl) { location.href = r.renewUrl; return; }
+          document.getElementById('w6-pay-msg').textContent = r.message || 'Add PAYMENT_GATEWAY_URL on Render';
+        } catch (e) {
+          document.getElementById('w6-pay-msg').textContent = e.message || 'Renew failed';
+        }
+      };
+    }
+    el.classList.add('show');
+  }
+  function wrapEnterSite() {
+    if (window.__w6EnterWrapped) return;
+    var orig = window.enterSite;
+    if (typeof orig !== 'function') return;
+    window.__w6EnterWrapped = true;
+    window.enterSite = function () {
+      var logged = false;
+      try {
+        logged = !!(window.W6Auth && W6Auth.isLoggedIn && W6Auth.isLoggedIn());
+        if (!logged) logged = !!localStorage.getItem('w6_auth_token');
+      } catch (e) {}
+      if (!logged) {
+        try { sessionStorage.setItem('w6_after_login', '/?w6open=1'); } catch (e2) {}
+        location.href = '/user/?next=' + encodeURIComponent('/?w6open=1');
         return;
       }
-      var a = document.createElement('a');
-      a.id = 'w6-profile-btn';
-      a.href = href;
-      a.title = 'Your account';
-      a.setAttribute('aria-label', 'Your account');
-      a.innerHTML = PROFILE_SVG;
-      if (isMobile()) {
-        a.classList.add('w6-float');
-        document.body.appendChild(a);
-        return;
-      }
-      var headerRight =
-        document.querySelector('.header-right') ||
-        document.querySelector('.header .nav') ||
-        document.querySelector('header .header-right') ||
-        document.querySelector('.header');
-      if (headerRight) headerRight.appendChild(a);
-      else {
-        a.classList.add('w6-float');
-        document.body.appendChild(a);
-      }
-    } catch (e) {}
+      return orig.apply(this, arguments);
+    };
   }
-
-  function patchMap(map) {
-    if (!map || map._w6Smooth) return;
-    map._w6Smooth = true;
+  async function boot() {
+    if (!window.W6_OWNER_API) await loadScript('owner-config.js');
+    if (!window.W6Auth) await loadScript('auth-client.js');
+    injectChrome();
+    wrapEnterSite();
+    var user = null;
+    if (window.W6Auth && W6Auth.me) { try { user = await W6Auth.me(); } catch (e) {} }
+    injectChrome();
+    var shouldOpen = qs('w6open') === '1';
     try {
-      map.options.zoomSnap = 0.25;
-      map.options.zoomDelta = 0.5;
-      map.options.wheelPxPerZoomLevel = 120;
-      map.options.wheelDebounceTime = 20;
-      map.options.zoomAnimationThreshold = 6;
-      map.options.easeLinearity = 0.08;
-      if (map.options.inertiaDeceleration) map.options.inertiaDeceleration = 1400;
-      if (map.options.inertiaMaxSpeed) map.options.inertiaMaxSpeed = 4500;
+      if (sessionStorage.getItem('w6_open_map') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_open_map'); }
+      if (sessionStorage.getItem('w6_just_logged_in') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_just_logged_in'); }
     } catch (e) {}
+    if (user && window.W6Auth.needsPayment && W6Auth.needsPayment(user)) {
+      try {
+        var ren = await W6Auth.request('/api/billing/renew', { method: 'POST', body: {} });
+        if (!ren.ok) showPaywall();
+      } catch (e) { showPaywall(); }
+    }
+    if (user && shouldOpen) {
+      setTimeout(openMapNow, 50);
+      setTimeout(openMapNow, 400);
+      setTimeout(openMapNow, 1200);
+    }
+    var n = 0;
+    var t = setInterval(function () {
+      n++; wrapEnterSite(); injectChrome();
+      if (n > 80) clearInterval(t);
+    }, 200);
   }
-
-  function hidePastEventsToggle() {
+  function apiBase() { return (window.W6_OWNER_API || '').replace(/\/$/, ''); }
+  function track(storeId, event) {
     try {
-      var cb = document.getElementById('event-upcoming-only');
-      if (cb) {
-        cb.checked = true;
-        var lab = cb.closest('label');
-        if (lab) lab.style.display = 'none';
-        cb.style.display = 'none';
-      }
-    } catch (e) {}
-  }
-
-  function patchEvents() {
-    try {
-      window._w6eventUpcomingOnly = true;
-      if (typeof renderEvents === 'function') {
-        var _re = renderEvents;
-        window.renderEvents = function () {
-          try {
-            hidePastEventsToggle();
-            window._w6eventUpcomingOnly = true;
-            var cb = document.getElementById('event-upcoming-only');
-            if (cb) cb.checked = true;
-          } catch (e3) {}
-          return _re.apply(this, arguments);
-        };
-      }
-      try { if (typeof updateEventMarkers === 'function') updateEventMarkers(); } catch (e4) {}
-      try { if (typeof renderEvents === 'function') renderEvents(); } catch (e5) {}
-      hidePastEventsToggle();
-    } catch (e) {}
-  }
-
-  function apiBase() {
-    return (window.W6_OWNER_API || '').replace(/\/$/, '');
-  }
-
-  function track(storeId, event, meta) {
-    try {
-      var base = apiBase();
-      if (!base) return;
-      var id = Number(storeId);
-      if (!id || !event) return;
-      var body = JSON.stringify({ storeId: id, event: String(event), meta: meta || undefined });
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(base + '/api/analytics/track', new Blob([body], { type: 'application/json' }));
-        return;
-      }
-      fetch(base + '/api/analytics/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: body,
-        keepalive: true
-      }).catch(function () {});
+      var base = apiBase(); if (!base) return;
+      var id = Number(storeId); if (!id || !event) return;
+      var body = JSON.stringify({ storeId: id, event: String(event) });
+      if (navigator.sendBeacon) navigator.sendBeacon(base + '/api/analytics/track', new Blob([body], { type: 'application/json' }));
+      else fetch(base + '/api/analytics/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
     } catch (e) {}
   }
   window.w6Track = track;
-
   function installClickTracking() {
     if (window._w6TrackInstalled) return;
     window._w6TrackInstalled = true;
@@ -174,96 +183,25 @@
       tries++;
       if (typeof window.onStoreClick === 'function' && !window.onStoreClick._w6Tracked) {
         var orig = window.onStoreClick;
-        window.onStoreClick = function (id) {
-          track(id, 'pin');
-          return orig.apply(this, arguments);
-        };
+        window.onStoreClick = function (id) { track(id, 'pin'); return orig.apply(this, arguments); };
         window.onStoreClick._w6Tracked = true;
-      }
-      if (typeof onStoreClick === 'function' && !onStoreClick._w6Tracked) {
-        var o2 = onStoreClick;
-        onStoreClick = function (id) {
-          track(id, 'pin');
-          return o2.apply(this, arguments);
-        };
-        onStoreClick._w6Tracked = true;
       }
       if (tries > 80) clearInterval(timer);
     }, 250);
-
     document.addEventListener('click', function (ev) {
-      var t = ev.target;
-      if (!t || !t.closest) return;
-      var a = t.closest('a,button');
-      if (!a) return;
+      var t = ev.target; if (!t || !t.closest) return;
+      var a = t.closest('a,button'); if (!a) return;
       var href = (a.getAttribute('href') || '').toLowerCase();
       var text = (a.textContent || '').toLowerCase();
       var card = a.closest('[data-store-id], .store-card, .shop-card');
-      var sid =
-        (card && (card.getAttribute('data-store-id') || card.dataset.storeId)) ||
-        a.getAttribute('data-store-id');
+      var sid = (card && (card.getAttribute('data-store-id') || card.dataset.storeId)) || a.getAttribute('data-store-id');
       if (!sid && window.activeId) sid = window.activeId;
       if (!sid) return;
-      if (href.indexOf('google.com/maps') >= 0 || href.indexOf('maps.apple.com') >= 0 || /direction/.test(text)) {
-        track(sid, 'directions');
-      } else if (href.indexOf('tel:') === 0 || /call|phone/.test(text)) {
-        track(sid, 'phone');
-      } else if ((href.indexOf('http') === 0 && !/maps/.test(href)) || /website|site/.test(text)) {
-        track(sid, 'website');
-      }
+      if (href.indexOf('google.com/maps') >= 0 || href.indexOf('maps.apple.com') >= 0 || /direction/.test(text)) track(sid, 'directions');
+      else if (href.indexOf('tel:') === 0 || /call|phone/.test(text)) track(sid, 'phone');
+      else if ((href.indexOf('http') === 0 && !/maps/.test(href)) || /website|site/.test(text)) track(sid, 'website');
     }, true);
   }
-
-  async function boot() {
-    if (!window.W6_OWNER_API) await loadScript('owner-config.js');
-    if (!window.W6Auth) await loadScript('auth-client.js');
-    installClickTracking();
-    injectProfile();
-    if (window.W6Auth && W6Auth.me) {
-      try { await W6Auth.me(); injectProfile(); } catch (e) {}
-    }
-  }
-
-  var n = 0;
-  var t = setInterval(function () {
-    n++;
-    if (window.map) patchMap(window.map);
-    injectProfile();
-    if (typeof renderEvents === 'function') {
-      patchEvents();
-      clearInterval(t);
-    }
-    if (n > 150) clearInterval(t);
-  }, 100);
-
-  window.addEventListener('resize', function () { injectProfile(); });
-  window.addEventListener('orientationchange', function () { setTimeout(injectProfile, 200); });
-
-  document.addEventListener('click', function (ev) {
-    var el = ev.target;
-    if (!el) return;
-    var tab = el.closest && el.closest('[data-view="events"], #nav-events, .nav-events');
-    if (tab || (el.textContent && /events/i.test(el.textContent) && el.closest('nav, .tabs, .bottom-nav, header'))) {
-      setTimeout(function () {
-        hidePastEventsToggle();
-        try {
-          window._w6eventUpcomingOnly = true;
-          var cb = document.getElementById('event-upcoming-only');
-          if (cb) cb.checked = true;
-          if (typeof renderEvents === 'function') renderEvents();
-          if (typeof updateEventMarkers === 'function') updateEventMarkers();
-        } catch (e) {}
-      }, 50);
-    }
-  }, true);
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { boot(); injectProfile(); });
-  } else {
-    boot();
-  }
-  setTimeout(injectProfile, 300);
-  setTimeout(injectProfile, 1000);
-  setTimeout(injectProfile, 2500);
-  setTimeout(injectProfile, 5000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); installClickTracking(); });
+  else { boot(); installClickTracking(); }
 })();
