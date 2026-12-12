@@ -10,9 +10,7 @@ const app = express();
 const PORT = process.env.PORT || 8787;
 const ADMIN_KEY = process.env.ADMIN_KEY || 'mysecret123';
 const MASTER_EMAILS = (process.env.MASTER_EMAILS || 'damonkeyser@gmail.com')
-  .split(',')
-  .map((s) => s.trim().toLowerCase())
-  .filter(Boolean);
+  .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 
@@ -29,101 +27,69 @@ function checkPassword(password, stored) {
   const [salt, hash] = String(stored || '').split(':');
   if (!salt || !hash) return false;
   const next = crypto.scryptSync(String(password), salt, 32).toString('hex');
-  try {
-    return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(next, 'hex'));
-  } catch {
-    return false;
-  }
+  try { return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(next, 'hex')); }
+  catch { return false; }
 }
-function newToken() {
-  return crypto.randomBytes(24).toString('hex');
-}
+function newToken() { return crypto.randomBytes(24).toString('hex'); }
+function monthFromNow() { return new Date(Date.now() + 30 * 864e5).toISOString(); }
 function publicUser(u) {
   return {
-    id: u.id,
-    email: u.email,
-    name: u.name,
-    role: u.role,
-    plan: u.plan || 'free',
-    storeIds: u.storeIds || [],
+    id: u.id, email: u.email, name: u.name, role: u.role,
+    plan: u.plan || 'free', storeIds: u.storeIds || [],
+    subscriptionStatus: u.subscriptionStatus || 'active',
+    subscriptionEndsAt: u.subscriptionEndsAt || null,
   };
 }
-function emptyDb() {
-  return { users: [], sessions: {}, claims: [], stores: {}, analytics: [], userData: {} };
+function refreshSubscription(u) {
+  if (!u) return u;
+  if (u.role === 'master') { u.subscriptionStatus = 'active'; return u; }
+  if ((u.plan || 'free') === 'free') { u.subscriptionStatus = 'active'; return u; }
+  const ends = u.subscriptionEndsAt ? Date.parse(u.subscriptionEndsAt) : 0;
+  if (ends && ends > Date.now()) u.subscriptionStatus = 'active';
+  else if (u.subscriptionStatus === 'active' || !u.subscriptionStatus) u.subscriptionStatus = 'past_due';
+  else u.subscriptionStatus = 'expired';
+  return u;
 }
+function emptyDb() { return { users: [], sessions: {}, claims: [], stores: {}, analytics: [], userData: {} }; }
 function loadDb() {
   try {
     fs.mkdirSync(DATA_DIR, { recursive: true });
-    if (fs.existsSync(DB_FILE)) {
-      return { ...emptyDb(), ...JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) };
-    }
-  } catch (e) {
-    console.error('loadDb', e.message);
-  }
+    if (fs.existsSync(DB_FILE)) return { ...emptyDb(), ...JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) };
+  } catch (e) { console.error('loadDb', e.message); }
   return emptyDb();
 }
 function saveDb() {
-  try {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    fs.writeFileSync(DB_FILE, JSON.stringify(db));
-  } catch (e) {
-    console.error('saveDb', e.message);
-  }
+  try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(DB_FILE, JSON.stringify(db)); }
+  catch (e) { console.error('saveDb', e.message); }
 }
-
 let db = loadDb();
-
 function ensureMasterSeed() {
-  const email = MASTER_EMAILS[0];
-  if (!email) return;
+  const email = MASTER_EMAILS[0]; if (!email) return;
   if (db.users.some((u) => u.email === email)) return;
   const pass = process.env.MASTER_PASSWORD || 'masterwater6';
-  db.users.push({
-    id: 'master-1',
-    email,
-    name: 'Master',
-    role: 'master',
-    plan: 'pro',
-    passwordHash: hashPassword(pass),
-    storeIds: [],
-    createdAt: new Date().toISOString(),
-  });
+  db.users.push({ id: 'master-1', email, name: 'Master', role: 'master', plan: 'pro', passwordHash: hashPassword(pass), storeIds: [], subscriptionStatus: 'active', subscriptionEndsAt: null, createdAt: new Date().toISOString() });
   saveDb();
-  console.log('Seeded master account:', email);
 }
 ensureMasterSeed();
-
 function resolveRole(email) {
-  const e = String(email || '').toLowerCase();
-  if (MASTER_EMAILS.includes(e)) return 'master';
-  return 'user';
+  return MASTER_EMAILS.includes(String(email || '').toLowerCase()) ? 'master' : 'user';
 }
-
 function authUser(req) {
   const h = req.headers.authorization || '';
   const token = h.startsWith('Bearer ') ? h.slice(7) : req.headers['x-session-token'];
   if (!token) return null;
   const sess = db.sessions[token];
   if (!sess) return null;
-  if (sess.expiresAt && Date.now() > sess.expiresAt) {
-    delete db.sessions[token];
-    return null;
-  }
+  if (sess.expiresAt && Date.now() > sess.expiresAt) { delete db.sessions[token]; return null; }
   return db.users.find((u) => u.id === sess.userId) || null;
 }
-
 function requireAuth(req, res) {
   const u = authUser(req);
-  if (!u) {
-    res.status(401).json({ error: 'Login required' });
-    return null;
-  }
+  if (!u) { res.status(401).json({ error: 'Login required' }); return null; }
   return u;
 }
 
-app.get('/api/health', (req, res) => {
-  res.json({ ok: true, auth: true, users: db.users.length });
-});
+app.get('/api/health', (req, res) => res.json({ ok: true, auth: true, users: db.users.length }));
 
 app.post('/api/auth/register', (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
@@ -131,18 +97,14 @@ app.post('/api/auth/register', (req, res) => {
   const name = String(req.body?.name || '').trim() || email.split('@')[0];
   if (!email || !email.includes('@')) return res.status(400).json({ error: 'Valid email required' });
   if (password.length < 6) return res.status(400).json({ error: 'Password min 6 characters' });
-  if (db.users.some((u) => u.email === email)) {
-    return res.status(400).json({ error: 'Email already registered' });
-  }
+  if (db.users.some((u) => u.email === email)) return res.status(400).json({ error: 'Email already registered' });
   const role = resolveRole(email);
   const user = {
-    id: crypto.randomBytes(8).toString('hex'),
-    email,
-    name,
-    role,
+    id: crypto.randomBytes(8).toString('hex'), email, name, role,
     plan: role === 'master' ? 'pro' : 'free',
-    passwordHash: hashPassword(password),
-    storeIds: [],
+    passwordHash: hashPassword(password), storeIds: [],
+    subscriptionStatus: 'active',
+    subscriptionEndsAt: role === 'master' ? null : monthFromNow(),
     createdAt: new Date().toISOString(),
   };
   db.users.push(user);
@@ -156,12 +118,9 @@ app.post('/api/auth/login', (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
   const user = db.users.find((u) => u.email === email);
-  if (!user || !checkPassword(password, user.passwordHash)) {
-    return res.status(401).json({ error: 'Invalid email or password' });
-  }
-  if (MASTER_EMAILS.includes(email) && user.role !== 'master') {
-    user.role = 'master';
-  }
+  if (!user || !checkPassword(password, user.passwordHash)) return res.status(401).json({ error: 'Invalid email or password' });
+  if (MASTER_EMAILS.includes(email) && user.role !== 'master') user.role = 'master';
+  refreshSubscription(user);
   const token = newToken();
   db.sessions[token] = { userId: user.id, expiresAt: Date.now() + 30 * 864e5 };
   saveDb();
@@ -177,21 +136,39 @@ app.post('/api/auth/logout', (req, res) => {
 });
 
 app.get('/api/auth/me', (req, res) => {
-  const u = requireAuth(req, res);
-  if (!u) return;
+  const u = requireAuth(req, res); if (!u) return;
+  refreshSubscription(u); saveDb();
   res.json({ user: publicUser(u) });
 });
 
+app.post('/api/billing/renew', (req, res) => {
+  const u = requireAuth(req, res); if (!u) return;
+  refreshSubscription(u);
+  if ((u.plan || 'free') === 'free' || u.role === 'master') {
+    u.subscriptionStatus = 'active'; saveDb();
+    return res.json({ ok: true, user: publicUser(u), message: 'No payment required' });
+  }
+  if (req.body?.paid === true) {
+    u.subscriptionEndsAt = monthFromNow(); u.subscriptionStatus = 'active'; saveDb();
+    return res.json({ ok: true, user: publicUser(u), message: 'Subscription renewed' });
+  }
+  const gateway = process.env.PAYMENT_GATEWAY_URL || '';
+  res.json({ ok: false, status: u.subscriptionStatus, renewUrl: gateway || null, message: gateway ? 'Complete payment to renew' : 'Attach PAYMENT_GATEWAY_URL on Render', user: publicUser(u) });
+});
+
+app.get('/api/billing/status', (req, res) => {
+  const u = requireAuth(req, res); if (!u) return;
+  refreshSubscription(u); saveDb();
+  res.json({ user: publicUser(u), gateway: process.env.PAYMENT_GATEWAY_URL || null });
+});
+
 app.get('/api/user/data', (req, res) => {
-  const u = requireAuth(req, res);
-  if (!u) return;
-  const data = db.userData[u.id] || { visited: [], saved: [], prefs: {} };
-  res.json(data);
+  const u = requireAuth(req, res); if (!u) return;
+  res.json(db.userData[u.id] || { visited: [], saved: [], prefs: {} });
 });
 
 app.put('/api/user/data', (req, res) => {
-  const u = requireAuth(req, res);
-  if (!u) return;
+  const u = requireAuth(req, res); if (!u) return;
   const body = req.body || {};
   const cur = db.userData[u.id] || { visited: [], saved: [], prefs: {} };
   if (Array.isArray(body.visited)) cur.visited = body.visited.slice(0, 200);
@@ -201,14 +178,15 @@ app.put('/api/user/data', (req, res) => {
   if (body.prefs?.name) u.name = String(body.prefs.name).slice(0, 80);
   if (body.plan && ['free', 'plus', 'pro'].includes(body.plan) && u.role !== 'master') {
     u.plan = body.plan;
+    if (body.plan === 'free') u.subscriptionStatus = 'active';
+    else { u.subscriptionEndsAt = monthFromNow(); u.subscriptionStatus = 'active'; }
   }
   saveDb();
   res.json(cur);
 });
 
 app.patch('/api/user/profile', (req, res) => {
-  const u = requireAuth(req, res);
-  if (!u) return;
+  const u = requireAuth(req, res); if (!u) return;
   if (req.body?.name) u.name = String(req.body.name).trim().slice(0, 80);
   saveDb();
   res.json({ user: publicUser(u) });
@@ -218,105 +196,65 @@ app.post('/api/claim', (req, res) => {
   const u = authUser(req);
   const { storeId, name, email, phone } = req.body || {};
   if (!storeId || !name) return res.status(400).json({ error: 'storeId and name required' });
-  if (db.claims.find((c) => c.storeId === storeId && c.status !== 'rejected')) {
-    return res.status(400).json({ error: 'This store is already claimed or pending' });
-  }
-  const claim = {
-    id: Date.now().toString(),
-    storeId: String(storeId),
-    name: String(name),
-    email: String(email || u?.email || '').toLowerCase(),
-    phone: String(phone || ''),
-    userId: u?.id || null,
-    status: 'pending',
-    createdAt: new Date().toISOString(),
-  };
-  db.claims.push(claim);
-  saveDb();
+  if (db.claims.find((c) => c.storeId === storeId && c.status !== 'rejected')) return res.status(400).json({ error: 'Already claimed or pending' });
+  const claim = { id: Date.now().toString(), storeId: String(storeId), name: String(name), email: String(email || u?.email || '').toLowerCase(), phone: String(phone || ''), userId: u?.id || null, status: 'pending', createdAt: new Date().toISOString() };
+  db.claims.push(claim); saveDb();
   res.json({ success: true, claim });
 });
 
 app.get('/api/admin/claims', (req, res) => {
   const key = req.headers['x-admin-key'] || req.query.key;
   const u = authUser(req);
-  if (key !== ADMIN_KEY && u?.role !== 'master') {
-    return res.status(401).json({ error: 'Unauthorized' });
-  }
+  if (key !== ADMIN_KEY && u?.role !== 'master') return res.status(401).json({ error: 'Unauthorized' });
   res.json(db.claims.filter((c) => c.status === 'pending'));
 });
 
 app.post('/api/admin/approve', (req, res) => {
   const key = req.headers['x-admin-key'] || req.query.key;
   const u = authUser(req);
-  if (key !== ADMIN_KEY && u?.role !== 'master') {
-    return res.status(401).json({ error: 'Unauthorized' });
-  }
-  const { claimId } = req.body || {};
-  const claim = db.claims.find((c) => c.id === claimId);
+  if (key !== ADMIN_KEY && u?.role !== 'master') return res.status(401).json({ error: 'Unauthorized' });
+  const claim = db.claims.find((c) => c.id === req.body?.claimId);
   if (!claim) return res.status(404).json({ error: 'Claim not found' });
-  claim.status = 'approved';
-  db.stores[claim.storeId] = claim;
-  if (claim.email) {
-    const owner = db.users.find((x) => x.email === claim.email);
-    if (owner && owner.role === 'user') owner.role = 'owner';
-    if (owner) {
-      if (!owner.storeIds) owner.storeIds = [];
-      if (!owner.storeIds.includes(claim.storeId)) owner.storeIds.push(claim.storeId);
-    }
-  }
-  if (claim.userId) {
-    const owner = db.users.find((x) => x.id === claim.userId);
-    if (owner && owner.role === 'user') owner.role = 'owner';
-    if (owner) {
-      if (!owner.storeIds) owner.storeIds = [];
-      if (!owner.storeIds.includes(claim.storeId)) owner.storeIds.push(claim.storeId);
-    }
-  }
+  claim.status = 'approved'; db.stores[claim.storeId] = claim;
+  const promote = (owner) => {
+    if (!owner) return;
+    if (owner.role === 'user') owner.role = 'owner';
+    if (!owner.storeIds) owner.storeIds = [];
+    if (!owner.storeIds.includes(claim.storeId)) owner.storeIds.push(claim.storeId);
+  };
+  if (claim.email) promote(db.users.find((x) => x.email === claim.email));
+  if (claim.userId) promote(db.users.find((x) => x.id === claim.userId));
   saveDb();
   res.json({ success: true });
 });
 
 app.get('/api/store/:storeId', (req, res) => {
   const store = db.stores[req.params.storeId];
-  if (!store) return res.status(404).json({ error: 'Store not found or not approved' });
+  if (!store) return res.status(404).json({ error: 'Not found' });
   res.json(store);
 });
 
 app.post('/api/analytics/track', (req, res) => {
   const { storeId, event, meta } = req.body || {};
   if (!storeId || !event) return res.status(400).json({ error: 'storeId and event required' });
-  db.analytics.push({
-    storeId: Number(storeId) || storeId,
-    event: String(event),
-    meta: meta || null,
-    at: new Date().toISOString(),
-  });
+  db.analytics.push({ storeId: Number(storeId) || storeId, event: String(event), meta: meta || null, at: new Date().toISOString() });
   if (db.analytics.length > 5000) db.analytics = db.analytics.slice(-4000);
   saveDb();
   res.json({ ok: true });
 });
 
 app.get('/api/analytics/summary', (req, res) => {
-  const u = requireAuth(req, res);
-  if (!u) return;
-  const storeId = req.query.storeId;
+  const u = requireAuth(req, res); if (!u) return;
   let rows = db.analytics;
   if (u.role === 'owner') {
     const ids = (u.storeIds || []).map(String);
     rows = rows.filter((r) => ids.includes(String(r.storeId)));
-  } else if (u.role !== 'master') {
-    return res.status(403).json({ error: 'Forbidden' });
-  }
-  if (storeId) rows = rows.filter((r) => String(r.storeId) === String(storeId));
+  } else if (u.role !== 'master') return res.status(403).json({ error: 'Forbidden' });
+  if (req.query.storeId) rows = rows.filter((r) => String(r.storeId) === String(req.query.storeId));
   const counts = {};
   for (const r of rows) counts[r.event] = (counts[r.event] || 0) + 1;
   res.json({ counts, total: rows.length, recent: rows.slice(-30).reverse() });
 });
 
-app.get('/', (req, res) => {
-  res.send('Water6 backend · auth + owner + analytics');
-});
-
-app.listen(PORT, () => {
-  console.log(`Server on ${PORT} · masters: ${MASTER_EMAILS.join(', ')}`);
-});
+app.get('/', (req, res) => res.send('Water6 backend · auth + billing + analytics'));
+app.listen(PORT, () => console.log(`Server on ${PORT}`));
