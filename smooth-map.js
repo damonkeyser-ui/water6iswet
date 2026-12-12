@@ -1,4 +1,4 @@
-/* water6iswet — auth gate, map open, logout, tracking */
+/* water6iswet — master device trust + map auth chrome */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
@@ -24,6 +24,8 @@
   document.head.appendChild(css);
 
   var PROFILE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>';
+  var GH_TOKEN_KEY = 'w6iw-gh-token';
+  var TRUST_KEY = 'w6_trusted_master';
 
   function loadScript(src) {
     return new Promise(function (resolve) {
@@ -38,6 +40,34 @@
   function qs(name) {
     try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; }
   }
+  function hasGithubToken() {
+    try { return (localStorage.getItem(GH_TOKEN_KEY) || '').length > 12; } catch (e) { return false; }
+  }
+  function isTrustedMaster() {
+    try {
+      if (localStorage.getItem(TRUST_KEY) === '1') return true;
+      if (hasGithubToken()) return true;
+      var u = null;
+      try { u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null'); } catch (e) {}
+      if (u && u.role === 'master' && localStorage.getItem('w6_auth_token')) return true;
+    } catch (e) {}
+    return false;
+  }
+  function ensureLocalMasterProfile() {
+    try {
+      if (!isTrustedMaster()) return;
+      var u = null;
+      try { u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null'); } catch (e) {}
+      if (u && u.role === 'master') return;
+      if (!localStorage.getItem('w6_auth_token')) {
+        localStorage.setItem('w6_auth_user', JSON.stringify({
+          id: 'master-device', email: 'master@device', name: 'Master',
+          role: 'master', plan: 'pro', subscriptionStatus: 'active'
+        }));
+      }
+      localStorage.setItem(TRUST_KEY, '1');
+    } catch (e) {}
+  }
   function openMapNow() {
     try {
       if (typeof window.enterSite === 'function') window.enterSite();
@@ -47,16 +77,18 @@
   }
   function profileHref() {
     try {
+      ensureLocalMasterProfile();
       var user = (window.W6Auth && W6Auth.getUser && W6Auth.getUser()) || null;
       if (!user) { try { user = JSON.parse(localStorage.getItem('w6_auth_user') || 'null'); } catch (e) {} }
+      if (isTrustedMaster() || (user && user.role === 'master')) return '/owner/admin.html';
       if (!user) return '/user/';
-      if (user.role === 'master') return '/owner/admin.html';
       if (user.role === 'owner') return '/owner/dashboard.html';
       return '/user/dashboard.html';
     } catch (e) { return '/user/'; }
   }
   function injectChrome() {
     try {
+      ensureLocalMasterProfile();
       var bar = document.getElementById('w6-auth-bar');
       if (!bar) { bar = document.createElement('div'); bar.id = 'w6-auth-bar'; document.body.appendChild(bar); }
       var user = null;
@@ -64,6 +96,7 @@
         if (window.W6Auth && W6Auth.getUser) user = W6Auth.getUser();
         if (!user) user = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
       } catch (e) {}
+      var master = isTrustedMaster() || (user && user.role === 'master');
       var profile = document.getElementById('w6-profile-btn');
       if (!profile) {
         profile = document.createElement('a');
@@ -72,20 +105,28 @@
         bar.appendChild(profile);
       }
       profile.href = profileHref();
-      profile.title = user ? 'Account' : 'Log in';
+      profile.title = master ? 'Master' : (user ? 'Account' : 'Log in');
       var logout = document.getElementById('w6-logout-btn');
-      if (user) {
+      if (user || master) {
         if (!logout) {
           logout = document.createElement('button');
           logout.id = 'w6-logout-btn';
           logout.type = 'button';
-          logout.textContent = 'Log out';
+          logout.textContent = master ? 'Master' : 'Log out';
           bar.appendChild(logout);
           logout.addEventListener('click', async function () {
+            if (master) {
+              try { if (window.W6Auth) await W6Auth.logout(); } catch (e) {}
+              try { localStorage.setItem(TRUST_KEY, '1'); } catch (e2) {}
+              ensureLocalMasterProfile();
+              injectChrome();
+              return;
+            }
             try { if (window.W6Auth) await W6Auth.logout(); } catch (e) {}
             location.href = '/user/';
           });
         }
+        logout.textContent = master ? 'Master' : 'Log out';
         logout.style.display = 'inline-flex';
       } else if (logout) logout.style.display = 'none';
     } catch (e) {}
@@ -95,7 +136,7 @@
     if (!el) {
       el = document.createElement('div');
       el.id = 'w6-paywall';
-      el.innerHTML = '<div class="box"><h2>Subscription needs attention</h2><p id="w6-pay-msg">Renew to keep access.</p><button class="btn" type="button" id="w6-pay-renew">Try renew / pay</button><button class="btn ghost" type="button" id="w6-pay-account">Account & plans</button><button class="btn ghost" type="button" id="w6-pay-logout">Log out</button></div>';
+      el.innerHTML = '<div class="box"><h2>Subscription needs attention</h2><p id="w6-pay-msg">Renew to keep access.</p><button class="btn" type="button" id="w6-pay-renew">Try renew / pay</button><button class="btn ghost" type="button" id="w6-pay-account">Account</button><button class="btn ghost" type="button" id="w6-pay-logout">Log out</button></div>';
       document.body.appendChild(el);
       document.getElementById('w6-pay-account').onclick = function () { location.href = '/user/dashboard.html#plan'; };
       document.getElementById('w6-pay-logout').onclick = async function () {
@@ -121,6 +162,11 @@
     if (typeof orig !== 'function') return;
     window.__w6EnterWrapped = true;
     window.enterSite = function () {
+      if (isTrustedMaster()) {
+        try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
+        ensureLocalMasterProfile();
+        return orig.apply(this, arguments);
+      }
       var logged = false;
       try {
         logged = !!(window.W6Auth && W6Auth.isLoggedIn && W6Auth.isLoggedIn());
@@ -131,29 +177,42 @@
         location.href = '/user/?next=' + encodeURIComponent('/?w6open=1');
         return;
       }
+      try {
+        var u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
+        if (u && u.role === 'master') localStorage.setItem(TRUST_KEY, '1');
+      } catch (e3) {}
       return orig.apply(this, arguments);
     };
   }
   async function boot() {
     if (!window.W6_OWNER_API) await loadScript('owner-config.js');
     if (!window.W6Auth) await loadScript('auth-client.js');
+    if (hasGithubToken()) {
+      try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
+      ensureLocalMasterProfile();
+    }
     injectChrome();
     wrapEnterSite();
     var user = null;
-    if (window.W6Auth && W6Auth.me) { try { user = await W6Auth.me(); } catch (e) {} }
+    if (window.W6Auth && W6Auth.me && localStorage.getItem('w6_auth_token')) {
+      try { user = await W6Auth.me(); } catch (e) {}
+      if (user && user.role === 'master') {
+        try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
+      }
+    }
     injectChrome();
-    var shouldOpen = qs('w6open') === '1';
+    var shouldOpen = qs('w6open') === '1' || isTrustedMaster();
     try {
       if (sessionStorage.getItem('w6_open_map') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_open_map'); }
       if (sessionStorage.getItem('w6_just_logged_in') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_just_logged_in'); }
     } catch (e) {}
-    if (user && window.W6Auth.needsPayment && W6Auth.needsPayment(user)) {
+    if (user && window.W6Auth.needsPayment && W6Auth.needsPayment(user) && user.role !== 'master') {
       try {
         var ren = await W6Auth.request('/api/billing/renew', { method: 'POST', body: {} });
         if (!ren.ok) showPaywall();
       } catch (e) { showPaywall(); }
     }
-    if (user && shouldOpen) {
+    if (shouldOpen && (isTrustedMaster() || user)) {
       setTimeout(openMapNow, 50);
       setTimeout(openMapNow, 400);
       setTimeout(openMapNow, 1200);
@@ -161,8 +220,12 @@
     var n = 0;
     var t = setInterval(function () {
       n++; wrapEnterSite(); injectChrome();
-      if (n > 80) clearInterval(t);
-    }, 200);
+      if (hasGithubToken()) {
+        try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
+        ensureLocalMasterProfile();
+      }
+      if (n > 100) clearInterval(t);
+    }, 300);
   }
   function apiBase() { return (window.W6_OWNER_API || '').replace(/\/$/, ''); }
   function track(storeId, event) {
