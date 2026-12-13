@@ -1,4 +1,4 @@
-/* water6iswet — login gate OFF (temp) + master trust via GitHub token */
+/* water6iswet — login gate ON + master via GH token + header-aligned profile */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
@@ -7,12 +7,18 @@
     '.leaflet-pan-anim .leaflet-map-pane{transition:transform .45s cubic-bezier(.25,.1,.25,1)!important}',
     'label:has(#event-upcoming-only){display:none!important}',
     '#event-upcoming-only{display:none!important}',
-    '#w6-profile-btn,#w6-logout-btn{display:inline-flex!important;align-items:center;justify-content:center;height:40px;min-width:40px;border-radius:999px;border:1px solid #243028;background:#0d1612;color:#22c55e;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer;text-decoration:none;flex-shrink:0;margin-left:0.3rem;z-index:2147483000!important;pointer-events:auto!important;font-size:11px;font-weight:800;padding:0 10px;font-family:system-ui,sans-serif}',
-    '#w6-profile-btn{width:40px;padding:0}',
-    '#w6-profile-btn svg{width:22px;height:22px;display:block;pointer-events:none}',
-    '#w6-logout-btn{color:#8fa894}',
-    '#w6-logout-btn:hover{color:#e8f0e9;border-color:#22c55e}',
-    '#w6-auth-bar{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important;display:flex;align-items:center;gap:6px}'
+    '#w6-auth-bar{display:inline-flex!important;align-items:center;gap:4px;margin-left:4px;flex-shrink:0;position:relative!important;top:auto!important;right:auto!important;z-index:3002!important}',
+    '#w6-profile-btn,#w6-master-pill{display:inline-flex!important;align-items:center;justify-content:center;height:32px;border-radius:999px;border:none;background:var(--card,#0d1612);color:#22c55e;cursor:pointer;text-decoration:none;flex-shrink:0;font-size:0.75rem;font-weight:700;padding:0 0.65rem;font-family:inherit;line-height:1;box-shadow:none}',
+    '#w6-profile-btn{width:32px;min-width:32px;padding:0;border:1px solid #243028}',
+    '#w6-profile-btn svg{width:16px;height:16px;display:block;pointer-events:none}',
+    '#w6-master-pill{color:#22c55e;border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.12);max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.header .nav #w6-auth-bar{margin-left:2px}',
+    '@media (max-width:800px){',
+    '  #w6-profile-btn,#w6-master-pill{height:30px;font-size:0.7rem}',
+    '  #w6-profile-btn{width:30px;min-width:30px}',
+    '  #w6-master-pill{padding:0 0.5rem;max-width:64px}',
+    '}',
+    '#w6-auth-bar.w6-float{position:fixed!important;top:calc(8px + env(safe-area-inset-top,0px))!important;right:calc(8px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important}'
   ].join('');
   document.head.appendChild(css);
 
@@ -74,22 +80,33 @@
       var user = (window.W6Auth && W6Auth.getUser && W6Auth.getUser()) || null;
       if (!user) { try { user = JSON.parse(localStorage.getItem('w6_auth_user') || 'null'); } catch (e) {} }
       if (isTrustedMaster() || (user && user.role === 'master')) return '/owner/admin.html';
-      if (!user) return '/user/';
+      if (!user) return '/user/?next=' + encodeURIComponent('/?w6open=1');
       if (user.role === 'owner') return '/owner/dashboard.html';
       return '/user/dashboard.html';
-    } catch (e) { return '/user/'; }
+    } catch (e) { return '/user/?next=' + encodeURIComponent('/?w6open=1'); }
+  }
+  function findNavHost() {
+    return document.querySelector('.header .nav') || document.querySelector('header .nav') || document.querySelector('.header-right') || document.querySelector('.header') || null;
   }
   function injectChrome() {
     try {
       ensureLocalMasterProfile();
-      var bar = document.getElementById('w6-auth-bar');
-      if (!bar) { bar = document.createElement('div'); bar.id = 'w6-auth-bar'; document.body.appendChild(bar); }
       var user = null;
       try {
         if (window.W6Auth && W6Auth.getUser) user = W6Auth.getUser();
         if (!user) user = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
       } catch (e) {}
       var master = isTrustedMaster() || (user && user.role === 'master');
+      var bar = document.getElementById('w6-auth-bar');
+      if (!bar) { bar = document.createElement('div'); bar.id = 'w6-auth-bar'; }
+      var host = findNavHost();
+      if (host) {
+        bar.classList.remove('w6-float');
+        if (bar.parentElement !== host) host.appendChild(bar);
+      } else {
+        bar.classList.add('w6-float');
+        if (bar.parentElement !== document.body) document.body.appendChild(bar);
+      }
       var profile = document.getElementById('w6-profile-btn');
       if (!profile) {
         profile = document.createElement('a');
@@ -98,33 +115,20 @@
         bar.appendChild(profile);
       }
       profile.href = profileHref();
-      profile.title = master ? 'Master' : (user ? 'Account' : 'Log in');
-      var logout = document.getElementById('w6-logout-btn');
-      if (user || master) {
-        if (!logout) {
-          logout = document.createElement('button');
-          logout.id = 'w6-logout-btn';
-          logout.type = 'button';
-          logout.textContent = master ? 'Master' : 'Log out';
-          bar.appendChild(logout);
-          logout.addEventListener('click', async function () {
-            if (master) {
-              try { if (window.W6Auth) await W6Auth.logout(); } catch (e) {}
-              try { localStorage.setItem(TRUST_KEY, '1'); } catch (e2) {}
-              ensureLocalMasterProfile();
-              injectChrome();
-              return;
-            }
-            try { if (window.W6Auth) await W6Auth.logout(); } catch (e) {}
-            location.href = '/user/';
-          });
+      profile.title = master ? 'Master account' : (user ? 'Your account' : 'Log in');
+      profile.setAttribute('aria-label', profile.title);
+      var pill = document.getElementById('w6-master-pill');
+      if (master) {
+        if (!pill) {
+          pill = document.createElement('span');
+          pill.id = 'w6-master-pill';
+          pill.textContent = 'Master';
+          bar.appendChild(pill);
         }
-        logout.textContent = master ? 'Master' : 'Log out';
-        logout.style.display = 'inline-flex';
-      } else if (logout) logout.style.display = 'none';
+        pill.style.display = 'inline-flex';
+      } else if (pill) pill.style.display = 'none';
     } catch (e) {}
   }
-  // TEMP: login gate OFF — anyone can enter map (so you can save GitHub token)
   function wrapEnterSite() {
     if (window.__w6EnterWrapped) return;
     var orig = window.enterSite;
@@ -134,6 +138,17 @@
       if (isTrustedMaster()) {
         try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
         ensureLocalMasterProfile();
+        return orig.apply(this, arguments);
+      }
+      var logged = false;
+      try {
+        logged = !!(window.W6Auth && W6Auth.isLoggedIn && W6Auth.isLoggedIn());
+        if (!logged) logged = !!localStorage.getItem('w6_auth_token');
+      } catch (e) {}
+      if (!logged) {
+        try { sessionStorage.setItem('w6_after_login', '/?w6open=1'); } catch (e2) {}
+        location.href = '/user/?next=' + encodeURIComponent('/?w6open=1');
+        return;
       }
       try {
         var u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
@@ -159,20 +174,16 @@
       }
     }
     injectChrome();
-
-    // Open map freely (login not required)
     var shouldOpen = qs('w6open') === '1' || isTrustedMaster();
     try {
       if (sessionStorage.getItem('w6_open_map') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_open_map'); }
       if (sessionStorage.getItem('w6_just_logged_in') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_just_logged_in'); }
     } catch (e) {}
-
-    if (shouldOpen) {
+    if (shouldOpen && (isTrustedMaster() || user)) {
       setTimeout(openMapNow, 50);
       setTimeout(openMapNow, 400);
       setTimeout(openMapNow, 1200);
     }
-
     var n = 0;
     var t = setInterval(function () {
       n++; wrapEnterSite(); injectChrome();
@@ -180,8 +191,8 @@
         try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
         ensureLocalMasterProfile();
       }
-      if (n > 100) clearInterval(t);
-    }, 300);
+      if (n > 120) clearInterval(t);
+    }, 250);
   }
   function apiBase() { return (window.W6_OWNER_API || '').replace(/\/$/, ''); }
   function track(storeId, event) {
