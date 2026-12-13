@@ -1,4 +1,4 @@
-/* water6iswet — login gate ON + master via GH token + header-aligned profile */
+/* water6iswet — login gate ON + master auto-enter (no age gate) */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
@@ -18,7 +18,9 @@
     '  #w6-profile-btn{width:30px;min-width:30px}',
     '  #w6-master-pill{padding:0 0.5rem;max-width:64px}',
     '}',
-    '#w6-auth-bar.w6-float{position:fixed!important;top:calc(8px + env(safe-area-inset-top,0px))!important;right:calc(8px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important}'
+    '#w6-auth-bar.w6-float{position:fixed!important;top:calc(8px + env(safe-area-inset-top,0px))!important;right:calc(8px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important}',
+    'html.w6-skip-gate #age-gate{display:none!important;visibility:hidden!important}',
+    'html.w6-skip-gate #app{display:flex!important;opacity:1!important}'
   ].join('');
   document.head.appendChild(css);
 
@@ -67,12 +69,41 @@
       localStorage.setItem(TRUST_KEY, '1');
     } catch (e) {}
   }
-  function openMapNow() {
+  function hideAgeGate() {
     try {
+      document.documentElement.classList.add('w6-skip-gate');
+      var gate = document.getElementById('age-gate');
+      var app = document.getElementById('app');
+      if (gate) {
+        gate.classList.add('hidden');
+        gate.style.display = 'none';
+        gate.style.visibility = 'hidden';
+      }
+      if (app) {
+        app.classList.add('on');
+        app.style.display = 'flex';
+        app.style.opacity = '1';
+        app.style.background = '#0b0f0c';
+      }
+    } catch (e) {}
+  }
+  function openMapNow() {
+    hideAgeGate();
+    try {
+      window.__w6pendingEnter = true;
       if (typeof window.enterSite === 'function') window.enterSite();
       else if (typeof window.__w6start === 'function') window.__w6start();
       else if (typeof window.__w6revealApp === 'function') window.__w6revealApp();
     } catch (e) {}
+  }
+  function shouldAutoEnter() {
+    if (isTrustedMaster()) return true;
+    if (qs('w6open') === '1') return true;
+    try {
+      if (sessionStorage.getItem('w6_open_map') === '1') return true;
+      if (sessionStorage.getItem('w6_just_logged_in') === '1') return true;
+    } catch (e) {}
+    return false;
   }
   function profileHref() {
     try {
@@ -116,7 +147,6 @@
       }
       profile.href = profileHref();
       profile.title = master ? 'Master account' : (user ? 'Your account' : 'Log in');
-      profile.setAttribute('aria-label', profile.title);
       var pill = document.getElementById('w6-master-pill');
       if (master) {
         if (!pill) {
@@ -138,6 +168,7 @@
       if (isTrustedMaster()) {
         try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
         ensureLocalMasterProfile();
+        hideAgeGate();
         return orig.apply(this, arguments);
       }
       var logged = false;
@@ -154,15 +185,21 @@
         var u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
         if (u && u.role === 'master') localStorage.setItem(TRUST_KEY, '1');
       } catch (e3) {}
+      hideAgeGate();
       return orig.apply(this, arguments);
     };
   }
   async function boot() {
+    if (shouldAutoEnter()) {
+      hideAgeGate();
+      try { sessionStorage.removeItem('w6_open_map'); sessionStorage.removeItem('w6_just_logged_in'); } catch (e) {}
+    }
     if (!window.W6_OWNER_API) await loadScript('owner-config.js');
     if (!window.W6Auth) await loadScript('auth-client.js');
     if (hasGithubToken()) {
       try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
       ensureLocalMasterProfile();
+      hideAgeGate();
     }
     injectChrome();
     wrapEnterSite();
@@ -171,28 +208,32 @@
       try { user = await W6Auth.me(); } catch (e) {}
       if (user && user.role === 'master') {
         try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
+        hideAgeGate();
       }
     }
     injectChrome();
-    var shouldOpen = qs('w6open') === '1' || isTrustedMaster();
-    try {
-      if (sessionStorage.getItem('w6_open_map') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_open_map'); }
-      if (sessionStorage.getItem('w6_just_logged_in') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_just_logged_in'); }
-    } catch (e) {}
-    if (shouldOpen && (isTrustedMaster() || user)) {
-      setTimeout(openMapNow, 50);
+    if (shouldAutoEnter() || isTrustedMaster()) {
+      openMapNow();
+      setTimeout(openMapNow, 100);
       setTimeout(openMapNow, 400);
-      setTimeout(openMapNow, 1200);
+      setTimeout(openMapNow, 1000);
+      setTimeout(openMapNow, 2000);
     }
     var n = 0;
     var t = setInterval(function () {
-      n++; wrapEnterSite(); injectChrome();
+      n++;
+      wrapEnterSite();
+      injectChrome();
+      if (isTrustedMaster() || shouldAutoEnter()) {
+        hideAgeGate();
+        openMapNow();
+      }
       if (hasGithubToken()) {
         try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
         ensureLocalMasterProfile();
       }
-      if (n > 120) clearInterval(t);
-    }, 250);
+      if (n > 40) clearInterval(t);
+    }, 200);
   }
   function apiBase() { return (window.W6_OWNER_API || '').replace(/\/$/, ''); }
   function track(storeId, event) {
@@ -232,6 +273,7 @@
       else if ((href.indexOf('http') === 0 && !/maps/.test(href)) || /website|site/.test(text)) track(sid, 'website');
     }, true);
   }
+  if (shouldAutoEnter()) hideAgeGate();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); installClickTracking(); });
   else { boot(); installClickTracking(); }
 })();
