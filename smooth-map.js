@@ -1,4 +1,4 @@
-/* water6iswet — master device trust + map auth chrome */
+/* water6iswet — login gate OFF (temp) + master trust via GitHub token */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
@@ -12,14 +12,7 @@
     '#w6-profile-btn svg{width:22px;height:22px;display:block;pointer-events:none}',
     '#w6-logout-btn{color:#8fa894}',
     '#w6-logout-btn:hover{color:#e8f0e9;border-color:#22c55e}',
-    '#w6-auth-bar{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important;display:flex;align-items:center;gap:6px}',
-    '#w6-paywall{position:fixed;inset:0;z-index:2147483640;background:rgba(11,15,12,.92);display:none;align-items:center;justify-content:center;padding:1.25rem;font-family:system-ui,sans-serif}',
-    '#w6-paywall.show{display:flex}',
-    '#w6-paywall .box{max-width:380px;width:100%;background:#101815;border:1px solid #243028;border-radius:16px;padding:1.25rem;color:#e8f0e9}',
-    '#w6-paywall h2{font-size:1.2rem;margin:0 0 .4rem}',
-    '#w6-paywall p{color:#8fa894;font-size:.88rem;margin:0 0 1rem;line-height:1.4}',
-    '#w6-paywall .btn{display:inline-flex;height:40px;align-items:center;justify-content:center;padding:0 1rem;border-radius:999px;background:#22c55e;color:#052e16;font-weight:800;border:none;cursor:pointer;width:100%;margin-bottom:.45rem}',
-    '#w6-paywall .btn.ghost{background:transparent;color:#8fa894;border:1px solid #243028}'
+    '#w6-auth-bar{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important;z-index:2147483000!important;display:flex;align-items:center;gap:6px}'
   ].join('');
   document.head.appendChild(css);
 
@@ -131,31 +124,7 @@
       } else if (logout) logout.style.display = 'none';
     } catch (e) {}
   }
-  function showPaywall() {
-    var el = document.getElementById('w6-paywall');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'w6-paywall';
-      el.innerHTML = '<div class="box"><h2>Subscription needs attention</h2><p id="w6-pay-msg">Renew to keep access.</p><button class="btn" type="button" id="w6-pay-renew">Try renew / pay</button><button class="btn ghost" type="button" id="w6-pay-account">Account</button><button class="btn ghost" type="button" id="w6-pay-logout">Log out</button></div>';
-      document.body.appendChild(el);
-      document.getElementById('w6-pay-account').onclick = function () { location.href = '/user/dashboard.html#plan'; };
-      document.getElementById('w6-pay-logout').onclick = async function () {
-        try { if (window.W6Auth) await W6Auth.logout(); } catch (e) {}
-        location.href = '/user/';
-      };
-      document.getElementById('w6-pay-renew').onclick = async function () {
-        try {
-          var r = await W6Auth.request('/api/billing/renew', { method: 'POST', body: {} });
-          if (r.ok) { el.classList.remove('show'); return; }
-          if (r.renewUrl) { location.href = r.renewUrl; return; }
-          document.getElementById('w6-pay-msg').textContent = r.message || 'Add PAYMENT_GATEWAY_URL on Render';
-        } catch (e) {
-          document.getElementById('w6-pay-msg').textContent = e.message || 'Renew failed';
-        }
-      };
-    }
-    el.classList.add('show');
-  }
+  // TEMP: login gate OFF — anyone can enter map (so you can save GitHub token)
   function wrapEnterSite() {
     if (window.__w6EnterWrapped) return;
     var orig = window.enterSite;
@@ -165,17 +134,6 @@
       if (isTrustedMaster()) {
         try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
         ensureLocalMasterProfile();
-        return orig.apply(this, arguments);
-      }
-      var logged = false;
-      try {
-        logged = !!(window.W6Auth && W6Auth.isLoggedIn && W6Auth.isLoggedIn());
-        if (!logged) logged = !!localStorage.getItem('w6_auth_token');
-      } catch (e) {}
-      if (!logged) {
-        try { sessionStorage.setItem('w6_after_login', '/?w6open=1'); } catch (e2) {}
-        location.href = '/user/?next=' + encodeURIComponent('/?w6open=1');
-        return;
       }
       try {
         var u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
@@ -201,22 +159,20 @@
       }
     }
     injectChrome();
+
+    // Open map freely (login not required)
     var shouldOpen = qs('w6open') === '1' || isTrustedMaster();
     try {
       if (sessionStorage.getItem('w6_open_map') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_open_map'); }
       if (sessionStorage.getItem('w6_just_logged_in') === '1') { shouldOpen = true; sessionStorage.removeItem('w6_just_logged_in'); }
     } catch (e) {}
-    if (user && window.W6Auth.needsPayment && W6Auth.needsPayment(user) && user.role !== 'master') {
-      try {
-        var ren = await W6Auth.request('/api/billing/renew', { method: 'POST', body: {} });
-        if (!ren.ok) showPaywall();
-      } catch (e) { showPaywall(); }
-    }
-    if (shouldOpen && (isTrustedMaster() || user)) {
+
+    if (shouldOpen) {
       setTimeout(openMapNow, 50);
       setTimeout(openMapNow, 400);
       setTimeout(openMapNow, 1200);
     }
+
     var n = 0;
     var t = setInterval(function () {
       n++; wrapEnterSite(); injectChrome();
