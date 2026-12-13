@@ -1,51 +1,7 @@
-/* water6iswet v4 — seamless Enter (remember + never block) */
+/* water6iswet — map polish + profile only (age gate handled in index head) */
 (function () {
-  var GH_TOKEN_KEY = 'w6iw-gh-token';
-  var TRUST_KEY = 'w6_trusted_master';
-  var AGE_KEY = 'w6_age_ok';
-
-  function markAgeOk() {
-    try {
-      localStorage.setItem(AGE_KEY, '1');
-      sessionStorage.setItem(AGE_KEY, '1');
-      document.documentElement.classList.add('w6-skip-gate');
-    } catch (e) {}
-  }
-  function ageOk() {
-    try {
-      return localStorage.getItem(AGE_KEY) === '1' || sessionStorage.getItem(AGE_KEY) === '1';
-    } catch (e) { return false; }
-  }
-  function hasGithubToken() {
-    try { return (localStorage.getItem(GH_TOKEN_KEY) || '').length > 12; } catch (e) { return false; }
-  }
-  function isTrustedMaster() {
-    try {
-      if (localStorage.getItem(TRUST_KEY) === '1') return true;
-      if (hasGithubToken()) return true;
-      var u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
-      if (u && u.role === 'master') return true;
-    } catch (e) {}
-    return false;
-  }
-  function qs(name) {
-    try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; }
-  }
-  function shouldSkipGate() {
-    return ageOk() || isTrustedMaster() || qs('w6open') === '1';
-  }
-
-  // CSS first — hide gate before paint when already entered
   var css = document.createElement('style');
-  css.id = 'w6-smooth-css';
   css.textContent = [
-    'html.w6-skip-gate #age-gate,',
-    'html.w6-skip-gate #age-gate:not(.hidden){',
-    '  display:none!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important;z-index:-999!important;',
-    '}',
-    'html.w6-skip-gate #app,html.w6-skip-gate #app.on{',
-    '  display:flex!important;opacity:1!important;visibility:visible!important;',
-    '}',
     '.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .55s cubic-bezier(.25,.1,.25,1)!important}',
     '.leaflet-pan-anim .leaflet-map-pane{transition:transform .45s cubic-bezier(.25,.1,.25,1)!important}',
     'label:has(#event-upcoming-only){display:none!important}',
@@ -59,106 +15,48 @@
   ].join('');
   (document.head || document.documentElement).appendChild(css);
 
-  if (shouldSkipGate()) {
-    try { document.documentElement.classList.add('w6-skip-gate'); } catch (e) {}
-  }
-
-  function hideAgeGate() {
-    try {
-      document.documentElement.classList.add('w6-skip-gate');
-      var gate = document.getElementById('age-gate');
-      var app = document.getElementById('app');
-      if (gate) {
-        gate.classList.add('hidden');
-        gate.setAttribute('hidden', '');
-        gate.style.setProperty('display', 'none', 'important');
-        gate.style.setProperty('visibility', 'hidden', 'important');
-      }
-      if (app) {
-        app.classList.add('on');
-        app.style.display = 'flex';
-        app.style.opacity = '1';
-        app.style.visibility = 'visible';
-        app.style.background = '#0b0f0c';
-      }
-    } catch (e) {}
-  }
-
-  function callEnter() {
-    try {
-      if (typeof window.enterSite === 'function' && !window.enterSite._w6InCall) {
-        window.enterSite._w6InCall = true;
-        try { window.enterSite(); } finally { window.enterSite._w6InCall = false; }
-      } else if (typeof window.__w6start === 'function') {
-        window.__w6start();
-      } else if (typeof window.__w6revealApp === 'function') {
-        window.__w6revealApp();
-      }
-    } catch (e) {}
-  }
-
-  function openMapNow() {
-    markAgeOk();
-    hideAgeGate();
-    window.__w6pendingEnter = true;
-    callEnter();
-  }
-
-  // Enter button: always allow, always remember
-  document.addEventListener('click', function (ev) {
-    var t = ev.target;
-    if (!t) return;
-    var btn = (t.id === 'enter-btn') ? t : (t.closest && t.closest('#enter-btn'));
-    if (btn) {
-      markAgeOk();
-      hideAgeGate();
-    }
-  }, true);
-
-  // Wrap enterSite WITHOUT blocking (no login redirect)
-  function wrapEnterSite() {
-    var cur = window.enterSite;
-    if (typeof cur !== 'function' || cur._w6wrapped) return;
-    var orig = cur;
-    function wrapped() {
-      markAgeOk();
-      hideAgeGate();
-      return orig.apply(this, arguments);
-    }
-    wrapped._w6wrapped = true;
-    window.enterSite = wrapped;
-  }
-
+  var GH_TOKEN_KEY = 'w6iw-gh-token';
+  var TRUST_KEY = 'w6_trusted_master';
   var PROFILE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>';
 
-  function ensureLocalMasterProfile() {
+  function hasGithubToken() {
+    try { return (localStorage.getItem(GH_TOKEN_KEY) || '').length > 12; } catch (e) { return false; }
+  }
+  function isTrustedMaster() {
     try {
-      if (!isTrustedMaster()) return;
-      var u = null;
-      try { u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null'); } catch (e) {}
-      if (u && u.role === 'master') return;
-      localStorage.setItem('w6_auth_user', JSON.stringify({
-        id: 'master-device', email: 'master@device', name: 'Master',
-        role: 'master', plan: 'pro', subscriptionStatus: 'active'
-      }));
+      if (localStorage.getItem(TRUST_KEY) === '1') return true;
+      if (hasGithubToken()) return true;
+      var u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
+      if (u && u.role === 'master') return true;
+    } catch (e) {}
+    return false;
+  }
+  function ensureMaster() {
+    if (!isTrustedMaster()) return;
+    try {
       localStorage.setItem(TRUST_KEY, '1');
+      var u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
+      if (!u || u.role !== 'master') {
+        localStorage.setItem('w6_auth_user', JSON.stringify({
+          id: 'master-device', email: 'master@device', name: 'Master',
+          role: 'master', plan: 'pro', subscriptionStatus: 'active'
+        }));
+      }
     } catch (e) {}
   }
-
   function profileHref() {
-    ensureLocalMasterProfile();
+    ensureMaster();
     if (isTrustedMaster()) return '/owner/admin.html';
     try {
       var user = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
       if (user && user.role === 'owner') return '/owner/dashboard.html';
       if (user) return '/user/dashboard.html';
     } catch (e) {}
-    return '/user/?next=' + encodeURIComponent('/?w6open=1');
+    return '/user/?next=' + encodeURIComponent('/');
   }
-
   function injectChrome() {
     try {
-      ensureLocalMasterProfile();
+      ensureMaster();
       var master = isTrustedMaster();
       var bar = document.getElementById('w6-auth-bar');
       if (!bar) {
@@ -194,39 +92,41 @@
       } else if (pill) pill.style.display = 'none';
     } catch (e) {}
   }
-
+  function revealIfSkipped() {
+    try {
+      if (!document.documentElement.classList.contains('w6-skip-gate')) return;
+      var gate = document.getElementById('age-gate');
+      var app = document.getElementById('app');
+      if (gate) {
+        gate.classList.add('hidden');
+        gate.style.setProperty('display', 'none', 'important');
+      }
+      if (app) {
+        app.classList.add('on');
+        app.style.display = 'flex';
+        app.style.opacity = '1';
+      }
+      if (typeof window.enterSite === 'function' && !window.__w6AutoEntered) {
+        window.__w6AutoEntered = true;
+        try { window.enterSite(); } catch (e) {}
+      }
+    } catch (e) {}
+  }
   function boot() {
     if (hasGithubToken()) {
       try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
-      ensureLocalMasterProfile();
+      ensureMaster();
     }
-
-    wrapEnterSite();
     injectChrome();
-
-    // Already entered before (like staying logged in on X) → open map, no gate
-    if (shouldSkipGate()) {
-      openMapNow();
-      setTimeout(openMapNow, 100);
-      setTimeout(openMapNow, 400);
-      setTimeout(openMapNow, 1000);
-    }
-
+    revealIfSkipped();
     var n = 0;
-    setInterval(function () {
+    var t = setInterval(function () {
       n++;
-      wrapEnterSite();
       injectChrome();
-      var app = document.getElementById('app');
-      if (app && app.classList.contains('on')) markAgeOk();
-      if (shouldSkipGate()) {
-        hideAgeGate();
-        if (n < 25) openMapNow();
-      }
-    }, 200);
+      revealIfSkipped();
+      if (n > 40) clearInterval(t);
+    }, 250);
   }
-
-  // Track map interactions (optional)
   window.w6Track = function (storeId, event) {
     try {
       var base = (window.W6_OWNER_API || '').replace(/\/$/, '');
@@ -238,10 +138,6 @@
       else fetch(base + '/api/analytics/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
     } catch (e) {}
   };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
