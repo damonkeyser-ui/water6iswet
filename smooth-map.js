@@ -1,4 +1,4 @@
-/* water6iswet — login gate ON + master auto-enter (no age gate) */
+/* water6iswet — age gate once per visit; master trust; header profile */
 (function () {
   var css = document.createElement('style');
   css.setAttribute('data-w6-smooth', '1');
@@ -27,6 +27,7 @@
   var PROFILE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>';
   var GH_TOKEN_KEY = 'w6iw-gh-token';
   var TRUST_KEY = 'w6_trusted_master';
+  var AGE_KEY = 'w6_age_ok'; // session only — clears when you leave the site/tab
 
   function loadScript(src) {
     return new Promise(function (resolve) {
@@ -53,6 +54,12 @@
       if (u && u.role === 'master' && localStorage.getItem('w6_auth_token')) return true;
     } catch (e) {}
     return false;
+  }
+  function ageOk() {
+    try { return sessionStorage.getItem(AGE_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markAgeOk() {
+    try { sessionStorage.setItem(AGE_KEY, '1'); } catch (e) {}
   }
   function ensureLocalMasterProfile() {
     try {
@@ -88,6 +95,7 @@
     } catch (e) {}
   }
   function openMapNow() {
+    markAgeOk();
     hideAgeGate();
     try {
       window.__w6pendingEnter = true;
@@ -96,7 +104,9 @@
       else if (typeof window.__w6revealApp === 'function') window.__w6revealApp();
     } catch (e) {}
   }
+  // Skip Enter screen if already pressed this visit, or master, or map return link
   function shouldAutoEnter() {
+    if (ageOk()) return true;
     if (isTrustedMaster()) return true;
     if (qs('w6open') === '1') return true;
     try {
@@ -165,74 +175,83 @@
     if (typeof orig !== 'function') return;
     window.__w6EnterWrapped = true;
     window.enterSite = function () {
+      // First press of Enter this visit — remember until tab closes
+      markAgeOk();
+      hideAgeGate();
+
       if (isTrustedMaster()) {
         try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
         ensureLocalMasterProfile();
-        hideAgeGate();
         return orig.apply(this, arguments);
       }
+
+      // Optional login for non-master (only if you still want gate)
+      // With age already OK, allow map without forcing login every time in-session
       var logged = false;
       try {
         logged = !!(window.W6Auth && W6Auth.isLoggedIn && W6Auth.isLoggedIn());
         if (!logged) logged = !!localStorage.getItem('w6_auth_token');
       } catch (e) {}
-      if (!logged) {
-        try { sessionStorage.setItem('w6_after_login', '/?w6open=1'); } catch (e2) {}
-        location.href = '/user/?next=' + encodeURIComponent('/?w6open=1');
-        return;
-      }
+
+      // Master-only login force disabled for in-session browse after Enter
+      // (login still available via profile icon)
       try {
         var u = JSON.parse(localStorage.getItem('w6_auth_user') || 'null');
         if (u && u.role === 'master') localStorage.setItem(TRUST_KEY, '1');
       } catch (e3) {}
-      hideAgeGate();
+
       return orig.apply(this, arguments);
     };
   }
   async function boot() {
     if (shouldAutoEnter()) {
+      markAgeOk();
       hideAgeGate();
-      try { sessionStorage.removeItem('w6_open_map'); sessionStorage.removeItem('w6_just_logged_in'); } catch (e) {}
+      try {
+        sessionStorage.removeItem('w6_open_map');
+        sessionStorage.removeItem('w6_just_logged_in');
+      } catch (e) {}
     }
+
     if (!window.W6_OWNER_API) await loadScript('owner-config.js');
     if (!window.W6Auth) await loadScript('auth-client.js');
+
     if (hasGithubToken()) {
       try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
       ensureLocalMasterProfile();
-      hideAgeGate();
     }
+
     injectChrome();
     wrapEnterSite();
-    var user = null;
+
     if (window.W6Auth && W6Auth.me && localStorage.getItem('w6_auth_token')) {
-      try { user = await W6Auth.me(); } catch (e) {}
-      if (user && user.role === 'master') {
-        try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
-        hideAgeGate();
-      }
+      try {
+        var user = await W6Auth.me();
+        if (user && user.role === 'master') {
+          try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
+        }
+      } catch (e) {}
     }
     injectChrome();
-    if (shouldAutoEnter() || isTrustedMaster()) {
+
+    // Already entered this visit, or master, or returning from dashboard → open map
+    if (shouldAutoEnter()) {
       openMapNow();
-      setTimeout(openMapNow, 100);
-      setTimeout(openMapNow, 400);
-      setTimeout(openMapNow, 1000);
-      setTimeout(openMapNow, 2000);
+      setTimeout(openMapNow, 120);
+      setTimeout(openMapNow, 500);
+      setTimeout(openMapNow, 1200);
     }
+
     var n = 0;
     var t = setInterval(function () {
       n++;
       wrapEnterSite();
       injectChrome();
-      if (isTrustedMaster() || shouldAutoEnter()) {
+      if (shouldAutoEnter()) {
         hideAgeGate();
-        openMapNow();
+        if (n < 15) openMapNow();
       }
-      if (hasGithubToken()) {
-        try { localStorage.setItem(TRUST_KEY, '1'); } catch (e) {}
-        ensureLocalMasterProfile();
-      }
-      if (n > 40) clearInterval(t);
+      if (n > 50) clearInterval(t);
     }, 200);
   }
   function apiBase() { return (window.W6_OWNER_API || '').replace(/\/$/, ''); }
@@ -261,7 +280,9 @@
     }, 250);
     document.addEventListener('click', function (ev) {
       var t = ev.target; if (!t || !t.closest) return;
-      var a = t.closest('a,button'); if (!a) return;
+      var a = t.closest('a,button');
+      if (a && (a.id === 'enter-btn' || /i am 18/i.test(a.textContent || ''))) markAgeOk();
+      if (!a) return;
       var href = (a.getAttribute('href') || '').toLowerCase();
       var text = (a.textContent || '').toLowerCase();
       var card = a.closest('[data-store-id], .store-card, .shop-card');
@@ -273,7 +294,14 @@
       else if ((href.indexOf('http') === 0 && !/maps/.test(href)) || /website|site/.test(text)) track(sid, 'website');
     }, true);
   }
-  if (shouldAutoEnter()) hideAgeGate();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); installClickTracking(); });
-  else { boot(); installClickTracking(); }
+
+  // Early: if already entered this visit, hide gate before paint
+  if (ageOk() || isTrustedMaster() || qs('w6open') === '1') hideAgeGate();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { boot(); installClickTracking(); });
+  } else {
+    boot();
+    installClickTracking();
+  }
 })();
