@@ -5,17 +5,31 @@
   <script src="auth-client.js"></script>
   <script>
     (function(){
-      var cached=null,master=false;
-      try{cached=JSON.parse(localStorage.getItem('w6_auth_user')||'null');master=localStorage.getItem('w6_trusted_master')==='1'||(cached&&cached.role==='master'&&!!localStorage.getItem('w6_auth_token'));}catch(e){}
-      window.w6CanManageMap=!!master;
-      if(!master)document.documentElement.classList.add('w6-limited-map');
-      function limitMapTools(){if(window.w6CanManageMap)return;document.querySelectorAll('#filter-type option').forEach(function(option){if(/facility|processing|testing lab|laboratory/i.test(option.textContent||''))option.remove()});document.querySelectorAll('#chips [data-f]').forEach(function(chip){if(/facility|processing|testing lab|laboratory/i.test(chip.textContent||''))chip.remove()})}
-      document.addEventListener('DOMContentLoaded',limitMapTools);window.addEventListener('w6-role-ready',limitMapTools);
-      if(window.W6Auth&&window.W6Auth.getToken())window.W6Auth.me().then(function(user){
-        var allowed=!!(user&&user.role==='master');window.w6CanManageMap=allowed;
-        document.documentElement.classList.toggle('w6-limited-map',!allowed);
-        window.dispatchEvent(new Event('w6-role-ready'));
-      }).catch(function(){});
+      window.w6CanManageMap=false;
+      document.documentElement.classList.add('w6-limited-map');
+      function isMasterOnlyLabel(value){return /facility|processing|testing lab|laboratory/i.test(value||'');}
+      function syncMapAccess(){
+        var allowed=window.w6CanManageMap===true;
+        document.querySelectorAll('#filter-type option').forEach(function(option){
+          if(isMasterOnlyLabel(option.textContent||'')){option.hidden=!allowed;option.disabled=!allowed;}
+        });
+        document.querySelectorAll('#chips [data-f]').forEach(function(chip){
+          if(isMasterOnlyLabel(chip.textContent||''))chip.hidden=!allowed;
+        });
+      }
+      document.addEventListener('DOMContentLoaded',syncMapAccess);
+      window.addEventListener('w6-role-ready',syncMapAccess);
+      if(window.W6Auth&&window.W6Auth.getToken()){
+        window.W6Auth.me().then(function(user){
+          window.w6CanManageMap=!!(user&&user.role==='master');
+          document.documentElement.classList.toggle('w6-limited-map',!window.w6CanManageMap);
+          window.dispatchEvent(new Event('w6-role-ready'));
+        }).catch(function(){
+          window.w6CanManageMap=false;
+          document.documentElement.classList.add('w6-limited-map');
+          window.dispatchEvent(new Event('w6-role-ready'));
+        });
+      }
     })();
   </script>
   <meta charset="UTF-8" />
