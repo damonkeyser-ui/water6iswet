@@ -10,18 +10,12 @@
   <script src="../auth-client.js"></script>
 </head>
 <body class="auth-page">
-  <main class="auth-layout">
-    <section class="auth-story">
+  <main class="auth-simple">
       <a class="brand" href="../"><span class="mark">W6</span><span>water<span class="accent">6</span>iswet</span></a>
-      <div class="story-copy"><span class="eyebrow">YOUR PLACES, YOUR PACE</span><h1>A better way to keep track of the places you love.</h1><p>Save your favourites, remember your visits, and keep your account ready wherever you sign in.</p></div>
-      <div class="story-foot">One account for the water6iswet community.</div>
-    </section>
-    <section class="auth-panel">
-      <div class="auth-card">
-        <div class="auth-mobile-brand brand"><span class="mark">W6</span><span>water<span class="accent">6</span>iswet</span></div>
-        <span class="eyebrow" id="auth-kicker">WELCOME BACK</span>
-        <h2 id="auth-title">Sign in to your account</h2>
-        <p class="auth-intro" id="auth-intro">Pick up where you left off.</p>
+      <section class="auth-card">
+        <span class="eyebrow" id="auth-kicker">YOUR ACCOUNT</span>
+        <h2 id="auth-title">Sign in</h2>
+        <p class="auth-intro" id="auth-intro">Access your saved places and visits.</p>
         <div class="seg" role="tablist" aria-label="Account access">
           <button type="button" class="on" data-mode="login" role="tab" aria-selected="true">Sign in</button>
           <button type="button" data-mode="register" role="tab" aria-selected="false">Create account</button>
@@ -38,10 +32,9 @@
           <button class="btn block" type="submit"><span>Create account</span><span aria-hidden="true">→</span></button>
         </form>
         <p class="auth-error" id="auth-error" role="alert" hidden></p>
-        <p class="auth-foot">By continuing, you agree to use your account responsibly. Your sign-in is verified by the water6iswet account service.</p>
-        <a class="back-link" href="../">← Back to water6iswet</a>
-      </div>
-    </section>
+        <p class="auth-foot">Your account is protected by water6iswet sign-in.</p>
+        <a class="back-link" href="../">← Back to map</a>
+      </section>
   </main>
   <script>
   (()=>{
