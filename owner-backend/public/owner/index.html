@@ -30,7 +30,7 @@
         <button class="auth-submit" type="submit">Continue to owner portal</button>
       </form>
       <form class="auth-form" id="register-form" hidden>
-        <label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name"></label>
+        <label>Your name<input name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Your name"></label>
         <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
         <label>Password<input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters"></label>
         <button class="auth-submit" type="submit">Create owner account</button>
@@ -52,7 +52,7 @@
     function go(user){location.href='dashboard.html?fresh='+Date.now()}
     document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));forms.login.hidden=mode!=='login';forms.register.hidden=mode!=='register';error.hidden=true;document.getElementById('auth-title').textContent=mode==='login'?'Owner sign in':'Create your owner account';document.getElementById('auth-subtitle').textContent=mode==='login'?'One sign-in for your listing and analytics.':'Create an account, then request your listing.'}));
     forms.login.addEventListener('submit',async e=>{e.preventDefault();error.hidden=true;const f=new FormData(e.currentTarget);try{const d=await request('/api/auth/login','POST',{email:f.get('email'),password:f.get('password')});saveSession(d);go(d.user)}catch(x){showError(x.message)}});
-    forms.register.addEventListener('submit',async e=>{e.preventDefault();error.hidden=true;const f=new FormData(e.currentTarget);try{const d=await request('/api/auth/register','POST',{name:f.get('name'),email:f.get('email'),password:f.get('password')});saveSession(d);go(d.user)}catch(x){showError(x.message)}});
+    forms.register.addEventListener('submit',async e=>{e.preventDefault();error.hidden=true;const f=new FormData(e.currentTarget);try{const d=await request('/api/auth/register-owner','POST',{name:f.get('name'),email:f.get('email'),password:f.get('password')});saveSession(d);go(d.user)}catch(x){showError(x.message)}});
     const token=localStorage.getItem(tokenKey);if(token)request('/api/auth/me','GET',null,token).then(d=>{if(d.user)go(d.user)}).catch(()=>{});
   })();
   </script>
