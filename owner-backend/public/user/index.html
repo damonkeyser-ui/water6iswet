@@ -42,7 +42,7 @@
     const error=document.getElementById('auth-error');
     const busy=(form,on)=>{const button=form.querySelector('button[type="submit"]');button.disabled=on;button.classList.toggle('busy',on)};
     function showError(message){error.textContent=message;error.hidden=false}
-    function complete(user){const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/')&&!next.startsWith('//')){location.replace(next);return}location.replace(window.W6Auth.dashboardForRole(user?.role)||'dashboard.html')}
+    function complete(user){const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/')&&!next.startsWith('//')){location.replace(next);return}const target=window.W6Auth.dashboardForRole(user?.role)||'dashboard.html';location.replace(target+(target.includes('?')?'&':'?')+'fresh='+Date.now())}
     document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
       const mode=button.dataset.mode;
       document.querySelectorAll('[data-mode]').forEach(item=>{const active=item===button;item.classList.toggle('on',active);item.setAttribute('aria-selected',String(active))});
