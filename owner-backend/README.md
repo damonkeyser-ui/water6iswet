@@ -1,75 +1,47 @@
-# water6iswet — Owner backend
+# water6iswet account backend
 
-Zero-dependency Node server (Node 18+) so store owners can:
+The Express service serves the site and provides authentication, user-profile sync, owner claims, deal publishing, and real analytics.
 
-- Register / log in  
-- Claim a store (you approve)  
-- See pin / list / directions / website / phone stats  
-- Edit hours, phone, website, address, description  
+## Local setup
 
-## Run
-
-```bash
-cd owner-backend
-cp .env.example .env   # set ADMIN_KEY
-node src/server.js
-# or: npm start
+```powershell
+Copy-Item .env.example .env
+# Edit .env: set MASTER_EMAILS and a unique MASTER_PASSWORD.
+npm install
+npm start
 ```
 
-| URL | Purpose |
-|-----|---------|
-| http://localhost:8787/owner/ | Owner portal |
-| http://localhost:8787/owner/admin.html | Approve claims |
-| http://localhost:8787/api/health | Health |
+Visit `http://localhost:8787/`. The service serves `/user/`, `/owner/`, and the public map from the same host as the API. Local app pages use this same-origin API automatically.
 
-## Map integration
+Required environment settings:
 
-Add before `</body>` on the public map:
+- `MASTER_EMAILS` — comma-separated master account email addresses
+- `MASTER_PASSWORD` — password used when the master account is first seeded
+- `ADMIN_KEY` — secret for admin endpoints
+- `PORT` — optional; defaults to `8787`
+- `DATA_DIR` — optional JSON database directory; defaults to `backend/data`
+- `CORS_ORIGIN` — optional comma-separated list of allowed origins; unset allows cross-origin clients
 
-```html
-<script>
-  window.W6_OWNER_API = 'https://YOUR-BACKEND-URL';
-</script>
-<script src="https://YOUR-BACKEND-URL/map-hooks.js" defer></script>
-```
+Use long, unique secrets and keep `.env` private. The JSON database is not suitable for high-concurrency production use and must be on persistent storage to retain accounts across restarts. This package does not create or configure paid hosting resources.
 
-## Admin
+## API summary
 
-1. Open `/owner/admin.html` and enter `ADMIN_KEY`  
-2. Approve/reject claims or assign a store id to an owner email  
+All authenticated calls use `Authorization: Bearer <token>`.
 
-## Deploy
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Create account and session |
+| POST | `/api/auth/login` | Verify credentials and create session |
+| GET | `/api/auth/me` | Verify session and return profile |
+| POST | `/api/auth/logout` | Revoke session |
+| GET / PUT | `/api/user/data` | Read or update saved places, visits, and preferences |
+| PATCH | `/api/user/profile` | Update profile name |
+| GET | `/api/store/:id/deals` | Read active public offers for a shop card |
+| POST | `/api/stores/:id/deals` | Publish a deal for an owned listing |
+| DELETE | `/api/stores/:id/deals/:dealId` | Remove a deal from an owned listing |
+| POST | `/api/analytics/track` | Record a public listing interaction |
+| GET | `/api/analytics/summary` | Read owner/master analytics |
+| GET | `/api/health` | Health and account-service status |
 
-Any host that runs Node:
+The owner dashboard can publish deals only for store IDs assigned to its authenticated account. Owners cannot edit shop-card details through the dashboard.
 
-```bash
-export ADMIN_KEY='long-random-secret'
-export PORT=8787
-node src/server.js
-```
-
-Docker:
-
-```bash
-docker build -t w6-owner .
-docker run -p 8787:8787 -e ADMIN_KEY=secret -v w6data:/app/data w6-owner
-```
-
-Keep `data/owner.json` persisted.
-
-## API
-
-| Method | Path | Auth |
-|--------|------|------|
-| POST | `/api/auth/register` | — |
-| POST | `/api/auth/login` | — |
-| GET | `/api/stores/mine` | Bearer |
-| POST | `/api/stores/claim` | Bearer |
-| PATCH | `/api/stores/:id` | Bearer |
-| GET | `/api/stores/overrides` | — |
-| POST | `/api/analytics/track` | — |
-| GET | `/api/analytics/store/:id` | Bearer |
-| GET | `/api/stores/claims/pending` | x-admin-key |
-| POST | `/api/stores/claims/:id/approve` | x-admin-key |
-| POST | `/api/stores/claims/:id/reject` | x-admin-key |
-| POST | `/api/stores/assign` | x-admin-key |
