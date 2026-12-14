@@ -115,6 +115,30 @@ app.post('/api/auth/register', (req, res) => {
   res.json({ token, user: publicUser(user) });
 });
 
+app.post('/api/auth/register-owner', (req, res) => {
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const password = String(req.body?.password || '');
+  const name = String(req.body?.name || '').trim();
+  if (!email || !email.includes('@')) return res.status(400).json({ error: 'Valid email required' });
+  if (!name) return res.status(400).json({ error: 'Your name is required' });
+  if (password.length < 6) return res.status(400).json({ error: 'Password min 6 characters' });
+  if (db.users.some((u) => u.email === email)) return res.status(400).json({ error: 'Email already registered' });
+  const role = resolveRole(email) === 'master' ? 'master' : 'owner';
+  const user = {
+    id: crypto.randomBytes(8).toString('hex'), email, name, role,
+    plan: role === 'master' ? 'pro' : 'free',
+    passwordHash: hashPassword(password), storeIds: [],
+    subscriptionStatus: 'active',
+    subscriptionEndsAt: role === 'master' ? null : monthFromNow(),
+    createdAt: new Date().toISOString(),
+  };
+  db.users.push(user);
+  const token = newToken();
+  db.sessions[token] = { userId: user.id, expiresAt: Date.now() + 30 * 864e5 };
+  saveDb();
+  res.json({ token, user: publicUser(user) });
+});
+
 app.post('/api/auth/login', (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
