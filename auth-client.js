@@ -28,7 +28,22 @@
     try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; }
   }
   function isLoggedIn() { return !!getToken() && !!getUser(); }
-  function mapUrl() { return '/?w6open=1'; }
+
+  function siteBase() {
+    try {
+      if (/\.github\.io$/i.test(location.hostname)) {
+        var parts = location.pathname.split('/').filter(Boolean);
+        if (parts.length) return '/' + parts[0];
+      }
+    } catch (_) {}
+    return '';
+  }
+  function sitePath(path) { return siteBase() + '/' + String(path || '').replace(/^\/+/, ''); }
+
+  function mapUrl() {
+    // Always land on map root with flag so smooth-map opens past age gate
+    return sitePath('?w6open=1');
+  }
 
   async function request(path, opts) {
     opts = opts || {};
@@ -85,16 +100,17 @@
     if ((user.plan || 'free') === 'free') return false;
     var st = user.subscriptionStatus || 'active';
     if (st === 'active') return false;
-    return true;
+    return true; // past_due or expired
   }
 
   function dashboardForRole(role) {
-    if (role === 'master') return '/owner/admin.html';
-    if (role === 'owner') return '/owner/dashboard.html';
-    return '/user/dashboard.html';
+    if (role === 'master') return sitePath('owner/admin.html');
+    if (role === 'owner') return sitePath('owner/dashboard.html');
+    return sitePath('user/dashboard.html');
   }
 
   function goAfterLogin(user) {
+    // Prefer map as home after login; account via profile icon
     try { sessionStorage.setItem('w6_just_logged_in', '1'); } catch (_) {}
     location.href = mapUrl();
   }
@@ -109,6 +125,7 @@
     isLoggedIn: isLoggedIn, register: register, login: login, logout: logout, me: me,
     getUserData: getUserData, putUserData: putUserData, needsPayment: needsPayment,
     dashboardForRole: dashboardForRole, goAfterLogin: goAfterLogin, goMap: goMap,
-    mapUrl: mapUrl, request: request,
+    mapUrl: mapUrl, sitePath: sitePath, request: request,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+

@@ -11,9 +11,9 @@
 <body>
   <div class="shell">
     <header class="top">
-      <a class="brand" href="/?w6open=1" id="brand-map"><span class="mark">W6</span> water<span style="color:var(--primary)">6</span>iswet</a>
+      <a class="brand" href="../?w6open=1" id="brand-map"><span class="mark">W6</span> water<span style="color:var(--primary)">6</span>iswet</a>
       <div class="top-actions">
-        <a class="btn sm" href="/?w6open=1">Map</a>
+        <a class="btn sm" href="../?w6open=1">Map</a>
         <button class="btn ghost sm" type="button" id="logout">Log out</button>
       </div>
     </header>
@@ -39,10 +39,10 @@
         <div class="card">
           <h2>Quick actions</h2>
           <div class="actions">
-            <a class="btn" href="/?w6open=1">Open map</a>
+            <a class="btn" href="../?w6open=1">Open map</a>
             <button class="btn ghost" type="button" data-go="plan">Subscription</button>
-            <a class="btn ghost" id="owner-link" href="/owner/dashboard.html" style="display:none">Owner studio</a>
-            <a class="btn ghost" id="master-link" href="/owner/admin.html" style="display:none">Master admin</a>
+            <a class="btn ghost" id="owner-link" href="../owner/dashboard.html" style="display:none">Owner studio</a>
+            <a class="btn ghost" id="master-link" href="../owner/admin.html" style="display:none">Master admin</a>
             <button class="btn ghost" type="button" id="logout2">Log out</button>
           </div>
         </div>
@@ -75,19 +75,19 @@
         </div>
       </section>
     </div>
-    <p class="foot"><a href="/?w6open=1">Open map</a> · <button type="button" id="logout4" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer">Log out</button></p>
+    <p class="foot"><a href="../?w6open=1">Open map</a> · <button type="button" id="logout4" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer">Log out</button></p>
   </div>
   <nav class="bnav">
-    <a href="/?w6open=1"><span class="ico">🗺</span>Map</a>
+    <a href="../?w6open=1"><span class="ico">🗺</span>Map</a>
     <button type="button" class="on" data-view="home"><span class="ico">⌂</span>Home</button>
     <button type="button" data-view="plan"><span class="ico">◇</span>Plan</button>
     <button type="button" id="bnav-logout"><span class="ico">⎋</span>Out</button>
   </nav>
   <script>
     let user=null,dash={visited:[],saved:[],prefs:{},recent:[]};
-    function goMap(e){if(e)e.preventDefault();try{sessionStorage.setItem('w6_open_map','1');}catch(_){}location.href='/?w6open=1';}
-    document.querySelectorAll('a[href="/?w6open=1"]').forEach(a=>a.addEventListener('click',goMap));
-    async function doLogout(){await W6Auth.logout();location.href='/user/';}
+    function goMap(e){if(e)e.preventDefault();try{sessionStorage.setItem('w6_open_map','1');}catch(_){}location.href=W6Auth.mapUrl();}
+    document.querySelectorAll('a[href="../?w6open=1"]').forEach(a=>a.addEventListener('click',goMap));
+    async function doLogout(){await W6Auth.logout();location.href='index.html';}
     ['logout','logout2','logout3','logout4','bnav-logout'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=doLogout;});
     function renderList(el,items,empty){if(!items||!items.length){el.innerHTML='<p class="empty">'+empty+'</p>';return;}el.innerHTML=items.map(it=>'<div class="row"><div><strong>'+(it.name||it.text||'Item')+'</strong></div><span class="tag green">Map</span></div>').join('');}
     function paint(){
@@ -114,7 +114,7 @@
     }
     (async function init(){
       user=await W6Auth.me();
-      if(!user){location.href='/user/';return;}
+      if(!user){location.href='index.html';return;}
       try{const data=await W6Auth.getUserData();dash.visited=data.visited||[];dash.saved=data.saved||[];dash.prefs=data.prefs||{};dash.recent=[{text:'Signed in',when:'Just now'}];}catch(_){dash.recent=[{text:'Signed in',when:'Just now'}];}
       paint();
       if(location.hash==='#plan')show('plan');
