@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f0c">
+  <title>Sign in · water6iswet</title>
+  <link rel="stylesheet" href="user.css">
+  <script src="../owner-config.js"></script>
+  <script src="../auth-client.js"></script>
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-story">
+      <a class="brand" href="../"><span class="mark">W6</span><span>water<span class="accent">6</span>iswet</span></a>
+      <div class="story-copy"><span class="eyebrow">YOUR PLACES, YOUR PACE</span><h1>A better way to keep track of the places you love.</h1><p>Save your favourites, remember your visits, and keep your account ready wherever you sign in.</p></div>
+      <div class="story-foot">One account for the water6iswet community.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-mobile-brand brand"><span class="mark">W6</span><span>water<span class="accent">6</span>iswet</span></div>
+        <span class="eyebrow" id="auth-kicker">WELCOME BACK</span>
+        <h2 id="auth-title">Sign in to your account</h2>
+        <p class="auth-intro" id="auth-intro">Pick up where you left off.</p>
+        <div class="seg" role="tablist" aria-label="Account access">
+          <button type="button" class="on" data-mode="login" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" data-mode="register" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="login-form" class="auth-form">
+          <label>Email address<input name="email" type="email" required autocomplete="username" placeholder="you@example.com"></label>
+          <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+          <button class="btn block" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
+        </form>
+        <form id="register-form" class="auth-form" hidden>
+          <label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" placeholder="How should we greet you?"></label>
+          <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <button class="btn block" type="submit"><span>Create account</span><span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-error" id="auth-error" role="alert" hidden></p>
+        <p class="auth-foot">By continuing, you agree to use your account responsibly. Your sign-in is verified by the water6iswet account service.</p>
+        <a class="back-link" href="../">← Back to water6iswet</a>
+      </div>
+    </section>
+  </main>
+  <script>
+  (()=>{
+    const forms={login:document.getElementById('login-form'),register:document.getElementById('register-form')};
+    const error=document.getElementById('auth-error');
+    const busy=(form,on)=>{const button=form.querySelector('button[type="submit"]');button.disabled=on;button.classList.toggle('busy',on)};
+    function showError(message){error.textContent=message;error.hidden=false}
+    function complete(user){const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/')&&!next.startsWith('//')){location.replace(next);return}location.replace(window.W6Auth.dashboardForRole(user?.role)||'dashboard.html')}
+    document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
+      const mode=button.dataset.mode;
+      document.querySelectorAll('[data-mode]').forEach(item=>{const active=item===button;item.classList.toggle('on',active);item.setAttribute('aria-selected',String(active))});
+      forms.login.hidden=mode!=='login';forms.register.hidden=mode!=='register';error.hidden=true;
+      document.getElementById('auth-kicker').textContent=mode==='login'?'WELCOME BACK':'GET STARTED';
+      document.getElementById('auth-title').textContent=mode==='login'?'Sign in to your account':'Create your account';
+      document.getElementById('auth-intro').textContent=mode==='login'?'Pick up where you left off.':'Your places and visits, all in one account.';
+    }));
+    forms.login.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.login,true);const data=new FormData(event.currentTarget);try{const user=await W6Auth.login(data.get('email'),data.get('password'));complete(user)}catch(ex){showError(ex.message||'Unable to sign in. Please try again.')}finally{busy(forms.login,false)}});
+    forms.register.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.register,true);const data=new FormData(event.currentTarget);try{const user=await W6Auth.register(data.get('email'),data.get('password'),data.get('name'));complete(user)}catch(ex){showError(ex.message||'Unable to create your account. Please try again.')}finally{busy(forms.register,false)}});
+    W6Auth.me().then(user=>{if(user)complete(user)});
+  })();
+  </script>
+</body>
+</html>
+
