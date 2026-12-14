@@ -33,7 +33,7 @@ self.addEventListener('fetch', function(e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = req.url || '';
-  // Cache-first for app shell + leaflet; network-first for OSM/Carto tiles with cache fallback
+  // Keep tiles available offline, but check current app files before using cache.
   var isTile = /tile\.openstreetmap|basemaps\.cartocdn|tile\.|\/tiles?\//i.test(url);
   var isApp = url.indexOf(self.location.origin) === 0 || /cdnjs\.cloudflare\.com/.test(url);
   if (isTile) {
