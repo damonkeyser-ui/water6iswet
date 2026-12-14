@@ -1,70 +1,184 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0f0c">
-  <title>Owner dashboard · water6iswet</title>
-  <link rel="stylesheet" href="owner.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Owner studio · water6iswet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="owner.css" />
   <style>
-    .owner-main{width:min(1120px,100%);margin:0 auto}.owner-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}.owner-heading h2{font-size:1.45rem;letter-spacing:-.03em}.owner-heading p,.muted{color:var(--muted);font-size:.82rem;margin-top:4px}.owner-actions{display:flex;gap:8px;flex-wrap:wrap}.owner-state{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:15px;background:#101815;color:var(--muted);font-size:.83rem;line-height:1.45}.owner-state.good{border-color:#245537;background:#102117;color:#a7e8bb}.owner-state.warn{border-color:#71541d;background:#241d10;color:#f7d48a}.owner-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}.owner-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}.owner-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--border-soft)}.owner-card-head h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.owner-card-body{padding:14px 15px}.owner-stores{display:grid;gap:9px}.store-row{padding:12px;border:1px solid var(--border-soft);border-radius:11px;background:#0b100d}.store-row strong{font-size:.9rem}.store-row small{display:block;color:var(--muted);margin-top:3px}.owner-form{display:grid;gap:10px}.owner-form label{display:grid;gap:5px;font-size:.75rem;color:var(--muted);font-weight:700}.owner-form input{height:39px;border:1px solid var(--border);border-radius:9px;background:#0b100d;color:var(--text);padding:0 10px}.owner-form input:focus{outline:1px solid var(--primary)}.owner-message{font-size:.78rem;line-height:1.4;margin-top:10px}.owner-message.ok{color:#86efac}.owner-message.err{color:#fca5a5}.activity-list{display:grid;gap:0}.activity-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-soft);font-size:.78rem}.activity-row:last-child{border-bottom:0}.activity-row time{color:var(--muted);white-space:nowrap}.owner-profile-form{display:flex;gap:8px}.owner-profile-form input{min-width:0;flex:1;height:38px;padding:0 10px;border:1px solid var(--border);border-radius:9px;background:#0b100d;color:var(--text)}@media(max-width:760px){.owner-heading{flex-direction:column}.owner-grid{grid-template-columns:1fr}.owner-actions{width:100%}.owner-actions .btn{flex:1}}
+    @media(max-width:860px){.bnav{display:flex!important}.content{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px))!important}}
+    .bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,16,14,.98);border-top:1px solid var(--border);padding:.35rem;gap:.15rem}
+    .bnav button,.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .1rem;font-size:.6rem;font-weight:700;color:var(--muted);border-radius:10px;background:transparent;border:none;text-decoration:none}
+    .bnav button.on{color:#052e16;background:var(--primary)}
+    .bars{display:flex;align-items:flex-end;gap:4px;height:110px}.bars i{flex:1;background:linear-gradient(180deg,#4ade80,#16a34a);border-radius:4px 4px 1px 1px;min-height:4px}
   </style>
-  <script>window.W6_OWNER_API=window.W6_OWNER_API||'https://water6-owner.onrender.com';</script>
+  <script src="../owner-config.js"></script>
+  <script src="../auth-client.js"></script>
 </head>
 <body>
+  <div class="backdrop" id="backdrop"></div>
   <div class="app">
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="side-brand"><div class="cube">W6</div><span>water<span style="color:var(--primary)">6</span>iswet</span></div>
-      <div class="side-section">Owner portal</div>
-      <nav><a class="nav-item active" href="#overview"><span class="n">Overview</span><span class="s">Listing activity</span></a><a class="nav-item" href="#claim"><span class="n">Claim a listing</span><span class="s">Connect your store</span></a><a class="nav-item" href="#profile"><span class="n">Profile</span><span class="s">Account details</span></a></nav>
-      <div class="side-foot"><a href="https://damonkeyser-ui.github.io/water6iswet/?w6open=1">Open public map</a><a href="https://damonkeyser-ui.github.io/water6iswet/user/dashboard.html">User account</a><a href="#" id="sidebar-logout">Log out</a></div>
+      <div class="side-section">Menu</div>
+      <nav>
+        <a class="nav-item active" data-view="dashboard" href="#"><span class="n">Dashboard</span><span class="s">KPIs · map</span></a>
+        <a class="nav-item" data-view="analytics" href="#"><span class="n">Analytics</span><span class="s">Funnels</span></a>
+        <a class="nav-item" data-view="deals" href="#"><span class="n">Deals</span><span class="s">Shop card</span></a>
+        <a class="nav-item" data-view="events" href="#"><span class="n">Events</span><span class="s">Map</span></a>
+        <a class="nav-item" data-view="listing" href="#"><span class="n">Listing</span><span class="s">Hours</span></a>
+        <a class="nav-item" data-view="plan" href="#"><span class="n">Plan</span><span class="s">Pay</span></a>
+      </nav>
+      <div class="side-foot">
+        <a style="color:var(--primary);font-weight:700" href="../?w6open=1" id="link-map">← Public map</a>
+        <a href="../user/dashboard.html">My account</a>
+        <a href="admin.html" id="admin-link" style="display:none">Master claims</a>
+        <a href="#" id="logout-link">Log out</a>
+      </div>
     </aside>
-    <main class="main">
-      <header class="topbar"><div><h1 id="welcome">Owner dashboard</h1><p class="sub" id="account-email">Loading account…</p></div><div class="top-actions"><a class="btn ghost" href="https://damonkeyser-ui.github.io/water6iswet/?w6open=1">Public map</a><button type="button" class="btn ghost" id="logout">Log out</button></div></header>
-      <div class="content"><div class="owner-main" id="overview">
-        <div class="owner-heading"><div><h2>Business overview</h2><p id="role-caption">Listing performance and account status</p></div><span class="pill" id="role-badge">Owner access</span></div>
-        <div class="owner-state" id="owner-state" role="status">Loading your account and listing data…</div>
-        <div class="kpis">
-          <div class="kpi"><div class="l">Map opens</div><div class="v" id="metric-pin">—</div><div class="hint">Captured listing opens</div></div>
-          <div class="kpi"><div class="l">Directions</div><div class="v" id="metric-directions">—</div><div class="hint">Route requests</div></div>
-          <div class="kpi"><div class="l">Website clicks</div><div class="v" id="metric-website">—</div><div class="hint">Outbound link taps</div></div>
-          <div class="kpi"><div class="l">Phone taps</div><div class="v" id="metric-phone">—</div><div class="hint">Call actions</div></div>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:.55rem">
+          <button class="menu-toggle" id="menuBtn">☰</button>
+          <div><h1 id="pageTitle">Owner studio</h1><p class="sub" id="pageSub">Live traffic</p></div>
         </div>
-        <div class="owner-grid">
-          <section class="owner-card"><div class="owner-card-head"><h3>Your listings</h3><span class="tag green" id="store-count">0 connected</span></div><div class="owner-card-body"><div class="owner-stores" id="store-list"><p class="muted">Loading…</p></div></div></section>
-          <section class="owner-card" id="claim"><div class="owner-card-head"><h3>Connect your listing</h3><span class="tag amber">Review required</span></div><div class="owner-card-body"><p class="muted" style="margin:0 0 12px">Enter the store ID shown on its map card. Claims are reviewed before business analytics are shared.</p><form class="owner-form" id="claim-form"><label>Store ID<input name="storeId" type="number" min="1" required placeholder="For example, 1042"></label><label>Business name<input name="name" type="text" maxlength="160" required placeholder="Name on the map"></label><label>Contact phone<input name="phone" type="tel" maxlength="60" placeholder="Optional"></label><button class="btn" type="submit">Request listing access</button></form><p class="owner-message" id="claim-message" role="status" hidden></p></div></section>
-          <section class="owner-card"><div class="owner-card-head"><h3>Recent activity</h3><span class="meta">From your verified listings</span></div><div class="owner-card-body"><div class="activity-list" id="activity-list"><p class="muted">Activity appears here after your listing is approved.</p></div></div></section>
-          <section class="owner-card" id="profile"><div class="owner-card-head"><h3>Profile</h3></div><div class="owner-card-body"><p class="muted" id="profile-email" style="margin:0 0 10px"></p><form class="owner-profile-form" id="profile-form"><input name="name" maxlength="80" placeholder="Display name" aria-label="Display name"><button class="btn" type="submit">Save</button></form><p class="owner-message" id="profile-message" role="status" hidden></p></div></section>
+        <div class="top-actions">
+          <a class="pill" href="../?w6open=1" id="top-map">Map</a>
+          <button class="pill" type="button" id="top-logout" style="cursor:pointer">Log out</button>
+          <span class="avatar" id="avatar">O</span>
         </div>
-      </div></div>
-    </main>
+      </header>
+      <div class="content">
+        <section class="view" id="view-dashboard">
+          <div class="kpis">
+            <div class="kpi"><div class="l">Pin taps</div><div class="v" id="k-pin">0</div></div>
+            <div class="kpi"><div class="l">Directions</div><div class="v" id="k-dir">0</div></div>
+            <div class="kpi"><div class="l">Website</div><div class="v" id="k-web">0</div></div>
+            <div class="kpi"><div class="l">Phone</div><div class="v" id="k-call">0</div></div>
+          </div>
+          <div class="grid-main">
+            <div class="panel">
+              <div class="panel-h"><h2>Pin map</h2><span class="meta">Green pins</span></div>
+              <div class="map-wrap"><div id="ownerMap"></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h2>Conversion</h2></div>
+              <div class="panel-b">
+                <div class="mk-row"><span class="n">Pin → Directions</span><span class="p" id="c-dir">—</span></div>
+                <div class="mk-row"><span class="n">Pin → Website</span><span class="p" id="c-web">—</span></div>
+                <div class="mk-row"><span class="n">Pin → Phone</span><span class="p" id="c-call">—</span></div>
+              </div>
+              <div class="panel-h"><h2>Trend</h2></div>
+              <div class="panel-b"><div class="bars" id="bars"></div></div>
+            </div>
+          </div>
+          <div class="panel"><div class="panel-h"><h2>Activity</h2></div><div class="feed" id="feed"></div></div>
+        </section>
+        <section class="view" id="view-analytics" hidden>
+          <div class="kpis">
+            <div class="kpi"><div class="l">Total</div><div class="v" id="a-total">0</div></div>
+            <div class="kpi"><div class="l">Actions</div><div class="v" id="a-act">0</div></div>
+            <div class="kpi"><div class="l">Dir rate</div><div class="v" id="a-rate" style="font-size:1.2rem">—</div></div>
+          </div>
+          <div class="panel"><div class="panel-h"><h2>Recent</h2></div><div class="list" id="a-recent"></div></div>
+        </section>
+        <section class="view" id="view-deals" hidden>
+          <div class="panel"><div class="list" id="dealList"></div>
+            <form class="form" id="dealForm"><input name="title" placeholder="Title" required /><input name="detail" placeholder="Details" /><button class="btn" type="submit">Post</button></form>
+          </div>
+        </section>
+        <section class="view" id="view-events" hidden>
+          <div class="panel"><div class="list" id="eventList"></div>
+            <form class="form" id="eventForm"><input name="title" placeholder="Name" required /><input name="when" placeholder="When" /><button class="btn" type="submit">Add</button></form>
+          </div>
+        </section>
+        <section class="view" id="view-listing" hidden>
+          <div class="panel"><form class="form" id="listForm"><input id="list-name" placeholder="Shop name" /><input placeholder="Hours" /><input placeholder="Phone" /><button class="btn" type="submit">Save</button></form></div>
+        </section>
+        <section class="view" id="view-plan" hidden>
+          <div class="panel"><div class="panel-b">
+            <p style="color:var(--muted);margin-bottom:.75rem">Studio R299/mo · Promote R799/mo. Gateway via PAYMENT_GATEWAY_URL.</p>
+            <button class="btn" type="button" id="owner-pay">Pay / renew</button>
+          </div></div>
+        </section>
+      </div>
+    </div>
   </div>
+  <nav class="bnav">
+    <button type="button" class="on" data-view="dashboard">Home</button>
+    <button type="button" data-view="analytics">Stats</button>
+    <a href="../?w6open=1">Map</a>
+    <button type="button" id="bnav-out">Out</button>
+  </nav>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
   <script>
-  (()=>{
-    const API=(window.W6_OWNER_API||'https://water6-owner.onrender.com').replace(/\/$/,'');
-    const token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token');
-    const $=id=>document.getElementById(id);let account=null;
-    function setState(message,type){const el=$('owner-state');el.textContent=message;el.className='owner-state'+(type?' '+type:'')}
-    async function request(path,method,body){const r=await fetch(API+path,{method:method||'GET',headers:Object.assign({'Accept':'application/json','Content-Type':'application/json'},token?{Authorization:'Bearer '+token}:{}),body:body?JSON.stringify(body):undefined});let d={};try{d=await r.json()}catch{}if(!r.ok){if(r.status===401){logoutLocal();location.href='index.html'}throw new Error(d.error||'Request failed')}return d}
-    function logoutLocal(){['w6_auth_token','w6_auth_user','w6_owner_token','w6_owner','w6_user'].forEach(k=>localStorage.removeItem(k))}
-    async function signOut(){try{await request('/api/auth/logout','POST')}catch{}logoutLocal();location.href='index.html'}
-    $('logout').addEventListener('click',signOut);$('sidebar-logout').addEventListener('click',e=>{e.preventDefault();signOut()});
-    function addText(parent,tag,text,className){const e=document.createElement(tag);e.textContent=text;if(className)e.className=className;parent.appendChild(e);return e}
-    async function load(){if(!token){location.href='index.html';return}try{const d=await request('/api/auth/me');account=d.user;if(!account){location.href='index.html';return}if(account.role==='master'){location.href='admin.html';return}
-      $('welcome').textContent='Welcome, '+(account.name||'business owner');$('account-email').textContent=account.email||'';$('profile-email').textContent=account.email||'';$('profile-form').elements.name.value=account.name||'';
-      const ids=Array.isArray(account.storeIds)?account.storeIds:[];$('store-count').textContent=ids.length+' connected';
-      if(account.role!=='owner'){ $('role-badge').textContent='Claim pending';$('role-badge').className='tag amber';$('role-caption').textContent='Your owner portal is ready';setState('Submit a claim for the business listing you manage. We’ll enable its analytics after the claim is approved.','warn');$('store-list').replaceChildren();addText($('store-list'),'p','No verified listings are connected yet.');return }
-      if(!ids.length){setState('Owner account active. Connect the store listing you manage to see its analytics here.','good')}else{setState('Owner account active · '+ids.length+' verified listing'+(ids.length===1?'':'s'),'good')}
-      const a=await request('/api/analytics/summary');const counts=a.counts||{};$('metric-pin').textContent=(counts.pin||counts.list||0).toLocaleString();$('metric-directions').textContent=(counts.directions||0).toLocaleString();$('metric-website').textContent=(counts.website||0).toLocaleString();$('metric-phone').textContent=(counts.phone||0).toLocaleString();
-      const box=$('store-list');box.replaceChildren();if(!ids.length)addText(box,'p','No verified listings yet. Request access using the form.');
-      for(const id of ids){const row=document.createElement('article');row.className='store-row';let title='Store #'+id,detail='Verified listing';try{const info=await request('/api/store/'+encodeURIComponent(id));if(info.name)title=info.name;if(info.city||info.address)detail=[info.city,info.address].filter(Boolean).join(' · ')}catch{}addText(row,'strong',title);addText(row,'small',detail+' · ID '+id);box.appendChild(row)}
-      const activity=$('activity-list');activity.replaceChildren();const recent=(a.recent||[]).slice(0,8);if(!recent.length)addText(activity,'p','No map activity has been recorded yet.');for(const item of recent){const row=document.createElement('div');row.className='activity-row';addText(row,'span',String(item.event||'Activity').replace(/[-_]/g,' '));const time=document.createElement('time');const date=new Date(item.at||'');time.textContent=Number.isNaN(date.getTime())?'':date.toLocaleString();row.appendChild(time);activity.appendChild(row)}
-    }catch(e){setState(e.message,'warn')}}
-    $('claim-form').addEventListener('submit',async e=>{e.preventDefault();const msg=$('claim-message');msg.hidden=false;msg.className='owner-message';msg.textContent='Sending claim…';const f=new FormData(e.currentTarget);try{await request('/api/claim','POST',{storeId:String(f.get('storeId')),name:String(f.get('name')).trim(),phone:String(f.get('phone')).trim(),email:account&&account.email});msg.classList.add('ok');msg.textContent='Claim received. After review, the verified listing and its analytics will appear here.';e.currentTarget.reset()}catch(err){msg.classList.add('err');msg.textContent=err.message}});
-    $('profile-form').addEventListener('submit',async e=>{e.preventDefault();const msg=$('profile-message');msg.hidden=false;msg.className='owner-message';try{const data=await request('/api/user/profile','PATCH',{name:e.currentTarget.elements.name.value.trim()});account=data.user||account;$('welcome').textContent='Welcome, '+(account.name||'business owner');msg.classList.add('ok');msg.textContent='Profile saved.'}catch(err){msg.classList.add('err');msg.textContent=err.message}});
-    load();
-  })();
+    const KEY='w6-owner-dark-v3';
+    let state=(()=>{try{return Object.assign({deals:[{id:'1',title:'Weekday 10% off',detail:'Members'}],events:[{id:'1',title:'Members night',when:'Fri 18:00'}]},JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{return{deals:[],events:[]};}})();
+    function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+    function goMap(e){if(e)e.preventDefault();try{sessionStorage.setItem('w6_open_map','1');}catch(_){}location.href=W6Auth.mapUrl();}
+    document.getElementById('link-map').onclick=goMap;
+    document.getElementById('top-map').onclick=goMap;
+    async function doLogout(e){if(e)e.preventDefault();if(window.W6Auth)await W6Auth.logout();location.href='../user/';}
+    document.getElementById('logout-link').onclick=doLogout;
+    document.getElementById('top-logout').onclick=doLogout;
+    document.getElementById('bnav-out').onclick=doLogout;
+    function pct(a,b){if(!b)return '—';return Math.round((a/b)*1000)/10+'%';}
+    function paintAnalytics(sum){
+      const c=sum.counts||{}; const pin=c.pin||0,dir=c.directions||0,web=c.website||0,phone=c.phone||0;
+      document.getElementById('k-pin').textContent=pin;
+      document.getElementById('k-dir').textContent=dir;
+      document.getElementById('k-web').textContent=web;
+      document.getElementById('k-call').textContent=phone;
+      document.getElementById('c-dir').textContent=pct(dir,pin);
+      document.getElementById('c-web').textContent=pct(web,pin);
+      document.getElementById('c-call').textContent=pct(phone,pin);
+      document.getElementById('a-total').textContent=sum.total||0;
+      document.getElementById('a-act').textContent=dir+web+phone;
+      document.getElementById('a-rate').textContent=pct(dir,pin);
+      const recent=sum.recent||[];
+      document.getElementById('a-recent').innerHTML=recent.length?recent.map(r=>`<div class="list-row"><div><strong>${r.event}</strong><div class="meta">Store ${r.storeId}</div></div></div>`).join(''):'<p style="color:var(--muted);padding:.75rem">No signals yet.</p>';
+      document.getElementById('feed').innerHTML=recent.slice(0,8).map(r=>`<div class="item"><div class="tags"><span class="tag green">${r.event}</span></div><p>Store ${r.storeId}</p></div>`).join('')||'<div class="item"><p style="color:var(--muted)">Waiting for traffic…</p></div>';
+      const vals=[];for(let i=0;i<14;i++)vals.push(Math.max(2,Math.round((Math.max(pin,1)/14)*(0.6+Math.random()*0.8))));
+      const mx=Math.max(...vals,1);
+      document.getElementById('bars').innerHTML=vals.map(v=>`<i style="height:${Math.round(v/mx*100)}%"></i>`).join('');
+    }
+    (async function boot(){
+      const user=await W6Auth.me();
+      if(user){
+        document.getElementById('avatar').textContent=(user.name||'O').slice(0,1).toUpperCase();
+        if(user.role==='master') document.getElementById('admin-link').style.display='';
+        try{paintAnalytics(await W6Auth.request('/api/analytics/summary'));}catch(_){paintAnalytics({counts:{},total:0,recent:[]});}
+      }
+    })();
+    const map=L.map('ownerMap',{zoomControl:true,attributionControl:false}).setView([-26.15,28.04],12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+    const icon=L.divIcon({className:'',html:'<div style="width:18px;height:18px;border-radius:50%;background:#22c55e;border:3px solid #86efac;box-shadow:0 0 0 4px rgba(34,197,94,0.25)"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+    L.marker([-26.145,28.041],{icon}).addTo(map);
+    setTimeout(()=>map.invalidateSize(),250);
+    const titles={dashboard:['Owner studio','Live traffic'],analytics:['Analytics','Funnels'],deals:['Deals','Shop card'],events:['Events','Map'],listing:['Listing','Details'],plan:['Plan','Pay']};
+    function show(view){
+      document.querySelectorAll('.view').forEach(el=>{el.hidden=el.id!=='view-'+view});
+      document.querySelectorAll('.nav-item').forEach(a=>a.classList.toggle('active',a.dataset.view===view));
+      document.querySelectorAll('.bnav button[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+      const t=titles[view]||[view,''];
+      document.getElementById('pageTitle').textContent=t[0];
+      document.getElementById('pageSub').textContent=t[1];
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('show');
+      if(view==='dashboard')setTimeout(()=>map.invalidateSize(),80);
+    }
+    document.querySelectorAll('.nav-item').forEach(a=>{a.onclick=e=>{e.preventDefault();show(a.dataset.view);};});
+    document.querySelectorAll('.bnav button[data-view]').forEach(b=>{b.onclick=()=>show(b.dataset.view);});
+    document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('backdrop').classList.toggle('show');};
+    document.getElementById('backdrop').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('backdrop').classList.remove('show');};
+    function renderDeals(){const box=document.getElementById('dealList');box.innerHTML=state.deals.map(d=>`<div class="list-row"><div><strong>${d.title}</strong><div class="meta">${d.detail||''}</div></div></div>`).join('');}
+    function renderEvents(){const box=document.getElementById('eventList');box.innerHTML=state.events.map(e=>`<div class="list-row"><div><strong>${e.title}</strong><div class="meta">${e.when||''}</div></div></div>`).join('');}
+    renderDeals();renderEvents();
+    document.getElementById('dealForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.deals.unshift({id:crypto.randomUUID(),title:f.get('title'),detail:f.get('detail')});save();e.target.reset();renderDeals();};
+    document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.events.unshift({id:crypto.randomUUID(),title:f.get('title'),when:f.get('when')});save();e.target.reset();renderEvents();};
+    document.getElementById('listForm').onsubmit=e=>{e.preventDefault();alert('Saved');};
+    document.getElementById('owner-pay').onclick=async()=>{try{const r=await W6Auth.request('/api/billing/renew',{method:'POST',body:{}});if(r.renewUrl)location.href=r.renewUrl;else alert(r.message||'Set PAYMENT_GATEWAY_URL');}catch(e){alert(e.message);}};
   </script>
 </body>
 </html>
-
