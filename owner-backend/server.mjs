@@ -8,16 +8,16 @@ import crypto from 'crypto';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 8787;
-if (!MASTER_EMAILS[0] || !process.env.MASTER_PASSWORD) throw new Error('Set MASTER_EMAILS and MASTER_PASSWORD in the Render environment.');
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
 const MASTER_EMAILS = (process.env.MASTER_EMAILS || '')
   .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+if (!MASTER_EMAILS[0] || !process.env.MASTER_PASSWORD) throw new Error('Set MASTER_EMAILS and MASTER_PASSWORD in the Render environment.');
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '256kb' }));
-app.use('/owner', express.static(path.join(__dirname, 'public/owner')));
+app.use(express.static(path.join(__dirname, 'public')));
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
