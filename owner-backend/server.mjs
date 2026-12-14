@@ -8,15 +8,16 @@ import crypto from 'crypto';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 8787;
-const ADMIN_KEY = process.env.ADMIN_KEY || 'mysecret123';
-const MASTER_EMAILS = (process.env.MASTER_EMAILS || 'damonkeyser@gmail.com')
+const ADMIN_KEY = process.env.ADMIN_KEY || '';
+const MASTER_EMAILS = (process.env.MASTER_EMAILS || '')
   .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+if (!MASTER_EMAILS[0] || !process.env.MASTER_PASSWORD) throw new Error('Set MASTER_EMAILS and MASTER_PASSWORD in the Render environment.');
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '256kb' }));
-app.use('/owner', express.static(path.join(__dirname, 'public/owner')));
+app.use(express.static(path.join(__dirname, 'public')));
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -50,7 +51,7 @@ function refreshSubscription(u) {
   else u.subscriptionStatus = 'expired';
   return u;
 }
-function emptyDb() { return { users: [], sessions: {}, claims: [], stores: {}, analytics: [], userData: {} }; }
+function emptyDb() { return { users: [], sessions: {}, claims: [], stores: {}, analytics: [], userData: {}, storeDeals: {} }; }
 function loadDb() {
   try {
     fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -66,7 +67,7 @@ let db = loadDb();
 function ensureMasterSeed() {
   const email = MASTER_EMAILS[0]; if (!email) return;
   if (db.users.some((u) => u.email === email)) return;
-  const pass = process.env.MASTER_PASSWORD || 'masterwater6';
+  const pass = process.env.MASTER_PASSWORD;
   db.users.push({ id: 'master-1', email, name: 'Master', role: 'master', plan: 'pro', passwordHash: hashPassword(pass), storeIds: [], subscriptionStatus: 'active', subscriptionEndsAt: null, createdAt: new Date().toISOString() });
   saveDb();
 }
@@ -231,7 +232,34 @@ app.post('/api/admin/approve', (req, res) => {
 app.get('/api/store/:storeId', (req, res) => {
   const store = db.stores[req.params.storeId];
   if (!store) return res.status(404).json({ error: 'Not found' });
-  res.json(store);
+  res.json({ ...store, deals: db.storeDeals[String(req.params.storeId)] || [] });
+});
+
+app.get('/api/store/:storeId/deals', (req, res) => {
+  const id = String(req.params.storeId);
+  res.json({ deals: (db.storeDeals[id] || []).filter((deal) => !deal.endsAt || Date.parse(deal.endsAt) > Date.now()) });
+});
+
+app.post('/api/stores/:storeId/deals', (req, res) => {
+  const owner = requireAuth(req, res); if (!owner) return;
+  const storeId = String(req.params.storeId);
+  if (owner.role !== 'master' && !(owner.storeIds || []).some((id) => String(id) === storeId)) return res.status(403).json({ error: 'Not your store' });
+  const title = String(req.body?.title || '').trim().slice(0, 100);
+  const detail = String(req.body?.detail || '').trim().slice(0, 500);
+  if (!title) return res.status(400).json({ error: 'Deal title required' });
+  const deals = db.storeDeals[storeId] || [];
+  const deal = { id: crypto.randomUUID(), storeId, title, detail, createdAt: new Date().toISOString() };
+  deals.unshift(deal); db.storeDeals[storeId] = deals.slice(0, 50); saveDb();
+  res.status(201).json({ deal });
+});
+
+app.delete('/api/stores/:storeId/deals/:dealId', (req, res) => {
+  const owner = requireAuth(req, res); if (!owner) return;
+  const storeId = String(req.params.storeId);
+  if (owner.role !== 'master' && !(owner.storeIds || []).some((id) => String(id) === storeId)) return res.status(403).json({ error: 'Not your store' });
+  const deals = db.storeDeals[storeId] || [], remaining = deals.filter((deal) => deal.id !== req.params.dealId);
+  if (remaining.length === deals.length) return res.status(404).json({ error: 'Deal not found' });
+  db.storeDeals[storeId] = remaining; saveDb(); res.json({ ok: true });
 });
 
 app.post('/api/analytics/track', (req, res) => {
