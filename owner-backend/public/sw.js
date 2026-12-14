@@ -1,5 +1,5 @@
 /* water6iswet service worker — real offline cache (not a blob URL) */
-const CACHE = 'w6iw-v2';
+const CACHE = 'w6iw-v3';
 const PRECACHE = [
   './',
   './index.html',
@@ -54,15 +54,16 @@ self.addEventListener('fetch', function(e) {
   }
   if (isApp) {
     e.respondWith(
-      caches.match(req).then(function(hit) {
-        var net = fetch(req).then(function(res) {
-          if (res && res.ok) {
-            var copy = res.clone();
-            caches.open(CACHE).then(function(c){ c.put(req, copy); });
-          }
-          return res;
-        }).catch(function(){ return hit; });
-        return hit || net;
+      fetch(req).then(function(res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(req, copy); });
+        }
+        return res;
+      }).catch(function() {
+        return caches.match(req).then(function(hit) {
+          return hit || new Response('', { status: 503, statusText: 'Offline page' });
+        });
       })
     );
   }
