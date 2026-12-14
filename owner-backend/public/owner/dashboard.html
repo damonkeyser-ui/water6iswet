@@ -44,7 +44,7 @@
         </div>
         <div class="top-actions">
           <span class="pill"><i></i> Live on map</span>
-          <a class="avatar" id="accountAvatar" href="../user/dashboard.html" aria-label="Open account profile">W</a>
+          <a class="avatar" id="accountAvatar" href="../user/dashboard.html?view=profile" aria-label="Open account profile" title="Open account profile" style="width:42px;height:42px;min-width:42px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></a>
         </div>
       </header>
       <div class="content">
@@ -238,7 +238,7 @@
   if(!token){location.replace('index.html');return}
   const session=await api('/api/auth/me'),user=session.user||{};
   if(!['owner','master'].includes(user.role)){location.replace('../user/dashboard.html');return}
-  put('pageTitle','Welcome back'+(user.name?', '+user.name:''));put('pageSub',(user.email||'')+' · '+(user.role==='master'?'Administrator':'Owner portal'));put('accountAvatar',(user.name||user.email||'W').trim().charAt(0).toUpperCase());
+  put('pageTitle','Welcome back'+(user.name?', '+user.name:''));put('pageSub',(user.email||'')+' · '+(user.role==='master'?'Administrator':'Owner portal'));const avatar=$('accountAvatar');if(avatar)avatar.setAttribute('aria-label','Open profile for '+(user.name||user.email||'your account'));
   const admin=$('admin-link');if(user.role==='master'&&admin)admin.style.display='';
   const summary=await api('/api/analytics/summary'),c=summary.counts||{},pin=count(c,['pin','pin_open','open','list']),directions=count(c,['directions','direction']),website=count(c,['website','website_click']),phone=count(c,['phone','call']);
   put('metric-pin',pin.toLocaleString());put('metric-directions',directions.toLocaleString());put('metric-website',website.toLocaleString());put('metric-phone',phone.toLocaleString());put('metric-total',(summary.total||0).toLocaleString());put('analytics-directions',directions.toLocaleString());put('analytics-website',website.toLocaleString());put('analytics-phone',phone.toLocaleString());
