@@ -3303,10 +3303,7 @@
           <option value="Lesotho">🇱🇸 Lesotho</option>
           <option value="United Kingdom">🇬🇧 United Kingdom</option>
         </select>
-        <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.85rem;color:var(--muted);cursor:pointer;user-select:none">
-          <input type="checkbox" id="event-upcoming-only" checked onchange="window._w6eventUpcomingOnly=this.checked;renderEvents()" />
-          Upcoming only
-        </label>
+        
       </div>
       <div id="events-list"></div>
     </section>
@@ -8957,7 +8954,7 @@ function clearRouteStopsAndNear(keepNear) {
     }
     function isUpcomingEvent(e) {
       var dt = eventDate(e);
-      if (!dt) return true;
+      if (!dt) return false;
       var today = new Date();
       today.setHours(0,0,0,0);
       return dt.getTime() >= today.getTime();
@@ -8967,13 +8964,7 @@ function clearRouteStopsAndNear(keepNear) {
     }
     function renderEvents() {
       var sel = document.getElementById('event-country-sel');
-      if (sel) sel.value = eventCountry || 'all';
-      var upcomingOnly = window._w6eventUpcomingOnly !== false;
-      try {
-        var cbUp = document.getElementById('event-upcoming-only');
-        if (cbUp) upcomingOnly = !!cbUp.checked;
-      } catch (eU) {}
-      var baseList = upcomingOnly ? liveEvents() : (EVENTS || []).slice();
+      if (sel) sel.value = eventCountry || 'all';      var baseList = liveEvents();
       const list = baseList.filter(e => eventCountry === 'all' || e.country === eventCountry);
       list.sort(function(a, b) {
         var da = eventDate(a), db = eventDate(b);
