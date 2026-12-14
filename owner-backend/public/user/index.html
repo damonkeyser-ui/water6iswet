@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sign in · water6iswet</title>
+  <link rel="stylesheet" href="user.css" />
+  <script src="../owner-config.js"></script>
+  <script src="../auth-client.js"></script>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="brand"><span class="mark">W6</span> water<span style="color:var(--primary)">6</span>iswet</div>
+      <h1 id="heading">Sign in</h1>
+      <p class="sub">User, owner or master — one login.</p>
+      <div class="seg">
+        <button type="button" class="on" data-tab="login">Log in</button>
+        <button type="button" data-tab="register">Sign up</button>
+      </div>
+      <form id="login-form">
+        <div class="field"><label>Email</label><input id="login-email" type="email" required autocomplete="username" /></div>
+        <div class="field"><label>Password</label><input id="login-pass" type="password" required minlength="6" autocomplete="current-password" /></div>
+        <button class="btn block" type="submit">Continue to map</button>
+      </form>
+      <form id="register-form" hidden>
+        <div class="field"><label>Name</label><input id="reg-name" type="text" placeholder="Your name" /></div>
+        <div class="field"><label>Email</label><input id="reg-email" type="email" required autocomplete="username" /></div>
+        <div class="field"><label>Password</label><input id="reg-pass" type="password" required minlength="6" autocomplete="new-password" /></div>
+        <button class="btn block" type="submit">Create account & enter</button>
+      </form>
+      <p id="err" class="hint" style="color:#ef4444;display:none"></p>
+      <p class="hint" style="margin-top:1rem">
+        <a href="../?w6open=1" id="back-map" style="color:var(--primary);font-weight:800;text-decoration:none">← Back to map</a>
+      </p>
+      <p class="hint" style="margin-top:.35rem"><a href="../owner/" style="color:var(--primary);font-weight:700">Business owner? Open owner portal →</a></p>
+    </div>
+  </div>
+  <script>
+    function nextUrl() {
+      try { var n = new URLSearchParams(location.search).get('next'); if (n && n.startsWith('/')) return n; } catch (e) {}
+      try { var s = sessionStorage.getItem('w6_after_login'); if (s) return s; } catch (e2) {}
+      return W6Auth.mapUrl();
+    }
+    function goMap(e) {
+      if (e) e.preventDefault();
+      try { sessionStorage.setItem('w6_open_map', '1'); } catch (_) {}
+      location.href = W6Auth.mapUrl();
+    }
+    document.getElementById('back-map').onclick = goMap;
+    function showErr(msg) {
+      var el = document.getElementById('err');
+      el.style.display = msg ? 'block' : 'none';
+      el.textContent = msg || '';
+    }
+    document.querySelectorAll('.seg button').forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll('.seg button').forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        const t = b.dataset.tab;
+        document.getElementById('login-form').hidden = t !== 'login';
+        document.getElementById('register-form').hidden = t !== 'register';
+        document.getElementById('heading').textContent = t === 'login' ? 'Sign in' : 'Create account';
+        showErr('');
+      };
+    });
+    (async () => {
+      try {
+        if ((localStorage.getItem('w6iw-gh-token') || '').length > 12 || localStorage.getItem('w6_trusted_master') === '1') {
+          localStorage.setItem('w6_trusted_master', '1');
+          location.href = nextUrl();
+          return;
+        }
+      } catch (_) {}
+      const u = await W6Auth.me();
+      if (u) {
+        if (u.role === 'master') { try { localStorage.setItem('w6_trusted_master', '1'); } catch (_) {} }
+        location.href = nextUrl();
+      }
+    })();
+    async function finish(user) {
+      try { sessionStorage.setItem('w6_just_logged_in', '1'); } catch (_) {}
+      if (user && user.role === 'master') { try { localStorage.setItem('w6_trusted_master', '1'); } catch (_) {} }
+      location.href = nextUrl();
+    }
+    document.getElementById('login-form').onsubmit = async (e) => {
+      e.preventDefault(); showErr('');
+      try { await finish(await W6Auth.login(document.getElementById('login-email').value, document.getElementById('login-pass').value)); }
+      catch (err) { showErr(err.message || 'Login failed'); }
+    };
+    document.getElementById('register-form').onsubmit = async (e) => {
+      e.preventDefault(); showErr('');
+      try { await finish(await W6Auth.register(document.getElementById('reg-email').value, document.getElementById('reg-pass').value, document.getElementById('reg-name').value)); }
+      catch (err) { showErr(err.message || 'Sign up failed'); }
+    };
+  </script>
+</body>
+</html>

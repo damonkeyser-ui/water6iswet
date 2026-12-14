@@ -16,7 +16,7 @@ const DB_FILE = path.join(DATA_DIR, 'db.json');
 
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '256kb' }));
-app.use('/owner', express.static(path.join(__dirname, 'public/owner')));
+app.use(express.static(path.join(__dirname, 'public')));
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
