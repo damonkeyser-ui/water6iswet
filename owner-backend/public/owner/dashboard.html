@@ -26,9 +26,9 @@
       <div class="side-section">Shop</div>
       <div class="shop-block"><strong id="shopName">Your listing</strong><span id="shopMeta">Sign in to see verified listing details</span></div>
       <div class="side-foot">
-        <a href="admin.html">Admin claims</a>
+        <a href="admin.html" id="admin-link" style="display:none">Admin claims</a>
         <a href="#" id="logout-link">Log out</a>
-        <a href="https://water6iswet.pages.dev" target="_blank" rel="noopener">Open public map</a>
+        <a href="../?w6open=1" target="_blank" rel="noopener">Open public map</a>
       </div>
     </aside>
     <div class="main">
@@ -55,7 +55,7 @@
           </div>
           <div class="grid-main">
             <div class="panel">
-              <div class="panel-h"><h2>Your pins on the map</h2><span class="meta">Tap a pin for click breakdown</span></div>
+              <div class="panel-h"><h2>Your pins on the map</h2><span class="meta">Verified listings connected to your account</span></div>
               <div class="map-wrap"><div id="ownerMap"></div><div class="map-hint">Tap a green pin</div></div>
               <div class="pin-detail" id="pinDetail">
                 <h3>Select a pin</h3>
@@ -101,7 +101,7 @@
             </div>
             <div class="panel">
               <div class="panel-h"><h2>Shop brief</h2><span class="tag green">Live</span></div>
-              <div class="panel-b" style="font-size:0.86rem;color:var(--muted);line-height:1.5">Insights will appear as real visitor activity is recorded.</div>
+              <div class="panel-b" id="shopBrief" style="font-size:0.86rem;color:var(--muted);line-height:1.5">Loading verified listing analytics…</div>
             </div>
           </div>
         </section>
@@ -109,7 +109,7 @@
           <div class="kpis"><div class="kpi"><div class="l">Recorded actions</div><div class="v" id="metric-total">—</div><div class="hint">Verified listing activity</div></div><div class="kpi"><div class="l">Directions</div><div class="v" id="analytics-directions">—</div><div class="hint">From your map listing</div></div><div class="kpi"><div class="l">Website clicks</div><div class="v" id="analytics-website">—</div><div class="hint">From your map listing</div></div><div class="kpi"><div class="l">Phone taps</div><div class="v" id="analytics-phone">—</div><div class="hint">From your map listing</div></div></div>
           <div class="panel"><div class="panel-h"><h2>Recent activity</h2></div><div class="feed" id="analyticsFeed"><p class="meta">Live activity appears after visitors use the map.</p></div></div>
         </section>
-        <section class="view" id="view-deals"/> hidden>
+        <section class="view" id="view-deals" hidden>
           <div class="panel">
             <div class="panel-h"><h2>Deals this week</h2><span class="meta">Shown on the public shop card</span></div>
             <div class="list" id="dealList"></div>
