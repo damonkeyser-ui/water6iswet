@@ -104,7 +104,7 @@
   }
 
   function dashboardForRole(role) {
-    if (role === 'master') return sitePath('owner/admin.html');
+    if (role === 'master') return sitePath('owner/dashboard.html');
     if (role === 'owner') return sitePath('owner/dashboard.html');
     return sitePath('user/dashboard.html');
   }
