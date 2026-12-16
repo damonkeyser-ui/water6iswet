@@ -3091,7 +3091,18 @@
     }
     .leaflet-interactive:focus { outline: none !important; }
   </style>
-<style>html.w6-limited-map .shop-detail [data-master-only]{display:none!important}.shop-detail .edit-section{display:none!important}</style>
+<style>html.w6-limited-map .shop-detail [data-master-only]{display:none!important}</style>
+<script>
+(function(){
+  var key='w6_age_confirmed_v1';
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('#enter-btn'))try{localStorage.setItem(key,'yes')}catch(_){}
+  },true);
+  document.addEventListener('DOMContentLoaded',function(){
+    try{if(localStorage.getItem(key)==='yes'&&typeof window.enterSite==='function')window.enterSite()}catch(_){}
+  });
+})();
+</script>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <div id="age-gate" style="background:#0b0f0c!important;color:#e8f0e9!important">
@@ -3172,6 +3183,7 @@
           gate.style.visibility = 'hidden';
         }
       } catch (e0) {}
+      window.dispatchEvent(new Event('w6-map-entered'));
       if (window.__w6ready && typeof window.__w6start === 'function') {
         try { window.__w6start(); } catch (e) { console.error(e); }
       }
@@ -3319,6 +3331,7 @@
           <span class="item"><i class="dot facility"></i> Grow Facility</span>
           <span class="item"><i class="dot processing"></i> Processing</span>
           <span class="item"><i class="dot testing"></i> Testing Lab</span>
+          <span class="item" data-master-only><i class="dot facility"></i> Farm</span>
           <span class="item"><i class="dot event-diamond"></i> Events</span>
           <span class="item"><span class="cov-swatch cov-done"></span> Area covered</span>
           <span class="item"><span class="cov-swatch cov-part"></span> Partly visited</span>
@@ -5179,6 +5192,7 @@
       catch (e) { return []; }
     }
     function saveIdList(key, arr) {
+      if(window.w6ScheduleMasterStatus&&['w6iw-hidden','w6iw-closed','w6iw-dead-web'].includes(key))window.w6ScheduleMasterStatus();
       try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
       scheduleAutoSave();
     }
@@ -6055,6 +6069,7 @@ function exportVisitedCsv() {
       return _visCache;
     }
     function saveVisited(s) {
+      if(window.w6ScheduleMasterStatus)window.w6ScheduleMasterStatus();
       _visCache = s;
       try { localStorage.setItem(VISITED_KEY, JSON.stringify(Array.from(s))); } catch (e) {}
     }
@@ -6069,6 +6084,7 @@ function exportVisitedCsv() {
       return _unsCache;
     }
     function saveUnsuccess(s) {
+      if(window.w6ScheduleMasterStatus)window.w6ScheduleMasterStatus();
       _unsCache = s;
       try { localStorage.setItem(UNSUCCESS_KEY, JSON.stringify(Array.from(s))); } catch (e) {}
     }
@@ -8444,7 +8460,7 @@ function clearRouteStopsAndNear(keepNear) {
           '<label for="edit-type">Shop type</label>' +
           '<select id="edit-type" class="full">' +
             (function(){
-              var opts = ['Dispensary','Private Club','CBD Shop','Grow Shop','Headshop','Grow Facility','Processing Facility','Testing Lab'];
+              var opts = ['Dispensary','Private Club','CBD Shop','Grow Shop','Headshop','Grow Facility','Processing Facility','Testing Lab','Farm'];
               var cur = badgeLabel(s.type, s.tags, s.name);
               return opts.map(function(o){
                 return '<option value="' + o + '"' + (o === cur ? ' selected' : '') + '>' + o + '</option>';
@@ -8544,6 +8560,7 @@ function clearRouteStopsAndNear(keepNear) {
         document.body.classList.add('modal-open');
       }
       try { w6SyncModalActions(Number(s.id)); } catch (eSyncOpen) {}
+      queueMicrotask(function(){if(window.w6SyncProfileCard)window.w6SyncProfileCard(s.id)});
       if (window.w6CanManageMap) {
         var masterCard=document.getElementById('modal-box'), editLink=document.createElement('a');
         editLink.className='modal-link';editLink.href='user/dashboard.html?view=profile&store='+encodeURIComponent(s.id);editLink.textContent='✏️ Edit listing in profile';
@@ -8576,25 +8593,6 @@ function clearRouteStopsAndNear(keepNear) {
       }
     }
     window.closeModal = closeModal;
-    window.w6RecordProfileVisit = async function(storeId){
-      var shop=STORES.find(function(item){return Number(item.id)===Number(storeId)});
-      if(!shop)return;
-      if(!window.W6Auth||!window.W6Auth.getToken()){location.href='user/index.html?next='+encodeURIComponent(location.pathname+location.search);return}
-      try{
-        var session=await window.W6Auth.me();if(!session){location.href='user/index.html';return}
-        var current=await window.W6Auth.getUserData(),items=Array.isArray(current.visited)?current.visited.slice():[];
-        var record={id:String(shop.id),storeId:Number(shop.id),name:String(shop.name||'Place'),city:String(shop.city||shop.province||''),when:new Date().toISOString()};
-        items=items.filter(function(item){return String(item.storeId||item.id)!==String(shop.id)});items.push(record);
-        await window.W6Auth.putUserData({visited:items.slice(-200)});
-        var button=document.querySelector('#modal-box [data-act="profile-visit"]');if(button){button.textContent='✓ Visited';button.classList.add('vis-on');button.disabled=true}
-      }catch(error){alert(error.message||'Could not save this visit to your account. Please try again.')}
-    };
-    window.w6ToggleProfileSaved = async function(storeId,button){
-      var shop=STORES.find(function(item){return Number(item.id)===Number(storeId)});if(!shop)return;
-      if(!window.W6Auth||!window.W6Auth.getToken()){location.href='user/index.html';return}
-      try{var data=await window.W6Auth.getUserData(),items=Array.isArray(data.saved)?data.saved.slice():[],index=items.findIndex(function(item){return String(item.storeId||item.id)===String(shop.id)}),saved=index<0;if(saved)items.push({id:String(shop.id),storeId:Number(shop.id),name:String(shop.name||'Place'),city:String(shop.city||shop.province||'')});else items.splice(index,1);await window.W6Auth.putUserData({saved:items.slice(-200)});if(button){button.textContent=saved?'★ Saved':'☆ Save place';button.classList.toggle('fav-on',saved)}}catch(error){alert(error.message||'Could not update your saved places. Please try again.')}
-    };
-    document.addEventListener('click',function(event){var button=event.target&&event.target.closest&&event.target.closest('[data-act="profile-visit"],[data-act="fav"]');if(!button)return;var storeId=button.closest('[data-store-id]')?.dataset.storeId;if(button.dataset.act==='profile-visit'){event.preventDefault();event.stopImmediatePropagation();window.w6RecordProfileVisit(storeId)}else if(!window.w6CanManageMap){event.preventDefault();event.stopImmediatePropagation();window.w6ToggleProfileSaved(storeId,button)}},true);
     (function(){var css=document.createElement('style');css.textContent='html.w6-limited-map #map-legend .item:has(.dot.facility),html.w6-limited-map #map-legend .item:has(.dot.processing),html.w6-limited-map #map-legend .item:has(.dot.testing){display:none!important}#modal-box.w6-public-shop-card .w6-shop-deals{margin:.8rem 0;padding:.75rem;border:1px solid rgba(34,197,94,.22);border-radius:12px;background:rgba(34,197,94,.06)}#modal-box.w6-public-shop-card .w6-shop-deals h3{font-size:.76rem;color:#86efac;margin:0 0 .45rem}#modal-box.w6-public-shop-card .w6-shop-deal{padding:.5rem 0;border-top:1px solid rgba(143,168,148,.14)}#modal-box.w6-public-shop-card .w6-shop-deal:first-of-type{border-top:0}#modal-box.w6-public-shop-card .w6-shop-deal strong{font-size:.8rem}#modal-box.w6-public-shop-card .w6-shop-deal p{margin:.2rem 0 0;color:#9aaa9e;font-size:.72rem}#modal-box.w6-public-shop-card [data-act="profile-visit"]{border-radius:999px;padding:.55rem .85rem;background:#22c55e;color:#052e16;font-weight:800}';document.head.appendChild(css)})();
     // Keyboard shortcuts (laptop): / focuses the search, Esc closes the open panel
     document.addEventListener('keydown', function(e) {
@@ -8734,7 +8732,14 @@ function clearRouteStopsAndNear(keepNear) {
           var saveId = id;
           var websiteEl = document.getElementById('edit-website');
           try { saveStoreWebsite(saveId, websiteEl ? websiteEl.value : ''); } catch (eWs) {}
-          function afterSave(s2, msg) {
+          async function afterSave(s2, msg) {
+            if(window.w6CanManageMap && s2 && window.W6Auth){
+              try{
+                var patch={address:String(s2.address||''),phone:String(s2.phone||''),hours:String(s2.hours||''),type:typeV,website:String(s2.website||'')};
+                if(Number.isFinite(Number(s2.lat))&&s2.lat!=null&&Number.isFinite(Number(s2.lng))&&s2.lng!=null){patch.lat=Number(s2.lat);patch.lng=Number(s2.lng)}
+                await W6Auth.request('/api/master/listings/'+encodeURIComponent(saveId),{method:'PUT',body:patch});
+              }catch(error){alert('Could not sync this listing to the live map: '+(error.message||'Please sign in again.'));return;}
+            }
             try {
               // Bust marker cache so pin colour / category updates after type change
               if (s2 && typeof _mkCache !== 'undefined' && _mkCache[Number(s2.id)]) {
@@ -11332,5 +11337,6 @@ function clearRouteStopsAndNear(keepNear) {
   <script src="smooth-map.js" defer></script>
   <script src="map-events.js" defer></script>
   <script src="map-experience.js" defer></script>
+  <script src="profile-sync.js" defer></script>
 </body>
 </html>

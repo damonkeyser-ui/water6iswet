@@ -66,14 +66,41 @@
     return data;
   }
 
+  var GUEST_KEY = 'w6_guest_profile_v1', merging = null;
+  function guestData() {
+    try { var x = JSON.parse(localStorage.getItem(GUEST_KEY) || '{}'); return {saved:Array.isArray(x.saved)?x.saved:[],visited:Array.isArray(x.visited)?x.visited:[],prefs:x.prefs||{}}; }
+    catch (_) { return {saved:[],visited:[],prefs:{}}; }
+  }
+  function saveGuest(data) { localStorage.setItem(GUEST_KEY, JSON.stringify(data)); }
+  async function mergeGuest() {
+    if (merging) return merging;
+    var guest = guestData();
+    if (!guest.saved.length && !guest.visited.length) return;
+    merging = (async function(){
+      var current = await request('/api/user/data');
+      function combine(a,b) {
+        var map = new Map();
+        (Array.isArray(a)?a:[]).concat(b).forEach(function(item){
+          var id = item && (item.storeId || item.id);
+          if (id != null && !map.has(String(id))) map.set(String(id),item);
+        });
+        return Array.from(map.values()).slice(-200);
+      }
+      await request('/api/user/data',{method:'PUT',body:{saved:combine(current.saved,guest.saved),visited:combine(current.visited,guest.visited)}});
+      try { localStorage.removeItem(GUEST_KEY); } catch (_) {}
+    })().finally(function(){merging=null;});
+    return merging;
+  }
   async function register(email, password, name) {
     var data = await request('/api/auth/register', { method: 'POST', body: { email: email, password: password, name: name } });
     setSession(data.token, data.user);
+    try { await mergeGuest(); } catch (_) {}
     return data.user;
   }
   async function login(email, password) {
     var data = await request('/api/auth/login', { method: 'POST', body: { email: email, password: password } });
     setSession(data.token, data.user);
+    try { await mergeGuest(); } catch (_) {}
     return data.user;
   }
   async function logout() {
@@ -85,6 +112,7 @@
     try {
       var data = await request('/api/auth/me');
       setSession(getToken(), data.user);
+      try { await mergeGuest(); } catch (_) {}
       return data.user;
     } catch (e) {
       if (e.status === 401) setSession(null, null);
@@ -122,6 +150,7 @@
 
   global.W6Auth = {
     apiBase: apiBase, getToken: getToken, getUser: getUser, setSession: setSession,
+    guestData: guestData, saveGuest: saveGuest, mergeGuest: mergeGuest,
     isLoggedIn: isLoggedIn, register: register, login: login, logout: logout, me: me,
     getUserData: getUserData, putUserData: putUserData, needsPayment: needsPayment,
     dashboardForRole: dashboardForRole, goAfterLogin: goAfterLogin, goMap: goMap,
