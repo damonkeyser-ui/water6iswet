@@ -11,13 +11,13 @@
     function finish(){
       if(!requested || !window.__w6AccessResult)return;
       root.classList.add('w6-entry-dismissed');
-      var welcome=document.getElementById('w6-welcome');
-      if(welcome)welcome.hidden=true;
+      var welcome=document.getElementById('age-gate');
+      if(welcome){welcome.classList.add('hidden');welcome.hidden=true;}
       if(window.__w6AccessResult.allowed && typeof window.enterSite==='function')window.enterSite();
     }
     window.__w6RequestEntry=function(){
       requested=true;
-      var button=document.getElementById('w6-enter');
+      var button=document.getElementById('enter-btn');
       if(button){button.disabled=true;button.textContent='Opening…';}
       finish();
     };
@@ -26,15 +26,27 @@
   })();
   </script>
   <style>
-  #w6-welcome{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;padding:24px;background:#0b0f0c;color:#e8f0e9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
-  #w6-welcome[hidden],.w6-skip-welcome #w6-welcome{display:none!important}
-  #w6-welcome .welcome-inner{width:min(100%,380px)}
-  #w6-welcome .welcome-mark{width:64px;height:64px;display:grid;place-items:center;margin:0 auto 20px;border-radius:18px;background:#22c55e;color:#052e16;font-size:22px;font-weight:800}
-  #w6-welcome h1{font-size:clamp(2rem,7vw,3.2rem);letter-spacing:-.045em;line-height:1.1;margin:0 0 12px;color:#e8f0e9}
-  #w6-welcome h1 span{color:#22c55e}
-  #w6-welcome p{color:#8fa894;font-size:1rem;line-height:1.5;margin:0 0 24px}
-  #w6-enter{border:0;border-radius:999px;padding:13px 25px;min-height:48px;background:#22c55e;color:#052e16;font:700 16px system-ui,sans-serif;cursor:pointer}
-  #w6-enter:focus-visible{outline:2px solid #e8f0e9;outline-offset:4px}
+    #age-gate{
+      position:fixed!important;inset:0!important;z-index:2147483647!important;
+      display:flex!important;align-items:center;justify-content:center;
+      background:#0b0f0c!important;color:#e8f0e9!important;
+      opacity:1!important;visibility:visible!important;
+    }
+    #age-gate.hidden{
+      display:none!important;visibility:hidden!important;pointer-events:none!important;
+    }
+    #app{display:none!important;opacity:0!important;background:#0b0f0c!important;}
+    #app.on{display:flex!important;opacity:1!important;}
+    #age-gate .gate{text-align:center;max-width:380px;padding:1.5rem;}
+    #age-gate .gate h1{font-size:1.75rem;margin:0 0 0.5rem;font-family:system-ui,sans-serif;}
+    #age-gate .gate h1 span{color:#22c55e;}
+    #age-gate .gate p{color:#8fa894;margin:0 0 1.5rem;font-family:system-ui,sans-serif;}
+    #age-gate .btn{border:none;border-radius:999px;padding:0.7rem 1.35rem;font-weight:600;font-family:system-ui,sans-serif;cursor:pointer;font-size:0.95rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+    #age-gate .btn-primary{background:#22c55e;color:#0b0f0c;}
+    #age-gate .btn-ghost{background:transparent;color:#8fa894;border:1px solid #243028;}
+    #age-gate .gate-row{display:flex;gap:0.75rem;justify-content:center;}
+
+  .w6-skip-welcome #age-gate{display:none!important;visibility:hidden!important}
   html:not(.w6-entry-dismissed) #w6-access-screen{visibility:hidden}
   </style>
   <style>html.w6-map-locked #app{display:none!important}#w6-access-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(ellipse at top,#21402c,#0b0f0c 65%);color:#e8f0e9;padding:16px;font:16px/1.5 system-ui}#w6-access-screen .access-card{width:min(440px,100%);background:#142019;border:1px solid #36553e;border-radius:22px;padding:24px}#w6-access-screen h1{font-size:28px;margin:8px 0}#w6-access-screen p{color:#b4c9b8;margin:8px 0 16px}#w6-access-screen a,#w6-access-screen button{display:block;text-align:center;margin:8px 0;padding:12px;border-radius:12px;font:700 16px system-ui;text-decoration:none;border:1px solid #45664d;color:#b7efbf;background:#192a1e;cursor:pointer}#w6-access-screen .primary{background:#a8eab1;color:#12331b}</style>
@@ -3262,14 +3274,21 @@
 
   </script>
 
-  <section id="w6-welcome" aria-label="Welcome to water6iswet">
-    <div class="welcome-inner">
-      <div class="welcome-mark" aria-hidden="true">W6</div>
+  <div id="age-gate" style="background:#0b0f0c!important;color:#e8f0e9!important">
+    <div class="gate">
       <h1>water<span>6</span>iswet</h1>
-      <p>Explore the map, places and upcoming events.</p>
-      <button id="w6-enter" type="button" onclick="window.__w6RequestEntry()">Enter water6iswet →</button>
+      <p>Personal map 18+</p>
+      <div class="gate-row">
+        <button class="btn btn-ghost" type="button" id="exit-btn">Exit</button>
+        <button class="btn btn-primary" type="button" id="enter-btn" onclick="window.__w6RequestEntry()">I am 18+</button>
+      </div>
+      <div class="w6-gate-notice" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #243028;text-align:left;font-family:system-ui,sans-serif;font-size:0.78rem;line-height:1.45;color:#8fa8a0">
+        <p style="margin:0 0 0.4rem;font-weight:600;color:#e8f0e9">&copy; 2026 Tristan Keyser</p>
+        <p style="margin:0 0 0.4rem">This personal map is owned by Tristan Keyser. Its design, code and compilation are protected by copyright and may not be copied, scraped or republished, in whole or in part, without written permission.</p>
+        <p style="margin:0">Store details are provided for personal information only and may be out of date. Always check before you travel.</p>
+      </div>
     </div>
-  </section>
+  </div>
   <div id="app">
     <header class="header">
       <div class="brand">water<span>6</span>iswet</div>
