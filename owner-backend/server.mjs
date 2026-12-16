@@ -161,8 +161,17 @@ app.get('/api/admin/site-analytics',(req,res)=>{
   const active=members.filter(x=>now-(db.activitySeen[x.id]||0)<300000).length;
   const saved=Object.values(db.userData||{}).reduce((n,d)=>n+(Array.isArray(d.saved)?d.saved.length:0),0);
   const visits=Object.values(db.userData||{}).reduce((n,d)=>n+(Array.isArray(d.visited)?d.visited.length:0),0);
+  const dayKey=t=>new Date(t+2*3600000).toISOString().slice(0,10);
+  const series=Array.from({length:7},(_,i)=>({date:dayKey(now-(6-i)*86400000),actions:0,registrations:0}));
+  const buckets=new Map(series.map(x=>[x.date,x]));
+  for(const row of db.analytics||[]){
+    const time=Date.parse(row.at);if(Number.isFinite(time)){const bucket=buckets.get(dayKey(time));if(bucket)bucket.actions++;}
+  }
+  for(const member of members){
+    const time=Date.parse(member.createdAt);if(Number.isFinite(time)){const bucket=buckets.get(dayKey(time));if(bucket)bucket.registrations++;}
+  }
   res.json({updatedAt:new Date(now).toISOString(),members:members.length,verified:members.filter(x=>x.emailVerified).length,
-    subscribers:members.filter(x=>entitled(x)).length,active,saved,visits,counts,
+    subscribers:members.filter(x=>entitled(x)).length,active,saved,visits,counts,series,
     new24h:members.filter(x=>Date.parse(x.createdAt)>now-86400000).length});
 });
 registerBilling(app, db, saveDb, requireAuth);

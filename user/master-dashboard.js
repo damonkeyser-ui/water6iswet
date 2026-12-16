@@ -1,39 +1,55 @@
 window.W6MasterDashboard={mount(){
  const root=document.body;
- root.innerHTML='<main class="master-shell"><header class="master-header"><a class="master-brand" href="../index.html?w6open=1"><span>W6</span> water6iswet</a><div><a href="../index.html?w6open=1">Open map</a><button id="master-logout">Sign out</button></div></header><section class="master-heading"><span>MANAGEMENT</span><h1>Site analytics</h1><p>Live activity across your water6iswet map.</p></section><div class="master-status" role="status" id="master-status">Loading analytics…</div><div class="master-grid" id="master-grid"></div><p class="master-note">Active members are signed-in map visitors seen in the last 5 minutes. Counts are aggregated.</p></main>';
+ root.innerHTML='<main class="master-shell"><header class="master-header"><a class="master-brand" href="../index.html?w6open=1"><span>W6</span> water6iswet</a><div><a href="../index.html?w6open=1">Open map</a><button id="master-logout">Sign out</button></div></header><section class="master-heading"><span>MANAGEMENT</span><h1>Site analytics</h1><p>Live activity across your water6iswet map.</p></section><div class="master-status" role="status" id="master-status">Loading analytics…</div><section class="master-grid" id="master-grid" aria-label="Site overview"></section><section class="master-charts"><article class="master-chart"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id="actions-chart"></div></article><article class="master-chart"><h2>New members</h2><p>Registrations · last 7 days</p><div id="members-chart"></div></article><article class="master-chart"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id="breakdown"></div></article></section><p class="master-note">Active members are signed-in map visitors seen in the last 5 minutes. Activity charts use retained records, up to 5,000 recent actions. Dates use South African time.</p></main>';
  const style=document.createElement('style');style.textContent=`
- .master-shell{position:relative;isolation:isolate;max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
+ .master-shell{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
  .master-header{padding-bottom:18px;border-bottom:1px solid #243028}.master-brand{font-size:18px;font-weight:750}
  .master-brand span{display:inline-grid;place-items:center;background:#22c55e;color:#052e16;width:34px;height:34px;border-radius:9px;font-size:13px}
  .master-header button,.master-header>div a{padding:9px 14px;border:1px solid #243028;background:#121a14;color:#e8f0e9;border-radius:10px;font:600 14px system-ui}
  .master-heading{margin:30px 0 16px}.master-heading span{font-size:11px;letter-spacing:.12em;color:#22c55e;font-weight:700}
  .master-heading h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:6px 0}
- .master-heading p,.master-status,.master-note,.master-tile span{color:#8fa894}
+ .master-heading p,.master-status,.master-note,.master-tile span,.master-chart p{color:#8fa894}
  .master-status,.master-note{font-size:13px;margin:12px 0}.master-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}
- .master-tile{background:#0d1612;border:1px solid #243028;border-radius:14px;padding:18px;display:grid;gap:8px}
- .master-shell:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 0%,rgba(34,197,94,.13),transparent 40%),linear-gradient(rgba(34,197,94,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(34,197,94,.035) 1px,transparent 1px);background-size:auto,36px 36px,36px 36px}
- .master-heading{padding:24px;border:1px solid #254431;border-radius:16px;background:linear-gradient(120deg,#101e16,#0b0f0c);position:relative;overflow:hidden}
- .master-heading:after{content:"";position:absolute;right:0;top:0;width:35%;height:2px;background:linear-gradient(90deg,transparent,#22c55e)}
- .master-status{display:flex;align-items:center;gap:8px;font-family:system-ui,sans-serif}
- .master-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;animation:master-pulse 2s infinite}
- @keyframes master-pulse{50%{opacity:.5}}
- .master-tile{position:relative;overflow:hidden;background:linear-gradient(145deg,#102018,#0d1612);border-color:#284331;box-shadow:0 8px 24px #0002}
- .master-tile:before{content:"";position:absolute;top:0;left:18px;width:32px;height:2px;background:#22c55e;box-shadow:0 0 10px #22c55e}
- .master-tile strong{font-size:30px;letter-spacing:-.035em;color:#e8f0e9}.master-tile span{font-size:14px}
- @media(prefers-reduced-motion:reduce){.master-status:before{animation:none}}
+ .master-tile,.master-chart{background:#0d1612;border:1px solid #243028;border-radius:14px;padding:18px}
+ .master-tile{display:grid;gap:8px}.master-tile strong{font-size:30px;letter-spacing:-.035em;color:#e8f0e9}.master-tile span{font-size:14px}
+ .master-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+ .master-chart h2{font-size:19px;letter-spacing:-.02em;margin:0 0 4px}.master-chart p{font-size:13px;margin:0 0 16px}
+ .master-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:160px;border-bottom:1px solid #243028}
+ .master-bar-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;gap:4px}
+ .master-bar{width:70%;max-width:32px;min-height:0;background:#22c55e;border-radius:5px 5px 0 0}
+ .master-bar-value,.master-bar-date{font-size:11px;color:#8fa894}.master-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:7px}
+ .master-break{display:grid;gap:10px}.master-break-row{display:grid;grid-template-columns:minmax(85px,1fr) 2fr auto;align-items:center;gap:8px;font-size:13px;color:#e8f0e9}
+ .master-track{height:8px;background:#121a14;border:1px solid #243028;border-radius:9px;overflow:hidden}.master-fill{height:100%;background:#22c55e;border-radius:9px}
+ @media(max-width:700px){.master-charts{grid-template-columns:1fr}}
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
  const labels=[['active','Active now'],['members','Registered members'],['subscribers','Active subscribers'],['new24h','New members · 24h'],['saved','Saved places'],['visits','Recorded visits'],['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
+ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+ function bars(id,series,key){
+   const host=document.getElementById(id);host.replaceChildren();
+   const max=Math.max(1,...series.map(d=>Number(d[key])||0)),chart=el('div','master-bars'),dates=el('div','master-dates');
+   for(const d of series){
+     const n=Number(d[key])||0,col=el('div','master-bar-col'),bar=el('div','master-bar');
+     col.title=d.date+': '+n;bar.style.height=(n/max*80)+'%';col.append(el('span','master-bar-value',n.toLocaleString()),bar);chart.append(col);
+     dates.append(el('span','master-bar-date',d.date.slice(5)));
+   }
+   host.append(chart,dates);
+ }
+ function breakdown(counts){
+   const host=document.getElementById('breakdown');host.replaceChildren();const entries=[['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
+   const max=Math.max(1,...entries.map(([k])=>Number(counts[k])||0)),box=el('div','master-break');
+   for(const [key,label] of entries){const n=Number(counts[key])||0,row=el('div','master-break-row'),track=el('div','master-track'),fill=el('div','master-fill');fill.style.width=n/max*100+'%';track.append(fill);row.append(el('span','',label),track,el('strong','',n.toLocaleString()));box.append(row)}host.append(box);
+ }
  let busy=false;
  async function refresh(){
    if(busy)return;busy=true;
    const status=document.getElementById('master-status'),grid=document.getElementById('master-grid');
    try{
-     const data=await W6Auth.request('/api/admin/site-analytics');
-     grid.replaceChildren();
-     for(const [key,label] of labels){const tile=document.createElement('article');tile.className='master-tile';const name=document.createElement('span'),value=document.createElement('strong');name.textContent=label;value.textContent=Number(data[key]??data.counts?.[key]??0).toLocaleString();tile.append(name,value);grid.append(tile)}
-     status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
+     const data=await W6Auth.request('/api/admin/site-analytics');grid.replaceChildren();
+     for(const [key,label] of labels){const tile=el('article','master-tile');tile.append(el('span','',label),el('strong','',Number(data[key]??data.counts?.[key]??0).toLocaleString()));grid.append(tile)}
+     if(Array.isArray(data.series)){bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
+     breakdown(data.counts||{});status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
    }catch(e){status.textContent=e.status===401?'Session expired. Sign in again.':'Analytics unavailable. Retrying…'}
    finally{busy=false}
  }
