@@ -3093,34 +3093,12 @@
   </style>
 <style>html.w6-limited-map .shop-detail [data-master-only]{display:none!important}</style>
 <script>
-(function(){
-  var key='w6_age_confirmed_v1';
-  document.addEventListener('click',function(e){
-    if(e.target.closest&&e.target.closest('#enter-btn'))try{localStorage.setItem(key,'yes')}catch(_){}
-  },true);
-  document.addEventListener('DOMContentLoaded',function(){
-    try{if(localStorage.getItem(key)==='yes'&&typeof window.enterSite==='function')window.enterSite()}catch(_){}
-  });
-})();
+document.addEventListener('DOMContentLoaded',function(){
+  if(typeof window.enterSite==='function')window.enterSite();
+});
 </script>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
-  <div id="age-gate" style="background:#0b0f0c!important;color:#e8f0e9!important">
-    <div class="gate">
-      <h1>water<span>6</span>iswet</h1>
-      <p>Personal map 18+</p>
-      <div class="gate-row">
-        <button class="btn btn-ghost" type="button" id="exit-btn">Exit</button>
-        <button class="btn btn-primary" type="button" id="enter-btn" onclick="enterSite()">I am 18+</button>
-      </div>
-      <div class="w6-gate-notice" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #243028;text-align:left;font-family:system-ui,sans-serif;font-size:0.78rem;line-height:1.45;color:#8fa8a0">
-        <p style="margin:0 0 0.4rem;font-weight:600;color:#e8f0e9">&copy; 2026 Tristan Keyser</p>
-        <p style="margin:0 0 0.4rem">This personal map is owned by Tristan Keyser. Its design, code and compilation are protected by copyright and may not be copied, scraped or republished, in whole or in part, without written permission.</p>
-        <p style="margin:0">Store details are provided for personal information only and may be out of date. Always check before you travel.</p>
-      </div>
-    </div>
-  </div>
-
   <script>
   /* Early boot: age-gate works before the 700KB store data finishes parsing */
   (function(){
@@ -3229,7 +3207,7 @@
         <button type="button" data-view="events" onclick="window.showView&&window.showView('events')">Events</button>
         <button type="button" data-view="visited" onclick="window.showView&&window.showView('visited')">Visited</button>
       </nav>
-      <div class="header-right"></div>
+      <div class="header-right"><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/preview.html?mode=guest&amp;view=profile" title="Profile" aria-label="Open profile">👤</a></div></div>
     </header>
 
     <div class="chips country-chips" id="country-chips">
@@ -11334,9 +11312,9 @@ function clearRouteStopsAndNear(keepNear) {
     </div>
   </div>
 </div>
-  <script src="smooth-map.js" defer></script>
+  <script src="smooth-map.js?v=4" defer></script>
   <script src="map-events.js" defer></script>
-  <script src="map-experience.js" defer></script>
-  <script src="profile-sync.js" defer></script>
+  <script src="map-experience.js?v=4" defer></script>
+  <script src="profile-sync.js?v=4" defer></script>
 </body>
 </html>

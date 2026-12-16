@@ -1,5 +1,5 @@
 /* water6iswet service worker — real offline cache (not a blob URL) */
-const CACHE = 'w6iw-v3';
+const CACHE = 'w6iw-v4';
 const PRECACHE = [
   './',
   './index.html',
