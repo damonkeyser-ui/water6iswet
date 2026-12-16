@@ -9,6 +9,7 @@ import { registerPromotions } from './promotions.mjs';
 import { registerBilling, entitled, billingReady } from './billing.mjs';
 import { registerAccountFlows } from './account-flows.mjs';
 import { registerMasterListings } from './master-listings.mjs';
+import { registerInsights } from './insights.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -151,6 +152,7 @@ app.post('/api/activity/heartbeat',(req,res)=>{
   if(now-(db.activitySeen[u.id]||0)>55000){db.activitySeen[u.id]=now;saveDb();}
   res.json({ok:true});
 });
+registerInsights(app, db, saveDb, requireAuth);
 app.get('/api/admin/site-analytics',(req,res)=>{
   const u=requireAuth(req,res);if(!u)return;
   if(u.role!=='master')return res.status(403).json({error:'Management access required.'});
