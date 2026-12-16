@@ -8,7 +8,7 @@ function parseMap(html, all = false) {
   const rows = JSON.parse(html.slice(start, end));
   if (!Array.isArray(rows) || rows.length < 1000) throw new Error('Incomplete map data');
   return new Map(rows.filter(s => all || /^(dispensary|private club|cbd shop|cbd|grow shop|headshop)$/i.test(s.type || ''))
-    .map(s => [String(s.id), all ? { id:s.id, name:s.name, type:s.type, address:s.address, city:s.city, country:s.country, lat:s.lat, lng:s.lng, phone:s.phone, website:s.website, hours:s.hours, description:s.description } : { id: s.id, name: s.name, address: s.address, city: s.city, country: s.country, lat: s.lat, lng: s.lng }]));
+    .map(s => [String(s.id), all ? { id:s.id, name:s.name, type:s.type, address:s.address, city:s.city, country:s.country, lat:s.lat, lng:s.lng, phone:s.phone, website:s.website, hours:s.hours, description:s.description } : { id: s.id, name: s.name, type:s.type, tags:s.tags||[], address: s.address, city: s.city, country: s.country, lat: s.lat, lng: s.lng }]));
 }
 
 export function createListingCache(directory, all = false) {

@@ -6,6 +6,7 @@ import crypto from 'crypto';
 import { openStore } from './storage.mjs';
 import { createListingCache } from './listings.mjs';
 import { registerPromotions } from './promotions.mjs';
+import { registerBilling, entitled, billingReady } from './billing.mjs';
 import { registerMasterListings } from './master-listings.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -19,6 +20,7 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 
 app.set('trust proxy', 1);
 app.use(cors({ origin: true, credentials: true }));
+app.use('/api/billing/webhook', express.raw({type:'application/json',limit:'256kb'}));
 app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 const authAttempts = new Map();
@@ -57,13 +59,9 @@ function publicUser(u) {
   };
 }
 function refreshSubscription(u) {
-  if (!u) return u;
-  if (u.role === 'master') { u.subscriptionStatus = 'active'; return u; }
-  if ((u.plan || 'free') === 'free') { u.subscriptionStatus = 'active'; return u; }
-  const ends = u.subscriptionEndsAt ? Date.parse(u.subscriptionEndsAt) : 0;
-  if (ends && ends > Date.now()) u.subscriptionStatus = 'active';
-  else if (u.subscriptionStatus === 'active' || !u.subscriptionStatus) u.subscriptionStatus = 'past_due';
-  else u.subscriptionStatus = 'expired';
+  if(!u)return u;
+  if(u.role==='master'){u.subscriptionStatus='active';return u}
+  if(u.subscriptionStatus==='active'&&(!u.subscriptionEndsAt||Date.parse(u.subscriptionEndsAt)<=Date.now()))u.subscriptionStatus='expired';
   return u;
 }
 const storage = await openStore(DATA_DIR);
@@ -139,6 +137,13 @@ function requireAuth(req, res) {
   return u;
 }
 
+registerBilling(app, db, saveDb, requireAuth);
+app.use('/api/stores', (req,res,next)=>{
+  if(!billingReady()||!['POST','DELETE'].includes(req.method)||!/^\/[^/]+\/(deals|events|promotions)(\/|$)/.test(req.path))return next();
+  const user=requireAuth(req,res);if(!user)return;
+  if(!entitled(user,'owner'))return res.status(403).json({error:'An active Owner subscription is required.'});
+  next();
+});
 registerPromotions(app, db, saveDb, requireAuth, canManageStore, getListings);
 
 app.get('/api/health', (req, res) => res.json({ ok: true, auth: true, storage: storage.kind }));

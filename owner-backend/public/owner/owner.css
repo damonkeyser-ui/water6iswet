@@ -25,3 +25,5 @@ button,.btn,.nav-item,.side-foot a,.pill{line-height:1.3}.btn{display:inline-fle
 @media(max-width:600px){.studio-quick{width:100%}.studio-quick button{flex:1}.content{padding:12px 10px 28px}.panel-h{flex-wrap:wrap}.form{padding:12px}.kpis{gap:8px}.kpi{padding:10px}.top-actions #logout-top{font-size:12px}}
 
 [hidden]{display:none!important}
+
+.store-dot-hit{width:36px;height:36px;display:flex;align-items:center;justify-content:center}.store-dot-core{width:16px;height:16px;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.4)}

@@ -207,3 +207,5 @@ button { cursor: pointer; border: none; background: none; }
 @media(prefers-reduced-motion:reduce){.category-tile,.event-tile{transition:none;transform:none!important}}
 
 [hidden]{display:none!important}
+
+.plan-nav{display:block;padding:.75rem 1rem;color:#b9e9c0;text-decoration:none;border-radius:12px;font-weight:700}.plan-nav:hover{background:#20372a}
