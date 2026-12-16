@@ -60,7 +60,10 @@
       if (!Number.isFinite(listing.lat) || !Number.isFinite(listing.lng)) continue;
       const point = [listing.lat, listing.lng]; points.push(point);
       const popup = document.createElement('span'); popup.textContent = listing.name;
-      const marker = L.marker(point).addTo(map).bindPopup(popup);
+      const type=String(listing.type||'').toLowerCase(),blob=[type,listing.name||'',...(listing.tags||[])].join(' ').toLowerCase();
+      const color=/testing lab/.test(blob)?'#06b6d4':/processing facility/.test(blob)?'#4b5563':/grow facility|cultivation facility/.test(blob)?'#111827':/head.?shop/.test(blob)?'#dc2626':/private club|social club|cannabis club/.test(blob)?'#2563eb':/grow shop|seed ?bank|nursery/.test(blob)?'#9333ea':/cbd/.test(blob)?'#f59e0b':'#22c55e';
+      const icon=L.divIcon({className:'store-dot',html:'<div class="store-dot-hit"><div class="store-dot-core" style="background:'+color+'"></div></div>',iconSize:[36,36],iconAnchor:[18,18],popupAnchor:[0,-12]});
+      const marker = L.marker(point,{icon}).addTo(map).bindPopup(popup);
       marker.on('click', () => {
         const detail = byId('pinDetail'), title = document.createElement('h3'), address = document.createElement('p');
         title.textContent = listing.name; address.textContent = listing.address || listing.city || '';

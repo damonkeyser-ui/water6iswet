@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../shop-feature.css?v=1">
 <script src="../shop-feature.js?v=1" defer></script>
 <script src="studio-experience.js?v=1" defer></script>
-<link rel="stylesheet" href="owner.css?v=3">
+<link rel="stylesheet" href="owner.css?v=4">
 </head>
 <body>
   <div class="backdrop" id="backdrop"></div>
@@ -32,6 +32,7 @@
       <div class="side-section">Shop</div>
       <div class="shop-block"><strong id="shopName">Your listing</strong><span id="shopMeta">Sign in to see verified listing details</span></div>
       <div class="side-foot">
+        <a href="../user/plans.html">💳 Membership &amp; billing</a>
         <a href="admin.html" id="admin-link" style="display:none">Admin claims</a>
         <a href="#" id="logout-link">Log out</a>
         <a href="../?w6open=1" target="_blank" rel="noopener">Open public map</a>
@@ -238,7 +239,7 @@
  try{const session=await request('/api/auth/me');const user=session.user||{};if(!['owner','master'].includes(user.role)){form.hidden=true;box.textContent='Owner access is required to publish deals.';return}picker.replaceChildren();const listingData=await request('/api/owner/listings');(listingData.listings||[]).forEach(item=>{const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+(item.city||'#'+item.id);picker.appendChild(option)});if(!picker.options.length){const option=document.createElement('option');option.value='';option.textContent='No verified listing';picker.appendChild(option);form.hidden=true}picker.onchange=load;form.addEventListener('submit',async event=>{event.preventDefault();if(!picker.value)return;const values=new FormData(form);message.textContent='Publishing…';try{await request('/api/stores/'+encodeURIComponent(picker.value)+'/deals','POST',{title:values.get('title'),detail:values.get('detail')});form.reset();message.textContent='Published to your shop card.';await load()}catch(error){message.textContent=error.message}});await load()}catch(error){form.hidden=true;box.textContent=error.message}
 })();
 </script>
-<script src="portal.js"></script>
+<script src="portal.js?v=2"></script>
 <script src="studio-experience.js?v=1" defer></script>
 </body>
 </html>
