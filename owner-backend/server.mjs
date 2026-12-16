@@ -161,7 +161,7 @@ app.post('/api/auth/login', (req, res) => {
   const password = String(req.body?.password || '');
   const user = db.users.find((u) => u.email === email);
   if (!user || !checkPassword(password, user.passwordHash)) return res.status(401).json({ error: 'Invalid email or password' });
-  if (process.env.W6_PAID_ACCESS_ENABLED==='true' && user.role!=='master' && !user.emailVerified) return res.status(403).json({error:'Confirm your email before signing in.',code:'EMAIL_UNVERIFIED'});
+  if (user.role!=='master' && !user.emailVerified) return res.status(403).json({error:'Confirm your email before signing in.',code:'EMAIL_UNVERIFIED'});
   refreshSubscription(user);
   const token = newToken();
   db.sessions[token] = { userId: user.id, expiresAt: Date.now() + 30 * 864e5 };
