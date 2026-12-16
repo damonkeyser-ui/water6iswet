@@ -1,6 +1,6 @@
 window.W6MasterDashboard={mount(){
  const root=document.body;
- root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Site analytics</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports</h2><p>Public GitHub reports. GitHub notifications depend on your watch settings.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh</button><a href=\"https://github.com/damonkeyser-ui/water6iswet/issues\" target=\"_blank\" rel=\"noopener noreferrer\">Open GitHub inbox ↗</a></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
+ root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Site analytics</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"visits\" aria-pressed=\"false\">Visited</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Activity over 7 days</h2><p>Recorded map actions</p><div id=\"overview-activity\"></div></article><article class=\"master-chart\"><h2>Activity mix</h2><p>Recorded action types</p><div class=\"master-mix\" id=\"overview-mix\"></div></article></section><section data-master-panel=\"visits\" hidden><article class=\"master-chart\"><h2>Visited places</h2><p>Your map visit records and status notes.</p><div class=\"master-visit-filters\"><input id=\"mv-search\" type=\"search\" placeholder=\"Search places\" aria-label=\"Search visited places\"><select id=\"mv-status\" aria-label=\"Visit status\"><option value=\"success\">Visited / success</option><option value=\"failure\">Unsuccessful</option><option value=\"hidden\">Hidden</option><option value=\"closed\">Closed</option><option value=\"siteDown\">Website down</option><option value=\"all\">All statuses</option></select><select id=\"mv-country\" aria-label=\"Country\"><option value=\"\">All countries</option></select></div><div id=\"mv-list\" role=\"status\">Open this tab to load visits.</div></article></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports</h2><p>Public GitHub reports. GitHub notifications depend on your watch settings.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh</button><a href=\"https://github.com/damonkeyser-ui/water6iswet/issues\" target=\"_blank\" rel=\"noopener noreferrer\">Open GitHub inbox ↗</a></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
  const style=document.createElement('style');style.textContent=`
  .master-shell{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -59,9 +59,70 @@ window.W6MasterDashboard={mount(){
    tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));
    panels.forEach(panel=>panel.hidden=panel.dataset.masterPanel!==tab.dataset.masterTab);
    if(tab.dataset.masterTab==='reports'&&!reportLoaded)loadReports();
+   if(tab.dataset.masterTab==='visits')loadMasterVisits();
  }));
  const labels=[['active','Active now'],['members','Registered members'],['subscribers','Active subscribers'],['new24h','New members · 24h'],['saved','Saved places'],['visits','Recorded visits'],['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+
+
+ const colors=['#22c55e','#38bdf8','#a78bfa','#f5b942'];
+ function drawMix(counts){
+   const host=document.getElementById('overview-mix');host.replaceChildren();
+   const entries=[['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
+   const total=entries.reduce((s,[k])=>s+(Number(counts[k])||0),0);
+   const ring=el('div','master-ring'),legend=el('div','master-ring-legend');let at=0;
+   const stops=entries.map(([k],j)=>{const from=at;at+=total?(Number(counts[k])||0)/total*100:0;return colors[j]+' '+from+'% '+at+'%'});
+   ring.style.background=total?'conic-gradient('+stops.join(',')+')':'#26352b';
+   const center=el('div','master-ring-center');center.append(el('strong','',total.toLocaleString()),el('small','','Actions'));ring.append(center);
+   entries.forEach(([k,label],j)=>{const row=el('div','master-ring-row'),dot=el('i');dot.style.background=colors[j];row.append(dot,el('span','',label),el('strong','',(Number(counts[k])||0).toLocaleString()));legend.append(row)});
+   host.append(ring,legend);
+ }
+ let visitRecords=null,visitLoading=false;
+ const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+ const statusKeys={success:'w6iw-visited',failure:'w6iw-unsuccess',hidden:'w6iw-hidden',closed:'w6iw-closed',siteDown:'w6iw-dead-web'};
+ const statusLabels={success:'Visited / success',failure:'Unsuccessful',hidden:'Hidden',closed:'Closed',siteDown:'Website down'};
+ function renderMasterVisits(){
+   if(!visitRecords)return;
+   const search=document.getElementById('mv-search').value.trim().toLowerCase(),status=document.getElementById('mv-status').value,country=document.getElementById('mv-country').value;
+   const list=visitRecords.filter(r=>(status==='all'||r.status===status)&&(!country||r.country===country)&&(!search||[r.name,r.city,r.country,r.note].join(' ').toLowerCase().includes(search)));
+   const host=document.getElementById('mv-list');host.replaceChildren();
+   host.append(el('p','master-visit-summary',list.length.toLocaleString()+' records'));
+   if(!list.length){host.append(el('p','','No matching records.'));return}
+   list.sort((a,b)=>(b.ts||0)-(a.ts||0)||a.name.localeCompare(b.name));
+   for(const r of list){
+     const row=el('article','master-visit-row'),copy=el('div');
+     copy.append(el('strong','',r.name),el('small','',[r.city,r.country,r.date].filter(Boolean).join(' · ')));
+     if(r.note)copy.append(el('small','',r.note));
+     const link=el('a','master-visit-link','Open map ↗');link.href='../index.html?w6open=1&store='+encodeURIComponent(r.id);
+     row.append(copy,el('span','master-status-pill',statusLabels[r.status]),link);host.append(row);
+   }
+ }
+ async function loadMasterVisits(){
+   if(visitRecords){renderMasterVisits();return}if(visitLoading)return;visitLoading=true;
+   const host=document.getElementById('mv-list');host.textContent='Loading your map records…';
+   try{
+     const profile=await W6Auth.getUserData();
+     const response=await fetch('../index.html',{cache:'no-cache'});if(!response.ok)throw Error();
+     const html=await response.text(),doc=new DOMParser().parseFromString(html,'text/html'),script=doc.getElementById('w6-stores');
+     if(!script)throw Error();
+     const stores=JSON.parse(script.textContent),custom=readLocal('w6iw-custom-stores',[]),lookup=new Map([...stores,...(Array.isArray(custom)?custom:[])].map(s=>[String(s.id),s]));
+     const meta=readLocal('w6iw-visit-meta',{}),status=profile.prefs?.mapStatus||{},records=[];
+     for(const [kind,key] of Object.entries(statusKeys)){
+       const ids=Array.isArray(status[kind])?status[kind]:readLocal(key,[]);
+       for(const id of Array.isArray(ids)?ids:[]){
+         const s=lookup.get(String(id)),m=meta[String(id)]||{};
+         records.push({id,name:s?.name||'Listing #'+id,city:s?.city||'',country:s?.country||'',status:kind,note:m.note||'',date:m.date||'',ts:Number(m.ts)||0});
+       }
+     }
+     visitRecords=records;
+     const select=document.getElementById('mv-country');
+     for(const country of [...new Set(records.map(r=>r.country).filter(Boolean))].sort()){const opt=el('option','',country);opt.value=country;select.append(opt)}
+     renderMasterVisits();
+   }catch{host.textContent='Could not load your map records. Reopen this tab to retry.'}
+   finally{visitLoading=false}
+ }
+ for(const id of ['mv-search','mv-status','mv-country'])document.getElementById(id).addEventListener(id==='mv-search'?'input':'change',renderMasterVisits);
+
  function bars(id,series,key){
    const host=document.getElementById(id);host.replaceChildren();
    const max=Math.max(1,...series.map(d=>Number(d[key])||0)),chart=el('div','master-bars'),dates=el('div','master-dates');
@@ -88,8 +149,8 @@ window.W6MasterDashboard={mount(){
      W6Auth.request('/api/analytics/summary?storeId=999999999').then(result=>{
        linkTile.lastElementChild.textContent=Number(result.counts?.website||0).toLocaleString();
      }).catch(()=>{});
-     if(Array.isArray(data.series)){bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
-     breakdown(data.counts||{});status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
+     if(Array.isArray(data.series)){bars('overview-activity',data.series,'actions');bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
+     drawMix(data.counts||{});breakdown(data.counts||{});status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
    }catch(e){status.textContent=e.status===401?'Session expired. Sign in again.':'Analytics unavailable. Retrying…'}
    finally{busy=false}
  }

@@ -50,7 +50,24 @@
      box.append(row);
    });
  }
+ function renderPersonalActivity(){
+ const host=$('personal-activity');if(!host)return;
+ const saved=(data.saved||[]).length,visits=data.visited||[],total=saved+visits.length;
+ const ring=$('personal-ring'),pct=total?saved/total*100:0;
+ ring.style.background=total?'conic-gradient(#22c55e 0% '+pct+'%,#38bdf8 '+pct+'% 100%)':'#26352b';
+ $('personal-total').textContent=total.toLocaleString();$('personal-saved').textContent=saved.toLocaleString();$('personal-visits').textContent=visits.length.toLocaleString();
+ const chart=$('personal-bars');chart.replaceChildren();
+ const days=[];
+ for(let offset=6;offset>=0;offset--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-offset);const end=new Date(d);end.setDate(end.getDate()+1);const count=visits.filter(v=>{const t=new Date(v.when||v.date||0).getTime();return t>=d.getTime()&&t<end.getTime()}).length;days.push({d,count})}
+ const max=Math.max(1,...days.map(d=>d.count));
+ for(const {d,count} of days){
+   const col=document.createElement('div');col.className='personal-bar-col';col.title=d.toLocaleDateString()+': '+count+' visits';
+   const n=document.createElement('small');n.textContent=count;const bar=document.createElement('i');bar.style.height=(count/max*76)+'px';
+   const label=document.createElement('span');label.textContent=d.toLocaleDateString(undefined,{weekday:'short'});col.append(n,bar,label);chart.append(col);
+ }
+}
  function renderPlaces(){
+   renderPersonalActivity();
    $('saved-count').textContent=(data.saved||[]).length;$('visit-count').textContent=(data.visited||[]).length;
    places('recent',(data.saved||[]).slice(-4).reverse());places('saved-list',(data.saved||[]).slice().reverse());
    places('visit-list',(data.visited||[]).slice().reverse());places('recent-visits',(data.visited||[]).slice(-3).reverse());
