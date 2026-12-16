@@ -1,9 +1,44 @@
 <!DOCTYPE html>
 <html lang="en" style="background:#0b0f0c!important;color-scheme:only dark;color:#e8f0e9">
 <head>
-  <script>document.documentElement.classList.add('w6-map-locked')</script>
+  <script>
+  (function(){
+    var root=document.documentElement;
+    root.classList.add('w6-map-locked');
+    var direct=new URLSearchParams(location.search).get('w6open')==='1';
+    if(direct)root.classList.add('w6-skip-welcome');
+    var requested=false;
+    function finish(){
+      if(!requested || !window.__w6AccessResult)return;
+      root.classList.add('w6-entry-dismissed');
+      var welcome=document.getElementById('w6-welcome');
+      if(welcome)welcome.hidden=true;
+      if(window.__w6AccessResult.allowed && typeof window.enterSite==='function')window.enterSite();
+    }
+    window.__w6RequestEntry=function(){
+      requested=true;
+      var button=document.getElementById('w6-enter');
+      if(button){button.disabled=true;button.textContent='Opening…';}
+      finish();
+    };
+    window.addEventListener('w6-access-result',finish);
+    if(direct)document.addEventListener('DOMContentLoaded',window.__w6RequestEntry);
+  })();
+  </script>
+  <style>
+  #w6-welcome{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;padding:24px;background:#0b0f0c;color:#e8f0e9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+  #w6-welcome[hidden],.w6-skip-welcome #w6-welcome{display:none!important}
+  #w6-welcome .welcome-inner{width:min(100%,380px)}
+  #w6-welcome .welcome-mark{width:64px;height:64px;display:grid;place-items:center;margin:0 auto 20px;border-radius:18px;background:#22c55e;color:#052e16;font-size:22px;font-weight:800}
+  #w6-welcome h1{font-size:clamp(2rem,7vw,3.2rem);letter-spacing:-.045em;line-height:1.1;margin:0 0 12px;color:#e8f0e9}
+  #w6-welcome h1 span{color:#22c55e}
+  #w6-welcome p{color:#8fa894;font-size:1rem;line-height:1.5;margin:0 0 24px}
+  #w6-enter{border:0;border-radius:999px;padding:13px 25px;min-height:48px;background:#22c55e;color:#052e16;font:700 16px system-ui,sans-serif;cursor:pointer}
+  #w6-enter:focus-visible{outline:2px solid #e8f0e9;outline-offset:4px}
+  html:not(.w6-entry-dismissed) #w6-access-screen{visibility:hidden}
+  </style>
   <style>html.w6-map-locked #app{display:none!important}#w6-access-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(ellipse at top,#21402c,#0b0f0c 65%);color:#e8f0e9;padding:16px;font:16px/1.5 system-ui}#w6-access-screen .access-card{width:min(440px,100%);background:#142019;border:1px solid #36553e;border-radius:22px;padding:24px}#w6-access-screen h1{font-size:28px;margin:8px 0}#w6-access-screen p{color:#b4c9b8;margin:8px 0 16px}#w6-access-screen a,#w6-access-screen button{display:block;text-align:center;margin:8px 0;padding:12px;border-radius:12px;font:700 16px system-ui;text-decoration:none;border:1px solid #45664d;color:#b7efbf;background:#192a1e;cursor:pointer}#w6-access-screen .primary{background:#a8eab1;color:#12331b}</style>
-  <script src="map-access.js?v=1" defer></script>
+  <script src="map-access.js?v=2" defer></script>
   <script src="owner-config.js"></script>
   <script src="auth-client.js"></script>
   <script>
@@ -3095,11 +3130,7 @@
     .leaflet-interactive:focus { outline: none !important; }
   </style>
 <style>html.w6-limited-map .shop-detail [data-master-only]{display:none!important}</style>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  if(typeof window.enterSite==='function')window.enterSite();
-});
-</script>
+
 <style id="w6-visible-tools">
 #app .header .header-right{display:flex!important;align-items:center!important;margin-left:auto!important;visibility:visible!important}
 #app #w6-auth-bar{display:inline-flex!important;align-items:center!important;gap:5px!important;visibility:visible!important}
@@ -3231,6 +3262,14 @@ document.addEventListener('DOMContentLoaded',function(){
 
   </script>
 
+  <section id="w6-welcome" aria-label="Welcome to water6iswet">
+    <div class="welcome-inner">
+      <div class="welcome-mark" aria-hidden="true">W6</div>
+      <h1>water<span>6</span>iswet</h1>
+      <p>Explore the map, places and upcoming events.</p>
+      <button id="w6-enter" type="button" onclick="window.__w6RequestEntry()">Enter water6iswet →</button>
+    </div>
+  </section>
   <div id="app">
     <header class="header">
       <div class="brand">water<span>6</span>iswet</div>
