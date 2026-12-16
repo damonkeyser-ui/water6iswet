@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Owner studio · water6iswet</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="owner.css?v=2" />
+  
   <script src="../owner-config.js"></script>
   <script>window.W6_OWNER_API=window.W6_OWNER_API||(/\.github\.io$/i.test(location.hostname)?'https://water6-owner.onrender.com':location.origin);</script>
   <script>if(!localStorage.getItem("w6_auth_token")&&!localStorage.getItem("w6_owner_token"))location.replace("index.html");</script>
+<link rel="stylesheet" href="../shop-feature.css?v=1">
+<script src="../shop-feature.js?v=1" defer></script>
+<script src="studio-experience.js?v=1" defer></script>
+<link rel="stylesheet" href="owner.css?v=3">
 </head>
 <body>
   <div class="backdrop" id="backdrop"></div>
@@ -50,6 +54,7 @@
       </header>
       <div class="content">
         <section class="view" id="view-dashboard">
+          <div class="studio-welcome"><div><span>🌿 OWNER STUDIO</span><h2>Your shop at a glance</h2><p>Manage your listing, share offers and see how visitors interact with your pin.</p></div><div class="studio-quick"><button type="button" data-jump="deals">🏷️ Create deal</button><button type="button" data-jump="ads">✨ Promotions</button></div></div>
           <div class="kpis">
             <div class="kpi"><div class="l">Pin taps</div><div class="v" id="metric-pin">—</div><div class="d">Live total</div><div class="hint">Opens of your pin</div></div>
             <div class="kpi"><div class="l">Directions</div><div class="v" id="metric-directions">—</div><div class="d">Live total</div><div class="hint">Route button presses</div></div>
@@ -116,7 +121,7 @@
           <div class="panel">
             <div class="panel-h"><h2>Deals this week</h2><span class="meta">Shown on the public shop card</span></div>
             <div class="list" id="dealList"></div>
-            <label class="meta" for="deal-store">Verified listing</label><select id="deal-store" class="full"><option value="">Choose a listing</option></select><form class="form" id="dealForm"><input name="title" maxlength="100" placeholder="Deal title" required /><input name="detail" maxlength="500" placeholder="Offer details" /><button class="btn" type="submit">Publish deal</button></form><p class="meta" id="deal-message" role="status"></p>
+            <label class="meta" for="deal-store">Verified listing</label><select id="deal-store" class="full"><option value="">Choose a listing</option></select><form class="form" id="dealForm"><input name="title" maxlength="100" placeholder="Deal title" required /><input name="detail" maxlength="500" placeholder="Offer details" /><button class="btn" type="submit">Publish deal</button></form><p class="meta" id="deal-message" role="status"></p><div class="studio-preview"><span class="studio-kicker">📍 LIVE CARD PREVIEW</span><p>Preview updates as you type. Publishing makes the deal visible on the map.</p><div id="deal-preview"></div><a href="../shop-preview.html" target="_blank" rel="noopener">Open example card ↗</a></div>
           </div>
         </section>
         <section class="view" id="view-events" hidden>
@@ -148,7 +153,9 @@
           </div></div>
         </section>
         <section class="view" id="view-ads" hidden>
-          <div class="panel"><div class="panel-h"><h2>Paid ads</h2></div><div class="panel-b"><p class="meta">Paid promotions are unavailable until a payment provider is connected.</p></div></div>
+          <div class="panel"><div class="panel-h"><h2>✨ Sponsored placement</h2><span class="meta">Master review</span></div>
+          <form id="promotion-form" class="form"><label>Verified listing<select id="promotion-store" required><option value="">Choose a listing</option></select></label><label>Promotion title<input name="title" maxlength="100" required placeholder="Promotion title"></label><label>Details<textarea name="detail" maxlength="500" required placeholder="Describe the promotion"></textarea></label><label>Show until<input name="endsOn" type="date" required></label><button class="btn" type="submit">Submit for review</button><p id="promotion-message" role="status"></p></form>
+          <div class="studio-preview"><span class="studio-kicker">📍 SPONSORED CARD PREVIEW</span><div id="promotion-preview"></div><p>Approved placements appear on the shop card until the end date. No payment is collected.</p></div><div class="list" id="promotion-list"></div></div>
         </section>
         <section class="view" id="view-plan" hidden>
           <div class="panel"><div class="panel-h"><h2>Account features</h2></div><div class="panel-b"><p class="meta">Verified owners can view analytics and publish deals and events. Paid plans are not currently available.</p></div></div>
@@ -228,10 +235,11 @@
  async function request(path,method,body){const response=await fetch(API+path,{method:method||'GET',headers:Object.assign({Accept:'application/json','Content-Type':'application/json'},token?{Authorization:'Bearer '+token}:{}),body:body?JSON.stringify(body):undefined});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'Could not load deals');return data}
  function draw(deals){box.replaceChildren();if(!deals.length){const empty=document.createElement('p');empty.className='meta';empty.textContent='No active deals yet. Published offers appear on your shop card.';box.appendChild(empty);return}deals.forEach(deal=>{const row=document.createElement('div');row.className='list-row';const content=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('div'),remove=document.createElement('button');title.textContent=deal.title;detail.className='meta';detail.textContent=deal.detail||'';content.append(title,detail);remove.className='btn ghost';remove.type='button';remove.textContent='Remove';remove.onclick=async()=>{try{await request('/api/stores/'+encodeURIComponent(picker.value)+'/deals/'+encodeURIComponent(deal.id),'DELETE');await load()}catch(error){message.textContent=error.message}};row.append(content,remove);box.appendChild(row)})}
  async function load(){if(!picker.value){draw([]);return}box.textContent='Loading deals…';try{const data=await request('/api/store/'+encodeURIComponent(picker.value)+'/deals');draw(Array.isArray(data.deals)?data.deals:[])}catch(error){box.textContent=error.message}}
- try{const session=await request('/api/auth/me');const user=session.user||{};if(!['owner','master'].includes(user.role)){form.hidden=true;box.textContent='Owner access is required to publish deals.';return}picker.replaceChildren();(user.storeIds||[]).forEach(id=>{const option=document.createElement('option');option.value=id;option.textContent='Listing #'+id;picker.appendChild(option)});if(!picker.options.length){const option=document.createElement('option');option.value='';option.textContent='No verified listing';picker.appendChild(option);form.hidden=true}picker.onchange=load;form.addEventListener('submit',async event=>{event.preventDefault();if(!picker.value)return;const values=new FormData(form);message.textContent='Publishing…';try{await request('/api/stores/'+encodeURIComponent(picker.value)+'/deals','POST',{title:values.get('title'),detail:values.get('detail')});form.reset();message.textContent='Published to your shop card.';await load()}catch(error){message.textContent=error.message}});await load()}catch(error){form.hidden=true;box.textContent=error.message}
+ try{const session=await request('/api/auth/me');const user=session.user||{};if(!['owner','master'].includes(user.role)){form.hidden=true;box.textContent='Owner access is required to publish deals.';return}picker.replaceChildren();const listingData=await request('/api/owner/listings');(listingData.listings||[]).forEach(item=>{const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+(item.city||'#'+item.id);picker.appendChild(option)});if(!picker.options.length){const option=document.createElement('option');option.value='';option.textContent='No verified listing';picker.appendChild(option);form.hidden=true}picker.onchange=load;form.addEventListener('submit',async event=>{event.preventDefault();if(!picker.value)return;const values=new FormData(form);message.textContent='Publishing…';try{await request('/api/stores/'+encodeURIComponent(picker.value)+'/deals','POST',{title:values.get('title'),detail:values.get('detail')});form.reset();message.textContent='Published to your shop card.';await load()}catch(error){message.textContent=error.message}});await load()}catch(error){form.hidden=true;box.textContent=error.message}
 })();
 </script>
 <script src="portal.js"></script>
+<script src="studio-experience.js?v=1" defer></script>
 </body>
 </html>
 

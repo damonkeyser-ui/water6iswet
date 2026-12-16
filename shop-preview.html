@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Shop card preview · water6iswet</title>
+<link rel="stylesheet" href="shop-feature.css"><script src="shop-feature.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#234231,#0b0f0c 60%);color:#e8f0e9;font:16px/1.5 system-ui,sans-serif;min-height:100vh}main{max-width:520px;margin:auto;padding:24px 16px 48px}a{color:#a5e8b0}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;color:#a5e8b0}.card{background:#101a14;border:1px solid #36533e;border-radius:24px;padding:20px;margin:18px 0;box-shadow:0 20px 60px #0004}.pin{display:grid;place-items:center;background:#214b32;width:48px;height:48px;border-radius:14px;font-size:25px}.meta{color:#a8bdae;font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{border:1px solid #45634b;border-radius:999px;padding:10px 14px;background:#192b20;color:#e8f0e9;font:700 14px system-ui}h1,h2,p{margin:6px 0}button{cursor:pointer}.note{border:1px solid #355440;border-radius:12px;padding:10px;color:#abc4b0}
+</style></head><body><main><a href="./index.html">← Live map</a><p class="eyebrow">📍 INTERACTIVE DESIGN PREVIEW</p><h1>Shop card experience</h1><p class="meta">Illustrative sample. Nothing here is published.</p>
+<article class="card"><div class="pin">🌿</div><h2>Example Green Shop</h2><p class="meta">🌿 Dispensary · Cape Town</p><p class="meta">📍 Example Street</p><div id="features"></div><div class="actions"><button type="button" id="deal">🏷️ Deal view</button><button type="button" id="ad">✨ Sponsored view</button></div></article>
+<p class="note">Owners publish deals from their studio. Sponsored placements require master approval and show a clear Sponsored label.</p><p><a href="owner/index.html">Open owner studio →</a></p></main>
+<script>
+const host=document.getElementById('features');
+const deal=()=>W6ShopFeature.render(host,{deals:[{title:'Example weekly offer',detail:'A short description of the shop’s current offer.'}]});
+const ad=()=>W6ShopFeature.render(host,{promotion:{title:'Example sponsored placement',detail:'A highlighted message from this shop.'},deals:[{title:'Example weekly offer',detail:'A short description of the shop’s current offer.'}]});
+document.getElementById('deal').onclick=deal;document.getElementById('ad').onclick=ad;ad();
+</script></body></html>

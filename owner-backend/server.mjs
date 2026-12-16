@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import { openStore } from './storage.mjs';
 import { createListingCache } from './listings.mjs';
+import { registerPromotions } from './promotions.mjs';
 import { registerMasterListings } from './master-listings.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -137,6 +138,8 @@ function requireAuth(req, res) {
   if (!u) { res.status(401).json({ error: 'Login required' }); return null; }
   return u;
 }
+
+registerPromotions(app, db, saveDb, requireAuth, canManageStore, getListings);
 
 app.get('/api/health', (req, res) => res.json({ ok: true, auth: true, storage: storage.kind }));
 
@@ -283,7 +286,7 @@ app.get('/api/owner/listings', async (req, res) => {
   const user = requireAuth(req, res); if (!user) return;
   if (!['owner', 'master'].includes(user.role)) return res.status(403).json({ error: 'Owner access required' });
   const listings = await getListings();
-  res.json({ listings: (user.storeIds || []).map(id => listings.get(String(id))).filter(Boolean) });
+  res.json({ listings: user.role === 'master' ? [...listings.values()] : (user.storeIds || []).map(id => listings.get(String(id))).filter(Boolean) });
 });
 
 function isAdmin(req) {
