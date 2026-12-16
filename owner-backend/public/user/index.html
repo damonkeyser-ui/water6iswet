@@ -22,7 +22,7 @@
           <button class="btn block" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
         </form>
         <p class="auth-error" id="auth-error" role="alert" hidden></p>
-        <a class="btn block" href="preview.html" style="display:flex;justify-content:center;text-decoration:none;margin-top:1rem">👀 Explore dashboard without sign-in</a>
+        <div class="auth-links"><a href="auth-actions.html?mode=register">Create account</a><a href="auth-actions.html?mode=forgot">Forgot password?</a><a href="auth-actions.html?mode=resend">Resend confirmation</a></div>
         <p class="auth-foot">Your account is protected by water6iswet sign-in.</p>
         <a class="back-link" href="../">← Back to map</a>
       </section>
@@ -34,7 +34,7 @@
     const busy=(form,on)=>{const button=form.querySelector('button[type="submit"]');button.disabled=on;button.classList.toggle('busy',on)};
     function showError(message){error.textContent=message;error.hidden=false}
     function complete(user){const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/')&&!next.startsWith('//')){location.replace(next);return}const target=window.W6Auth.dashboardForRole(user?.role)||'dashboard.html';location.replace(target+(target.includes('?')?'&':'?')+'fresh='+Date.now())}
-    forms.login.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.login,true);const data=new FormData(event.currentTarget);try{const user=await W6Auth.login(data.get('email'),data.get('password'));complete(user)}catch(ex){showError(ex.message||'Unable to sign in. Please try again.')}finally{busy(forms.login,false)}});
+    forms.login.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.login,true);const data=new FormData(event.currentTarget);try{const user=await W6Auth.login(data.get('email'),data.get('password'));complete(user)}catch(ex){showError(ex.message||'Unable to sign in. Please try again.');if(ex.data?.code==='EMAIL_UNVERIFIED')location.href='auth-actions.html?mode=resend'}finally{busy(forms.login,false)}});
     W6Auth.me().then(user=>{if(user)complete(user)});
   })();
   </script>

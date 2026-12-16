@@ -1,8 +1,9 @@
 import crypto from 'node:crypto';
 const plans=['member','owner'];
-export function billingReady(){return !!(process.env.DATABASE_URL&&process.env.STRIPE_SECRET_KEY&&process.env.STRIPE_WEBHOOK_SECRET&&process.env.STRIPE_PRICE_MEMBER_V2&&process.env.STRIPE_PRICE_OWNER_V2)}
+export function billingReady(){return !!(process.env.DATABASE_URL&&process.env.STRIPE_SECRET_KEY&&process.env.STRIPE_WEBHOOK_SECRET&&process.env.STRIPE_PRICE_MEMBER_V2)}
 export function entitled(user,plan='member'){
   if(user?.role==='master')return true;
+  if(process.env.W6_PAID_ACCESS_ENABLED==='true'&&!user?.emailVerified)return false;
   if(!user||user.subscriptionStatus!=='active'||!plans.includes(user.plan))return false;
   if(!user.subscriptionEndsAt||Date.parse(user.subscriptionEndsAt)<=Date.now())return false;
   return plan==='member'||user.plan==='owner';
@@ -16,15 +17,16 @@ export function registerBilling(app,db,save,requireAuth){
     const r=await fetch('https://api.stripe.com/v1/'+path,{method:'POST',headers:{Authorization:'Bearer '+secret,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params)});
     const d=await r.json();if(!r.ok)throw Error('Billing service could not complete the request.');return d;
   }
-  app.get('/api/billing/config',(req,res)=>res.json({enforced:billingReady(),checkoutAvailable:billingReady()}));
+  app.get('/api/billing/config',(req,res)=>res.json({enforced:process.env.W6_PAID_ACCESS_ENABLED==='true',checkoutAvailable:billingReady()}));
   app.get('/api/billing/access',(req,res)=>{
     const u=requireAuth(req,res);if(!u)return;
     res.json({access:entitled(u),ownerAccess:entitled(u,'owner'),plan:u.plan||'free',status:u.subscriptionStatus,endsAt:u.subscriptionEndsAt||null,checkoutAvailable:!!(process.env.DATABASE_URL&&secret&&webhook&&prices.member&&prices.owner)});
   });
   app.post('/api/billing/checkout',async(req,res)=>{
     const u=requireAuth(req,res);if(!u)return;
+    if(process.env.W6_PAID_ACCESS_ENABLED==='true'&&!u.emailVerified)return res.status(403).json({error:'Confirm your email first.'});
     const plan=req.body?.plan;
-    if(!plans.includes(plan))return res.status(400).json({error:'Choose a valid plan'});
+    if(plan!=='member')return res.status(400).json({error:'Choose a valid plan'});
     if(u.role==='master')return res.status(400).json({error:'Master access is included'});
     if(plan==='owner'&&u.role!=='owner')return res.status(403).json({error:'Create an owner account first'});
     if(!process.env.DATABASE_URL||!secret||!webhook||!prices[plan])return res.status(503).json({error:'Subscriptions are not connected yet. Please check back later.'});

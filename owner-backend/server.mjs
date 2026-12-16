@@ -7,6 +7,7 @@ import { openStore } from './storage.mjs';
 import { createListingCache } from './listings.mjs';
 import { registerPromotions } from './promotions.mjs';
 import { registerBilling, entitled, billingReady } from './billing.mjs';
+import { registerAccountFlows } from './account-flows.mjs';
 import { registerMasterListings } from './master-listings.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -49,10 +50,10 @@ function checkPassword(password, stored) {
   catch { return false; }
 }
 function newToken() { return crypto.randomBytes(24).toString('hex'); }
-function monthFromNow() { return new Date(Date.now() + 30 * 864e5).toISOString(); }
+function monthFromNow() { return new Date(Date.now() + 90 * 864e5).toISOString(); }
 function publicUser(u) {
   return {
-    id: u.id, email: u.email, name: u.name, role: u.role,
+    id: u.id, email: u.email, name: u.name, role: u.role, emailVerified: !!u.emailVerified || u.role==='master',
     plan: u.plan || 'free', storeIds: u.storeIds || [],
     subscriptionStatus: u.subscriptionStatus || 'active',
     subscriptionEndsAt: u.subscriptionEndsAt || null,
@@ -137,6 +138,12 @@ function requireAuth(req, res) {
   return u;
 }
 
+app.use(['/api/owner'],(req,res,next)=>{
+  if(process.env.W6_PAID_ACCESS_ENABLED!=='true')return next();
+  const u=requireAuth(req,res);if(!u)return;
+  if(u.role!=='master')return res.status(403).json({error:'Management access required.'});
+  next();
+});
 registerBilling(app, db, saveDb, requireAuth);
 app.use('/api/stores', (req,res,next)=>{
   if(!billingReady()||!['POST','DELETE'].includes(req.method)||!/^\/[^/]+\/(deals|events|promotions)(\/|$)/.test(req.path))return next();
@@ -148,66 +155,14 @@ registerPromotions(app, db, saveDb, requireAuth, canManageStore, getListings);
 
 app.get('/api/health', (req, res) => res.json({ ok: true, auth: true, storage: storage.kind }));
 
-// Registration can be restored by setting W6_SIGNUPS_ENABLED=true.
-app.use(['/api/auth/register', '/api/auth/register-owner'], (req, res, next) => {
-  if (req.method === 'POST' && process.env.W6_SIGNUPS_ENABLED !== 'true') {
-    return res.status(503).json({ error: 'New account registration is temporarily paused.' });
-  }
-  next();
-});
-
-app.post('/api/auth/register', (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
-  const password = String(req.body?.password || '');
-  const name = String(req.body?.name || '').trim() || email.split('@')[0];
-  if (!email || !email.includes('@')) return res.status(400).json({ error: 'Valid email required' });
-  if (password.length < 6) return res.status(400).json({ error: 'Password min 6 characters' });
-  if (db.users.some((u) => u.email === email)) return res.status(400).json({ error: 'Email already registered' });
-  const role = resolveRole(email);
-  const user = {
-    id: crypto.randomBytes(8).toString('hex'), email, name, role,
-    plan: role === 'master' ? 'pro' : 'free',
-    passwordHash: hashPassword(password), storeIds: [],
-    subscriptionStatus: 'active',
-    subscriptionEndsAt: role === 'master' ? null : monthFromNow(),
-    createdAt: new Date().toISOString(),
-  };
-  db.users.push(user);
-  const token = newToken();
-  db.sessions[token] = { userId: user.id, expiresAt: Date.now() + 30 * 864e5 };
-  saveDb();
-  res.json({ token, user: publicUser(user) });
-});
-
-app.post('/api/auth/register-owner', (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
-  const password = String(req.body?.password || '');
-  const name = String(req.body?.name || '').trim();
-  if (!email || !email.includes('@')) return res.status(400).json({ error: 'Valid email required' });
-  if (!name) return res.status(400).json({ error: 'Your name is required' });
-  if (password.length < 6) return res.status(400).json({ error: 'Password min 6 characters' });
-  if (db.users.some((u) => u.email === email)) return res.status(400).json({ error: 'Email already registered' });
-  const role = resolveRole(email) === 'master' ? 'master' : 'owner';
-  const user = {
-    id: crypto.randomBytes(8).toString('hex'), email, name, role,
-    plan: role === 'master' ? 'pro' : 'free',
-    passwordHash: hashPassword(password), storeIds: [],
-    subscriptionStatus: 'active',
-    subscriptionEndsAt: role === 'master' ? null : monthFromNow(),
-    createdAt: new Date().toISOString(),
-  };
-  db.users.push(user);
-  const token = newToken();
-  db.sessions[token] = { userId: user.id, expiresAt: Date.now() + 30 * 864e5 };
-  saveDb();
-  res.json({ token, user: publicUser(user) });
-});
-
+registerAccountFlows(app, db, saveDb, {hashPassword,checkPassword,newToken,publicUser,requireAuth});
+app.post('/api/auth/register-owner',(req,res)=>res.status(410).json({error:'Owner registration is closed.'}));
 app.post('/api/auth/login', (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
   const user = db.users.find((u) => u.email === email);
   if (!user || !checkPassword(password, user.passwordHash)) return res.status(401).json({ error: 'Invalid email or password' });
+  if (process.env.W6_PAID_ACCESS_ENABLED==='true' && user.role!=='master' && !user.emailVerified) return res.status(403).json({error:'Confirm your email before signing in.',code:'EMAIL_UNVERIFIED'});
   refreshSubscription(user);
   const token = newToken();
   db.sessions[token] = { userId: user.id, expiresAt: Date.now() + 30 * 864e5 };
@@ -225,7 +180,7 @@ app.post('/api/auth/logout', (req, res) => {
 
 app.post('/api/auth/owner-access', (req, res) => {
   const user = requireAuth(req, res); if (!user) return;
-  if (user.role === 'user') { user.role = 'owner'; saveDb(); }
+  if (user.role !== 'master') return res.status(410).json({error:'Owner studio is closed.'});
   res.json({ user: publicUser(user) });
 });
 
