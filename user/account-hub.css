@@ -73,3 +73,54 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
 .master-visit-row>div{flex:1;min-width:130px;overflow-wrap:anywhere}.master-visit-row small{display:block;color:#9bad9e}
 .master-status-pill,.master-visit-link{padding:5px 9px;border-radius:8px;background:#14291c;color:#a9e9b9;font-size:12px}.master-visit-summary{color:#9bad9e;font-size:13px}
 @media(max-width:760px){.personal-activity,.master-shell .master-charts{grid-template-columns:1fr}.personal-panel{padding:13px}.master-shell .master-chart{padding:12px}}
+
+/* Dashboard layout */
+.master-shell{max-width:1440px;margin:auto;padding:clamp(14px,3vw,38px);color:#e8f0e9}
+.master-shell .master-header{padding:0 0 16px;border-color:#25332a}
+.master-shell .master-heading{margin:24px 0 4px}
+.master-shell .master-heading h1{font-size:clamp(32px,4vw,52px);font-weight:750;letter-spacing:-.055em;line-height:1.1}
+.master-shell .master-heading span{letter-spacing:.14em;color:#4ade80}
+.master-shell .master-status{display:inline-flex;align-items:center;gap:8px;color:#a4baaa;margin:6px 0 14px}
+.master-shell .master-status:before{content:"";width:8px;height:8px;background:#4ade80;border-radius:50%}
+.master-shell .master-tabs{gap:5px;margin:8px 0 18px}
+.master-shell .master-tabs button{border:0;background:#131c16;color:#a6b7aa;padding:10px 16px;font-size:14px;border-radius:10px}
+.master-shell .master-tabs button[aria-pressed=true]{background:#183524;color:#6ee7a0}
+.master-shell .master-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.master-shell .master-tile{background:linear-gradient(145deg,#17231b,#101813);border:1px solid #29382f;border-radius:16px;padding:18px;gap:5px}
+.master-shell .master-tile:before{display:none}
+.master-shell .master-tile-icon{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#183a25;color:#4ade80;font-size:20px;margin-bottom:7px}
+.master-shell .master-tile[data-metric=members] .master-tile-icon{background:#142d39;color:#56c7f2}
+.master-shell .master-tile[data-metric=subscribers] .master-tile-icon{background:#29233c;color:#b8a2fa}
+.master-shell .master-tile[data-metric=new24h] .master-tile-icon{background:#352b18;color:#f4c263}
+.master-shell .master-tile span{font-size:13px;color:#a9bbae}
+.master-shell .master-tile strong{font-size:clamp(25px,3vw,36px);line-height:1.15;font-weight:720}
+.master-shell .master-charts{grid-template-columns:1.25fr 1fr;gap:12px;margin:14px 0}
+.master-shell .master-chart{padding:20px;background:#111a14;border:1px solid #29382f;border-radius:16px}
+.master-shell .master-chart h2{font-size:20px;letter-spacing:-.025em}
+.master-shell .master-chart p{color:#a0b1a4;margin:3px 0 15px}
+.master-line-chart{width:100%;height:auto;display:block;overflow:visible}
+.master-line-dates{display:flex;justify-content:space-between;font-size:11px;color:#9bad9e;margin-top:5px}
+.master-shell .master-mix{min-height:140px}
+.master-shell .master-ring{width:130px;height:130px}
+.master-shell .master-ring-center{width:99px;height:99px;background:#111a14}
+.master-shell .master-secondary .master-tile{padding:13px;grid-template-columns:auto 1fr;align-items:center;column-gap:10px}
+.master-shell .master-secondary .master-tile-icon{grid-row:span 2;margin:0;width:31px;height:31px}
+.master-shell .master-secondary .master-tile strong{font-size:21px}
+.master-visited-frame{background:#0b0f0c;border-radius:14px;overflow:hidden;border:1px solid #29382f}
+.master-visited-frame iframe{display:block;width:100%;height:clamp(420px,75vh,900px);border:0;background:#0b0f0c}
+.master-frame-status{padding:16px;color:#a9bbae}.master-frame-status button{margin-left:8px;padding:6px 10px;background:#183524;color:#b9e6c2;border:0;border-radius:8px}
+.master-shell .master-visited-frame iframe[hidden],.master-frame-status[hidden]{display:none!important}
+.hub-shell .hero{background:radial-gradient(ellipse at 95% 0,#21452e,transparent 58%),#111b14;border:1px solid #29382f;border-radius:18px}
+.hub-shell .stats button,.hub-shell .surface,.hub-shell .place,.personal-panel{background:#111a14;border:1px solid #29382f;border-radius:15px}
+.hub-shell .stats button{padding:16px;gap:5px}
+.hub-shell .stats button i{font-style:normal;color:#4ade80}
+.personal-panel{padding:18px}
+.personal-icon{background:#193724}.personal-icon.blue{background:#152d38}
+.hub-shell .bleaf-card{background:#101813;border-color:#29382f}
+@media(max-width:760px){
+ .master-shell .master-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .master-shell .master-charts{grid-template-columns:1fr;gap:8px}
+ .master-shell .master-tile,.master-shell .master-chart{padding:12px}
+ .master-shell .master-secondary .master-tile{display:grid}
+ .master-shell .master-tabs button{padding:8px 11px}
+}
