@@ -42,7 +42,15 @@
     const error=document.getElementById('auth-error');
     const busy=(form,on)=>{const button=form.querySelector('button[type="submit"]');button.disabled=on;button.classList.toggle('busy',on)};
     function showError(message){error.textContent=message;error.hidden=false}
-    function complete(user){const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/')&&!next.startsWith('//')){location.replace(next);return}const target=['owner','master'].includes(user?.role)?'dashboard.html':'../user/dashboard.html';location.replace(target+'?fresh='+Date.now())}
+    async function complete(user){
+      if(user?.role==='user'){
+        const result=await W6Auth.request('/api/auth/owner-access',{method:'POST'});
+        W6Auth.setSession(W6Auth.getToken(),result.user); user=result.user;
+      }
+      if(!user||!['owner','master'].includes(user.role))throw new Error('Owner access could not be opened.');
+      const claim=new URLSearchParams(location.search).get('claim');
+      location.replace('dashboard.html?fresh='+Date.now()+(claim&&/^[1-9]\d{0,8}$/.test(claim)?'&claim='+claim:''));
+    }
     document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
       const mode=button.dataset.mode;
       document.querySelectorAll('[data-mode]').forEach(item=>{const active=item===button;item.classList.toggle('on',active);item.setAttribute('aria-selected',String(active))});
@@ -51,11 +59,12 @@
       document.getElementById('auth-title').textContent=mode==='login'?'Sign in':'Create your owner account';
       document.getElementById('auth-intro').textContent=mode==='login'?'Manage your listing and analytics.':'Add your details to create an owner account.';
     }));
-    forms.login.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.login,true);const data=new FormData(event.currentTarget);try{const user=await W6Auth.login(data.get('email'),data.get('password'));complete(user)}catch(ex){showError(ex.message||'Unable to sign in. Please try again.')}finally{busy(forms.login,false)}});
-    forms.register.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.register,true);const data=new FormData(event.currentTarget);try{const result=await W6Auth.request('/api/auth/register-owner',{method:'POST',body:{name:data.get('name'),email:data.get('email'),password:data.get('password')}});W6Auth.setSession(result.token,result.user);complete(result.user)}catch(ex){showError(ex.message||'Unable to create your account. Please try again.')}finally{busy(forms.register,false)}});
-    W6Auth.me().then(user=>{if(user)complete(user)});
+    forms.login.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.login,true);const data=new FormData(event.currentTarget);try{const user=await W6Auth.login(data.get('email'),data.get('password'));await complete(user)}catch(ex){showError(ex.message||'Unable to sign in. Please try again.')}finally{busy(forms.login,false)}});
+    forms.register.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.register,true);const data=new FormData(event.currentTarget);try{const result=await W6Auth.request('/api/auth/register-owner',{method:'POST',body:{name:data.get('name'),email:data.get('email'),password:data.get('password')}});W6Auth.setSession(result.token,result.user);await complete(result.user)}catch(ex){showError(ex.message||'Unable to create your account. Please try again.')}finally{busy(forms.register,false)}});
+    W6Auth.me().then(user=>{if(user)return complete(user)}).catch(ex=>showError(ex.message||'Unable to open your account.'));
   })();
   </script>
 </body>
 </html>
+
 

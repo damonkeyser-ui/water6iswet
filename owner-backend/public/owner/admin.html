@@ -1,95 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Admin · water6iswet</title>
-  <link rel="stylesheet" href="owner.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Master claims · water6iswet</title>
+  <link rel="stylesheet" href="owner.css">
   <script src="../owner-config.js"></script>
-  <script src="../auth-client.js"></script>
 </head>
 <body>
   <div class="app" style="grid-template-columns:1fr">
-    <div class="main">
+    <main class="main">
       <header class="topbar">
-        <div><h1>Master · claims</h1><p class="sub">Approve store owners</p></div>
-        <div class="top-actions">
-          <a class="pill" href="../">Map</a>
-          <a class="pill" href="dashboard.html">Owner studio</a>
-        </div>
+        <div><h1>Listing claims</h1><p class="sub">Master account · review owner access</p></div>
+        <div class="top-actions"><a class="pill" href="../">Map</a><a class="pill" href="dashboard.html">Owner studio</a></div>
       </header>
       <div class="content">
-        <div class="panel" style="margin-bottom:0.75rem">
-          <div class="panel-h"><h2>Access</h2></div>
-          <div class="panel-b">
-            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.65rem">Use admin key <strong>or</strong> log in as master.</p>
-            <form id="key-form" class="form" style="grid-template-columns:1fr auto;display:grid;gap:0.5rem">
-              <input type="password" id="admin-key" placeholder="ADMIN_KEY" />
-              <button type="submit" class="btn">Load claims</button>
-            </form>
-            <p id="key-err" style="color:var(--red);font-size:0.82rem;margin-top:0.5rem;display:none"></p>
-          </div>
-        </div>
-        <div class="panel">
+        <section class="panel">
           <div class="panel-h"><h2>Pending claims</h2></div>
-          <div class="list" id="claims"><p style="color:var(--muted);padding:0.75rem">Load claims above.</p></div>
-        </div>
+          <div class="panel-b"><p id="claim-status" role="status">Loading claims…</p></div>
+          <div class="list" id="claims"></div>
+        </section>
       </div>
-    </div>
+    </main>
   </div>
-  <script>
-    const API = (window.W6_OWNER_API || 'https://water6-owner.onrender.com').replace(/\/$/, '');
-    const keyInput = document.getElementById('admin-key');
-    keyInput.value = sessionStorage.getItem('w6_admin_key') || '';
-    function adminKey() { return keyInput.value.trim(); }
-    async function loadClaims() {
-      const box = document.getElementById('claims');
-      const err = document.getElementById('key-err');
-      err.style.display = 'none';
-      box.innerHTML = '<p style="color:var(--muted);padding:0.75rem">Loading…</p>';
-      try {
-        const headers = { Accept: 'application/json' };
-        if (adminKey()) headers['x-admin-key'] = adminKey();
-        const token = localStorage.getItem('w6_auth_token');
-        if (token) headers['Authorization'] = 'Bearer ' + token;
-        const res = await fetch(API + '/api/admin/claims', { headers });
-        const data = await res.json().catch(() => ([]));
-        if (!res.ok) throw new Error((data && data.error) || res.statusText);
-        const rows = Array.isArray(data) ? data : (data.claims || []);
-        if (!rows.length) {
-          box.innerHTML = '<p style="color:var(--muted);padding:0.75rem">No pending claims.</p>';
-          return;
-        }
-        box.innerHTML = rows.map((c) =>
-          `<div class="list-row"><div><strong>Store #${c.storeId}</strong><div class="meta">${c.name || ''} · ${c.email || ''}</div></div>` +
-          `<button type="button" class="btn" data-id="${c.id}">Approve</button></div>`
-        ).join('');
-        box.querySelectorAll('[data-id]').forEach((btn) => {
-          btn.onclick = async () => {
-            const headers2 = { 'Content-Type': 'application/json' };
-            if (adminKey()) headers2['x-admin-key'] = adminKey();
-            if (token) headers2['Authorization'] = 'Bearer ' + token;
-            const r = await fetch(API + '/api/admin/approve', {
-              method: 'POST', headers: headers2,
-              body: JSON.stringify({ claimId: btn.dataset.id }),
-            });
-            const d = await r.json().catch(() => ({}));
-            if (!r.ok) throw new Error(d.error || r.statusText);
-            loadClaims();
-          };
-        });
-      } catch (e) {
-        err.textContent = e.message;
-        err.style.display = 'block';
-        box.innerHTML = '<p style="color:var(--red);padding:0.75rem">' + e.message + '</p>';
-      }
-    }
-    document.getElementById('key-form').onsubmit = (e) => {
-      e.preventDefault();
-      sessionStorage.setItem('w6_admin_key', adminKey());
-      loadClaims();
-    };
-    if (adminKey() || localStorage.getItem('w6_auth_token')) loadClaims();
-  </script>
+  <script src="admin.js"></script>
 </body>
 </html>

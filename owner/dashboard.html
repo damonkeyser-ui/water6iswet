@@ -122,79 +122,63 @@
           <div class="panel">
             <div class="panel-h"><h2>Events</h2><span class="meta">Events tab + Visited</span></div>
             <div class="list" id="eventList"></div>
-            <form class="form" id="eventForm"><input name="title" placeholder="Event name" required /><input name="when" placeholder="When" /><button class="btn" type="submit">Add event</button></form>
+            <form class="form" id="eventForm">
+              <label>Listing ID<input name="storeId" type="number" min="1" required /></label>
+              <label>Event name<input name="title" maxlength="100" required /></label>
+              <label>Date<input name="date" type="date" required /></label>
+              <label>Time <input name="time" maxlength="40" placeholder="Optional" /></label>
+              <label>Details<textarea name="details" maxlength="500" placeholder="Optional"></textarea></label>
+              <label>Website<input name="website" type="url" placeholder="https:// (optional)" /></label>
+              <button class="btn" type="submit">Publish event</button>
+            </form>
+            <p class="meta" id="event-message" role="status"></p>
           </div>
         </section>
-        <section class="view" id="view-listing" hidden><div class="panel"><div class="panel-h"><h2>Verified listing</h2><span class="tag green">Managed listing</span></div><div class="panel-b"><p style="color:var(--muted);line-height:1.6">Your shop card details are maintained by the water6iswet team. You can publish and remove offers from Deals; listing details are view only.</p></div></div></section>
+        <section class="view" id="view-listing" hidden>
+          <div class="panel"><div class="panel-h"><h2>Verified listing</h2><span class="tag green">Managed listing</span></div><div class="panel-b">
+            <p style="color:var(--muted);line-height:1.6">Shop card details are maintained by the water6iswet team. Request access to your listing below.</p>
+            <div class="list" id="verifiedList"></div>
+            <form class="form" id="claimForm">
+              <label>Listing ID<input name="storeId" type="number" min="1" required /></label>
+              <label>Contact phone<input name="phone" type="tel" maxlength="40" placeholder="Optional" /></label>
+              <button class="btn" type="submit">Request listing access</button>
+            </form>
+            <p class="meta" id="claim-message" role="status"></p><div class="list" id="claimList"></div>
+          </div></div>
+        </section>
         <section class="view" id="view-ads" hidden>
-          <div class="panel">
-            <div class="panel-h"><h2>Paid ads</h2><span class="tag amber">Awaiting gateway</span></div>
-            <div class="list" id="adList"></div>
-            <form class="form" id="adForm"><input name="headline" placeholder="Ad headline" required /><button class="btn" type="submit">Submit ad · pay later</button></form>
-          </div>
+          <div class="panel"><div class="panel-h"><h2>Paid ads</h2></div><div class="panel-b"><p class="meta">Paid promotions are unavailable until a payment provider is connected.</p></div></div>
         </section>
         <section class="view" id="view-plan" hidden>
-          <div class="grid-3">
-            <div class="panel"><div class="panel-b"><strong>Listed · R0</strong><p style="color:var(--muted);font-size:0.82rem;margin-top:0.35rem">Claim shop. Edit hours and phone.</p></div></div>
-            <div class="panel" style="border-color:var(--primary)"><div class="panel-b"><span class="tag green">Current</span><strong style="display:block;margin-top:0.4rem">Studio · R299/mo</strong><p style="color:var(--muted);font-size:0.82rem;margin-top:0.35rem">Analytics, deals, events on Visited.</p></div></div>
-            <div class="panel"><div class="panel-b"><strong>Promote · R799/mo</strong><p style="color:var(--muted);font-size:0.82rem;margin-top:0.35rem">Studio + paid pin ads on the map.</p></div></div>
-          </div>
-          <p style="font-size:0.8rem;color:var(--muted)">Payment gateway plugs in later. Nothing is charged in this preview.</p>
+          <div class="panel"><div class="panel-h"><h2>Account features</h2></div><div class="panel-b"><p class="meta">Verified owners can view analytics and publish deals and events. Paid plans are not currently available.</p></div></div>
         </section>
       </div>
     </div>
   </div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
   <script>
-    const KEY = 'w6-owner-dark-v1'; let state=(()=>{try{return Object.assign({deals:[],events:[],ads:[],plan:'studio'},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return{deals:[],events:[],ads:[],plan:'studio'}}})();
-    function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-    const shops = [];
-    const days = ['M','T','W','T','F','S','S','M','T','W','T','F','S','S'];
-    const pinSeries = [];
-    const hourSeries = [];
-    function bars(el, data, labels) {
-      const max = Math.max(...data, 1);
-      el.innerHTML = data.map((v, i) => `<div class="b" style="height:${Math.round((v / max) * 100)}%">${labels ? `<span>${labels[i] || ''}</span>` : ''}</div>`).join('');
-    }
-    bars(document.getElementById('pinBars'), pinSeries, days);
-    bars(document.getElementById('hourBars'), hourSeries, null);
-    const map = L.map('ownerMap', { zoomControl: true, attributionControl: false }).setView([-26.15, 28.04], 12);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
-    const icon = L.divIcon({
-      className: '',
-      html: '<div style="width:16px;height:16px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,0.28);border:2px solid #0b0f0c"></div>',
-      iconSize: [16, 16], iconAnchor: [8, 8],
-    });
-    function showPin(s) {
-      document.getElementById('pinDetail').innerHTML = `<h3>${s.name}</h3><p style="font-size:0.8rem;color:var(--muted);margin-top:0.15rem">${s.type} · ${s.city}</p><div class="row"><span class="stat-chip">Pin taps <b>${s.pin}</b></span><span class="stat-chip">Directions <b>${s.dir}</b></span><span class="stat-chip">Website <b>${s.web}</b></span><span class="stat-chip">Phone <b>${s.call}</b></span></div>`;
-    }
-    shops.forEach((s) => {
-      const m = L.marker([s.lat, s.lng], { icon }).addTo(map);
-      m.bindPopup(`<strong>${s.name}</strong><br/><span style="color:#8fa894">${s.city}</span>`);
-      m.on('click', () => showPin(s));
-    });
-    document.getElementById("pinDetail").innerHTML = "<h3>Your verified listings</h3><p style=\"font-size:0.82rem;color:var(--muted);margin-top:0.25rem\">Map markers appear when your listing has location coordinates.</p>";
-    setTimeout(() => map.invalidateSize(), 200);
+    const map = window.L ? L.map('ownerMap', { zoomControl: true }).setView([-26.15, 28.04], 12) : null;
+    if (map) L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(map);
     const titles = {
-      dashboard: ['Welcome back', 'Owner studio · live map traffic · Studio plan'],
-      analytics: ['Analytics', 'Pins · paths · conversion · sources'],
-      deals: ['Deals', 'Weekly offers shown on the public shop card'],
-      events: ['Events', 'Appear under Events and on Visited'],
-      listing: ['Listing', 'Hours · phone · website · about'],
-      ads: ['Ads', 'Paid pin promotion · payment later'],
-      plan: ['Plan', 'Listed · Studio · Promote tiers'],
+      dashboard: ['Welcome back', 'Owner studio · live listing analytics'],
+      analytics: ['Analytics', 'Activity for your verified listings'],
+      deals: ['Deals', 'Offers shown on your shop card'],
+      events: ['Events', 'Upcoming events published to the map'],
+      listing: ['Listing', 'Request access to your listing'],
+      ads: ['Ads', 'Promotion availability'],
+      plan: ['Plan', 'Account features']
     };
     function show(view) {
-      document.querySelectorAll('.view').forEach((el) => { el.hidden = el.id !== 'view-' + view; });
-      document.querySelectorAll('.nav-item').forEach((a) => a.classList.toggle('active', a.dataset.view === view));
-      const t = titles[view] || [view, ''];
-      document.getElementById('pageTitle').textContent = t[0];
-      document.getElementById('pageSub').textContent = t[1];
+      document.querySelectorAll('.view').forEach(el => { el.hidden = el.id !== 'view-' + view; });
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
+      const title = titles[view] || [view, ''];
+      document.getElementById('pageTitle').textContent = title[0];
+      document.getElementById('pageSub').textContent = title[1];
       document.getElementById('sidebar').classList.remove('open');
       document.getElementById('backdrop').classList.remove('show');
-      if (view === 'dashboard') setTimeout(() => map.invalidateSize(), 80);
+      if (view === 'dashboard' && map) setTimeout(() => map.invalidateSize(), 80);
     }
-    document.querySelectorAll('.nav-item').forEach((a) => { a.onclick = (e) => { e.preventDefault(); show(a.dataset.view); }; });
+    document.querySelectorAll('.nav-item').forEach(el => el.addEventListener('click', event => { event.preventDefault(); show(el.dataset.view); }));
     document.getElementById('menuBtn').onclick = () => {
       document.getElementById('sidebar').classList.toggle('open');
       document.getElementById('backdrop').classList.toggle('show');
@@ -203,25 +187,6 @@
       document.getElementById('sidebar').classList.remove('open');
       document.getElementById('backdrop').classList.remove('show');
     };
-    function renderDeals() {
-      const box = document.getElementById('dealList');
-      box.innerHTML = state.deals.length ? state.deals.map((d) => `<div class="list-row"><div><strong>${d.title}</strong><div class="meta">${d.detail || ''}</div></div><button class="btn ghost" data-rm="${d.id}">Remove</button></div>`).join('') : '<p style="color:var(--muted);font-size:0.85rem">No deals yet.</p>';
-      box.querySelectorAll('[data-rm]').forEach((x) => x.onclick = () => { state.deals = state.deals.filter((d) => d.id !== x.dataset.rm); save(); renderDeals(); });
-    }
-    function renderEvents() {
-      const box = document.getElementById('eventList');
-      box.innerHTML = state.events.length ? state.events.map((e) => `<div class="list-row"><div><strong>${e.title}</strong><div class="meta">${e.when || ''}</div></div><button class="btn ghost" data-rm="${e.id}">Remove</button></div>`).join('') : '<p style="color:var(--muted);font-size:0.85rem">No events yet.</p>';
-      box.querySelectorAll('[data-rm]').forEach((x) => x.onclick = () => { state.events = state.events.filter((e) => e.id !== x.dataset.rm); save(); renderEvents(); });
-    }
-    function renderAds() {
-      const box = document.getElementById('adList');
-      box.innerHTML = state.ads.length ? state.ads.map((a) => `<div class="list-row"><div><strong>${a.headline}</strong><div class="meta">7 days</div></div><span class="tag amber">Awaiting payment</span></div>`).join('') : '<p style="color:var(--muted);font-size:0.85rem">No ads yet.</p>';
-    }
-    renderDeals(); renderEvents(); renderAds();
-    // Deals are stored by the authenticated owner API below.
-    document.getElementById('eventForm').onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target); state.events.unshift({ id: crypto.randomUUID(), title: f.get('title'), when: f.get('when') }); save(); e.target.reset(); renderEvents(); };
-    document.getElementById('adForm').onsubmit = (e) => { e.preventDefault(); if (state.plan !== 'promote') { alert('Promote plan required for ads.'); return; } const f = new FormData(e.target); state.ads.unshift({ id: crypto.randomUUID(), headline: f.get('headline') }); save(); e.target.reset(); renderAds(); };
-    // Shop-card listing details are read only for owners.
   </script>
 <script>
 (async function loadLiveOwnerDashboard(){
@@ -257,7 +222,7 @@
 </script>
 <script>
 (async function connectOwnerDeals(){
- const API=(window.W6_OWNER_API||location.origin).replace(/\\/$/,''),token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token'),picker=document.getElementById('deal-store'),box=document.getElementById('dealList'),form=document.getElementById('dealForm'),message=document.getElementById('deal-message');
+ const API=window.W6_OWNER_API||location.origin,token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token'),picker=document.getElementById('deal-store'),box=document.getElementById('dealList'),form=document.getElementById('dealForm'),message=document.getElementById('deal-message');
  if(!picker||!box||!form||!token)return;
  async function request(path,method,body){const response=await fetch(API+path,{method:method||'GET',headers:Object.assign({Accept:'application/json','Content-Type':'application/json'},token?{Authorization:'Bearer '+token}:{}),body:body?JSON.stringify(body):undefined});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'Could not load deals');return data}
  function draw(deals){box.replaceChildren();if(!deals.length){const empty=document.createElement('p');empty.className='meta';empty.textContent='No active deals yet. Published offers appear on your shop card.';box.appendChild(empty);return}deals.forEach(deal=>{const row=document.createElement('div');row.className='list-row';const content=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('div'),remove=document.createElement('button');title.textContent=deal.title;detail.className='meta';detail.textContent=deal.detail||'';content.append(title,detail);remove.className='btn ghost';remove.type='button';remove.textContent='Remove';remove.onclick=async()=>{try{await request('/api/stores/'+encodeURIComponent(picker.value)+'/deals/'+encodeURIComponent(deal.id),'DELETE');await load()}catch(error){message.textContent=error.message}};row.append(content,remove);box.appendChild(row)})}
@@ -265,5 +230,8 @@
  try{const session=await request('/api/auth/me');const user=session.user||{};if(!['owner','master'].includes(user.role)){form.hidden=true;box.textContent='Owner access is required to publish deals.';return}picker.replaceChildren();(user.storeIds||[]).forEach(id=>{const option=document.createElement('option');option.value=id;option.textContent='Listing #'+id;picker.appendChild(option)});if(!picker.options.length){const option=document.createElement('option');option.value='';option.textContent='No verified listing';picker.appendChild(option);form.hidden=true}picker.onchange=load;form.addEventListener('submit',async event=>{event.preventDefault();if(!picker.value)return;const values=new FormData(form);message.textContent='Publishing…';try{await request('/api/stores/'+encodeURIComponent(picker.value)+'/deals','POST',{title:values.get('title'),detail:values.get('detail')});form.reset();message.textContent='Published to your shop card.';await load()}catch(error){message.textContent=error.message}});await load()}catch(error){form.hidden=true;box.textContent=error.message}
 })();
 </script>
+<script src="portal.js"></script>
 </body>
 </html>
+
+
