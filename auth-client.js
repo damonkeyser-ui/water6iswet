@@ -105,7 +105,7 @@
     try { await request('/api/auth/logout', { method: 'POST' }); } catch (_) {}
     setSession(null, null);
   }
-  async function me() {
+  async function me(strict) {
     if (!getToken()) return null;
     try {
       var data = await request('/api/auth/me');
@@ -113,7 +113,8 @@
       try { await mergeGuest(); } catch (_) {}
       return data.user;
     } catch (e) {
-      if (e.status === 401) setSession(null, null);
+      if (e.status === 401) { setSession(null, null); return null; }
+      if (strict) throw e;
       return null;
     }
   }

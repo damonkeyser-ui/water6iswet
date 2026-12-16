@@ -66,19 +66,17 @@
 </style>
   <script src="map-access.js?v=4" defer></script>
   <script src="owner-config.js?v=3"></script>
-  <script src="auth-client.js?v=4"></script>
+  <script src="auth-client.js?v=5"></script>
   <script>
     (function(){
       window.w6CanManageMap=false;
       document.documentElement.classList.add('w6-limited-map');
-      function isMasterOnlyLabel(value){return /facility|processing|testing lab|laboratory|\bfarm\b/i.test(value||'');}
+      function isMasterOnlyLabel(value){return /facilit(?:y|ies)|processing|testing lab|laboratory|\bfarm\b/i.test(value||'');}
       function syncMapAccess(){
         var allowed=window.w6CanManageMap===true;
         document.querySelectorAll('#filter-type option').forEach(function(option){
           if(isMasterOnlyLabel(option.textContent||'')){option.hidden=!allowed;option.disabled=!allowed;}
         });
-        var facilityToggle=document.getElementById('facilities-toggle');
-        if(facilityToggle){facilityToggle.hidden=!allowed;if(!allowed){facilityToggle.classList.remove('on');var menu=document.getElementById('facility-menu');if(menu)menu.hidden=true;facilityToggle.setAttribute('aria-expanded','false');}}
         document.querySelectorAll('#chips [data-f]').forEach(function(chip){
           if(isMasterOnlyLabel(chip.textContent||''))chip.hidden=!allowed;
         });
@@ -108,7 +106,7 @@
     /* Page chrome dark; age-gate shows water6iswet immediately */
     /* w6-boot-glitch-fix: no white flash on open (light or dark system) */
     html, body { background: #0b0f0c !important; color: #e8f0e9 !important; }
-    html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map #chips [data-f="Grow Facility"]{display:none!important}
+    html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map #chips [data-f="Facilities"]{display:none!important}
     html.w6-limited-map .edit-section,html.w6-limited-map .visit-note-box,html.w6-limited-map .dup-banner{display:none!important}
     html.w6-limited-map .badge.vis,html.w6-limited-map .badge.uns,html.w6-limited-map .closed-badge{display:none!important}
     #age-gate:not(.hidden) { display: flex !important; background: #0b0f0c !important; }
@@ -3189,9 +3187,21 @@
 }
 </style>
 <style>
-#facilities-toggle[hidden],#facility-menu[hidden]{display:none!important}
-#facility-menu{position:fixed;z-index:9000;display:grid;gap:6px;padding:8px;background:var(--elev,#121a14);border:1px solid var(--border,#243028);border-radius:14px;box-shadow:0 8px 24px #0007;max-width:calc(100vw - 16px)}
-#facility-menu .chip{text-align:left;justify-content:flex-start;white-space:nowrap}
+#chips [data-f="Facilities"][hidden]{display:none!important}
+#modal:not(.hidden){display:grid!important;place-items:center!important;padding:12px!important;box-sizing:border-box!important}
+#modal #modal-box{box-sizing:border-box!important;width:min(480px,100%)!important;max-width:480px!important;max-height:calc(100dvh - 24px)!important;margin:0!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;overflow-y:scroll!important;overflow-anchor:none;scrollbar-gutter:stable}
+#modal .modal-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modal .modal-actions button,#modal .modal-actions a{min-width:0;box-sizing:border-box;touch-action:manipulation;pointer-events:auto;white-space:normal;overflow-wrap:anywhere}
+#app .bleaf-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:1px solid #365640;background:#14291c;color:#b6efbf;border-radius:999px;padding:7px 10px;font:650 12px/1.2 system-ui;text-decoration:none}
+#app .header-right{gap:6px}
+@media(max-width:420px){
+ #app .header{gap:3px!important;padding:0 5px!important}
+ #app .header .brand{font-size:12px!important;white-space:nowrap}
+ #app .header .nav{margin-left:0!important;gap:1px!important}
+ #app .header .nav button{min-width:0!important;padding:4px!important;font-size:12px!important}
+ #app .bleaf-link{font-size:10px;padding:5px 6px}
+ #app #w6-profile-btn{width:34px!important;min-width:34px!important;min-height:34px!important}
+}
 </style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
@@ -3318,7 +3328,7 @@
         <button type="button" data-view="events" onclick="window.showView&&window.showView('events')">Events</button>
         <button type="button" data-view="visited" onclick="window.showView&&window.showView('visited')">Visited</button>
       </nav>
-      <div class="header-right"><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/dashboard.html?view=home" title="Profile" aria-label="Open profile">👤</a></div></div>
+      <div class="header-right"><a class="bleaf-link" href="https://b-leaf.co.za/" target="_blank" rel="noopener noreferrer" aria-label="Visit B-Leaf, opens in a new tab">B-Leaf ↗</a><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/dashboard.html?view=home" title="Profile" aria-label="Open profile">👤</a></div></div>
     </header>
 
     <div class="chips country-chips" id="country-chips">
@@ -3335,17 +3345,11 @@
       <button class="chip" data-f="Grow Shop" type="button">🌱 Grow Shops</button>
       <button class="chip" data-f="CBD Shop" type="button">🧴 CBD</button>
       <button class="chip" data-f="Headshop" type="button">🔥 Headshops</button>
-        <button class="chip" id="facilities-toggle" type="button" aria-expanded="false" aria-controls="facility-menu" hidden>🏭 Facilities ▾</button>
+        <button class="chip" data-f="Facilities" type="button" hidden>🏭 Facilities</button>
       <button class="chip chip-new" data-f="new" type="button">✦ New</button>
       <button class="chip" data-f="fav" type="button">⭐ Favs</button>
     </div>
 
-    <div id="facility-menu" hidden aria-label="Facility categories">
-      <button class="chip" data-f="Grow Facility" type="button">🏭 Grow Facilities</button>
-      <button class="chip" data-f="Processing Facility" type="button">⚙️ Processing</button>
-      <button class="chip" data-f="Testing Lab" type="button">🧪 Labs</button>
-      <button class="chip" data-f="Farm" type="button">🚜 Farms</button>
-    </div>
     <section id="view-map" class="view-map">
       <aside class="sidebar lsb-hidden" id="sidebar">
         <div class="sheet-handle" id="sheet-handle" title="Drag"></div>
@@ -5980,14 +5984,14 @@ function exportVisitedCsv() {
       if (on) {
         chipFilter = 'open';
         try {
-          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) {
+          document.querySelectorAll('#chips .chip[data-f]').forEach(function(x) {
             x.classList.toggle('on', (x.getAttribute('data-f') || '') === 'open');
           });
         } catch (e2) {}
       } else if (chipFilter === 'open') {
         chipFilter = 'all';
         try {
-          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) {
+          document.querySelectorAll('#chips .chip[data-f]').forEach(function(x) {
             x.classList.toggle('on', (x.getAttribute('data-f') || '') === 'all');
           });
         } catch (e3) {}
@@ -6004,12 +6008,12 @@ function exportVisitedCsv() {
           setOpenNowFilter(!!cb.checked, false);
         });
       }
-      document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(c) {
+      document.querySelectorAll('#chips .chip[data-f]').forEach(function(c) {
         if (c._w6chipBound) return;
         c._w6chipBound = true;
         c.addEventListener('click', function(e) {
           try { if (e) { e.preventDefault(); e.stopPropagation(); } } catch (err) {}
-          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x){ x.classList.remove('on'); });
+          document.querySelectorAll('#chips .chip[data-f]').forEach(function(x){ x.classList.remove('on'); });
           c.classList.add('on');
           chipFilter = c.getAttribute('data-f') || 'all';
           try {
@@ -7206,7 +7210,7 @@ function fillProvinces() {
         document.getElementById('filter-open').checked = false;
         chipFilter = 'all'; nearMode = false;
         try { updateNearBtn(); } catch (eN) {}
-        document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(c) {
+        document.querySelectorAll('#chips .chip[data-f]').forEach(function(c) {
           c.classList.toggle('on', c.dataset.f === 'all');
         });
         try {
@@ -7461,7 +7465,7 @@ function clearRouteStopsAndNear(keepNear) {
         nearMode = false;
         if (chipFilter === 'near') chipFilter = 'all';
         try {
-          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) {
+          document.querySelectorAll('#chips .chip[data-f]').forEach(function(x) {
             x.classList.toggle('on', (x.dataset.f || '') === chipFilter);
           });
         } catch (e) {}
@@ -7885,7 +7889,7 @@ function clearRouteStopsAndNear(keepNear) {
     function setNearModeOff(toast) {
       nearMode = false;
       if (chipFilter === 'near') chipFilter = 'all';
-      document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) {
+      document.querySelectorAll('#chips .chip[data-f]').forEach(function(x) {
         x.classList.toggle('on', x.dataset.f === chipFilter);
       });
       updateNearBtn();
@@ -7906,7 +7910,7 @@ function clearRouteStopsAndNear(keepNear) {
         nearMode = true;
         chipFilter = 'near';
         try {
-          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) { x.classList.remove('on'); });
+          document.querySelectorAll('#chips .chip[data-f]').forEach(function(x) { x.classList.remove('on'); });
         } catch (e) {}
         updateNearBtn();
         applyFilters();
@@ -8091,6 +8095,7 @@ function clearRouteStopsAndNear(keepNear) {
         if (chipFilter === 'Private Club' && storeCategory(s) !== 'club') return false;
         if (chipFilter === 'CBD Shop' && storeCategory(s) !== 'cbd') return false;
         if (chipFilter === 'Headshop' && storeCategory(s) !== 'headshop') return false;
+        if (chipFilter === 'Facilities' && !['facility','processing','testing','farm'].includes(storeCategory(s))) return false;
         if (chipFilter === 'Grow Facility' && storeCategory(s) !== 'facility') return false;
         if (chipFilter === 'Processing Facility' && storeCategory(s) !== 'processing') return false;
         if (chipFilter === 'Testing Lab' && storeCategory(s) !== 'testing') return false;
@@ -8664,12 +8669,14 @@ function clearRouteStopsAndNear(keepNear) {
           var action=card.querySelector('[data-act="visit"]');
           if(action){action.dataset.act='profile-visit';action.className='act-visit'+(v?' vis-on':'');action.textContent=v?'✓ Visited':'✓ Mark as visited';}
           var deals=Array.isArray(s.deals)?s.deals.filter(function(d){return d&&d.title}):[];
-          if(window.W6Auth&&window.W6Auth.getToken())window.W6Auth.getUserData().then(function(data){var saved=(data.saved||[]).some(function(item){return String(item.storeId||item.id)===String(s.id)});var favorite=card.querySelector('[data-act="fav"]');if(favorite){favorite.textContent=saved?'⭐ Favourite':'☆ Favourite';favorite.classList.toggle('fav-on',saved)}}).catch(function(){});
+
         }
       }
     }
+    window.w6RefreshProfileFilters=function(){if(chipFilter==='fav')applyFilters()};
     function closeModal() {
       document.getElementById('modal').classList.add('hidden');
+      try{window.w6RefreshProfileFilters()}catch(e){}
       document.body.classList.remove('modal-open');
       if (document.body.dataset.scrollY) {
         var y = parseInt(document.body.dataset.scrollY || '0', 10) || 0;
@@ -11422,7 +11429,7 @@ function clearRouteStopsAndNear(keepNear) {
 </div>
   <script src="smooth-map.js?v=6" defer></script>
   <script src="map-events.js" defer></script>
-  <script src="map-experience.js?v=5" defer></script>
-  <script src="profile-sync.js?v=5" defer></script>
+  <script src="map-experience.js?v=6" defer></script>
+  <script src="profile-sync.js?v=6" defer></script>
 </body>
 </html>

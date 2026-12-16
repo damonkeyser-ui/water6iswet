@@ -5,8 +5,9 @@
   const has=(kind,id)=>(data[kind]||[]).some(x=>idOf(x)===String(id));
   window.w6ProfileHas=has;
   window.w6IsFav=id=>has('saved',id);
-  async function load(){
+  async function load(force=false){
     if(loading)return loading;
+    if(ready&&!force)return data;
     loading=(async()=>{
       if(W6Auth.getToken()){
         const user=await W6Auth.me();
@@ -14,10 +15,14 @@
         data=user?await W6Auth.getUserData():W6Auth.guestData();
       }else data=W6Auth.guestData();
       data={saved:[],visited:[],prefs:{},...data};ready=true;
-      try{if(typeof applyFilters==='function')applyFilters()}catch{}
+      refreshFilters();
       return data;
     })().finally(()=>loading=null);
     return loading;
+  }
+  function refreshFilters(){
+    if(!document.getElementById('modal')?.classList.contains('hidden'))return;
+    try{window.w6RefreshProfileFilters?.()}catch{}
   }
   async function change(kind,id){
     await load();
@@ -31,23 +36,38 @@
     else{data={...data,[kind]:items};W6Auth.saveGuest(data)}
     window.dispatchEvent(new Event('w6-profile-changed'));
     syncCard(id);
-    try{if(typeof applyFilters==='function')applyFilters()}catch{}
+    refreshFilters();
+  }
+  const pending=new Set();
+  function notify(message){
+    let toast=document.getElementById('w6-card-status');
+    if(!toast){toast=document.createElement('div');toast.id='w6-card-status';toast.setAttribute('role','status');toast.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10000;background:#14291c;color:#e8f0e9;border:1px solid #365640;border-radius:10px;padding:10px 14px;max-width:90vw;font:600 14px system-ui;pointer-events:none';document.body.append(toast)}
+    toast.textContent=message;clearTimeout(toast._timer);toast._timer=setTimeout(()=>toast.remove(),3000);
+  }
+  function paint(button,kind,on){
+    button.setAttribute('aria-pressed',String(on));
+    button.classList.toggle(kind==='saved'?'fav-on':'vis-on',on);
+    button.textContent=kind==='saved'?(on?'⭐ Favourite':'☆ Favourite'):(on?'✓ Visited':'📍 Mark as visited');
   }
   function enqueue(kind,id,button){
-    if(button)button.disabled=true;
-    queue=queue.catch(()=>{}).then(()=>change(kind,id)).catch(error=>alert(error.message||'Could not update your profile.')).finally(()=>{if(button)button.disabled=false});
+    const key=kind+':'+id;if(pending.has(key))return;
+    pending.add(key);
+    if(button){button.setAttribute('aria-busy','true');paint(button,kind,!button.classList.contains(kind==='saved'?'fav-on':'vis-on'))}
+    queue=queue.catch(()=>{}).then(()=>change(kind,id)).catch(error=>notify(error.message||'Could not update your profile.')).finally(()=>{
+      pending.delete(key);button?.removeAttribute('aria-busy');syncCard(id);
+    });
   }
   function syncCard(id){
     const card=document.getElementById('modal-box');
     if(!card||String(card.dataset.storeId)!==String(id))return;
     const fav=card.querySelector('[data-act="fav"]');
-    if(fav){fav.textContent=has('saved',id)?'⭐ Favourite':'☆ Favourite';fav.classList.toggle('fav-on',has('saved',id))}
+    if(fav&&!pending.has('saved:'+id))paint(fav,'saved',has('saved',id));
     let visit=card.querySelector('[data-act="profile-visit"]');
     if(!visit&&window.w6CanManageMap){
       const actions=card.querySelector('.modal-actions');
       if(actions){visit=document.createElement('button');visit.type='button';visit.dataset.act='profile-visit';visit.className='act-visit';actions.append(visit)}
     }
-    if(visit){visit.textContent=has('visited',id)?'✓ Visited':'📍 Mark as visited';visit.classList.toggle('vis-on',has('visited',id))}
+    if(visit&&!pending.has('visited:'+id))paint(visit,'visited',has('visited',id));
   }
   window.w6SyncProfileCard=id=>{syncCard(id);load().then(()=>syncCard(id)).catch(()=>{})};
   document.addEventListener('click',event=>{
@@ -110,5 +130,5 @@
   window.addEventListener('w6-role-ready',importMasterFavourites);
   window.addEventListener('w6-stores-ready',importMasterFavourites);
   document.addEventListener('DOMContentLoaded',()=>{load().catch(()=>{});restoreMaster();importMasterFavourites()});
-  window.addEventListener('w6-role-ready',()=>load().catch(()=>{}));
+  window.addEventListener('w6-role-ready',()=>load(true).catch(()=>{}));
 })();
