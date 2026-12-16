@@ -106,7 +106,7 @@
     /* Page chrome dark; age-gate shows water6iswet immediately */
     /* w6-boot-glitch-fix: no white flash on open (light or dark system) */
     html, body { background: #0b0f0c !important; color: #e8f0e9 !important; }
-    html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map .map-legend .item:has(.dot.facility),html.w6-limited-map .map-legend .item:has(.dot.processing),html.w6-limited-map .map-legend .item:has(.dot.testing),html.w6-limited-map #chips [data-f="Grow Facility"]{display:none!important}
+    html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map #chips [data-f="Grow Facility"]{display:none!important}
     html.w6-limited-map .edit-section,html.w6-limited-map .visit-note-box,html.w6-limited-map .dup-banner{display:none!important}
     html.w6-limited-map .badge.vis,html.w6-limited-map .badge.uns,html.w6-limited-map .closed-badge{display:none!important}
     #age-gate:not(.hidden) { display: flex !important; background: #0b0f0c !important; }
@@ -3182,8 +3182,8 @@
 <style id="w6-mobile-polish">
 @media(max-width:700px){
   #app input,#app select,#app textarea,#modal input,#modal select,#modal textarea,#add-store-modal input,#add-store-modal select{font-size:16px!important}
-  .modal-actions button,.modal-actions a,.auth-form button{line-height:1.3;white-space:normal;text-align:center}
-  .modal-actions{gap:8px;align-items:center}
+  .auth-form button{line-height:1.3;white-space:normal;text-align:center}
+
 }
 </style>
 </head>
@@ -3413,7 +3413,6 @@
           <span class="item"><i class="dot facility"></i> Grow Facility</span>
           <span class="item"><i class="dot processing"></i> Processing</span>
           <span class="item"><i class="dot testing"></i> Testing Lab</span>
-          <span class="item" data-master-only><i class="dot facility"></i> Farm</span>
           <span class="item"><i class="dot event-diamond"></i> Events</span>
           <span class="item"><span class="cov-swatch cov-done"></span> Area covered</span>
           <span class="item"><span class="cov-swatch cov-part"></span> Partly visited</span>
@@ -8643,11 +8642,6 @@ function clearRouteStopsAndNear(keepNear) {
       }
       try { w6SyncModalActions(Number(s.id)); } catch (eSyncOpen) {}
       queueMicrotask(function(){if(window.w6SyncProfileCard)window.w6SyncProfileCard(s.id)});
-      if (window.w6CanManageMap) {
-        var masterCard=document.getElementById('modal-box'), editLink=document.createElement('a');
-        editLink.className='modal-link';editLink.href='user/dashboard.html?view=profile&store='+encodeURIComponent(s.id);editLink.textContent='✏️ Edit listing in profile';
-        var editMeta=masterCard&&masterCard.querySelector('.shop-meta');if(editMeta)editMeta.after(editLink);
-      }
       if (!window.w6CanManageMap) {
         var card = document.getElementById('modal-box');
         if (card) {
