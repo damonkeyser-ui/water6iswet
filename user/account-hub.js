@@ -16,7 +16,7 @@
  const reveal=()=>document.documentElement.classList.remove('account-pending');
  if(user.role==='master'){window.W6MasterDashboard.mount();reveal();return}
  let data={saved:[],visited:[]},access=null,stores=[],studioLoaded=false;
- const names={home:'Overview',saved:'Favourites',visits:'Visits',membership:'Membership',studio:'Shop studio',manage:'Management',profile:'Profile'};
+ const names={home:'Overview',saved:'Favourites',visits:'Visits',membership:'Membership',studio:'Shop studio',manage:'Management',profile:'Profile',report:'Report an issue'};
  const aliases={visited:'visits',dashboard:'home',admin:'manage',owner:'studio'};
  function page(name,push=true){
    name=aliases[name]||name;if(!names[name]||name==='studio'||(name==='manage'&&user.role!=='master'))name='home';
