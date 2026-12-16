@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 const digest=t=>crypto.createHash('sha256').update(t).digest('hex');
 export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,newToken,publicUser,requireAuth}){
  const site=(process.env.PUBLIC_SITE_URL||'https://water6iswet.pages.dev').replace(/\/$/,'');
- const enabled=()=>process.env.W6_PAID_ACCESS_ENABLED==='true';
+ const enabled=()=>true;
  const emailReady=()=>!!(process.env.RESEND_API_KEY&&process.env.AUTH_EMAIL_FROM&&process.env.DATABASE_URL);
  async function mail(to,subject,html){
    if(!emailReady())throw Error('Account email is not configured.');
