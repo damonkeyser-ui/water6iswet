@@ -13,7 +13,8 @@ export function registerMasterListings(app, db, save, requireAuth, getAll) {
     try {
       const q = String(req.query.q || '').trim().toLowerCase().slice(0,100);
       const rows = [...(await getAll()).values()].map(s => ({...s,...db.listingOverrides[s.id]}));
-      const matches = rows.filter(s => !q || [s.id,s.name,s.city,s.type,s.address].join(' ').toLowerCase().includes(q));
+      const exact = /^\d+$/.test(q) ? rows.find(s => String(s.id) === q) : null;
+      const matches = exact ? [exact] : rows.filter(s => !q || [s.id,s.name,s.city,s.type,s.address].join(' ').toLowerCase().includes(q));
       res.json({listings:matches.slice(0,100),total:matches.length});
     } catch { res.status(503).json({error:'Listings unavailable'}); }
   });
