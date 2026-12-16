@@ -27,3 +27,11 @@ button,.btn,.nav-item,.side-foot a,.pill{line-height:1.3}.btn{display:inline-fle
 [hidden]{display:none!important}
 
 .store-dot-hit{width:36px;height:36px;display:flex;align-items:center;justify-content:center}.store-dot-core{width:16px;height:16px;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.4)}
+
+/* Align owner controls with the map and account hub */
+body,button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sidebar,.topbar{background:#0b0f0c;border-color:#243028}
+.panel,.kpi{background:#0d1612;border-color:#243028}
+.nav-item.active{background:rgba(34,197,94,.14);color:#22c55e;box-shadow:none}
+.nav-item:hover,.side-foot a:hover{background:#121a14}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #22c55e;outline-offset:3px}

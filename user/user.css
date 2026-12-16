@@ -209,3 +209,13 @@ button { cursor: pointer; border: none; background: none; }
 [hidden]{display:none!important}
 
 .plan-nav{display:block;padding:.75rem 1rem;color:#b9e9c0;text-decoration:none;border-radius:12px;font-weight:700}.plan-nav:hover{background:#20372a}
+
+/* Account sign-in uses the map's type and colour palette */
+.auth-simple{background:#0b0f0c}
+.auth-simple .auth-card{background:#0d1612;border:1px solid #243028;border-radius:14px}
+.auth-simple .auth-card h2{color:#e8f0e9;letter-spacing:-.035em}
+.auth-simple .eyebrow{color:#22c55e;letter-spacing:.08em}
+.auth-simple .auth-intro,.auth-simple .auth-foot,.auth-simple .back-link{color:#8fa894}
+.auth-simple .auth-form input{background:#0b0f0c;border-color:#243028;border-radius:10px;color:#e8f0e9;font-size:16px}
+.auth-simple .auth-form .btn{background:#22c55e;color:#052e16;border-radius:10px;font-weight:700}
+.auth-simple .auth-form .btn:hover{background:#4ade80}
