@@ -2,7 +2,7 @@
   const $=id=>document.getElementById(id), api=(window.W6_OWNER_API||'').replace(/\/$/,'');
   const categories=[['🌿','Dispensaries','Dispensary'],['🪪','Private clubs','Private Club'],['🌱','Grow shops','Grow Shop'],['🧴','CBD shops','CBD Shop'],['🔥','Headshops','Headshop']];
   for(const [emoji,label,type] of categories){
-    const a=document.createElement('a');a.className='category-tile';a.href='../?w6open=1&category='+encodeURIComponent(type);
+    const a=document.createElement('a');a.className='category-tile';a.href='../index.html?w6open=1&category='+encodeURIComponent(type);
     const icon=document.createElement('span');icon.textContent=emoji;const title=document.createElement('strong');title.textContent=label;a.append(icon,title);$('category-grid').append(a);
   }
   async function events(){
@@ -56,6 +56,10 @@
   W6Auth.me().then(user=>{
     if(user?.role!=='master')return;
     $('master-tools').hidden=false;
+    W6Auth.getUserData().then(profile=>{
+      const status=profile.prefs?.mapStatus||{};
+      $('master-status-summary').textContent='📍 '+(status.success||[]).length+' successes · '+(status.failure||[]).length+' failures · '+(status.hidden||[]).length+' hidden · '+(status.closed||[]).length+' closed';
+    }).catch(()=>{});
     $('master-search-toggle').onclick=()=>{
       const panel=$('master-editor');panel.hidden=!panel.hidden;
       if(!panel.hidden){$('master-query').focus();search($('master-query').value)}

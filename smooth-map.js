@@ -33,10 +33,7 @@
     catch (error) { return null; }
   }
   function profileHref() {
-    var user = currentUser();
-    if (user && (user.role === 'owner' || user.role === 'master')) return sitePath('owner/dashboard.html');
-    if (user) return sitePath('user/dashboard.html?view=profile');
-    return sitePath('user/');
+    return currentUser() ? sitePath('user/dashboard.html?view=profile') : sitePath('user/preview.html?mode=guest&view=profile');
   }
   function injectChrome() {
     var header = document.querySelector('.header');
