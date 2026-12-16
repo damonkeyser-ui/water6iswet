@@ -1,35 +1,24 @@
 # water6iswet
 
-This folder contains the map, user profile, owner studio, shared authentication client, and account API.
+The map runs on GitHub Pages. The account API and a copy of the site run on Render.
 
-## Routes
+- [Map](https://damonkeyser-ui.github.io/water6iswet/)
+- [User account](https://damonkeyser-ui.github.io/water6iswet/user/)
+- [Owner portal](https://damonkeyser-ui.github.io/water6iswet/owner/)
+- [API health](https://water6-owner.onrender.com/api/health)
 
-- `/` — map and future events
-- `/user/` — API-backed user sign-in and registration
-- `/user/dashboard.html` — profile, saved places, and visit history
-- `/owner/` — owner sign-in and registration
-- `/owner/dashboard.html` — owner analytics and deal publishing
-- `/owner/admin.html` — master account claim management
+## Account access
 
-The owner and user pages share the same account API. The map hides listing-management tools from owner/member accounts; master tools require a master session. Shop details are read only for owners and users. Approved owners can publish deals from their dashboard, and signed-in visitors can save a place or mark it visited from its shop card.
+Users can save places and record visits. Owners sign in through the owner portal, request access from a listing card or the Listing page, and wait for master approval. Approved owners can publish deals and dated events for their listings. The map displays upcoming published events. Master accounts review requests in the owner studio's Admin claims page.
 
-## Run the full app locally
+## Local setup
 
-The backend serves the complete site and API from one origin. In a terminal:
+Open a terminal in `owner-backend`, install dependencies with `npm install`, and set `MASTER_EMAILS` and `MASTER_PASSWORD` in the environment. Run `npm start` and open `http://localhost:8787/`. Set `PORT` to change the port. `ADMIN_KEY` is optional and permits administrative API calls through the `x-admin-key` header.
 
-```powershell
-cd backend
-Copy-Item .env.example .env
-# Set MASTER_EMAILS and MASTER_PASSWORD in .env before starting.
-npm install
-npm start
-```
+## Render storage
 
-Open `http://localhost:8787/`. The local pages use the local API automatically. The GitHub Pages map uses the Render API by default; set `window.W6_OWNER_API` before loading `owner-config.js` to point it at a different backend.
+Set `DATABASE_URL` to a PostgreSQL connection string for durable storage. The service creates a `water6_state` table and loads its saved state at startup. Keep the service at one instance because this version stores a single state snapshot. Without `DATABASE_URL`, data is written to `DATA_DIR/db.json` or the backend's local data directory. Render's default filesystem is ephemeral, so accounts, claims, deals and visits can disappear after a restart or deploy.
 
-## Account data
+Keep credentials and database backups out of the repository. Back up the database before changing storage. `MASTER_EMAILS` is a comma-separated list and `MASTER_PASSWORD` sets the password for those master accounts at startup.
 
-The API authenticates login and registration, stores user preferences, saved places, visits, owner deals, claims, and analytics. The current backend stores records in `backend/data/db.json`; that file must live on durable storage for accounts to survive restarts and deployments. Do not place a real `.env` file or database backup in the public site folder or Git repository.
-
-The service does not process payments. Plan labels in the interface are informational until a payment provider is configured.
-
+Payments are not processed by this app. Plan labels are informational until a payment provider is integrated.
