@@ -25,3 +25,5 @@ html,body{background:var(--bg);color:var(--text);font-family:var(--font);line-he
 h1{font-size:clamp(1.7rem,3.5vw,2.5rem);letter-spacing:-.035em}h2{font-size:1.2rem;letter-spacing:-.02em}
 button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:760px){.bottom-nav{background:var(--bg);border-color:var(--line)}.stats button,.stat{min-width:0}.hero{border-radius:14px}}
+
+.cancel-subscription{border-color:#684439!important;color:#f4b9a7!important;background:#211712!important}
