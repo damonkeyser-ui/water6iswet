@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Owner studio · water6iswet</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="owner.css" />
+  <link rel="stylesheet" href="owner.css?v=2" />
   <script src="../owner-config.js"></script>
   <script>window.W6_OWNER_API=window.W6_OWNER_API||(/\.github\.io$/i.test(location.hostname)?'https://water6-owner.onrender.com':location.origin);</script>
   <script>if(!localStorage.getItem("w6_auth_token")&&!localStorage.getItem("w6_owner_token"))location.replace("index.html");</script>
@@ -43,6 +43,7 @@
           </div>
         </div>
         <div class="top-actions">
+          <button id="logout-top" type="button" onclick="document.getElementById('logout-link').click()">Log out</button>
           <span class="pill"><i></i> Live on map</span>
           <a class="avatar" id="accountAvatar" href="../user/dashboard.html?view=profile" aria-label="Open account profile" title="Open account profile" style="width:42px;height:42px;min-width:42px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></a>
         </div>
