@@ -49,6 +49,18 @@ export function registerBilling(app,db,save,requireAuth){
     try{const session=await stripe('billing_portal/sessions',{customer:u.stripeCustomer,return_url:site+'/user/plans.html'});res.json({url:session.url})}
     catch(error){res.status(503).json({error:error.message})}
   });
+  app.post('/api/billing/cancel-session',async(req,res)=>{
+    const u=requireAuth(req,res);if(!u)return;
+    if(!u.stripeCustomer||!u.stripeSubscription)return res.status(404).json({error:'No active subscription to cancel.'});
+    try{
+      const session=await stripe('billing_portal/sessions',{
+        customer:u.stripeCustomer,return_url:site+'/user/dashboard.html?view=membership',
+        'flow_data[type]':'subscription_cancel','flow_data[subscription_cancel][subscription]':u.stripeSubscription,
+        'flow_data[after_completion][type]':'redirect','flow_data[after_completion][redirect][return_url]':site+'/user/dashboard.html?view=membership'
+      });
+      res.json({url:session.url});
+    }catch(error){res.status(503).json({error:error.message})}
+  });
   app.post('/api/billing/webhook',(req,res)=>{
     if(!webhook||!Buffer.isBuffer(req.body))return res.status(503).end();
     const parts=String(req.headers['stripe-signature']||'').split(',').map(x=>x.split('='));

@@ -47,9 +47,15 @@
    $('membership-title').textContent=user.role==='master'?'Master access':access.plan==='free'?'No active membership':access.plan+' membership';
    $('membership-status').textContent=user.role==='master'?'Your master account includes access.':access.status+' · '+(access.endsAt?'Until '+new Date(access.endsAt).toLocaleDateString():'No renewal date');
    $('billing-portal').hidden=!access.endsAt||user.role==='master';
+   $('cancel-subscription').hidden=!access.endsAt||user.role==='master';
    places('recent',(data.saved||[]).slice(-4).reverse());places('saved-list',(data.saved||[]).slice().reverse());places('visit-list',(data.visited||[]).slice().reverse());
  }catch(err){message('Account data could not be loaded. Please refresh.')}
  if(guest){$('logout-side').textContent='Sign in';$('logout-profile').textContent='Sign in';$('membership-status').textContent='Guest profile · saved on this device';$('billing-portal').hidden=true}
+ $('cancel-subscription').onclick=async()=>{
+   const b=$('cancel-subscription');b.disabled=true;
+   try{const r=await W6Auth.request('/api/billing/cancel-session',{method:'POST'});location.assign(r.url)}
+   catch(err){message(err.message)}finally{b.disabled=false}
+ };
  $('billing-portal').onclick=async()=>{try{const r=await W6Auth.request('/api/billing/portal',{method:'POST'});location.assign(r.url)}catch(err){message(err.message)}};
  const claim=$('claim-form'),publish=$('publish-form');
  async function studioRequest(path,method='GET',body){return W6Auth.request(path,{method,body})}
