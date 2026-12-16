@@ -133,7 +133,7 @@
 
   function dashboardForRole(role) {
     if (role === 'master') return sitePath('user/dashboard.html?view=manage');
-    if (role === 'owner') return sitePath('user/dashboard.html?view=studio');
+    if (role === 'owner') return sitePath('owner/dashboard.html');
     return sitePath('user/dashboard.html');
   }
 
