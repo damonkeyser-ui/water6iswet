@@ -66,11 +66,32 @@
    const label=document.createElement('span');label.textContent=d.toLocaleDateString(undefined,{weekday:'short'});col.append(n,bar,label);chart.append(col);
  }
 }
+ function renderVisitHistory(){
+ const box=$('visit-list'),search=$('visit-search');if(!box||!search)return;
+ const query=search.value.trim().toLowerCase(),items=(data.visited||[]).slice().reverse().filter(x=>[x.name,x.city].join(' ').toLowerCase().includes(query));
+ box.replaceChildren();
+ if(!items.length){const p=document.createElement('p');p.className='visit-empty';p.textContent=query?'No visits match your search.':'No visits recorded yet. Mark a place visited on the map to start your history.';box.append(p);return}
+ const groups=new Map();for(const item of items){const city=item.city||'Other places';if(!groups.has(city))groups.set(city,[]);groups.get(city).push(item)}
+ for(const [city,rows] of groups){
+  const group=document.createElement('details');group.className='visit-group';group.open=true;
+  const summary=document.createElement('summary');summary.textContent=city+' · '+rows.length;group.append(summary);
+  for(const item of rows){
+   const row=document.createElement('article');row.className='visit-record';const title=document.createElement('strong');title.textContent=item.name||'Place';
+   const badge=document.createElement('span');badge.className='visit-badge';badge.textContent='Visited';
+   row.append(title,badge);
+   const date=new Date(item.when||item.date||'');if(Number.isFinite(date.getTime())){const meta=document.createElement('small');meta.textContent=date.toLocaleDateString();row.append(meta)}
+   const id=item.storeId||item.id;if(/^\d+$/.test(String(id||''))){const link=document.createElement('a');link.href='../index.html?w6open=1&store='+encodeURIComponent(id);link.textContent='Open on map ↗';row.append(link)}
+   group.append(row);
+  }
+  box.append(group);
+ }
+}
+ $('visit-search')?.addEventListener('input',renderVisitHistory);
  function renderPlaces(){
    renderPersonalActivity();
    $('saved-count').textContent=(data.saved||[]).length;$('visit-count').textContent=(data.visited||[]).length;
    places('recent',(data.saved||[]).slice(-4).reverse());places('saved-list',(data.saved||[]).slice().reverse());
-   places('visit-list',(data.visited||[]).slice().reverse());places('recent-visits',(data.visited||[]).slice(-3).reverse());
+   renderVisitHistory();places('recent-visits',(data.visited||[]).slice(-3).reverse());
  }
  let refreshingPlaces=false;
  async function refreshPlaces(){
