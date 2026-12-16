@@ -7,7 +7,7 @@
     (function(){
       window.w6CanManageMap=false;
       document.documentElement.classList.add('w6-limited-map');
-      function isMasterOnlyLabel(value){return /facility|processing|testing lab|laboratory/i.test(value||'');}
+      function isMasterOnlyLabel(value){return /facility|processing|testing lab|laboratory|\bfarm\b/i.test(value||'');}
       function syncMapAccess(){
         var allowed=window.w6CanManageMap===true;
         document.querySelectorAll('#filter-type option').forEach(function(option){
@@ -3091,6 +3091,7 @@
     }
     .leaflet-interactive:focus { outline: none !important; }
   </style>
+<style>html.w6-limited-map .shop-detail [data-master-only]{display:none!important}.shop-detail .edit-section{display:none!important}</style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <div id="age-gate" style="background:#0b0f0c!important;color:#e8f0e9!important">
@@ -4577,7 +4578,7 @@
     window.addEventListener('w6-role-ready', function(){
       try {
         if (window.w6CanManageMap) STORES = w6LoadStoresFromInline();
-        else STORES = STORES.filter(function(s){return !/facility|processing|testing lab|laboratory/i.test(String(s.type||'')+' '+String(s.name||''))});
+        else STORES = STORES.filter(function(s){return !/facility|processing|testing lab|laboratory|\bfarm\b/i.test(String(s.type||'')+' '+String(s.name||''))});
         mergeCustomStoresIntoSTORES();applyAddrOverridesToStores();applyFilters();
       } catch (e) {}
     });
@@ -4589,7 +4590,7 @@
       return (data || []).filter(function(s){
         if (set[Number(s.id)]) return false;
         if (window.w6CanManageMap) return true;
-        return !/facility|processing|testing lab|laboratory/i.test(String(s.type||'')+' '+String(s.name||''));
+        return !/facility|processing|testing lab|laboratory|\bfarm\b/i.test(String(s.type||'')+' '+String(s.name||''));
       });
     }
     function w6LoadStoresFromInline() {
@@ -6103,6 +6104,7 @@ function exportVisitedCsv() {
       const tags = ((s && s.tags) || []).map(x => String(x).toLowerCase());
       const name = String((s && s.name) || '').toLowerCase();
       const blob = type + ' ' + tags.join(' ') + ' ' + name;
+      if (type === 'farm' || type === 'cannabis farm') return 'farm';
       // Facility subtypes (grow / processing / testing)
       if (type.includes('testing') || tags.includes('testing lab') || blob.includes('testing lab')) return 'testing';
       if (type.includes('processing') || tags.includes('processing facility') || blob.includes('processing facility')) return 'processing';
@@ -6155,7 +6157,7 @@ function exportVisitedCsv() {
       if (cat === 'cbd') return '#f59e0b';
       if (cat === 'grow') return '#9333ea';
       if (cat === 'headshop') return '#dc2626';
-      if (cat === 'facility') return '#111827';
+      if (cat === 'facility' || cat === 'farm') return '#111827';
       if (cat === 'processing') return '#4b5563';
       if (cat === 'testing') return '#06b6d4';
       return '#22c55e'; // dispensary
@@ -6166,7 +6168,7 @@ function exportVisitedCsv() {
     /* Badge text always matches the badge colour (same category as categoryColor). */
     var CAT_LABEL = {
       club: 'Private Club', cbd: 'CBD Shop', grow: 'Grow Shop', headshop: 'Headshop',
-      facility: 'Grow Facility', processing: 'Processing Facility', testing: 'Testing Lab',
+      facility: 'Grow Facility', processing: 'Processing Facility', testing: 'Testing Lab', farm: 'Farm',
       dispensary: 'Dispensary'
     };
     function badgeLabel(type, tags, name) {
@@ -7979,7 +7981,10 @@ function clearRouteStopsAndNear(keepNear) {
         if (chipFilter === 'Private Club' && storeCategory(s) !== 'club') return false;
         if (chipFilter === 'CBD Shop' && storeCategory(s) !== 'cbd') return false;
         if (chipFilter === 'Headshop' && storeCategory(s) !== 'headshop') return false;
-        if (chipFilter === 'Grow Facility' && !['facility','processing','testing'].includes(storeCategory(s))) return false;
+        if (chipFilter === 'Grow Facility' && storeCategory(s) !== 'facility') return false;
+        if (chipFilter === 'Processing Facility' && storeCategory(s) !== 'processing') return false;
+        if (chipFilter === 'Testing Lab' && storeCategory(s) !== 'testing') return false;
+        if (chipFilter === 'Farm' && storeCategory(s) !== 'farm') return false;
         if (chipFilter === 'fav' && !(window.w6IsFav && window.w6IsFav(s.id))) return false;
         if (chipFilter === 'new') {
           if (!(!!s.isNew || idSetN.has(Number(s.id))) || dismissedN.has(Number(s.id))) return false;
@@ -8539,6 +8544,11 @@ function clearRouteStopsAndNear(keepNear) {
         document.body.classList.add('modal-open');
       }
       try { w6SyncModalActions(Number(s.id)); } catch (eSyncOpen) {}
+      if (window.w6CanManageMap) {
+        var masterCard=document.getElementById('modal-box'), editLink=document.createElement('a');
+        editLink.className='modal-link';editLink.href='user/dashboard.html?view=profile&store='+encodeURIComponent(s.id);editLink.textContent='✏️ Edit listing in profile';
+        var editMeta=masterCard&&masterCard.querySelector('.shop-meta');if(editMeta)editMeta.after(editLink);
+      }
       if (!window.w6CanManageMap) {
         var card = document.getElementById('modal-box');
         if (card) {
@@ -11321,5 +11331,6 @@ function clearRouteStopsAndNear(keepNear) {
 </div>
   <script src="smooth-map.js" defer></script>
   <script src="map-events.js" defer></script>
+  <script src="map-experience.js" defer></script>
 </body>
 </html>
