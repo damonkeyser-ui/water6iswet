@@ -3189,7 +3189,12 @@
 <style>
 #chips [data-f="Facilities"][hidden]{display:none!important}
 #modal:not(.hidden){display:grid!important;place-items:center!important;padding:12px!important;box-sizing:border-box!important}
-#modal #modal-box{box-sizing:border-box!important;width:min(480px,100%)!important;max-width:480px!important;max-height:calc(100dvh - 24px)!important;margin:0!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;overflow-y:scroll!important;overflow-anchor:none;scrollbar-gutter:stable}
+#modal #modal-box{box-sizing:border-box!important;width:min(370px,100%)!important;max-width:370px!important;max-height:min(74dvh,580px)!important;margin:0!important;padding:12px!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;overflow-y:scroll!important;overflow-anchor:none;scrollbar-gutter:stable}
+#modal .shop-detail .shop-name{font-size:1.05rem;padding-right:20px}
+#modal .modal-actions{gap:6px;margin-top:8px}
+#modal .modal-actions button,#modal .modal-actions a{min-height:38px;padding:6px 8px;font-size:.78rem}
+#app .w6-user-icon{width:21px;height:21px;display:block;color:var(--primary,#22c55e)}
+#app #w6-profile-btn{color:var(--primary,#22c55e)!important}
 #modal .modal-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 #modal .modal-actions button,#modal .modal-actions a{min-width:0;box-sizing:border-box;touch-action:manipulation;pointer-events:auto;white-space:normal;overflow-wrap:anywhere}
 #app .bleaf-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:1px solid #365640;background:#14291c;color:#b6efbf;border-radius:999px;padding:7px 10px;font:650 12px/1.2 system-ui;text-decoration:none}
@@ -3328,7 +3333,7 @@
         <button type="button" data-view="events" onclick="window.showView&&window.showView('events')">Events</button>
         <button type="button" data-view="visited" onclick="window.showView&&window.showView('visited')">Visited</button>
       </nav>
-      <div class="header-right"><a class="bleaf-link" href="https://b-leaf.co.za/" target="_blank" rel="noopener noreferrer" aria-label="Visit B-Leaf, opens in a new tab">B-Leaf ↗</a><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/dashboard.html?view=home" title="Profile" aria-label="Open profile">👤</a></div></div>
+      <div class="header-right"><a class="bleaf-link" href="https://b-leaf.co.za/" target="_blank" rel="noopener noreferrer" aria-label="Visit B-Leaf, opens in a new tab">B-Leaf ↗</a><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/dashboard.html?view=home" title="Profile" aria-label="Open profile"><svg class="w6-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/></svg></a></div></div>
     </header>
 
     <div class="chips country-chips" id="country-chips">
@@ -11430,6 +11435,6 @@ function clearRouteStopsAndNear(keepNear) {
   <script src="smooth-map.js?v=6" defer></script>
   <script src="map-events.js" defer></script>
   <script src="map-experience.js?v=6" defer></script>
-  <script src="profile-sync.js?v=6" defer></script>
+  <script src="profile-sync.js?v=8" defer></script>
 </body>
 </html>

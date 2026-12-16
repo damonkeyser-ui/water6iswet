@@ -1,6 +1,6 @@
 window.W6MasterDashboard={mount(){
  const root=document.body;
- root.innerHTML='<main class="master-shell"><header class="master-header"><a class="master-brand" href="../index.html?w6open=1"><span>W6</span> water6iswet</a><div><a href="../index.html?w6open=1">Open map</a><button id="master-logout">Sign out</button></div></header><section class="master-heading"><span>MANAGEMENT</span><h1>Site analytics</h1><p>Live activity across your water6iswet map.</p></section><div class="master-status" role="status" id="master-status">Loading analytics…</div><section class="master-grid" id="master-grid" aria-label="Site overview"></section><section class="master-charts"><article class="master-chart"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id="actions-chart"></div></article><article class="master-chart"><h2>New members</h2><p>Registrations · last 7 days</p><div id="members-chart"></div></article><article class="master-chart"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id="breakdown"></div></article></section><p class="master-note">Active members are signed-in map visitors seen in the last 5 minutes. Activity charts use retained records, up to 5,000 recent actions. Dates use South African time.</p></main>';
+ root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Site analytics</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
  const style=document.createElement('style');style.textContent=`
  .master-shell{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -21,9 +21,24 @@ window.W6MasterDashboard={mount(){
  .master-bar-value,.master-bar-date{font-size:11px;color:#8fa894}.master-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:7px}
  .master-break{display:grid;gap:10px}.master-break-row{display:grid;grid-template-columns:minmax(85px,1fr) 2fr auto;align-items:center;gap:8px;font-size:13px;color:#e8f0e9}
  .master-track{height:8px;background:#121a14;border:1px solid #243028;border-radius:9px;overflow:hidden}.master-fill{height:100%;background:#22c55e;border-radius:9px}
- @media(max-width:700px){.master-charts{grid-template-columns:1fr}}
+ .master-shell{max-width:1200px;padding:clamp(12px,2.5vw,26px)}
+ .master-header{padding-bottom:10px}.master-heading{margin:14px 0 2px}.master-heading h1{font-size:clamp(25px,3vw,34px);margin:2px 0}
+ .master-status{margin:4px 0 10px}.master-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .master-tile,.master-chart{padding:12px;border-radius:11px}.master-tile{gap:3px}
+ .master-tile strong{font-size:24px}.master-tile span{font-size:12px}
+ .master-tabs{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
+ .master-tabs button{border:1px solid #243028;background:#121a14;color:#8fa894;border-radius:9px;padding:7px 12px;font:650 13px system-ui;cursor:pointer}
+ .master-tabs button[aria-pressed=true]{color:#22c55e;border-color:#365640;background:#14291c}
+ .master-charts{margin-top:0;gap:8px}.master-chart p{margin-bottom:8px}.master-bars{height:120px}
+ .master-shell [hidden]{display:none!important}
+ @media(max-width:760px){.master-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.master-charts{grid-template-columns:1fr}.master-tile{padding:9px}.master-note{margin:8px 0}}
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
+ const tabs=[...root.querySelectorAll('[data-master-tab]')],panels=[...root.querySelectorAll('[data-master-panel]')];
+ tabs.forEach(tab=>tab.addEventListener('click',()=>{
+   tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));
+   panels.forEach(panel=>panel.hidden=panel.dataset.masterPanel!==tab.dataset.masterTab);
+ }));
  const labels=[['active','Active now'],['members','Registered members'],['subscribers','Active subscribers'],['new24h','New members · 24h'],['saved','Saved places'],['visits','Recorded visits'],['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
  function bars(id,series,key){
