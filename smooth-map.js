@@ -123,3 +123,22 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+/* Record a signed-in map visit without collecting location or identity in reports. */
+(function(){
+ function pulse(){
+   if(document.hidden||!document.querySelector('#app.on')||!window.W6Auth?.getToken())return;
+   W6Auth.request('/api/activity/heartbeat',{method:'POST'}).catch(()=>{});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pulse);else pulse();
+ setInterval(pulse,60000);
+ document.addEventListener('visibilitychange',pulse);
+})();
+
+(function(){
+ function observe(){
+   const app=document.getElementById('app');if(!app)return;
+   new MutationObserver(()=>{if(app.classList.contains('on'))window.dispatchEvent(new Event('w6-activity-open'))}).observe(app,{attributes:true,attributeFilter:['class']});
+ }
+ window.addEventListener('w6-activity-open',()=>{if(window.W6Auth?.getToken())W6Auth.request('/api/activity/heartbeat',{method:'POST'}).catch(()=>{})});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe);else observe();
+})();

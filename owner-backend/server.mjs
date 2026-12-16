@@ -143,6 +143,28 @@ app.use(['/api/owner'],(req,res,next)=>{
   if(u.role!=='master')return res.status(403).json({error:'Management access required.'});
   next();
 });
+// Aggregate management metrics. No member identities are returned.
+db.activitySeen ||= {};
+app.post('/api/activity/heartbeat',(req,res)=>{
+  const u=requireAuth(req,res);if(!u)return;
+  const now=Date.now();
+  if(now-(db.activitySeen[u.id]||0)>55000){db.activitySeen[u.id]=now;saveDb();}
+  res.json({ok:true});
+});
+app.get('/api/admin/site-analytics',(req,res)=>{
+  const u=requireAuth(req,res);if(!u)return;
+  if(u.role!=='master')return res.status(403).json({error:'Management access required.'});
+  const now=Date.now(),members=db.users.filter(x=>x.role!=='master');
+  const counts={};
+  for(const values of Object.values(db.analyticsCounts||{}))
+    for(const [event,n] of Object.entries(values))counts[event]=(counts[event]||0)+n;
+  const active=members.filter(x=>now-(db.activitySeen[x.id]||0)<300000).length;
+  const saved=Object.values(db.userData||{}).reduce((n,d)=>n+(Array.isArray(d.saved)?d.saved.length:0),0);
+  const visits=Object.values(db.userData||{}).reduce((n,d)=>n+(Array.isArray(d.visited)?d.visited.length:0),0);
+  res.json({updatedAt:new Date(now).toISOString(),members:members.length,verified:members.filter(x=>x.emailVerified).length,
+    subscribers:members.filter(x=>entitled(x)).length,active,saved,visits,counts,
+    new24h:members.filter(x=>Date.parse(x.createdAt)>now-86400000).length});
+});
 registerBilling(app, db, saveDb, requireAuth);
 app.use('/api/stores', (req,res,next)=>{
   if(!billingReady()||!['POST','DELETE'].includes(req.method)||!/^\/[^/]+\/(deals|events|promotions)(\/|$)/.test(req.path))return next();
