@@ -11,3 +11,17 @@ The new flow is disabled until the required services are configured. Existing ma
 Account deletion requires the current password and cancels any linked Stripe subscription before removing the local account, sessions and saved activity. Stripe may retain billing records under its retention rules.
 
 Passwords and API keys belong in the Render environment. Never commit them to GitHub.
+
+## Project readiness checklist
+
+- [x] GitHub main connected to Cloudflare Pages production.
+- [x] Render backend deployed.
+- [x] Member account, verification, recovery and deletion code prepared.
+- [ ] Provision PostgreSQL and configure DATABASE_URL.
+- [ ] Verify email sender and configure RESEND_API_KEY and AUTH_EMAIL_FROM.
+- [ ] Configure Stripe monthly price, secret key and webhook signing secret.
+- [ ] Set PUBLIC_SITE_URL to the Cloudflare Pages URL.
+- [ ] Test registration, email, checkout, renewal, cancellation and deletion in test mode.
+- [ ] Protect paid map data on the server. Static files remain publicly downloadable.
+- [ ] Enable W6_PAID_ACCESS_ENABLED after testing and protecting data.
+- [ ] Verify master session on each device after a normal sign-in. Never grant master access based on device identity alone.

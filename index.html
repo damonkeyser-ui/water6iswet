@@ -50,8 +50,22 @@
   html:not(.w6-entry-dismissed) #w6-access-screen{visibility:hidden}
   </style>
   <style>html.w6-map-locked #app{display:none!important}#w6-access-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(ellipse at top,#21402c,#0b0f0c 65%);color:#e8f0e9;padding:16px;font:16px/1.5 system-ui}#w6-access-screen .access-card{width:min(440px,100%);background:#142019;border:1px solid #36553e;border-radius:22px;padding:24px}#w6-access-screen h1{font-size:28px;margin:8px 0}#w6-access-screen p{color:#b4c9b8;margin:8px 0 16px}#w6-access-screen a,#w6-access-screen button{display:block;text-align:center;margin:8px 0;padding:12px;border-radius:12px;font:700 16px system-ui;text-decoration:none;border:1px solid #45664d;color:#b7efbf;background:#192a1e;cursor:pointer}#w6-access-screen .primary{background:#a8eab1;color:#12331b}</style>
-  <script src="map-access.js?v=2" defer></script>
-  <script src="owner-config.js"></script>
+<style id="w6-access-theme">
+#w6-access-screen{background:#0b0f0c;padding:20px;box-sizing:border-box;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e8f0e9}
+#w6-access-screen .access-card{box-sizing:border-box;width:min(100%,420px);padding:clamp(22px,5vw,32px);background:#0d1612;border:1px solid #243028;border-radius:16px}
+#w6-access-screen .access-brand{font-size:20px;font-weight:750;letter-spacing:-.04em;color:#e8f0e9}
+#w6-access-screen .access-brand span{color:#22c55e}
+#w6-access-screen .access-kicker{margin-top:24px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#22c55e}
+#w6-access-screen h1{font-size:clamp(26px,5vw,32px);line-height:1.15;letter-spacing:-.035em;margin:6px 0;color:#e8f0e9}
+#w6-access-screen p{font-size:15px;line-height:1.5;color:#8fa894;margin:8px 0 20px}
+#w6-access-screen .access-actions{display:grid;gap:8px}
+#w6-access-screen a,#w6-access-screen button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:10px 14px;border-radius:10px;background:#121a14;color:#e8f0e9;border:1px solid #243028;font:650 15px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer}
+#w6-access-screen .primary{background:#22c55e;color:#052e16;border-color:#22c55e}
+#w6-access-screen #access-retry{background:transparent;color:#8fa894;border-color:transparent}
+#w6-access-screen a:focus-visible,#w6-access-screen button:focus-visible{outline:2px solid #22c55e;outline-offset:3px}
+</style>
+  <script src="map-access.js?v=3" defer></script>
+  <script src="owner-config.js?v=3"></script>
   <script src="auth-client.js"></script>
   <script>
     (function(){
