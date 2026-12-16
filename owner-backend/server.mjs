@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import { openStore } from './storage.mjs';
 import { createListingCache } from './listings.mjs';
+import { registerMasterListings } from './master-listings.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -68,6 +69,7 @@ const storage = await openStore(DATA_DIR);
 const db = storage.db;
 const saveDb = storage.save;
 const getListings = createListingCache(__dirname);
+registerMasterListings(app, db, saveDb, requireAuth, createListingCache(__dirname, true));
 if (!db.analyticsCounts) {
   db.analyticsCounts = {};
   for (const row of db.analytics) {

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="user.css">
   <script src="../owner-config.js"></script>
   <script src="../auth-client.js"></script>
+  <script src="experience.js" defer></script>
 </head>
 <body class="dashboard-page">
   <div class="dashboard-shell">
@@ -15,10 +16,10 @@
       <a class="brand" href="../"><span class="mark">W6</span><span>water<span class="accent">6</span>iswet</span></a>
       <div class="side-caption">YOUR SPACE</div>
       <nav class="dash-nav" aria-label="Account pages">
-        <button class="on" data-view="home"><span class="nav-icon">⌂</span>Overview</button>
-        <button data-view="visited"><span class="nav-icon">✓</span>Visited places<span class="nav-count" id="nav-visited">0</span></button>
-        <button data-view="saved"><span class="nav-icon">☆</span>Saved places<span class="nav-count" id="nav-saved">0</span></button>
-        <button data-view="profile"><span class="nav-icon">◉</span>Profile</button>
+        <button class="on" data-view="home"><span class="nav-icon">🏠</span>Overview</button>
+        <button data-view="visited"><span class="nav-icon">📍</span>Visited places<span class="nav-count" id="nav-visited">0</span></button>
+        <button data-view="saved"><span class="nav-icon">⭐</span>Saved places<span class="nav-count" id="nav-saved">0</span></button>
+        <button data-view="profile"><span class="nav-icon">👤</span>Profile</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="account-mini"><div class="avatar" id="side-avatar">W</div><div class="account-copy"><strong id="side-name">Your account</strong><span id="side-email">Loading profile…</span></div></div>
@@ -35,10 +36,13 @@
         <section class="dash-view" id="view-home">
           <div class="welcome-row"><div><span class="eyebrow">YOUR WATER6ISWET ACCOUNT</span><h1 id="welcome-title">Welcome back</h1><p class="welcome-copy">Your places, visits and saved favourites in one calm space.</p></div><div class="welcome-mark" aria-hidden="true">W6</div></div>
           <div class="summary-grid">
-            <article class="summary-card summary-green"><div class="summary-top"><span>Places visited</span><span class="summary-icon">✓</span></div><strong id="summary-visited">—</strong><p>Places you have checked in to</p></article>
-            <article class="summary-card"><div class="summary-top"><span>Saved places</span><span class="summary-icon">☆</span></div><strong id="summary-saved">—</strong><p>Your personal shortlist</p></article>
-            <article class="summary-card"><div class="summary-top"><span>Account type</span><span class="summary-icon">◉</span></div><strong class="summary-plan" id="summary-role">Member</strong><p id="summary-plan-note">Your water6iswet profile</p></article>
+            <article class="summary-card summary-green"><div class="summary-top"><span>Places visited</span><span class="summary-icon">📍</span></div><strong id="summary-visited">—</strong><p>Places you have checked in to</p></article>
+            <article class="summary-card"><div class="summary-top"><span>Saved places</span><span class="summary-icon">⭐</span></div><strong id="summary-saved">—</strong><p>Your personal shortlist</p></article>
+            <article class="summary-card"><div class="summary-top"><span>Account type</span><span class="summary-icon">👤</span></div><strong class="summary-plan" id="summary-role">Member</strong><p id="summary-plan-note">Your water6iswet profile</p></article>
           </div>
+          <section class="discovery-panel"><div class="discovery-copy"><span class="eyebrow">🗺️ YOUR DISCOVERY HUB</span><h2>Explore the map</h2><p>Find your next place, revisit favourites and discover upcoming events.</p><a class="explore-link" href="../?w6open=1">📍 Open live map <span>→</span></a></div><div class="discovery-art" aria-hidden="true">🌿</div></section>
+          <section class="category-section"><div class="section-heading"><div><span class="eyebrow">EXPLORE BY CATEGORY</span><h2>Find your scene</h2></div></div><div class="category-grid" id="category-grid"></div></section>
+          <section class="surface upcoming-surface"><div class="section-heading"><div><span class="eyebrow">WHAT'S NEXT</span><h2>📅 Upcoming events</h2></div></div><div id="upcoming-events" class="event-grid" aria-live="polite">Loading upcoming events…</div></section>
           <div class="content-grid">
             <section class="surface activity-surface"><div class="section-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h2>Recent activity</h2></div><button class="text-button" data-go="visited" type="button">View visits <span>→</span></button></div><div class="activity-list" id="recent-list"><div class="loading-row"><span class="spinner"></span>Loading your account…</div></div></section>
             <section class="surface profile-surface"><div class="section-heading"><div><span class="eyebrow">ACCOUNT DETAILS</span><h2>Your profile</h2></div><button class="icon-button" data-go="profile" type="button" aria-label="Edit profile">↗</button></div><div class="profile-card"><div class="avatar avatar-large" id="card-avatar">W</div><div><strong id="card-name">Loading…</strong><span id="card-email">Checking your account</span></div></div><div class="profile-line"><span>Membership</span><strong id="profile-membership">Member</strong></div><button class="btn btn-outline btn-wide" data-go="profile" type="button">Manage profile <span>→</span></button></section>
@@ -47,13 +51,13 @@
         </section>
         <section class="dash-view" id="view-visited" hidden><div class="page-heading"><span class="eyebrow">YOUR JOURNEY</span><h1>Visited places</h1><p>Places you have marked as visited from a shop card.</p></div><div class="surface list-surface"><div class="section-heading"><h2>Your visit history</h2><span class="subtle" id="visited-count">0 places</span></div><div class="account-list" id="visited-list"></div></div></section>
         <section class="dash-view" id="view-saved" hidden><div class="page-heading"><span class="eyebrow">YOUR SHORTLIST</span><h1>Saved places</h1><p>Keep the places you want to come back to close at hand.</p></div><div class="surface list-surface"><div class="section-heading"><h2>Your saved places</h2><span class="subtle" id="saved-count">0 places</span></div><div class="account-list" id="saved-list"></div></div></section>
-        <section class="dash-view" id="view-profile" hidden><div class="page-heading"><span class="eyebrow">ACCOUNT SETTINGS</span><h1>Your profile</h1><p>Keep your account details up to date.</p></div><div class="profile-layout"><section class="surface profile-edit"><div class="section-heading"><div><h2>Personal details</h2><p>Your profile is linked to your water6iswet sign-in.</p></div></div><form id="profile-form"><label class="input-label">Display name<input id="profile-name" name="name" maxlength="80" autocomplete="name" required></label><label class="input-label">Email address<input id="profile-email" name="email" type="email" readonly aria-describedby="email-note"></label><span class="field-note" id="email-note">Email address is managed by your account sign-in.</span><button class="btn" type="submit" id="save-profile">Save changes <span>→</span></button><p class="form-message" id="profile-message" role="status" hidden></p></form></section><section class="surface account-security"><span class="security-symbol">⌑</span><h2>Account access</h2><p>Your profile and activity sync with your signed-in account.</p><div class="security-detail"><span class="security-dot"></span><span id="security-email">Verifying session…</span></div><button class="btn btn-outline btn-wide" id="profile-logout" type="button">Sign out of account</button></section></div></section>
+        <section class="dash-view" id="view-profile" hidden><div class="page-heading"><span class="eyebrow">ACCOUNT SETTINGS</span><h1>Your profile</h1><p>Keep your account details up to date.</p></div><section class="surface master-tools" id="master-tools" hidden><div class="section-heading"><div><span class="eyebrow">MASTER WORKSPACE</span><h2>🏭 Map management</h2></div></div><p>Manage your specialist categories and edit listing details from your account.</p><div class="master-links"><a class="explore-link" href="../?w6open=1">🗺️ Open master map</a><button class="btn btn-outline" id="master-search-toggle" type="button">✏️ Edit shop details</button></div><div id="master-editor" hidden><label class="input-label">Search by shop, city or category<input id="master-query" placeholder="Search listings"></label><div id="master-results" class="master-results"></div><form id="master-form" hidden><h3 id="master-selected"></h3><div id="master-fields" class="master-fields"></div><button class="btn" type="submit">Save listing</button><p id="master-message" role="status"></p></form></div></section><div class="profile-layout"><section class="surface profile-edit"><div class="section-heading"><div><h2>Personal details</h2><p>Your profile is linked to your water6iswet sign-in.</p></div></div><form id="profile-form"><label class="input-label">Display name<input id="profile-name" name="name" maxlength="80" autocomplete="name" required></label><label class="input-label">Email address<input id="profile-email" name="email" type="email" readonly aria-describedby="email-note"></label><span class="field-note" id="email-note">Email address is managed by your account sign-in.</span><button class="btn" type="submit" id="save-profile">Save changes <span>→</span></button><p class="form-message" id="profile-message" role="status" hidden></p></form></section><section class="surface account-security"><span class="security-symbol">⌑</span><h2>Account access</h2><p>Your profile and activity sync with your signed-in account.</p><div class="security-detail"><span class="security-dot"></span><span id="security-email">Verifying session…</span></div><button class="btn btn-outline btn-wide" id="profile-logout" type="button">Sign out of account</button></section></div></section>
         <footer class="dash-footer"><span>water<span class="accent">6</span>iswet</span><span>Places worth remembering.</span></footer>
       </div>
     </main>
   </div>
   <div class="mobile-scrim" id="mobile-scrim"></div>
-  <nav class="mobile-nav" aria-label="Quick account navigation"><button class="on" data-view="home" type="button"><span>⌂</span>Home</button><button data-view="visited" type="button"><span>✓</span>Visited</button><button data-view="saved" type="button"><span>☆</span>Saved</button><button data-view="profile" type="button"><span>◉</span>Profile</button></nav>
+  <nav class="mobile-nav" aria-label="Quick account navigation"><button class="on" data-view="home" type="button"><span>🏠</span>Home</button><button data-view="visited" type="button"><span>📍</span>Visited</button><button data-view="saved" type="button"><span>⭐</span>Saved</button><button data-view="profile" type="button"><span>👤</span>Profile</button></nav>
   <script>
   (async()=>{
     const $=id=>document.getElementById(id),escapeText=value=>String(value??'');
