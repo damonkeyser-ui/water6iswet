@@ -3097,6 +3097,25 @@ document.addEventListener('DOMContentLoaded',function(){
   if(typeof window.enterSite==='function')window.enterSite();
 });
 </script>
+<style id="w6-visible-tools">
+#app .header .header-right{display:flex!important;align-items:center!important;margin-left:auto!important;visibility:visible!important}
+#app #w6-auth-bar{display:inline-flex!important;align-items:center!important;gap:5px!important;visibility:visible!important}
+#app #w6-profile-btn,#app #w6-master-access{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;border:1px solid #365640;border-radius:22px;background:#14291c;color:#b6efbf;text-decoration:none;font:700 12px system-ui;padding:0 10px;white-space:nowrap}
+#app #w6-profile-btn{width:40px;min-width:40px;padding:0}
+@media(max-width:600px){#app .header{gap:4px!important;padding:0 6px!important}#app .header .nav button{padding:5px!important}#app #w6-owner-link{display:none!important}#app #w6-master-access{font-size:10px;padding:0 6px}#app .brand{font-size:14px!important}}
+</style>
+<script>
+(function(){
+  function showMasterLegend(){
+    if(!window.w6CanManageMap)return;
+    var legend=document.getElementById('map-legend'), show=document.getElementById('legend-show');
+    if(legend){legend.hidden=false;legend.classList.remove('legend-off')}
+    if(show)show.hidden=true;
+  }
+  document.addEventListener('DOMContentLoaded',showMasterLegend);
+  window.addEventListener('w6-role-ready',showMasterLegend);
+})();
+</script>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -3207,7 +3226,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <button type="button" data-view="events" onclick="window.showView&&window.showView('events')">Events</button>
         <button type="button" data-view="visited" onclick="window.showView&&window.showView('visited')">Visited</button>
       </nav>
-      <div class="header-right"><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/preview.html?mode=guest&amp;view=profile" title="Profile" aria-label="Open profile">👤</a></div></div>
+      <div class="header-right"><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/preview.html?mode=guest&amp;view=profile" title="Profile" aria-label="Open profile">👤</a><a id="w6-master-access" href="master-access.html">👑 Master</a></div></div>
     </header>
 
     <div class="chips country-chips" id="country-chips">
