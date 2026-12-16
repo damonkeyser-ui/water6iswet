@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" class="account-pending"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b120e"><title>My space · water6iswet</title>
-<style>html.account-pending body{visibility:hidden!important}html{background:#0b120e}</style>
+<style>html.account-pending body{visibility:hidden!important}html{background:#0b120e}.bleaf-dashboard{display:inline-flex;padding:10px 15px;margin:4px;border:1px solid #365640;border-radius:10px;background:#14291c;color:#b6efbf;font-weight:700}</style>
 <script>
 addEventListener('pagehide',function(){document.documentElement.classList.add('account-pending')});
 addEventListener('pageshow',async function(e){
@@ -13,7 +13,7 @@ addEventListener('pageshow',async function(e){
  }catch(err){location.reload()}
 });
 </script>
-<link rel="stylesheet" href="account-hub.css?v=3"><link rel="stylesheet" href="../shop-feature.css?v=2"><script src="../owner-config.js?v=3"></script><script src="../auth-client.js"></script><script src="../shop-feature.js" defer></script><script src="master-dashboard.js?v=3" defer></script><script src="account-hub.js?v=6" defer></script></head>
+<link rel="stylesheet" href="account-hub.css?v=3"><link rel="stylesheet" href="../shop-feature.css?v=2"><script src="../owner-config.js?v=3"></script><script src="../auth-client.js?v=5"></script><script src="../shop-feature.js" defer></script><script src="master-dashboard.js?v=3" defer></script><script src="account-hub.js?v=7" defer></script></head>
 <body><div class="hub-shell">
 <aside class="hub-sidebar"><a class="hub-brand" href="../index.html"><span class="hub-mark">W6</span><strong>water<b>6</b>iswet</strong></a><p class="side-label">YOUR SPACE</p>
 <nav class="hub-nav" aria-label="Account navigation">
@@ -21,7 +21,7 @@ addEventListener('pageshow',async function(e){
 </nav><a class="map-link" href="../index.html?w6open=1">🗺️ Open map ↗</a><button id="logout-side" class="quiet">Sign out</button></aside>
 <main><header class="hub-top"><a class="mobile-brand" href="../index.html">W6</a><div><span class="eyebrow">MY ACCOUNT</span><strong id="page-title">Overview</strong></div><button class="avatar" id="profile-button" aria-label="Open profile">👤</button></header>
 <div class="hub-content"><p id="hub-message" role="status" hidden></p>
-<section data-panel="home"><div class="hero"><span class="eyebrow">🌿 YOUR WATER6ISWET SPACE</span><h1 id="greeting">Welcome back</h1><p>Your map, saved places and account in one place.</p><a class="primary" href="../index.html?w6open=1">🗺️ Explore map</a></div>
+<section data-panel="home"><div class="hero"><span class="eyebrow">🌿 YOUR WATER6ISWET SPACE</span><h1 id="greeting">Welcome back</h1><p>Your map, saved places and account in one place.</p><a class="primary" href="../index.html?w6open=1">🗺️ Explore map</a> <a class="bleaf-dashboard" href="https://b-leaf.co.za/" target="_blank" rel="noopener noreferrer">Visit B-Leaf ↗</a></div>
 <div class="stats"><button data-page="saved"><i>⭐</i><strong id="saved-count">—</strong><span>Favourites</span></button><button data-page="visits"><i>📍</i><strong id="visit-count">—</strong><span>Visits</span></button><button data-page="membership"><i>💳</i><strong id="plan-name">—</strong><span>Membership</span></button></div>
 <div class="section-head"><h2>Quick actions</h2></div><div class="actions"><button data-page="profile">👤 Edit profile</button></div>
 <div class="section-head"><h2>Recent places</h2><button data-page="saved">View favourites →</button></div><div id="recent" class="place-list"></div></section>

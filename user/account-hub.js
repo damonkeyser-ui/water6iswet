@@ -2,7 +2,15 @@
  const $=id=>document.getElementById(id), panels=[...document.querySelectorAll('[data-panel]')];
  const message=(text)=>{const el=$('hub-message');el.textContent=text;el.hidden=!text};
  const guest=new URLSearchParams(location.search).get('guest')==='1';
- let user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',email:'',role:'guest'}:await W6Auth.me();
+ let user;
+ try{user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',email:'',role:'guest'}:await W6Auth.me(true)}
+ catch(err){
+   const box=document.createElement('div');box.style.cssText='padding:24px;color:#e8f0e9;font:16px system-ui';
+   const text=document.createElement('p');text.textContent='Your session could not be checked. Please retry.';
+   const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(text,retry);
+   document.querySelector('.hub-shell')?.remove();document.querySelector('.bottom-nav')?.remove();
+   document.body.append(box);document.documentElement.classList.remove('account-pending');return;
+ }
  if(!user){location.replace('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+location.search));return}
  window.w6HubIdentity=String(user.id||'')+':'+user.role;
  const reveal=()=>document.documentElement.classList.remove('account-pending');
