@@ -77,6 +77,8 @@
         document.querySelectorAll('#filter-type option').forEach(function(option){
           if(isMasterOnlyLabel(option.textContent||'')){option.hidden=!allowed;option.disabled=!allowed;}
         });
+        var facilityToggle=document.getElementById('facilities-toggle');
+        if(facilityToggle){facilityToggle.hidden=!allowed;if(!allowed){facilityToggle.classList.remove('on');var menu=document.getElementById('facility-menu');if(menu)menu.hidden=true;facilityToggle.setAttribute('aria-expanded','false');}}
         document.querySelectorAll('#chips [data-f]').forEach(function(chip){
           if(isMasterOnlyLabel(chip.textContent||''))chip.hidden=!allowed;
         });
@@ -3186,6 +3188,11 @@
 
 }
 </style>
+<style>
+#facilities-toggle[hidden],#facility-menu[hidden]{display:none!important}
+#facility-menu{position:fixed;z-index:9000;display:grid;gap:6px;padding:8px;background:var(--elev,#121a14);border:1px solid var(--border,#243028);border-radius:14px;box-shadow:0 8px 24px #0007;max-width:calc(100vw - 16px)}
+#facility-menu .chip{text-align:left;justify-content:flex-start;white-space:nowrap}
+</style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -3328,11 +3335,17 @@
       <button class="chip" data-f="Grow Shop" type="button">🌱 Grow Shops</button>
       <button class="chip" data-f="CBD Shop" type="button">🧴 CBD</button>
       <button class="chip" data-f="Headshop" type="button">🔥 Headshops</button>
-        <button class="chip" data-f="Grow Facility" type="button">🏭 Facilities</button>
+        <button class="chip" id="facilities-toggle" type="button" aria-expanded="false" aria-controls="facility-menu" hidden>🏭 Facilities ▾</button>
       <button class="chip chip-new" data-f="new" type="button">✦ New</button>
       <button class="chip" data-f="fav" type="button">⭐ Favs</button>
     </div>
 
+    <div id="facility-menu" hidden aria-label="Facility categories">
+      <button class="chip" data-f="Grow Facility" type="button">🏭 Grow Facilities</button>
+      <button class="chip" data-f="Processing Facility" type="button">⚙️ Processing</button>
+      <button class="chip" data-f="Testing Lab" type="button">🧪 Labs</button>
+      <button class="chip" data-f="Farm" type="button">🚜 Farms</button>
+    </div>
     <section id="view-map" class="view-map">
       <aside class="sidebar lsb-hidden" id="sidebar">
         <div class="sheet-handle" id="sheet-handle" title="Drag"></div>
@@ -5967,14 +5980,14 @@ function exportVisitedCsv() {
       if (on) {
         chipFilter = 'open';
         try {
-          document.querySelectorAll('#chips .chip').forEach(function(x) {
+          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) {
             x.classList.toggle('on', (x.getAttribute('data-f') || '') === 'open');
           });
         } catch (e2) {}
       } else if (chipFilter === 'open') {
         chipFilter = 'all';
         try {
-          document.querySelectorAll('#chips .chip').forEach(function(x) {
+          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) {
             x.classList.toggle('on', (x.getAttribute('data-f') || '') === 'all');
           });
         } catch (e3) {}
@@ -5991,12 +6004,12 @@ function exportVisitedCsv() {
           setOpenNowFilter(!!cb.checked, false);
         });
       }
-      document.querySelectorAll('#chips .chip').forEach(function(c) {
+      document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(c) {
         if (c._w6chipBound) return;
         c._w6chipBound = true;
         c.addEventListener('click', function(e) {
           try { if (e) { e.preventDefault(); e.stopPropagation(); } } catch (err) {}
-          document.querySelectorAll('#chips .chip').forEach(function(x){ x.classList.remove('on'); });
+          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x){ x.classList.remove('on'); });
           c.classList.add('on');
           chipFilter = c.getAttribute('data-f') || 'all';
           try {
@@ -7193,7 +7206,7 @@ function fillProvinces() {
         document.getElementById('filter-open').checked = false;
         chipFilter = 'all'; nearMode = false;
         try { updateNearBtn(); } catch (eN) {}
-        document.querySelectorAll('#chips .chip').forEach(function(c) {
+        document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(c) {
           c.classList.toggle('on', c.dataset.f === 'all');
         });
         try {
@@ -7448,7 +7461,7 @@ function clearRouteStopsAndNear(keepNear) {
         nearMode = false;
         if (chipFilter === 'near') chipFilter = 'all';
         try {
-          document.querySelectorAll('#chips .chip').forEach(function(x) {
+          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) {
             x.classList.toggle('on', (x.dataset.f || '') === chipFilter);
           });
         } catch (e) {}
@@ -7872,7 +7885,7 @@ function clearRouteStopsAndNear(keepNear) {
     function setNearModeOff(toast) {
       nearMode = false;
       if (chipFilter === 'near') chipFilter = 'all';
-      document.querySelectorAll('#chips .chip').forEach(function(x) {
+      document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) {
         x.classList.toggle('on', x.dataset.f === chipFilter);
       });
       updateNearBtn();
@@ -7893,7 +7906,7 @@ function clearRouteStopsAndNear(keepNear) {
         nearMode = true;
         chipFilter = 'near';
         try {
-          document.querySelectorAll('#chips .chip').forEach(function(x) { x.classList.remove('on'); });
+          document.querySelectorAll('#chips .chip[data-f], #facility-menu .chip').forEach(function(x) { x.classList.remove('on'); });
         } catch (e) {}
         updateNearBtn();
         applyFilters();
@@ -8651,7 +8664,7 @@ function clearRouteStopsAndNear(keepNear) {
           var action=card.querySelector('[data-act="visit"]');
           if(action){action.dataset.act='profile-visit';action.className='act-visit'+(v?' vis-on':'');action.textContent=v?'✓ Visited':'✓ Mark as visited';}
           var deals=Array.isArray(s.deals)?s.deals.filter(function(d){return d&&d.title}):[];
-          if(window.W6Auth&&window.W6Auth.getToken())window.W6Auth.getUserData().then(function(data){var saved=(data.saved||[]).some(function(item){return String(item.storeId||item.id)===String(s.id)});var favorite=card.querySelector('[data-act="fav"]');if(favorite){favorite.textContent=saved?'★ Saved':'☆ Save place';favorite.classList.toggle('fav-on',saved)}}).catch(function(){});
+          if(window.W6Auth&&window.W6Auth.getToken())window.W6Auth.getUserData().then(function(data){var saved=(data.saved||[]).some(function(item){return String(item.storeId||item.id)===String(s.id)});var favorite=card.querySelector('[data-act="fav"]');if(favorite){favorite.textContent=saved?'⭐ Favourite':'☆ Favourite';favorite.classList.toggle('fav-on',saved)}}).catch(function(){});
         }
       }
     }
@@ -11409,7 +11422,7 @@ function clearRouteStopsAndNear(keepNear) {
 </div>
   <script src="smooth-map.js?v=6" defer></script>
   <script src="map-events.js" defer></script>
-  <script src="map-experience.js?v=4" defer></script>
-  <script src="profile-sync.js?v=4" defer></script>
+  <script src="map-experience.js?v=5" defer></script>
+  <script src="profile-sync.js?v=5" defer></script>
 </body>
 </html>

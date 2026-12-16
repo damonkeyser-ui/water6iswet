@@ -4,9 +4,11 @@
  const guest=new URLSearchParams(location.search).get('guest')==='1';
  let user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',email:'',role:'guest'}:await W6Auth.me();
  if(!user){location.replace('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+location.search));return}
- if(user.role==='master'){window.W6MasterDashboard.mount();return}
+ window.w6HubIdentity=String(user.id||'')+':'+user.role;
+ const reveal=()=>document.documentElement.classList.remove('account-pending');
+ if(user.role==='master'){window.W6MasterDashboard.mount();reveal();return}
  let data={saved:[],visited:[]},access=null,stores=[],studioLoaded=false;
- const names={home:'Overview',saved:'Saved places',visits:'Visits',membership:'Membership',studio:'Shop studio',manage:'Management',profile:'Profile'};
+ const names={home:'Overview',saved:'Favourites',visits:'Visits',membership:'Membership',studio:'Shop studio',manage:'Management',profile:'Profile'};
  const aliases={visited:'visits',dashboard:'home',admin:'manage',owner:'studio'};
  function page(name,push=true){
    name=aliases[name]||name;if(!names[name]||name==='studio'||(name==='manage'&&user.role!=='master'))name='home';
@@ -32,7 +34,7 @@
  profile.onsubmit=async e=>{e.preventDefault();try{let r;if(guest){const local=W6Auth.guestData();local.prefs={...local.prefs,name:profile.elements.name.value};W6Auth.saveGuest(local);r={user:{...user,name:local.prefs.name}}}else r=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:profile.elements.name.value}});user=r.user;$('greeting').textContent='Welcome back, '+user.name.split(/\s+/)[0];message('Profile saved.')}catch(err){message(err.message)}};
  function places(id,items){
    const box=$(id);box.replaceChildren();
-   if(!items.length){const p=document.createElement('p');p.textContent='Nothing here yet. Save a place or mark a visit from its map card.';box.append(p);return}
+   if(!items.length){const p=document.createElement('p');p.textContent='Nothing here yet. Favourite a place or mark a visit from its map card.';box.append(p);return}
    items.forEach(item=>{
      const row=document.createElement('article');row.className='place';const copy=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
      title.textContent=item.name||'Place';meta.textContent=item.city||'';copy.append(title,document.createElement('br'),meta);row.append(copy);
@@ -137,4 +139,5 @@
    }catch(e){message(e.message)}
  }
  page(new URLSearchParams(location.search).get('view')||'home',false);
+ reveal();
 })();
