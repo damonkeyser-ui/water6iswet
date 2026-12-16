@@ -1,9 +1,10 @@
 (async function(){
  const $=id=>document.getElementById(id), panels=[...document.querySelectorAll('[data-panel]')];
  const message=(text)=>{const el=$('hub-message');el.textContent=text;el.hidden=!text};
- const guest=new URLSearchParams(location.search).get('guest')==='1'&&!W6Auth.getToken();
+ const guest=new URLSearchParams(location.search).get('guest')==='1';
  let user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',email:'',role:'guest'}:await W6Auth.me();
  if(!user){location.replace('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+location.search));return}
+ if(user.role==='master'){window.W6MasterDashboard.mount();return}
  let data={saved:[],visited:[]},access=null,stores=[],studioLoaded=false;
  const names={home:'Overview',saved:'Saved places',visits:'Visits',membership:'Membership',studio:'Shop studio',manage:'Management',profile:'Profile'};
  const aliases={visited:'visits',dashboard:'home',admin:'manage',owner:'studio'};
