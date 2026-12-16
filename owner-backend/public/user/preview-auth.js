@@ -14,7 +14,7 @@
     };
     document.addEventListener('DOMContentLoaded',()=>{
       const banner=document.querySelector('.preview-banner');
-      if(banner){banner.querySelector('span').textContent='👤 Guest profile · Saved on this device';const a=document.createElement('a');a.href='../index.html?w6open=1';a.textContent='📍 Map';banner.querySelector('div').prepend(a)}
+      if(banner){banner.querySelector('span').textContent='👤 Guest profile · Saved on this device';const a=document.createElement('a');a.href='../index.html?w6open=1';a.textContent='📍 Map';banner.querySelector('div').prepend(a);const master=document.createElement('a');master.href='../master-access.html';master.textContent='👑 Master sign in';banner.querySelector('div').append(master)}
     });
     return;
   }
