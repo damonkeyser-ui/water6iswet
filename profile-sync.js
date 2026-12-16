@@ -26,6 +26,10 @@
   }
   async function change(kind,id){
     await load();
+    if(W6Auth.getToken()){
+      const latest=await W6Auth.getUserData();
+      data={...data,...latest};
+    }
     const shop=typeof STORES!=='undefined'&&STORES.find(s=>String(s.id)===String(id));
     if(!shop)throw Error('Place not found');
     const items=(data[kind]||[]).slice(), index=items.findIndex(x=>idOf(x)===String(id));
@@ -34,9 +38,11 @@
     if(items.length>200)throw Error('Your profile can hold up to 200 places per list.');
     if(W6Auth.getToken()){const result=await W6Auth.putUserData({[kind]:items});data={...data,...result}}
     else{data={...data,[kind]:items};W6Auth.saveGuest(data)}
+    try{localStorage.setItem('w6_profile_updated',String(Date.now()))}catch{}
     window.dispatchEvent(new Event('w6-profile-changed'));
     syncCard(id);
     refreshFilters();
+    return index<0;
   }
   const pending=new Set();
   function notify(message){
@@ -53,7 +59,9 @@
     const key=kind+':'+id;if(pending.has(key))return;
     pending.add(key);
     if(button){button.setAttribute('aria-busy','true');paint(button,kind,!button.classList.contains(kind==='saved'?'fav-on':'vis-on'))}
-    queue=queue.catch(()=>{}).then(()=>change(kind,id)).catch(error=>notify(error.message||'Could not update your profile.')).finally(()=>{
+    queue=queue.catch(()=>{}).then(()=>change(kind,id)).then(added=>{
+      if(kind==='visited')notify(added?'Visit added to your profile.':'Visit removed from your profile.');
+    }).catch(error=>notify(error.message||'Could not update your profile.')).finally(()=>{
       pending.delete(key);button?.removeAttribute('aria-busy');syncCard(id);
     });
   }
@@ -132,3 +140,11 @@
   document.addEventListener('DOMContentLoaded',()=>{load().catch(()=>{});restoreMaster();importMasterFavourites()});
   window.addEventListener('w6-role-ready',()=>load(true).catch(()=>{}));
 })();
+window.addEventListener('pageshow',event=>{
+  if(event.persisted&&window.W6Auth?.getToken()){
+    // Reconcile cards and favourites after returning from the dashboard.
+    window.dispatchEvent(new Event('w6-role-ready'));
+    const card=document.getElementById('modal-box'),id=card?.dataset.storeId;
+    if(id)window.w6SyncProfileCard?.(id);
+  }
+});

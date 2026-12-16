@@ -50,15 +50,30 @@
      box.append(row);
    });
  }
- try{
-   data=guest?W6Auth.guestData():await W6Auth.getUserData();access=guest?{plan:'free',status:'Guest',endsAt:null}:await W6Auth.request('/api/billing/access');
+ function renderPlaces(){
    $('saved-count').textContent=(data.saved||[]).length;$('visit-count').textContent=(data.visited||[]).length;
+   places('recent',(data.saved||[]).slice(-4).reverse());places('saved-list',(data.saved||[]).slice().reverse());
+   places('visit-list',(data.visited||[]).slice().reverse());places('recent-visits',(data.visited||[]).slice(-3).reverse());
+ }
+ let refreshingPlaces=false;
+ async function refreshPlaces(){
+   if(refreshingPlaces)return;
+   refreshingPlaces=true;
+   try{data=guest?W6Auth.guestData():await W6Auth.getUserData();renderPlaces()}catch(err){message('Could not refresh visits. Please try again.')}
+   finally{refreshingPlaces=false}
+ }
+ window.addEventListener('pageshow',event=>{if(event.persisted)refreshPlaces()});
+ window.addEventListener('storage',event=>{if(event.key==='w6_profile_updated')refreshPlaces()});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshPlaces()});
+ try{
+   data=guest?W6Auth.guestData():await W6Auth.getUserData();renderPlaces();
+   access=guest?{plan:'free',status:'Guest',endsAt:null}:await W6Auth.request('/api/billing/access');
    $('plan-name').textContent=user.role==='master'?'Master':access.plan==='free'?'No plan':access.plan;
    $('membership-title').textContent=user.role==='master'?'Master access':access.plan==='free'?'No active membership':access.plan+' membership';
    $('membership-status').textContent=user.role==='master'?'Your master account includes access.':access.status+' · '+(access.endsAt?'Until '+new Date(access.endsAt).toLocaleDateString():'No renewal date');
    $('billing-portal').hidden=!access.endsAt||user.role==='master';
    $('cancel-subscription').hidden=!access.endsAt||user.role==='master';
-   places('recent',(data.saved||[]).slice(-4).reverse());places('saved-list',(data.saved||[]).slice().reverse());places('visit-list',(data.visited||[]).slice().reverse());
+
  }catch(err){message('Account data could not be loaded. Please refresh.')}
  if(guest){$('logout-side').textContent='Sign in';$('logout-profile').textContent='Sign in';$('membership-status').textContent='Guest profile · saved on this device';$('billing-portal').hidden=true}
  $('cancel-subscription').onclick=async()=>{
