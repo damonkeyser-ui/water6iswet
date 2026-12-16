@@ -1,18 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b120e"><title>My space · water6iswet</title>
-<link rel="stylesheet" href="account-hub.css?v=3"><link rel="stylesheet" href="../shop-feature.css?v=2"><script src="../owner-config.js?v=3"></script><script src="../auth-client.js"></script><script src="../shop-feature.js" defer></script><script src="master-dashboard.js?v=3" defer></script><script src="account-hub.js?v=5" defer></script></head>
+<html lang="en" class="account-pending"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b120e"><title>My space · water6iswet</title>
+<style>html.account-pending body{visibility:hidden!important}html{background:#0b120e}</style>
+<script>
+addEventListener('pagehide',function(){document.documentElement.classList.add('account-pending')});
+addEventListener('pageshow',async function(e){
+ if(!e.persisted)return;
+ try{
+  var guest=new URLSearchParams(location.search).get('guest')==='1';
+  var user=guest?{role:'guest'}:await W6Auth.me();
+  if(!user||!window.w6HubIdentity||window.w6HubIdentity!==String(user.id||'')+':'+user.role){location.reload();return}
+  document.documentElement.classList.remove('account-pending');
+ }catch(err){location.reload()}
+});
+</script>
+<link rel="stylesheet" href="account-hub.css?v=3"><link rel="stylesheet" href="../shop-feature.css?v=2"><script src="../owner-config.js?v=3"></script><script src="../auth-client.js"></script><script src="../shop-feature.js" defer></script><script src="master-dashboard.js?v=3" defer></script><script src="account-hub.js?v=6" defer></script></head>
 <body><div class="hub-shell">
 <aside class="hub-sidebar"><a class="hub-brand" href="../index.html"><span class="hub-mark">W6</span><strong>water<b>6</b>iswet</strong></a><p class="side-label">YOUR SPACE</p>
 <nav class="hub-nav" aria-label="Account navigation">
-<button data-page="home"><i>🏠</i>Overview</button><button data-page="saved"><i>⭐</i>Saved places</button><button data-page="visits"><i>📍</i>Visits</button><button data-page="membership"><i>💳</i>Membership</button><button data-page="studio"><i>🏪</i>Shop studio</button><button data-page="manage" id="manage-nav" hidden><i>👑</i>Management</button><button data-page="profile"><i>👤</i>Profile</button>
+<button data-page="home"><i>🏠</i>Overview</button><button data-page="saved"><i>⭐</i>Favourites</button><button data-page="visits"><i>📍</i>Visits</button><button data-page="membership"><i>💳</i>Membership</button><button data-page="studio"><i>🏪</i>Shop studio</button><button data-page="manage" id="manage-nav" hidden><i>👑</i>Management</button><button data-page="profile"><i>👤</i>Profile</button>
 </nav><a class="map-link" href="../index.html?w6open=1">🗺️ Open map ↗</a><button id="logout-side" class="quiet">Sign out</button></aside>
 <main><header class="hub-top"><a class="mobile-brand" href="../index.html">W6</a><div><span class="eyebrow">MY ACCOUNT</span><strong id="page-title">Overview</strong></div><button class="avatar" id="profile-button" aria-label="Open profile">👤</button></header>
 <div class="hub-content"><p id="hub-message" role="status" hidden></p>
 <section data-panel="home"><div class="hero"><span class="eyebrow">🌿 YOUR WATER6ISWET SPACE</span><h1 id="greeting">Welcome back</h1><p>Your map, saved places and account in one place.</p><a class="primary" href="../index.html?w6open=1">🗺️ Explore map</a></div>
-<div class="stats"><button data-page="saved"><i>⭐</i><strong id="saved-count">—</strong><span>Saved places</span></button><button data-page="visits"><i>📍</i><strong id="visit-count">—</strong><span>Visits</span></button><button data-page="membership"><i>💳</i><strong id="plan-name">—</strong><span>Membership</span></button></div>
+<div class="stats"><button data-page="saved"><i>⭐</i><strong id="saved-count">—</strong><span>Favourites</span></button><button data-page="visits"><i>📍</i><strong id="visit-count">—</strong><span>Visits</span></button><button data-page="membership"><i>💳</i><strong id="plan-name">—</strong><span>Membership</span></button></div>
 <div class="section-head"><h2>Quick actions</h2></div><div class="actions"><button data-page="profile">👤 Edit profile</button></div>
-<div class="section-head"><h2>Recent places</h2><button data-page="saved">View saved →</button></div><div id="recent" class="place-list"></div></section>
-<section data-panel="saved" hidden><div class="section-head"><h1>⭐ Saved places</h1></div><div id="saved-list" class="place-list"></div></section>
+<div class="section-head"><h2>Recent places</h2><button data-page="saved">View favourites →</button></div><div id="recent" class="place-list"></div></section>
+<section data-panel="saved" hidden><div class="section-head"><h1>⭐ Favourites</h1></div><div id="saved-list" class="place-list"></div></section>
 <section data-panel="visits" hidden><div class="section-head"><h1>📍 Visit history</h1></div><div id="visit-list" class="place-list"></div></section>
 <section data-panel="membership" hidden><div class="section-head"><h1>💳 Membership</h1></div><article class="surface"><h2 id="membership-title">Your plan</h2><p id="membership-status"></p><div class="actions"><a class="primary" href="plans.html">Compare plans</a><button id="billing-portal" hidden>Manage billing</button><button id="cancel-subscription" class="cancel-subscription" hidden>Cancel subscription</button></div></article></section>
 <section data-panel="profile" hidden><div class="section-head"><h1>👤 Profile</h1></div><form id="profile-form" class="surface form"><label>Display name<input name="name" maxlength="80" required></label><label>Email<input name="email" type="email" readonly></label><button class="primary">Save profile</button></form><button id="logout-profile" class="quiet">Sign out</button><form id="delete-account" class="surface form"><h2>Delete account</h2><p>This permanently removes your account and saved activity and cancels your subscription.</p><label>Confirm password<input name="password" type="password" autocomplete="current-password" required></label><button class="quiet" type="submit">Delete my account</button></form></section>
@@ -20,4 +33,4 @@
 <article class="surface"><h2>📊 Listing activity</h2><div id="analytics" class="stats"></div></article>
 <article class="surface"><h2>Publish to your shop card</h2><p>Publishing requires a verified listing and active Owner membership.</p><form id="publish-form" class="form"><label>Listing<select name="storeId" required></select></label><label>Content type<select name="kind"><option value="deals">🏷️ Deal</option><option value="events">📅 Event</option><option value="promotions">✨ Promotion</option></select></label><label>Title<input name="title" maxlength="100" required></label><label>Details<textarea name="detail" maxlength="500" required></textarea></label><label id="date-field" hidden>Date / end date<input name="date" type="date"></label><button class="primary">Publish / submit</button></form><div class="studio-preview"><span class="eyebrow">📍 CARD PREVIEW</span><div id="studio-preview"></div></div></article><article class="surface"><h2>Published &amp; submitted</h2><div id="studio-items"></div></article></section>
 <section data-panel="manage" hidden><div class="section-head"><h1>👑 Management</h1></div><article class="surface"><h2>Listing requests</h2><div id="review-claims"></div></article><article class="surface"><h2>Promotion review</h2><div id="review-promotions"></div></article><a class="primary" href="../index.html?w6open=1">🗺️ Open master map</a></section>
-</div></main></div><nav class="bottom-nav" aria-label="Quick navigation"><button data-page="home">🏠<span>Home</span></button><button data-page="saved">⭐<span>Saved</span></button><button data-page="studio">🏪<span>Studio</span></button><button data-page="membership">💳<span>Plans</span></button><button data-page="profile">👤<span>Profile</span></button></nav></body></html>
+</div></main></div><nav class="bottom-nav" aria-label="Quick navigation"><button data-page="home">🏠<span>Home</span></button><button data-page="saved">⭐<span>Favourites</span></button><button data-page="studio">🏪<span>Studio</span></button><button data-page="membership">💳<span>Plans</span></button><button data-page="profile">👤<span>Profile</span></button></nav></body></html>

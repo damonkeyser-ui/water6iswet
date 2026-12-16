@@ -41,7 +41,7 @@
     const card=document.getElementById('modal-box');
     if(!card||String(card.dataset.storeId)!==String(id))return;
     const fav=card.querySelector('[data-act="fav"]');
-    if(fav){fav.textContent=has('saved',id)?'★ Saved':'☆ Save place';fav.classList.toggle('fav-on',has('saved',id))}
+    if(fav){fav.textContent=has('saved',id)?'⭐ Favourite':'☆ Favourite';fav.classList.toggle('fav-on',has('saved',id))}
     let visit=card.querySelector('[data-act="profile-visit"]');
     if(!visit&&window.w6CanManageMap){
       const actions=card.querySelector('.modal-actions');
