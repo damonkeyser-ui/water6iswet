@@ -33,7 +33,7 @@
     catch (error) { return null; }
   }
   function profileHref() {
-    return currentUser() ? sitePath('user/dashboard.html?view=profile') : sitePath('user/preview.html?mode=guest&view=profile');
+    return sitePath('user/dashboard.html?view=home');
   }
   function injectChrome() {
     var header = document.querySelector('.header');
@@ -60,28 +60,11 @@
       bar.appendChild(profile);
     }
     profile.href = profileHref();
-    var ownerLink = document.getElementById('w6-owner-link');
-    if (!ownerLink) {
-      ownerLink = document.createElement('a');
-      ownerLink.id = 'w6-owner-link';
-      ownerLink.innerHTML = OWNER_SVG + '<span>Owners</span>';
-      ownerLink.title = 'Owner sign in and registration';
-      ownerLink.setAttribute('aria-label', 'Owner sign in and registration');
-      bar.appendChild(ownerLink);
-    }
-    ownerLink.href = sitePath('owner/');
-    var pill = document.getElementById('w6-master-pill');
+    var oldOwnerLink = document.getElementById('w6-owner-link');
+    if (oldOwnerLink) oldOwnerLink.remove();
+    var oldMasterPill = document.getElementById('w6-master-pill');
+    if (oldMasterPill) oldMasterPill.remove();
     var user = currentUser();
-    var verifiedMaster = !!(window.w6CurrentUser && window.w6CurrentUser.role === 'master');
-    if (verifiedMaster) {
-      if (!pill) {
-        pill = document.createElement('span');
-        pill.id = 'w6-master-pill';
-        pill.textContent = 'Master';
-        bar.appendChild(pill);
-      }
-      pill.style.display = 'inline-flex';
-    } else if (pill) pill.style.display = 'none';
     profile.title = user && user.name ? user.name + ' · Profile' : 'Profile';
   }
   function refreshAccountState() {

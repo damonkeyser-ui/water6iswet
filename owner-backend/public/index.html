@@ -66,7 +66,7 @@
 </style>
   <script src="map-access.js?v=3" defer></script>
   <script src="owner-config.js?v=3"></script>
-  <script src="auth-client.js"></script>
+  <script src="auth-client.js?v=4"></script>
   <script>
     (function(){
       window.w6CanManageMap=false;
@@ -3311,7 +3311,7 @@
         <button type="button" data-view="events" onclick="window.showView&&window.showView('events')">Events</button>
         <button type="button" data-view="visited" onclick="window.showView&&window.showView('visited')">Visited</button>
       </nav>
-      <div class="header-right"><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/preview.html?mode=guest&amp;view=profile" title="Profile" aria-label="Open profile">👤</a></div></div>
+      <div class="header-right"><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/dashboard.html?view=home" title="Profile" aria-label="Open profile">👤</a></div></div>
     </header>
 
     <div class="chips country-chips" id="country-chips">
@@ -8521,8 +8521,7 @@ function clearRouteStopsAndNear(keepNear) {
             '<button type="button" data-act="not-dup">Not the same</button></div>';
         })() +
         '<div class="shop-meta">' +
-          (!isOnlineStore(s) && /^(dispensary|private club|cbd shop|cbd|grow shop|headshop)$/i.test(String(s.type || '')) && /^[1-9]\d{0,8}$/.test(String(s.id))
-            ? '<div class="row-line"><a class="modal-link" href="owner/index.html?claim=' + Number(s.id) + '">Claim listing #' + Number(s.id) + '</a></div>' : '') +
+
           '<div class="row-line"><span class="ico">📍</span><span>' + esc(s.address || s.city || 'No address') + '</span></div>' +
           (s.phone ? '<div class="row-line"><span class="ico">📞</span><a href="tel:' + esc(String(s.phone).replace(/\s/g,'')) + '">' + esc(s.phone) + '</a></div>' : '') +
           (s.website ? '<div class="row-line"><span class="ico">🌐</span><a href="' + esc(s.website) + '" target="_blank" rel="noopener" title="' + esc(s.website) + '">' + esc(s.website.replace(/^https?:\/\//,'').split('?')[0].replace(/\/$/,'')) + '</a></div>' : '') +
@@ -11414,7 +11413,7 @@ function clearRouteStopsAndNear(keepNear) {
     </div>
   </div>
 </div>
-  <script src="smooth-map.js?v=4" defer></script>
+  <script src="smooth-map.js?v=5" defer></script>
   <script src="map-events.js" defer></script>
   <script src="map-experience.js?v=4" defer></script>
   <script src="profile-sync.js?v=4" defer></script>

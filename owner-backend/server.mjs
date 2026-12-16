@@ -139,7 +139,6 @@ function requireAuth(req, res) {
 }
 
 app.use(['/api/owner'],(req,res,next)=>{
-  if(process.env.W6_PAID_ACCESS_ENABLED!=='true')return next();
   const u=requireAuth(req,res);if(!u)return;
   if(u.role!=='master')return res.status(403).json({error:'Management access required.'});
   next();
@@ -232,6 +231,10 @@ app.patch('/api/user/profile', (req, res) => {
   res.json({ user: publicUser(u) });
 });
 
+app.use(['/api/claim','/api/auth/owner-access'], (req,res,next)=>{
+  if(req.method==='POST')return res.status(410).json({error:'Owner registration is closed.'});
+  next();
+});
 app.post('/api/claim', async (req, res) => {
   const u = requireAuth(req, res); if (!u) return;
   const storeId = String(req.body?.storeId || '').trim();
@@ -325,7 +328,7 @@ app.delete('/api/stores/:storeId/deals/:dealId', (req, res) => {
 });
 
 function canManageStore(user, storeId) {
-  return user.role === 'master' || (user.role === 'owner' && (user.storeIds || []).some(id => String(id) === storeId));
+  return user.role === 'master';
 }
 function todayInSouthAfrica() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());

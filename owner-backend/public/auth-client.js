@@ -130,8 +130,7 @@
   }
 
   function dashboardForRole(role) {
-    if (role === 'master') return sitePath('user/dashboard.html?view=manage');
-    return sitePath('user/dashboard.html');
+    return sitePath('user/dashboard.html?view=home');
   }
 
   function goAfterLogin(user) {
