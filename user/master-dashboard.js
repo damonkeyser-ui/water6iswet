@@ -1,6 +1,6 @@
 window.W6MasterDashboard={mount(){
  const root=document.body;
- root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Site analytics</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
+ root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Site analytics</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports</h2><p>Public GitHub reports. GitHub notifications depend on your watch settings.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh</button><a href=\"https://github.com/damonkeyser-ui/water6iswet/issues\" target=\"_blank\" rel=\"noopener noreferrer\">Open GitHub inbox ↗</a></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
  const style=document.createElement('style');style.textContent=`
  .master-shell{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -35,9 +35,30 @@ window.W6MasterDashboard={mount(){
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
  const tabs=[...root.querySelectorAll('[data-master-tab]')],panels=[...root.querySelectorAll('[data-master-panel]')];
+ let reportLoaded=false,reportBusy=false;
+ async function loadReports(){
+   if(reportBusy)return;reportBusy=true;
+   const host=document.getElementById('report-list');host.textContent='Loading reports…';
+   try{
+     const res=await fetch('https://api.github.com/repos/damonkeyser-ui/water6iswet/issues?state=open&per_page=100',{headers:{Accept:'application/vnd.github+json'}});
+     if(!res.ok)throw Error();
+     const rows=(await res.json()).filter(x=>!x.pull_request&&String(x.title).startsWith('[Site report]'));
+     host.replaceChildren();
+     if(!rows.length)host.textContent='No site reports among the latest 100 open issues.';
+     for(const row of rows){
+       const item=document.createElement('p'),link=document.createElement('a');
+       link.href='https://github.com/damonkeyser-ui/water6iswet/issues/'+Number(row.number);
+       link.target='_blank';link.rel='noopener noreferrer';link.textContent='#'+row.number+' · '+row.title;item.append(link);host.append(item);
+     }
+     reportLoaded=true;
+   }catch{host.textContent='Could not load reports. Open the GitHub inbox or try Refresh.'}
+   finally{reportBusy=false}
+ }
+ document.getElementById('refresh-reports').onclick=loadReports;
  tabs.forEach(tab=>tab.addEventListener('click',()=>{
    tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));
    panels.forEach(panel=>panel.hidden=panel.dataset.masterPanel!==tab.dataset.masterTab);
+   if(tab.dataset.masterTab==='reports'&&!reportLoaded)loadReports();
  }));
  const labels=[['active','Active now'],['members','Registered members'],['subscribers','Active subscribers'],['new24h','New members · 24h'],['saved','Saved places'],['visits','Recorded visits'],['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
@@ -63,6 +84,10 @@ window.W6MasterDashboard={mount(){
    try{
      const data=await W6Auth.request('/api/admin/site-analytics');grid.replaceChildren();
      for(const [key,label] of labels){const tile=el('article','master-tile');tile.append(el('span','',label),el('strong','',Number(data[key]??data.counts?.[key]??0).toLocaleString()));grid.append(tile)}
+     const linkTile=el('article','master-tile');linkTile.append(el('span','','B-Leaf link clicks'),el('strong','','—'));grid.append(linkTile);
+     W6Auth.request('/api/analytics/summary?storeId=999999999').then(result=>{
+       linkTile.lastElementChild.textContent=Number(result.counts?.website||0).toLocaleString();
+     }).catch(()=>{});
      if(Array.isArray(data.series)){bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
      breakdown(data.counts||{});status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
    }catch(e){status.textContent=e.status===401?'Session expired. Sign in again.':'Analytics unavailable. Retrying…'}

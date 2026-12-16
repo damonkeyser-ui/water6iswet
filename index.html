@@ -3208,6 +3208,23 @@
  #app #w6-profile-btn{width:34px!important;min-width:34px!important;min-height:34px!important}
 }
 </style>
+<style id="w6-mobile-header">
+#app .country-chips{pointer-events:auto!important;position:relative!important;z-index:1000!important}
+#app .country-chips [data-country]{pointer-events:auto!important;touch-action:manipulation;min-height:36px}
+#modal #modal-box{width:min(330px,calc(100vw - 56px))!important;max-width:330px!important}
+@media(max-width:760px){
+ html,body{background:#0b0f0c!important}
+ #app .header{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand tools" "nav nav"!important;align-items:center!important;gap:5px 8px!important;height:auto!important;min-height:0!important;padding:calc(env(safe-area-inset-top,0px) + 6px) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px))!important;background:#0b0f0c!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;filter:none!important}
+ #app .header .brand{grid-area:brand;font:800 18px/1.2 system-ui!important;white-space:nowrap}
+ #app .header .header-right{grid-area:tools;gap:6px!important;display:flex!important;margin:0!important}
+ #app .header .nav{grid-area:nav;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important;margin:0!important;width:100%;z-index:auto!important}
+ #app .header .nav button,#app .header .bleaf-link,#app .header #w6-profile-btn{box-sizing:border-box!important;min-height:38px!important;min-width:0!important;border:1px solid #243028!important;border-radius:10px!important;background:#121a14!important;color:#e8f0e9!important;-webkit-text-fill-color:currentColor!important;font:650 14px/1.2 system-ui!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:6px 10px!important;touch-action:manipulation}
+ #app .header .nav button.active{color:#22c55e!important;border-color:#365640!important;background:#14291c!important}
+ #app .header #w6-profile-btn{width:38px!important;color:#22c55e!important;padding:0!important}
+ #app .country-chips{display:flex;overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px!important;padding:5px 8px!important;background:#0b0f0c!important}
+}
+</style>
+<script src="site-tools.js?v=1" defer></script>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -3337,10 +3354,10 @@
     </header>
 
     <div class="chips country-chips" id="country-chips">
-      <button class="chip on" type="button" data-country="" onclick="setCountryFilter('')">All countries</button>
-      <button class="chip" type="button" data-country="South Africa" onclick="setCountryFilter('South Africa')">🇿🇦 SA</button>
-      <button class="chip" type="button" data-country="Lesotho" onclick="setCountryFilter('Lesotho')">🇱🇸 LS</button>
-      <button class="chip" type="button" data-country="United Kingdom" onclick="setCountryFilter('United Kingdom')">🇬🇧 UK</button>
+      <button class="chip on" type="button" data-country="">All countries</button>
+      <button class="chip" type="button" data-country="South Africa">🇿🇦 SA</button>
+      <button class="chip" type="button" data-country="Lesotho">🇱🇸 LS</button>
+      <button class="chip" type="button" data-country="United Kingdom">🇬🇧 UK</button>
     </div>
         <div class="chips" id="chips">
       <button class="chip on" data-f="all" type="button">🌐 All</button>
@@ -6296,31 +6313,27 @@ function exportVisitedCsv() {
     }
 
     
+    var w6CountryFrame=0;
     function setCountryFilter(val) {
-      val = val || '';
-      var sel = document.getElementById('filter-country');
-      if (sel) sel.value = val;
-      if (typeof fillProvinces === 'function') fillProvinces();
-      var row = document.getElementById('country-chips');
-      if (row) {
-        row.querySelectorAll('[data-country]').forEach(function(b) {
-          b.classList.toggle('on', (b.getAttribute('data-country') || '') === val);
-        });
-      }
-      // Move the map FIRST, then swap the pins. Both happen inside this one task, so the browser
-      // paints once. (Before: pins were wiped and trickled back in, THEN the map jumped and every
-      // cluster was rebuilt a second time - that double redraw was the flicker.)
-      try {
-        if (map && val) {
-          var pts = STORES.filter(function(s){ return s.country === val && s.lat != null; });
-          if (pts.length) {
-            map.fitBounds(L.latLngBounds(pts.map(function(s){ return [s.lat, s.lng]; })).pad(0.12), { animate: false });
-          } else if (val === 'South Africa') map.setView([-28.5, 24.5], 5, { animate: true });
-          else if (val === 'United Kingdom') map.setView([54.0, -2.5], 5, { animate: true });
-          else if (val === 'Lesotho') map.setView([-29.5, 28.2], 7, { animate: true });
-        }
-      } catch (e) {}
-      if (typeof applyFilters === 'function') applyFilters();
+      val=val||'';
+      var sel=document.getElementById('filter-country');
+      if(sel)sel.value=val;
+      var row=document.getElementById('country-chips');
+      if(row)row.querySelectorAll('[data-country]').forEach(function(b){
+        b.classList.toggle('on',(b.getAttribute('data-country')||'')===val);
+        b.setAttribute('aria-pressed',String((b.getAttribute('data-country')||'')===val));
+      });
+      cancelAnimationFrame(w6CountryFrame);
+      w6CountryFrame=requestAnimationFrame(function(){
+        if(typeof fillProvinces==='function')fillProvinces();
+        try{
+          if(map){
+            var pts=STORES.filter(function(s){return (!val||s.country===val)&&Number.isFinite(Number(s.lat))&&Number.isFinite(Number(s.lng))&&s.lat!=null&&s.lng!=null});
+            if(pts.length)map.fitBounds(L.latLngBounds(pts.map(function(s){return [Number(s.lat),Number(s.lng)]})).pad(0.12),{animate:false,maxZoom:10});
+          }
+        }catch(e){}
+        if(typeof applyFilters==='function')applyFilters();
+      });
     }
     window.setCountryFilter = setCountryFilter;
     (function bindCountryChips() {
