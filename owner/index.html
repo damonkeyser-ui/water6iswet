@@ -16,29 +16,19 @@
         <span class="eyebrow" id="auth-kicker">OWNER PORTAL</span>
         <h2 id="auth-title">Sign in</h2>
         <p class="auth-intro" id="auth-intro">Sign in to manage your listing and view analytics.</p>
-        <div class="seg" role="tablist" aria-label="Account access">
-          <button type="button" class="on" data-mode="login" role="tab" aria-selected="true">Sign in</button>
-          <button type="button" data-mode="register" role="tab" aria-selected="false">Create account</button>
-        </div>
         <form id="login-form" class="auth-form">
           <label>Email address<input name="email" type="email" required autocomplete="username" placeholder="you@example.com"></label>
           <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
           <button class="btn block" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
         </form>
-        <form id="register-form" class="auth-form" hidden>
-          <label>Your name<input name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Your name"></label>
-          <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-          <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
-          <button class="btn block" type="submit"><span>Create owner account</span><span aria-hidden="true">→</span></button>
-        </form>
         <p class="auth-error" id="auth-error" role="alert" hidden></p>
-        <p class="auth-foot">Create an owner account to manage your listing and analytics.</p>
+        <p class="auth-foot">New owner registrations are temporarily paused.</p>
         <a class="back-link" href="../">← Back to map</a>
       </section>
   </main>
   <script>
   (()=>{
-    const forms={login:document.getElementById('login-form'),register:document.getElementById('register-form')};
+    const forms={login:document.getElementById('login-form')};
     const error=document.getElementById('auth-error');
     const busy=(form,on)=>{const button=form.querySelector('button[type="submit"]');button.disabled=on;button.classList.toggle('busy',on)};
     function showError(message){error.textContent=message;error.hidden=false}
@@ -51,16 +41,7 @@
       const claim=new URLSearchParams(location.search).get('claim');
       location.replace('dashboard.html?fresh='+Date.now()+(claim&&/^[1-9]\d{0,8}$/.test(claim)?'&claim='+claim:''));
     }
-    document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
-      const mode=button.dataset.mode;
-      document.querySelectorAll('[data-mode]').forEach(item=>{const active=item===button;item.classList.toggle('on',active);item.setAttribute('aria-selected',String(active))});
-      forms.login.hidden=mode!=='login';forms.register.hidden=mode!=='register';error.hidden=true;
-      document.getElementById('auth-kicker').textContent=mode==='login'?'OWNER PORTAL':'CREATE OWNER ACCOUNT';
-      document.getElementById('auth-title').textContent=mode==='login'?'Sign in':'Create your owner account';
-      document.getElementById('auth-intro').textContent=mode==='login'?'Manage your listing and analytics.':'Add your details to create an owner account.';
-    }));
     forms.login.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.login,true);const data=new FormData(event.currentTarget);try{const user=await W6Auth.login(data.get('email'),data.get('password'));await complete(user)}catch(ex){showError(ex.message||'Unable to sign in. Please try again.')}finally{busy(forms.login,false)}});
-    forms.register.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.register,true);const data=new FormData(event.currentTarget);try{const result=await W6Auth.request('/api/auth/register-owner',{method:'POST',body:{name:data.get('name'),email:data.get('email'),password:data.get('password')}});W6Auth.setSession(result.token,result.user);await complete(result.user)}catch(ex){showError(ex.message||'Unable to create your account. Please try again.')}finally{busy(forms.register,false)}});
     W6Auth.me().then(user=>{if(user)return complete(user)}).catch(ex=>showError(ex.message||'Unable to open your account.'));
   })();
   </script>

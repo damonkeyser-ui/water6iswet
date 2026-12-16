@@ -148,6 +148,14 @@ registerPromotions(app, db, saveDb, requireAuth, canManageStore, getListings);
 
 app.get('/api/health', (req, res) => res.json({ ok: true, auth: true, storage: storage.kind }));
 
+// Registration can be restored by setting W6_SIGNUPS_ENABLED=true.
+app.use(['/api/auth/register', '/api/auth/register-owner'], (req, res, next) => {
+  if (req.method === 'POST' && process.env.W6_SIGNUPS_ENABLED !== 'true') {
+    return res.status(503).json({ error: 'New account registration is temporarily paused.' });
+  }
+  next();
+});
+
 app.post('/api/auth/register', (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
