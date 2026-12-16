@@ -24,7 +24,7 @@
       if(window.bindOpenAndChips)window.bindOpenAndChips();
     }
     const params=new URLSearchParams(location.search);
-    const entered=document.getElementById('age-gate')?.classList.contains('hidden');
+    const entered=!document.getElementById('age-gate') || document.getElementById('age-gate').classList.contains('hidden');
     if(!entered)return;
     const category=params.get('category');
     if(category&&chips&&!categoryApplied){
