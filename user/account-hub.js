@@ -8,7 +8,7 @@
  const names={home:'Overview',saved:'Saved places',visits:'Visits',membership:'Membership',studio:'Shop studio',manage:'Management',profile:'Profile'};
  const aliases={visited:'visits',dashboard:'home',admin:'manage',owner:'studio'};
  function page(name,push=true){
-   name=aliases[name]||name;if(!names[name]||(name==='manage'&&user.role!=='master'))name='home';
+   name=aliases[name]||name;if(!names[name]||name==='studio'||(name==='manage'&&user.role!=='master'))name='home';
    panels.forEach(p=>p.hidden=p.dataset.panel!==name);
    document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===name));
    $('page-title').textContent=names[name];message('');
@@ -22,8 +22,11 @@
  async function logout(){if(!guest)await W6Auth.logout();location.replace('index.html')}
  $('logout-side').onclick=logout;$('logout-profile').onclick=logout;
  $('greeting').textContent='Welcome back, '+(user.name||'friend').split(/\s+/)[0];
+ document.querySelectorAll('[data-page="studio"]').forEach(el=>el.hidden=true);
  $('manage-nav').hidden=user.role!=='master';
- if(user.role==='master'){const b=document.createElement('button');b.textContent='👑 Management';b.onclick=()=>page('manage');document.querySelector('.actions').append(b)}
+ const deletion=$('delete-account');deletion.hidden=guest||user.role==='master';
+ deletion.onsubmit=async e=>{e.preventDefault();if(!confirm('Permanently delete your account and cancel your subscription?'))return;try{await W6Auth.request('/api/account/delete',{method:'POST',body:{password:deletion.elements.password.value}});W6Auth.setSession(null,null);location.replace('index.html')}catch(err){message(err.message)}};
+ if(user.role==='master'){const b=document.createElement('button');b.textContent='👑 Management';b.onclick=()=>page('manage');document.querySelector('.actions').append(b);const analytics=document.createElement('a');analytics.href='../owner/dashboard.html';analytics.textContent='Management analytics';document.querySelector('.actions').append(analytics)}
  const profile=$('profile-form');profile.elements.name.value=user.name||'';profile.elements.email.value=user.email||'';
  profile.onsubmit=async e=>{e.preventDefault();try{let r;if(guest){const local=W6Auth.guestData();local.prefs={...local.prefs,name:profile.elements.name.value};W6Auth.saveGuest(local);r={user:{...user,name:local.prefs.name}}}else r=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:profile.elements.name.value}});user=r.user;$('greeting').textContent='Welcome back, '+user.name.split(/\s+/)[0];message('Profile saved.')}catch(err){message(err.message)}};
  function places(id,items){

@@ -93,9 +93,7 @@
   }
   async function register(email, password, name) {
     var data = await request('/api/auth/register', { method: 'POST', body: { email: email, password: password, name: name } });
-    setSession(data.token, data.user);
-    try { await mergeGuest(); } catch (_) {}
-    return data.user;
+    return data;
   }
   async function login(email, password) {
     var data = await request('/api/auth/login', { method: 'POST', body: { email: email, password: password } });
@@ -133,7 +131,6 @@
 
   function dashboardForRole(role) {
     if (role === 'master') return sitePath('user/dashboard.html?view=manage');
-    if (role === 'owner') return sitePath('owner/dashboard.html');
     return sitePath('user/dashboard.html');
   }
 
