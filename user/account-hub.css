@@ -40,3 +40,36 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
 @media(max-width:520px){.bleaf-card{flex-wrap:wrap;gap:10px;padding:12px}.bleaf-cta{width:100%;text-align:center}}
 
 .issue-note{font-size:13px;color:var(--muted)}.form select{font-family:inherit}.form .primary{cursor:pointer}.issue-link{color:var(--accent);text-decoration:underline}
+
+/* Activity panels share the map's dark surfaces and green accent. */
+.personal-activity,.master-shell .master-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.personal-activity{margin:16px 0}
+.personal-panel,.master-shell .master-chart,.master-shell .master-tile{background:#101813;border:1px solid #26362c;border-radius:14px}
+.personal-panel{padding:16px;min-width:0}
+.personal-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.personal-panel-head h2,.personal-panel-head p{margin:0}.personal-panel-head p,.personal-legend,.personal-bar-col span,.personal-bar-col small{color:#9bad9e;font-size:12px}
+.personal-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#163321;color:#4ade80;font-size:20px}.personal-icon.blue{background:#122b32;color:#38bdf8}
+.personal-mix,.master-shell .master-mix{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.personal-ring,.master-shell .master-ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;flex:none;background:#26352b}
+.personal-ring>div,.master-shell .master-ring-center{width:84px;height:84px;border-radius:50%;background:#101813;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.personal-ring strong,.master-shell .master-ring-center strong{font-size:23px;line-height:1.2}.personal-ring small,.master-shell .master-ring-center small{color:#9bad9e;font-size:11px}
+.personal-legend,.master-shell .master-ring-legend{flex:1;min-width:105px;display:grid;gap:9px}
+.personal-legend>div,.master-shell .master-ring-row{display:flex;align-items:center;gap:8px}.personal-legend strong,.master-shell .master-ring-row strong{margin-left:auto;color:#eaf3eb}
+.personal-legend i,.master-shell .master-ring-row i{width:9px;height:9px;border-radius:3px;flex:none;background:#22c55e}.personal-legend>div:nth-child(2) i{background:#38bdf8}
+.personal-bars{height:116px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end;background:repeating-linear-gradient(to top,transparent 0,transparent 26px,#26362c 27px,transparent 28px)}
+.personal-bar-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0}.personal-bar-col i{display:block;width:60%;max-width:22px;background:#22c55e;border-radius:4px 4px 0 0}.personal-bar-col span{font-size:10px}
+.bleaf-card,.bleaf-cta,.avatar,.mobile-brand{background:#101813;color:#eaf3eb;border-color:#293a2e}
+.bleaf-symbol,.avatar{background:#14291c;color:#4ade80;border-color:#293a2e}.bleaf-cta{color:#a9e9b9}.bleaf-copy .eyebrow{color:#4ade80}
+.master-shell .master-grid{gap:10px}.master-shell .master-tile{padding:14px;position:relative;overflow:hidden}
+.master-shell .master-tile:before{content:"";position:absolute;top:0;left:0;width:34px;height:2px;background:#22c55e}
+.master-shell .master-charts{margin:12px 0}.master-shell .master-chart{padding:16px;min-width:0}
+.master-shell .master-ring{width:104px;height:104px}.master-shell .master-ring-center{width:78px;height:78px}
+.master-shell .master-ring-row{font-size:13px;color:#aabaae}
+.master-shell .master-bar{background:#22c55e}.master-shell .master-bars{background:repeating-linear-gradient(to top,transparent 0,transparent 29px,#26362c 30px,transparent 31px)}
+.master-visit-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.master-visit-filters input,.master-visit-filters select{background:#0b120e;color:#eaf3eb;border:1px solid #293a2e;border-radius:9px;padding:9px;min-width:0;font:inherit;font-size:16px}
+.master-visit-filters input{flex:1;min-width:130px}
+.master-visit-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-top:1px solid #26362c}
+.master-visit-row>div{flex:1;min-width:130px;overflow-wrap:anywhere}.master-visit-row small{display:block;color:#9bad9e}
+.master-status-pill,.master-visit-link{padding:5px 9px;border-radius:8px;background:#14291c;color:#a9e9b9;font-size:12px}.master-visit-summary{color:#9bad9e;font-size:13px}
+@media(max-width:760px){.personal-activity,.master-shell .master-charts{grid-template-columns:1fr}.personal-panel{padding:13px}.master-shell .master-chart{padding:12px}}
