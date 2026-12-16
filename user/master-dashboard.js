@@ -1,6 +1,6 @@
 window.W6MasterDashboard={mount(){
  const root=document.body;
- root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Site analytics</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"visits\" aria-pressed=\"false\">Visited</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Activity over 7 days</h2><p>Recorded map actions</p><div id=\"overview-activity\"></div></article><article class=\"master-chart\"><h2>Activity mix</h2><p>Recorded action types</p><div class=\"master-mix\" id=\"overview-mix\"></div></article></section><section data-master-panel=\"visits\" hidden><article class=\"master-chart\"><h2>Visited places</h2><p>Your map visit records and status notes.</p><div class=\"master-visit-filters\"><input id=\"mv-search\" type=\"search\" placeholder=\"Search places\" aria-label=\"Search visited places\"><select id=\"mv-status\" aria-label=\"Visit status\"><option value=\"success\">Visited / success</option><option value=\"failure\">Unsuccessful</option><option value=\"hidden\">Hidden</option><option value=\"closed\">Closed</option><option value=\"siteDown\">Website down</option><option value=\"all\">All statuses</option></select><select id=\"mv-country\" aria-label=\"Country\"><option value=\"\">All countries</option></select></div><div id=\"mv-list\" role=\"status\">Open this tab to load visits.</div></article></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports</h2><p>Public GitHub reports. GitHub notifications depend on your watch settings.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh</button><a href=\"https://github.com/damonkeyser-ui/water6iswet/issues\" target=\"_blank\" rel=\"noopener noreferrer\">Open GitHub inbox ↗</a></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
+ root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Dashboard</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"visits\" aria-pressed=\"false\">Visited</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Activity over 7 days</h2><p>Recorded map actions</p><div id=\"overview-activity\"></div></article><article class=\"master-chart\"><h2>Activity mix</h2><p>Recorded action types</p><div class=\"master-mix\" id=\"overview-mix\"></div></article></section><section data-master-panel=\"visits\" hidden><article class=\"master-visited-frame\"><div class=\"master-frame-status\" id=\"master-frame-status\" role=\"status\">Loading your original Visited view…</div><iframe id=\"master-visited-frame\" title=\"Original map Visited view\" hidden></iframe></article></section><section class=\"master-grid master-secondary\" id=\"master-secondary\" data-master-panel=\"overview\" aria-label=\"More site activity\"></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports</h2><p>Public GitHub reports. GitHub notifications depend on your watch settings.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh</button><a href=\"https://github.com/damonkeyser-ui/water6iswet/issues\" target=\"_blank\" rel=\"noopener noreferrer\">Open GitHub inbox ↗</a></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
  const style=document.createElement('style');style.textContent=`
  .master-shell{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -77,51 +77,58 @@ window.W6MasterDashboard={mount(){
    entries.forEach(([k,label],j)=>{const row=el('div','master-ring-row'),dot=el('i');dot.style.background=colors[j];row.append(dot,el('span','',label),el('strong','',(Number(counts[k])||0).toLocaleString()));legend.append(row)});
    host.append(ring,legend);
  }
- let visitRecords=null,visitLoading=false;
- const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
- const statusKeys={success:'w6iw-visited',failure:'w6iw-unsuccess',hidden:'w6iw-hidden',closed:'w6iw-closed',siteDown:'w6iw-dead-web'};
- const statusLabels={success:'Visited / success',failure:'Unsuccessful',hidden:'Hidden',closed:'Closed',siteDown:'Website down'};
- function renderMasterVisits(){
-   if(!visitRecords)return;
-   const search=document.getElementById('mv-search').value.trim().toLowerCase(),status=document.getElementById('mv-status').value,country=document.getElementById('mv-country').value;
-   const list=visitRecords.filter(r=>(status==='all'||r.status===status)&&(!country||r.country===country)&&(!search||[r.name,r.city,r.country,r.note].join(' ').toLowerCase().includes(search)));
-   const host=document.getElementById('mv-list');host.replaceChildren();
-   host.append(el('p','master-visit-summary',list.length.toLocaleString()+' records'));
-   if(!list.length){host.append(el('p','','No matching records.'));return}
-   list.sort((a,b)=>(b.ts||0)-(a.ts||0)||a.name.localeCompare(b.name));
-   for(const r of list){
-     const row=el('article','master-visit-row'),copy=el('div');
-     copy.append(el('strong','',r.name),el('small','',[r.city,r.country,r.date].filter(Boolean).join(' · ')));
-     if(r.note)copy.append(el('small','',r.note));
-     const link=el('a','master-visit-link','Open map ↗');link.href='../index.html?w6open=1&store='+encodeURIComponent(r.id);
-     row.append(copy,el('span','master-status-pill',statusLabels[r.status]),link);host.append(row);
+
+
+ let frameStarted=false;
+ function loadMasterVisits(){
+   if(frameStarted)return;
+   const frame=document.getElementById('master-visited-frame'),status=document.getElementById('master-frame-status');
+   frameStarted=true;status.textContent='Loading your original Visited view…';status.hidden=false;frame.hidden=true;
+   let timer;
+   function fail(){
+     clearInterval(timer);frameStarted=false;status.hidden=false;status.replaceChildren(document.createTextNode('Could not open the master Visited view. Check your session. '));
+     const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=loadMasterVisits;status.append(retry);
    }
+   frame.onload=()=>{
+     let attempts=0;
+     const open=()=>{
+       try{
+         const win=frame.contentWindow,doc=frame.contentDocument;
+         if(!win||!doc||!win.__w6ready||!win.w6CanManageMap||typeof win.showView!=='function'){
+           if(++attempts>100)fail();return;
+         }
+         clearInterval(timer);
+         let style=doc.getElementById('w6-visited-embed-style');
+         if(!style){
+           style=doc.createElement('style');style.id='w6-visited-embed-style';
+           style.textContent='html,body{height:auto!important;min-height:100%;overflow:auto!important}#age-gate{display:none!important}#app.on{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}#app > :not(#view-visited):not(.modal){display:none!important}#view-visited{display:block!important;visibility:visible!important;width:100%!important;max-width:none!important;overflow:visible!important;margin:0!important;box-sizing:border-box!important}';
+           doc.head.append(style);
+         }
+         win.showView('visited');try{win.renderVisited?.()}catch{}
+         frame.hidden=false;status.hidden=true;
+         setTimeout(()=>{try{win.renderVisited?.()}catch{}},800);
+       }catch{fail()}
+     };
+     clearInterval(timer);timer=setInterval(open,250);open();
+   };
+   frame.onerror=fail;frame.src='../index.html?w6open=1&embedded=visited';
+   timer=setInterval(()=>{if(++loadAttempts>120)fail()},250);
+   let loadAttempts=0;
  }
- async function loadMasterVisits(){
-   if(visitRecords){renderMasterVisits();return}if(visitLoading)return;visitLoading=true;
-   const host=document.getElementById('mv-list');host.textContent='Loading your map records…';
-   try{
-     const profile=await W6Auth.getUserData();
-     const response=await fetch('../index.html',{cache:'no-cache'});if(!response.ok)throw Error();
-     const html=await response.text(),doc=new DOMParser().parseFromString(html,'text/html'),script=doc.getElementById('w6-stores');
-     if(!script)throw Error();
-     const stores=JSON.parse(script.textContent),custom=readLocal('w6iw-custom-stores',[]),lookup=new Map([...stores,...(Array.isArray(custom)?custom:[])].map(s=>[String(s.id),s]));
-     const meta=readLocal('w6iw-visit-meta',{}),status=profile.prefs?.mapStatus||{},records=[];
-     for(const [kind,key] of Object.entries(statusKeys)){
-       const ids=Array.isArray(status[kind])?status[kind]:readLocal(key,[]);
-       for(const id of Array.isArray(ids)?ids:[]){
-         const s=lookup.get(String(id)),m=meta[String(id)]||{};
-         records.push({id,name:s?.name||'Listing #'+id,city:s?.city||'',country:s?.country||'',status:kind,note:m.note||'',date:m.date||'',ts:Number(m.ts)||0});
-       }
-     }
-     visitRecords=records;
-     const select=document.getElementById('mv-country');
-     for(const country of [...new Set(records.map(r=>r.country).filter(Boolean))].sort()){const opt=el('option','',country);opt.value=country;select.append(opt)}
-     renderMasterVisits();
-   }catch{host.textContent='Could not load your map records. Reopen this tab to retry.'}
-   finally{visitLoading=false}
+ function trendLine(id,series,key){
+   const host=document.getElementById(id);if(!host)return;
+   host.replaceChildren();const points=series.slice(-7),ns='http://www.w3.org/2000/svg';
+   if(!points.length){host.textContent='No activity recorded yet.';return}
+   const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 350 140');svg.setAttribute('role','img');svg.setAttribute('aria-label','Recorded actions over the last seven days');svg.classList.add('master-line-chart');
+   const make=(tag,attrs)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node};
+   for(let y=15;y<=115;y+=25)svg.append(make('line',{x1:8,x2:342,y1:y,y2:y,stroke:'#29382f','stroke-width':1}));
+   const max=Math.max(1,...points.map(p=>Number(p[key])||0)),coords=points.map((p,j)=>[10+j*330/Math.max(1,points.length-1),115-(Number(p[key])||0)/max*95]);
+   const line=coords.map(([x,y],j)=>(j?'L':'M')+x+','+y).join(' ');
+   svg.append(make('path',{d:line+' L'+coords.at(-1)[0]+',115 L'+coords[0][0]+',115 Z',fill:'#22c55e','fill-opacity':'.13'}));
+   svg.append(make('path',{d:line,fill:'none',stroke:'#4ade80','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+   coords.forEach(([x,y],j)=>{const dot=make('circle',{cx:x,cy:y,r:3,fill:'#4ade80'});const title=make('title',{});title.textContent=points[j].date+': '+(Number(points[j][key])||0);dot.append(title);svg.append(dot)});
+   const dates=el('div','master-line-dates');points.forEach(p=>dates.append(el('span','',String(p.date).slice(5))));host.append(svg,dates);
  }
- for(const id of ['mv-search','mv-status','mv-country'])document.getElementById(id).addEventListener(id==='mv-search'?'input':'change',renderMasterVisits);
 
  function bars(id,series,key){
    const host=document.getElementById(id);host.replaceChildren();
@@ -143,13 +150,13 @@ window.W6MasterDashboard={mount(){
    if(busy)return;busy=true;
    const status=document.getElementById('master-status'),grid=document.getElementById('master-grid');
    try{
-     const data=await W6Auth.request('/api/admin/site-analytics');grid.replaceChildren();
-     for(const [key,label] of labels){const tile=el('article','master-tile');tile.append(el('span','',label),el('strong','',Number(data[key]??data.counts?.[key]??0).toLocaleString()));grid.append(tile)}
-     const linkTile=el('article','master-tile');linkTile.append(el('span','','B-Leaf link clicks'),el('strong','','—'));grid.append(linkTile);
+     const data=await W6Auth.request('/api/admin/site-analytics');grid.replaceChildren();const secondary=document.getElementById('master-secondary');secondary.replaceChildren();
+     for(const [key,label] of labels){const tile=el('article','master-tile'),icon=el('i','master-tile-icon',({active:'◉',members:'♙',subscribers:'◇',new24h:'↗',saved:'★',visits:'⌖',pin_open:'◎',directions:'➜',website:'↗',phone:'☎'})[key]||'◉');icon.setAttribute('aria-hidden','true');tile.dataset.metric=key;tile.append(icon,el('span','',label),el('strong','',Number(data[key]??data.counts?.[key]??0).toLocaleString()));(grid.children.length<4?grid:secondary).append(tile)}
+     const linkTile=el('article','master-tile');linkTile.append(el('span','','B-Leaf link clicks'),el('strong','','—'));secondary.append(linkTile);
      W6Auth.request('/api/analytics/summary?storeId=999999999').then(result=>{
        linkTile.lastElementChild.textContent=Number(result.counts?.website||0).toLocaleString();
      }).catch(()=>{});
-     if(Array.isArray(data.series)){bars('overview-activity',data.series,'actions');bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
+     if(Array.isArray(data.series)){trendLine('overview-activity',data.series,'actions');bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
      drawMix(data.counts||{});breakdown(data.counts||{});status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
    }catch(e){status.textContent=e.status===401?'Session expired. Sign in again.':'Analytics unavailable. Retrying…'}
    finally{busy=false}
