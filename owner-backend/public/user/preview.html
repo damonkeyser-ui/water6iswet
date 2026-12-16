@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f0c">
+  <title>My account · water6iswet</title>
+  <link rel="stylesheet" href="user.css">
+  <script src="../owner-config.js"></script>
+  <script src="preview-auth.js"></script>
+  <script src="experience.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <div class="preview-banner"><span>👀 Dashboard preview · Sample account</span><div><a href="preview.html">Member view</a><a href="preview.html?mode=master&amp;view=profile">Master view</a><a href="index.html">Sign in</a></div></div>
+  <style>.preview-banner{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.7rem 1rem;background:#c3efbf;color:#15341e;font:700 13px system-ui}.preview-banner div{display:flex;gap:.7rem;flex-wrap:wrap}.preview-banner a{color:#15341e;text-decoration:underline}.preview-banner a:hover{text-decoration:none}</style>
+  <div class="dashboard-shell">
+    <aside class="dash-sidebar" id="dash-sidebar">
+      <a class="brand" href="../"><span class="mark">W6</span><span>water<span class="accent">6</span>iswet</span></a>
+      <div class="side-caption">YOUR SPACE</div>
+      <nav class="dash-nav" aria-label="Account pages">
+        <button class="on" data-view="home"><span class="nav-icon">🏠</span>Overview</button>
+        <button data-view="visited"><span class="nav-icon">📍</span>Visited places<span class="nav-count" id="nav-visited">0</span></button>
+        <button data-view="saved"><span class="nav-icon">⭐</span>Saved places<span class="nav-count" id="nav-saved">0</span></button>
+        <button data-view="profile"><span class="nav-icon">👤</span>Profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="account-mini"><div class="avatar" id="side-avatar">W</div><div class="account-copy"><strong id="side-name">Your account</strong><span id="side-email">Loading profile…</span></div></div>
+        <button class="sidebar-signout" id="side-logout" type="button">↗ <span>Exit preview</span></button>
+      </div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-topbar">
+        <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation">☰</button>
+        <div class="crumb"><span>Account</span><b>/</b><strong id="crumb-title">Overview</strong></div>
+        <div class="topbar-actions"><span class="secure-label"><i></i> Account secured</span><button class="profile-trigger" data-go="profile" type="button" aria-label="Open profile"><span class="avatar" id="top-avatar">W</span><span class="profile-trigger-name" id="top-name">Profile</span><span aria-hidden="true">⌄</span></button></div>
+      </header>
+      <div class="dash-content">
+        <section class="dash-view" id="view-home">
+          <div class="welcome-row"><div><span class="eyebrow">YOUR WATER6ISWET ACCOUNT</span><h1 id="welcome-title">Welcome back</h1><p class="welcome-copy">Your places, visits and saved favourites in one calm space.</p></div><div class="welcome-mark" aria-hidden="true">W6</div></div>
+          <div class="summary-grid">
+            <article class="summary-card summary-green"><div class="summary-top"><span>Places visited</span><span class="summary-icon">📍</span></div><strong id="summary-visited">—</strong><p>Places you have checked in to</p></article>
+            <article class="summary-card"><div class="summary-top"><span>Saved places</span><span class="summary-icon">⭐</span></div><strong id="summary-saved">—</strong><p>Your personal shortlist</p></article>
+            <article class="summary-card"><div class="summary-top"><span>Account type</span><span class="summary-icon">👤</span></div><strong class="summary-plan" id="summary-role">Member</strong><p id="summary-plan-note">Your water6iswet profile</p></article>
+          </div>
+          <section class="discovery-panel"><div class="discovery-copy"><span class="eyebrow">🗺️ YOUR DISCOVERY HUB</span><h2>Explore the map</h2><p>Find your next place, revisit favourites and discover upcoming events.</p><a class="explore-link" href="../?w6open=1">📍 Open live map <span>→</span></a></div><div class="discovery-art" aria-hidden="true">🌿</div></section>
+          <section class="category-section"><div class="section-heading"><div><span class="eyebrow">EXPLORE BY CATEGORY</span><h2>Find your scene</h2></div></div><div class="category-grid" id="category-grid"></div></section>
+          <section class="surface upcoming-surface"><div class="section-heading"><div><span class="eyebrow">WHAT'S NEXT</span><h2>📅 Upcoming events</h2></div></div><div id="upcoming-events" class="event-grid" aria-live="polite">Loading upcoming events…</div></section>
+          <div class="content-grid">
+            <section class="surface activity-surface"><div class="section-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h2>Recent activity</h2></div><button class="text-button" data-go="visited" type="button">View visits <span>→</span></button></div><div class="activity-list" id="recent-list"><div class="loading-row"><span class="spinner"></span>Loading your account…</div></div></section>
+            <section class="surface profile-surface"><div class="section-heading"><div><span class="eyebrow">ACCOUNT DETAILS</span><h2>Your profile</h2></div><button class="icon-button" data-go="profile" type="button" aria-label="Edit profile">↗</button></div><div class="profile-card"><div class="avatar avatar-large" id="card-avatar">W</div><div><strong id="card-name">Loading…</strong><span id="card-email">Checking your account</span></div></div><div class="profile-line"><span>Membership</span><strong id="profile-membership">Member</strong></div><button class="btn btn-outline btn-wide" data-go="profile" type="button">Manage profile <span>→</span></button></section>
+          </div>
+          <div class="surface places-surface"><div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Your recent places</h2></div><div class="heading-actions"><button class="text-button" data-go="saved" type="button">Saved <span>→</span></button><button class="text-button" data-go="visited" type="button">Visited <span>→</span></button></div></div><div class="place-grid" id="recent-places"></div></div>
+        </section>
+        <section class="dash-view" id="view-visited" hidden><div class="page-heading"><span class="eyebrow">YOUR JOURNEY</span><h1>Visited places</h1><p>Places you have marked as visited from a shop card.</p></div><div class="surface list-surface"><div class="section-heading"><h2>Your visit history</h2><span class="subtle" id="visited-count">0 places</span></div><div class="account-list" id="visited-list"></div></div></section>
+        <section class="dash-view" id="view-saved" hidden><div class="page-heading"><span class="eyebrow">YOUR SHORTLIST</span><h1>Saved places</h1><p>Keep the places you want to come back to close at hand.</p></div><div class="surface list-surface"><div class="section-heading"><h2>Your saved places</h2><span class="subtle" id="saved-count">0 places</span></div><div class="account-list" id="saved-list"></div></div></section>
+        <section class="dash-view" id="view-profile" hidden><div class="page-heading"><span class="eyebrow">ACCOUNT SETTINGS</span><h1>Your profile</h1><p>Keep your account details up to date.</p></div><section class="surface master-tools" id="master-tools" hidden><div class="section-heading"><div><span class="eyebrow">MASTER WORKSPACE</span><h2>🏭 Map management</h2></div></div><p>Manage your specialist categories and edit listing details from your account.</p><div class="master-links"><a class="explore-link" href="../?w6open=1">🗺️ Browse public map</a><button class="btn btn-outline" id="master-search-toggle" type="button">✏️ Edit shop details</button></div><div id="master-editor" hidden><label class="input-label">Search by shop, city or category<input id="master-query" placeholder="Search listings"></label><div id="master-results" class="master-results"></div><form id="master-form" hidden><h3 id="master-selected"></h3><div id="master-fields" class="master-fields"></div><button class="btn" type="submit">Save listing</button><p id="master-message" role="status"></p></form></div></section><div class="profile-layout"><section class="surface profile-edit"><div class="section-heading"><div><h2>Personal details</h2><p>Your profile is linked to your water6iswet sign-in.</p></div></div><form id="profile-form"><label class="input-label">Display name<input id="profile-name" name="name" maxlength="80" autocomplete="name" required></label><label class="input-label">Email address<input id="profile-email" name="email" type="email" readonly aria-describedby="email-note"></label><span class="field-note" id="email-note">Email address is managed by your account sign-in.</span><button class="btn" type="submit" id="save-profile">Save changes <span>→</span></button><p class="form-message" id="profile-message" role="status" hidden></p></form></section><section class="surface account-security"><span class="security-symbol">⌑</span><h2>Account access</h2><p>Your profile and activity sync with your signed-in account.</p><div class="security-detail"><span class="security-dot"></span><span id="security-email">Verifying session…</span></div><button class="btn btn-outline btn-wide" id="profile-logout" type="button">Exit preview</button></section></div></section>
+        <footer class="dash-footer"><span>water<span class="accent">6</span>iswet</span><span>Places worth remembering.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <nav class="mobile-nav" aria-label="Quick account navigation"><button class="on" data-view="home" type="button"><span>🏠</span>Home</button><button data-view="visited" type="button"><span>📍</span>Visited</button><button data-view="saved" type="button"><span>⭐</span>Saved</button><button data-view="profile" type="button"><span>👤</span>Profile</button></nav>
+  <script>
+  (async()=>{
+    const $=id=>document.getElementById(id),escapeText=value=>String(value??'');
+    const roleLabel=role=>role==='owner'?'Owner':role==='master'?'Admin':'Member';
+    const emptyData={visited:[],saved:[],prefs:{}};
+    let user=null,data={...emptyData};
+    function avatarText(value){return (String(value||'W').trim().charAt(0)||'W').toUpperCase()}
+    function makeEmpty(title,copy){const wrap=document.createElement('div');wrap.className='empty-state';const badge=document.createElement('span');badge.className='empty-symbol';badge.textContent='✳';const h=document.createElement('strong');h.textContent=title;const p=document.createElement('p');p.textContent=copy;wrap.append(badge,h,p);return wrap}
+    function appendPlace(box,item,type){const row=document.createElement('article');row.className='account-row';const icon=document.createElement('span');icon.className='place-symbol';icon.textContent=type==='visited'?'✓':'☆';const body=document.createElement('div');body.className='place-copy';const name=document.createElement('strong');name.textContent=escapeText(item.name||item.title||'Saved place');const meta=document.createElement('span');const rawDate=item.when||item.date||'';const parsed=rawDate?new Date(rawDate):null;const dateText=parsed&&!Number.isNaN(parsed.getTime())?parsed.toLocaleDateString():'';meta.textContent=[item.city||item.suburb,dateText].filter(Boolean).join(' · ')||'water6iswet place';body.append(name,meta);const mark=document.createElement('span');mark.className='row-mark';mark.textContent=type==='visited'?'Visited':'Saved';row.append(icon,body,mark);box.appendChild(row)}
+    function render(){
+      const visited=Array.isArray(data.visited)?data.visited:[],saved=Array.isArray(data.saved)?data.saved:[];
+      $('summary-visited').textContent=String(visited.length);$('summary-saved').textContent=String(saved.length);$('nav-visited').textContent=String(visited.length);$('nav-saved').textContent=String(saved.length);
+      $('visited-count').textContent=visited.length+' '+(visited.length===1?'place':'places');$('saved-count').textContent=saved.length+' '+(saved.length===1?'place':'places');
+      const visitList=$('visited-list'),savedList=$('saved-list'),recent=$('recent-list'),places=$('recent-places');
+      [visitList,savedList,recent,places].forEach(el=>el.replaceChildren());
+      if(visited.length){visited.slice().reverse().forEach(item=>appendPlace(visitList,item,'visited'));visited.slice(-4).reverse().forEach(item=>appendPlace(recent,item,'visited'));visited.slice(-3).reverse().forEach(item=>appendPlace(places,item,'visited'))}else{visitList.append(makeEmpty('No visits yet','When you mark a place as visited on its shop card, it will be saved here.'));recent.append(makeEmpty('Your story starts here','Your real account activity will appear here as you explore.'))}
+      if(saved.length){saved.slice().reverse().forEach(item=>appendPlace(savedList,item,'saved'));if(!visited.length)saved.slice(-3).reverse().forEach(item=>appendPlace(places,item,'saved'))}else{savedList.append(makeEmpty('Nothing saved yet','Save a place from its shop card and it will be easy to find again.'))}
+      if(!visited.length&&!saved.length)places.append(makeEmpty('Your places will show up here','Visit or save a place to start building your personal shortlist.'));
+    }
+    function setUser(next){user=next||{};const name=user.name||user.email?.split('@')[0]||'Your account',email=user.email||'';const initial=avatarText(name);$('welcome-title').textContent='Welcome back, '+name.split(/\s+/)[0];$('side-name').textContent=name;$('side-email').textContent=email;$('top-name').textContent=name;$('top-avatar').textContent=initial;$('side-avatar').textContent=initial;$('card-avatar').textContent=initial;$('card-name').textContent=name;$('card-email').textContent=email;$('profile-name').value=user.name||'';$('profile-email').value=email;$('summary-role').textContent=roleLabel(user.role);$('summary-plan-note').textContent=(user.plan||'free').replace(/^./,s=>s.toUpperCase())+' account';$('profile-membership').textContent=roleLabel(user.role);$('security-email').textContent=email||'Authenticated account';}
+    function show(view){document.querySelectorAll('.dash-view').forEach(section=>section.hidden=section.id!=='view-'+view);document.querySelectorAll('[data-view]').forEach(button=>button.classList.toggle('on',button.dataset.view===view));const title={home:'Overview',visited:'Visited places',saved:'Saved places',profile:'Profile'}[view]||'Overview';$('crumb-title').textContent=title;document.title=title+' · water6iswet';$('dash-sidebar').classList.remove('open');$('mobile-scrim').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})}
+    const requestedView=new URLSearchParams(location.search).get('view');if(['home','visited','saved','profile'].includes(requestedView))show(requestedView);
+    document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.view)));document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.go)));
+    $('mobile-menu').onclick=()=>{$('dash-sidebar').classList.toggle('open');$('mobile-scrim').classList.toggle('show')};$('mobile-scrim').onclick=()=>{$('dash-sidebar').classList.remove('open');$('mobile-scrim').classList.remove('show')};
+    async function signOut(){location.replace('index.html')}$('side-logout').onclick=signOut;$('profile-logout').onclick=signOut;
+    $('profile-form').addEventListener('submit',async event=>{event.preventDefault();const button=$('save-profile'),message=$('profile-message'),name=$('profile-name').value.trim();button.disabled=true;message.hidden=true;try{const result=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name}});setUser(result.user||{...user,name});message.textContent='Your profile has been updated.';message.className='form-message success';message.hidden=false}catch(ex){message.textContent=ex.message||'We could not save your profile. Try again.';message.className='form-message error';message.hidden=false}finally{button.disabled=false}});
+    try{const session=await W6Auth.me();if(!session){location.replace('index.html');return}setUser(session);try{data=Object.assign({},emptyData,await W6Auth.getUserData());data.prefs=data.prefs||{}}catch(ex){if(ex.status===401){await W6Auth.logout();location.replace('index.html');return}throw ex}render();if(session.role==='owner')$('summary-plan-note').textContent='Your owner and member account';}
+    catch(ex){$('recent-list').replaceChildren(makeEmpty('Account data unavailable',ex.message||'Reconnect to your account service and try again.'));}
+  })();
+  </script>
+</body>
+</html>
+
