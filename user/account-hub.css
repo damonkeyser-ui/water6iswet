@@ -124,3 +124,32 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
  .master-shell .master-secondary .master-tile{display:grid}
  .master-shell .master-tabs button{padding:8px 11px}
 }
+
+/* Match the map's Visited surfaces without a surrounding dashboard box. */
+.master-shell .master-visited-frame{border:0;border-radius:0;background:transparent;overflow:visible}
+.master-shell .master-visited-frame iframe{border:0;border-radius:0;background:#0b0f0c;height:calc(100dvh - 205px);min-height:360px;max-height:none}
+.visit-history h1{margin:0 0 4px;font-size:1.4rem;letter-spacing:0}
+.visit-sub,.visit-empty{color:#8fa894;margin:0 0 14px}
+#visit-search{width:min(100%,420px);padding:9px 11px;background:#0b0f0c;color:#e8f0e9;border:1px solid #243028;border-radius:8px;font:inherit;font-size:16px;margin:3px 0 10px}
+.visit-group{background:#141e17;border:1px solid #243028;border-radius:12px;margin:8px 0;overflow:hidden}
+.visit-group>summary{padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;color:#e8f0e9}
+.visit-record{margin:0 10px 8px;padding:10px 12px;background:#141e17;border:1px solid rgba(16,185,129,.45);border-radius:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.visit-record strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.visit-record small{color:#8fa894;font-size:12px}.visit-record a{margin-left:auto;color:#a9e9b9;font-size:13px}
+.visit-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(16,185,129,.15);color:#6ee7a0}
+.master-shell .master-tile-icon,.personal-icon,.bleaf-symbol{display:grid;place-items:center;flex:none;overflow:hidden;line-height:1}
+.master-shell .master-tile-icon svg{width:20px;height:20px;display:block;max-width:70%;max-height:70%}
+.master-shell .master-secondary .master-tile-icon svg{width:18px;height:18px}
+.master-ratio{margin:12px 0}.master-ratio-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:6px;color:#a9bbae}
+.bleaf-referral-value{font-size:32px;line-height:1.2;color:#e8f0e9}
+.master-shell .master-extra-charts .master-chart{min-height:155px}
+.hub-shell .bleaf-card{background:radial-gradient(ellipse at top right,#203d29,transparent 65%),#101813}
+.hub-shell .bleaf-cta{background:#1b3b26;color:#b9f0c8;border:0;font-weight:750}
+.hub-shell .bleaf-copy h2{margin:2px 0;color:#e8f0e9}
+.hub-shell .bleaf-copy p{margin:0;color:#a5b8aa}
+.stats button i{line-height:1;display:block;max-width:24px;font-size:19px;font-style:normal}
+@media(max-width:520px){.visit-record a{margin-left:0}.hub-shell .bleaf-card{gap:10px}.master-shell .master-extra-charts .master-chart{min-height:0}}
+
+.stat-icon,.personal-icon{display:grid!important;place-items:center;width:34px;height:34px;max-width:none!important;border-radius:10px;background:#193724;color:#6ee7a0;overflow:hidden}
+.stat-icon svg,.personal-icon svg{width:19px;height:19px;display:block;max-width:70%;max-height:70%}
+.hub-shell .stats button .stat-icon{font-style:normal;font-size:0}

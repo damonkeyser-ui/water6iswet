@@ -1,6 +1,6 @@
 window.W6MasterDashboard={mount(){
  const root=document.body;
- root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Dashboard</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"visits\" aria-pressed=\"false\">Visited</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Activity over 7 days</h2><p>Recorded map actions</p><div id=\"overview-activity\"></div></article><article class=\"master-chart\"><h2>Activity mix</h2><p>Recorded action types</p><div class=\"master-mix\" id=\"overview-mix\"></div></article></section><section data-master-panel=\"visits\" hidden><article class=\"master-visited-frame\"><div class=\"master-frame-status\" id=\"master-frame-status\" role=\"status\">Loading your original Visited view…</div><iframe id=\"master-visited-frame\" title=\"Original map Visited view\" hidden></iframe></article></section><section class=\"master-grid master-secondary\" id=\"master-secondary\" data-master-panel=\"overview\" aria-label=\"More site activity\"></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports</h2><p>Public GitHub reports. GitHub notifications depend on your watch settings.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh</button><a href=\"https://github.com/damonkeyser-ui/water6iswet/issues\" target=\"_blank\" rel=\"noopener noreferrer\">Open GitHub inbox ↗</a></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
+ root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Dashboard</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"visits\" aria-pressed=\"false\">Visited</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Activity over 7 days</h2><p>Recorded map actions</p><div id=\"overview-activity\"></div></article><article class=\"master-chart\"><h2>Activity mix</h2><p>Recorded action types</p><div class=\"master-mix\" id=\"overview-mix\"></div></article></section><section data-master-panel=\"visits\" hidden><article class=\"master-visited-frame\"><div class=\"master-frame-status\" id=\"master-frame-status\" role=\"status\">Loading your original Visited view…</div><iframe id=\"master-visited-frame\" title=\"Original map Visited view\" hidden></iframe></article></section><section class=\"master-grid master-secondary\" id=\"master-secondary\" data-master-panel=\"overview\" aria-label=\"More site activity\"></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Member growth</h2><p>New registered members · last 7 days</p><div id=\"overview-members\"></div></article><article class=\"master-chart\"><h2>Interaction breakdown</h2><p>All recorded map actions by type</p><div id=\"overview-breakdown\"></div></article></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Member engagement</h2><p>Recorded collections across accounts</p><div id=\"engagement-ratios\"></div></article><article class=\"master-chart\"><h2>B-Leaf referrals</h2><p>Tracked clicks to B-Leaf online</p><div id=\"bleaf-analytics\">Loading…</div></article></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports</h2><p>Public GitHub reports. GitHub notifications depend on your watch settings.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh</button><a href=\"https://github.com/damonkeyser-ui/water6iswet/issues\" target=\"_blank\" rel=\"noopener noreferrer\">Open GitHub inbox ↗</a></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
  const style=document.createElement('style');style.textContent=`
  .master-shell{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -101,7 +101,7 @@ window.W6MasterDashboard={mount(){
          let style=doc.getElementById('w6-visited-embed-style');
          if(!style){
            style=doc.createElement('style');style.id='w6-visited-embed-style';
-           style.textContent='html,body{height:auto!important;min-height:100%;overflow:auto!important}#age-gate{display:none!important}#app.on{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}#app > :not(#view-visited):not(.modal){display:none!important}#view-visited{display:block!important;visibility:visible!important;width:100%!important;max-width:none!important;overflow:visible!important;margin:0!important;box-sizing:border-box!important}';
+           style.textContent='html,body{height:auto!important;min-height:100%;overflow:auto!important}#age-gate{display:none!important}#app.on{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}#app > :not(#view-visited):not(.modal){display:none!important}#view-visited{display:block!important;visibility:visible!important;overflow:visible!important;box-sizing:border-box!important}';
            doc.head.append(style);
          }
          win.showView('visited');try{win.renderVisited?.()}catch{}
@@ -119,7 +119,7 @@ window.W6MasterDashboard={mount(){
    const host=document.getElementById(id);if(!host)return;
    host.replaceChildren();const points=series.slice(-7),ns='http://www.w3.org/2000/svg';
    if(!points.length){host.textContent='No activity recorded yet.';return}
-   const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 350 140');svg.setAttribute('role','img');svg.setAttribute('aria-label','Recorded actions over the last seven days');svg.classList.add('master-line-chart');
+   const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 350 140');svg.setAttribute('role','img');svg.setAttribute('aria-label',(key==='registrations'?'New members':'Recorded actions')+' over the last seven days');svg.classList.add('master-line-chart');
    const make=(tag,attrs)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node};
    for(let y=15;y<=115;y+=25)svg.append(make('line',{x1:8,x2:342,y1:y,y2:y,stroke:'#29382f','stroke-width':1}));
    const max=Math.max(1,...points.map(p=>Number(p[key])||0)),coords=points.map((p,j)=>[10+j*330/Math.max(1,points.length-1),115-(Number(p[key])||0)/max*95]);
@@ -130,6 +130,36 @@ window.W6MasterDashboard={mount(){
    const dates=el('div','master-line-dates');points.forEach(p=>dates.append(el('span','',String(p.date).slice(5))));host.append(svg,dates);
  }
 
+
+function metricIcon(key){
+ const ns='http://www.w3.org/2000/svg',wrap=el('span','master-tile-icon'),svg=document.createElementNS(ns,'svg');
+ const paths={
+  active:['M3 12h4l3-7 4 14 3-7h4'],
+  members:['M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2','M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M20 21v-2a4 4 0 0 0-3-3.9','M16 3.1a4 4 0 0 1 0 7.8'],
+  subscribers:['M12 3l8 4v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V7l8-4z','M9 12l2 2 4-4'],
+  new24h:['M4 17l6-6 4 4 6-9','M15 6h5v5'],
+  saved:['M12 21l-8-9a5 5 0 0 1 8-6 5 5 0 0 1 8 6l-8 9z'],
+  visits:['M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z','M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6'],
+  pin_open:['M12 3v4m0 10v4M3 12h4m10 0h4','M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8'],
+  directions:['M4 12l16-8-7 16-2-7-7-1z'],
+  website:['M14 4h6v6','M20 4l-9 9','M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'],
+  phone:['M5 3l4 1 1 5-3 2c2 4 4 6 8 8l2-3 4 1v4C10 22 2 14 3 5l2-2z']
+ };
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+ for(const d of paths[key]||paths.active){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);svg.append(p)}
+ wrap.setAttribute('aria-hidden','true');wrap.append(svg);return wrap;
+}
+function renderRatios(data){
+ const host=document.getElementById('engagement-ratios');host.replaceChildren();
+ const entries=[['Saved places',Number(data.saved)||0],['Recorded visits',Number(data.visits)||0]],max=Math.max(1,...entries.map(x=>x[1]));
+ for(const [label,n] of entries){const row=el('div','master-ratio'),head=el('div','master-ratio-head'),track=el('div','master-track'),fill=el('div','master-fill');head.append(el('span','',label),el('strong','',n.toLocaleString()));fill.style.width=n/max*100+'%';track.append(fill);row.append(head,track);host.append(row)}
+}
+function renderBleaf(n,total){
+ const host=document.getElementById('bleaf-analytics');host.replaceChildren();
+ const value=el('strong','bleaf-referral-value',n.toLocaleString()),caption=el('p','',total?'B-Leaf accounts for '+(n/total*100).toFixed(1)+'% of tracked website clicks.':'No website clicks recorded yet.');
+ host.append(value,caption);
+ if(total){const track=el('div','master-track'),fill=el('div','master-fill');fill.style.width=Math.min(100,n/total*100)+'%';track.append(fill);host.append(track)}
+}
  function bars(id,series,key){
    const host=document.getElementById(id);host.replaceChildren();
    const max=Math.max(1,...series.map(d=>Number(d[key])||0)),chart=el('div','master-bars'),dates=el('div','master-dates');
@@ -140,8 +170,8 @@ window.W6MasterDashboard={mount(){
    }
    host.append(chart,dates);
  }
- function breakdown(counts){
-   const host=document.getElementById('breakdown');host.replaceChildren();const entries=[['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
+ function breakdown(counts,hostId='breakdown'){
+   const host=document.getElementById(hostId);host.replaceChildren();const entries=[['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
    const max=Math.max(1,...entries.map(([k])=>Number(counts[k])||0)),box=el('div','master-break');
    for(const [key,label] of entries){const n=Number(counts[key])||0,row=el('div','master-break-row'),track=el('div','master-track'),fill=el('div','master-fill');fill.style.width=n/max*100+'%';track.append(fill);row.append(el('span','',label),track,el('strong','',n.toLocaleString()));box.append(row)}host.append(box);
  }
@@ -151,13 +181,13 @@ window.W6MasterDashboard={mount(){
    const status=document.getElementById('master-status'),grid=document.getElementById('master-grid');
    try{
      const data=await W6Auth.request('/api/admin/site-analytics');grid.replaceChildren();const secondary=document.getElementById('master-secondary');secondary.replaceChildren();
-     for(const [key,label] of labels){const tile=el('article','master-tile'),icon=el('i','master-tile-icon',({active:'◉',members:'♙',subscribers:'◇',new24h:'↗',saved:'★',visits:'⌖',pin_open:'◎',directions:'➜',website:'↗',phone:'☎'})[key]||'◉');icon.setAttribute('aria-hidden','true');tile.dataset.metric=key;tile.append(icon,el('span','',label),el('strong','',Number(data[key]??data.counts?.[key]??0).toLocaleString()));(grid.children.length<4?grid:secondary).append(tile)}
+     for(const [key,label] of labels){const tile=el('article','master-tile'),icon=metricIcon(key);tile.dataset.metric=key;tile.append(icon,el('span','',label),el('strong','',Number(data[key]??data.counts?.[key]??0).toLocaleString()));(grid.children.length<4?grid:secondary).append(tile)}
      const linkTile=el('article','master-tile');linkTile.append(el('span','','B-Leaf link clicks'),el('strong','','—'));secondary.append(linkTile);
      W6Auth.request('/api/analytics/summary?storeId=999999999').then(result=>{
-       linkTile.lastElementChild.textContent=Number(result.counts?.website||0).toLocaleString();
-     }).catch(()=>{});
-     if(Array.isArray(data.series)){trendLine('overview-activity',data.series,'actions');bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
-     drawMix(data.counts||{});breakdown(data.counts||{});status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
+       const n=Number(result.counts?.website||0);linkTile.lastElementChild.textContent=n.toLocaleString();renderBleaf(n,Number(data.counts?.website||0));
+     }).catch(()=>{document.getElementById('bleaf-analytics').textContent='Referral data unavailable.'});
+     if(Array.isArray(data.series)){trendLine('overview-activity',data.series,'actions');trendLine('overview-members',data.series,'registrations');bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
+     drawMix(data.counts||{});breakdown(data.counts||{});breakdown(data.counts||{},'overview-breakdown');renderRatios(data);status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
    }catch(e){status.textContent=e.status===401?'Session expired. Sign in again.':'Analytics unavailable. Retrying…'}
    finally{busy=false}
  }
