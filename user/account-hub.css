@@ -230,3 +230,6 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
  .hub-shell .personal-mix{grid-template-columns:88px minmax(0,1fr);gap:10px}
  .hub-shell .personal-ring{width:88px;height:88px}.hub-shell .personal-ring>div{width:66px;height:66px}
 }
+
+.hub-shell .section-title{display:flex;align-items:center;gap:10px}
+.hub-shell .section-title .hub-icon{width:24px;height:24px;color:var(--accent);flex:none}
