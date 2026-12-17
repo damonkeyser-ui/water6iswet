@@ -269,3 +269,15 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
 .preview-plan ul{list-style:none;padding:0;display:grid;gap:9px;color:#b5cabb}
 .preview-price{font-size:30px;font-weight:750;color:#e8f0e9!important}.preview-price small{font-size:14px}
 @media(max-width:520px){.preview-place{grid-template-columns:36px minmax(0,1fr)!important}.preview-place-date{grid-column:2}}
+
+/* Membership details embedded in the dashboard */
+.membership-card{margin:14px 0;max-width:540px}
+.membership-price{font-size:32px;line-height:1.2;font-weight:750;color:var(--text)!important}
+.membership-price small{font-size:14px;font-weight:500;color:var(--muted)}
+.membership-perks{list-style:none;padding:0;margin:4px 0;display:grid;gap:12px}
+.membership-perks li{display:flex;align-items:flex-start;gap:10px}
+.membership-perks li>span{display:grid;place-items:center;flex:0 0 32px;height:32px;background:#193724;border-radius:9px;line-height:1}
+.membership-perks li>div{display:grid;gap:2px}
+.membership-perks small,.membership-note{color:var(--muted);font-size:14px}
+.membership-note{margin:12px 0}
+.preview-panel .membership-card{margin:14px 0}
