@@ -259,3 +259,13 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
  .hub-shell .bleaf-symbol{width:40px;height:40px}
  .hub-shell .bleaf-cta{grid-column:1/-1;min-height:42px}
 }
+
+/* Fictional dashboard preview places */
+.preview-place{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;align-items:center;gap:12px!important}
+.preview-place-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#193724;font-size:19px;line-height:1}
+.preview-place>div{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.preview-place-tag{justify-self:start;color:#a9ddb5;background:#1c3424;padding:3px 8px;border-radius:20px;font-size:11px}
+.preview-place-date{white-space:nowrap;color:#a8beae;font-size:12px}
+.preview-plan ul{list-style:none;padding:0;display:grid;gap:9px;color:#b5cabb}
+.preview-price{font-size:30px;font-weight:750;color:#e8f0e9!important}.preview-price small{font-size:14px}
+@media(max-width:520px){.preview-place{grid-template-columns:36px minmax(0,1fr)!important}.preview-place-date{grid-column:2}}
