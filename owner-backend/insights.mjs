@@ -1,6 +1,5 @@
 import crypto from 'node:crypto';
 
-const provinces = ['Eastern Cape','Free State','Gauteng','KwaZulu-Natal','Limpopo','Mpumalanga','Northern Cape','North West','Western Cape'];
 const categories = ['Sign-in','Map','Dashboard','Membership','Other'];
 const dayKey = time => new Date(time + 7200000).toISOString().slice(0,10);
 
@@ -14,14 +13,6 @@ export function registerInsights(app, db, saveDb, requireAuth) {
   app.get('/api/admin/insights',(req,res) => {
     if (!master(req,res)) return;
     const now = Date.now(), members = db.users.filter(user => user.role !== 'master');
-    const regions = new Map(provinces.map(name => [name,{name,members:0,active:0}]));
-    let unreported = 0;
-    for (const user of members) {
-      const region = regions.get(db.userData[user.id]?.prefs?.province);
-      if (!region) { unreported++; continue; }
-      region.members++;
-      if (now - (db.activitySeen[user.id] || 0) < 300000) region.active++;
-    }
     const daily = Array.from({length:30},(_,i) => ({date:dayKey(now-(29-i)*86400000),pin_open:0,directions:0,website:0,phone:0,bleaf:0,registrations:0}));
     const buckets = new Map(daily.map(row => [row.date,row]));
     let retainedSince = null;
@@ -38,7 +29,7 @@ export function registerInsights(app, db, saveDb, requireAuth) {
       const time = Date.parse(user.createdAt);
       if (Number.isFinite(time)) { const bucket = buckets.get(dayKey(time)); if (bucket) bucket.registrations++; }
     }
-    res.json({provinces:[...regions.values()],unreported,daily,retainedSince:retainedSince === null ? null : new Date(retainedSince).toISOString(),updatedAt:new Date(now).toISOString()});
+    res.json({daily,retainedSince:retainedSince === null ? null : new Date(retainedSince).toISOString(),updatedAt:new Date(now).toISOString()});
   });
   app.post('/api/support/reports',(req,res) => {
     const user = requireAuth(req,res); if (!user) return;
