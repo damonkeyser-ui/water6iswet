@@ -122,11 +122,20 @@
    $('plan-name').textContent=user.role==='master'?'Master':access.plan==='free'?'No plan':access.plan;
    $('membership-title').textContent=user.role==='master'?'Master access':access.plan==='free'?'No active membership':access.plan+' membership';
    $('membership-status').textContent=user.role==='master'?'Your master account includes access.':access.status+' · '+(access.endsAt?'Until '+new Date(access.endsAt).toLocaleDateString():'No renewal date');
+   $('membership-checkout').hidden=user.role==='master'||(access.plan!=='free'&&!!access.endsAt);
    $('billing-portal').hidden=!access.endsAt||user.role==='master';
    $('cancel-subscription').hidden=!access.endsAt||user.role==='master';
 
  }catch(err){message('Account data could not be loaded. Please refresh.')}
  if(guest){$('logout-side').textContent='Sign in';$('logout-profile').textContent='Sign in';$('membership-status').textContent='Guest profile · saved on this device';$('billing-portal').hidden=true}
+ $('membership-checkout').onclick=async()=>{
+   const b=$('membership-checkout');
+   if(user.role==='master'){message('Your master account already has access.');return}
+   if(guest){location.href='index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+'?view=membership');return}
+   b.disabled=true;message('Opening secure checkout…');
+   try{const r=await W6Auth.request('/api/billing/checkout',{method:'POST',body:{plan:'member'}});if(!r.url)throw Error('Checkout is unavailable.');location.assign(r.url)}
+   catch(err){message(err.message)}finally{b.disabled=false}
+ };
  $('cancel-subscription').onclick=async()=>{
    const b=$('cancel-subscription');b.disabled=true;
    try{const r=await W6Auth.request('/api/billing/cancel-session',{method:'POST'});location.assign(r.url)}
