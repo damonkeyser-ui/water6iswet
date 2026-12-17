@@ -233,3 +233,29 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
 
 .hub-shell .section-title{display:flex;align-items:center;gap:10px}
 .hub-shell .section-title .hub-icon{width:24px;height:24px;color:var(--accent);flex:none}
+
+/* Dashboard emoji alignment and B-Leaf links */
+.hub-emoji{display:inline-grid!important;place-items:center;flex:0 0 1.35em;width:1.35em;height:1.35em;line-height:1;font-size:20px!important;font-weight:400!important;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;vertical-align:middle;overflow:visible}
+.hub-nav button .hub-emoji,.actions button .hub-emoji{margin:0;align-self:center}
+.stat-symbol .hub-emoji,.personal-icon .hub-emoji{font-size:19px!important}
+.hub-shell .stats button{min-width:0}
+.hub-shell .stat-heading{display:flex;align-items:center;gap:8px}
+.hub-shell .stat-symbol,.personal-icon,.bleaf-symbol{display:grid;place-items:center;flex:none}
+.hub-shell .personal-panel-head{display:flex;align-items:center;gap:10px}
+.hub-shell .bleaf-card{position:relative;align-items:center;gap:14px;padding:20px;background:radial-gradient(ellipse at top right,#244c32,transparent 70%),#101813}
+.hub-shell .bleaf-symbol{font-size:27px;line-height:1;width:46px;height:46px;border-radius:14px;background:#193724}
+.bleaf-copy{min-width:0}
+.bleaf-socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bleaf-socials a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 11px;border:1px solid #34543c;border-radius:9px;background:#17271d;color:#c2eacb;font-size:13px;font-weight:650}
+.bleaf-socials a span{display:inline-grid;place-items:center;line-height:1;width:18px;height:18px;font-size:16px}
+.bleaf-socials a:hover,.bleaf-cta:hover{background:#25432e}
+.bottom-nav button .hub-emoji{font-size:20px!important;line-height:1}
+.bottom-nav button span:not(.hub-emoji){line-height:1.2}
+@media(max-width:520px){
+ .hub-shell .stats button{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+ .hub-shell .stat-heading{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+ .hub-shell .stat-label{line-height:1.25}
+ .hub-shell .bleaf-card{grid-template-columns:42px minmax(0,1fr);padding:15px;gap:10px}
+ .hub-shell .bleaf-symbol{width:40px;height:40px}
+ .hub-shell .bleaf-cta{grid-column:1/-1;min-height:42px}
+}
