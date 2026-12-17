@@ -20,6 +20,7 @@
  const aliases={visited:'visits',dashboard:'home',admin:'manage',owner:'studio'};
  function page(name,push=true){
    name=aliases[name]||name;if(!names[name]||name==='studio'||(name==='manage'&&user.role!=='master'))name='home';
+   $('back-overview').hidden=name==='home';
    panels.forEach(p=>p.hidden=p.dataset.panel!==name);
    document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===name));
    $('page-title').textContent=names[name];message('');
@@ -30,6 +31,7 @@
  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
  window.addEventListener('popstate',()=>page(new URLSearchParams(location.search).get('view')||'home',false));
  $('profile-button').onclick=()=>page('profile');
+ $('back-overview').onclick=()=>{page('home');$('greeting').setAttribute('tabindex','-1');$('greeting').focus({preventScroll:true})};
  async function logout(){if(!guest)await W6Auth.logout();location.replace('index.html')}
  $('logout-side').onclick=logout;$('logout-profile').onclick=logout;
  $('greeting').textContent='Welcome back, '+(user.name||'friend').split(/\s+/)[0];
@@ -56,8 +58,8 @@
    if(!items.length){const p=document.createElement('p');p.textContent='Nothing here yet. Favourite a place or mark a visit from its map card.';box.append(p);return}
    items.forEach(item=>{
      const row=document.createElement('article');row.className='place';const copy=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
-     title.textContent=item.name||'Place';meta.textContent=item.city||'';copy.append(title,document.createElement('br'),meta);row.append(copy);
-     const key=item.storeId||item.id;if(/^\d+$/.test(String(key||''))){const a=document.createElement('a');a.href='../index.html?w6open=1&store='+encodeURIComponent(key);a.textContent='📍 Open on map';row.append(a)}
+     title.textContent=item.name||'Place';meta.textContent=item.city||'';copy.append(title,meta);row.append(copy);
+     const key=item.storeId||item.id;if(/^\d+$/.test(String(key||''))){const a=document.createElement('a');a.href='../index.html?w6open=1&store='+encodeURIComponent(key);a.textContent='Open on map ↗';row.append(a)}
      box.append(row);
    });
  }

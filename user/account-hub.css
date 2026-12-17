@@ -164,3 +164,69 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
 
 .master-shell .master-tile[data-metric=bleaf] .master-tile-icon{background:#183a25;color:#6ee7a0}
 .master-shell .master-tile[data-metric=bleaf] .master-tile-icon svg{width:20px;height:20px}
+
+/* Account layout */
+.hub-shell .hub-icon,.bottom-nav .hub-icon{display:block;width:20px;height:20px;flex:none}
+.hub-shell .hub-nav button,.hub-shell .map-link,.hub-shell .actions button,.hub-shell .primary{display:inline-flex;align-items:center;gap:10px}
+.hub-shell .hub-nav button{width:100%;min-height:44px;text-align:left}
+.hub-shell .hub-nav button span{min-width:0}
+.hub-shell .map-link{justify-content:flex-start}
+.hub-shell .hub-content{width:100%;min-width:0}
+.hub-shell .hero{justify-items:start;align-content:start;gap:10px}
+.hub-shell .hero .primary{gap:8px}
+.hub-shell .stats{align-items:stretch;gap:12px}
+.hub-shell .stats button{display:grid;align-content:start;gap:12px;min-width:0;padding:16px;text-align:left;overflow-wrap:normal}
+.hub-shell .stat-heading{display:flex;align-items:center;gap:9px;min-width:0}
+.hub-shell .stat-symbol{display:grid;place-items:center;width:36px;height:36px;flex:none;background:#193724;color:#6ee7a0;border-radius:10px}
+.hub-shell .stat-label{font-size:13px;font-weight:650;color:var(--muted);overflow-wrap:anywhere}
+.hub-shell .stats strong{font-size:clamp(20px,2.4vw,30px);line-height:1.15;overflow-wrap:anywhere}
+.hub-shell .personal-panel-head{align-items:center;min-width:0}
+.hub-shell .personal-panel-head>div{min-width:0}
+.hub-shell .personal-mix{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}
+.hub-shell .personal-legend{min-width:0}
+.hub-shell .personal-legend>div{gap:6px;min-width:0}
+.hub-shell .personal-legend strong{padding-left:4px}
+.hub-shell .personal-bars{margin-top:8px;gap:5px}
+.hub-shell .personal-bar-col span,.hub-shell .personal-bar-col small{font-size:11px;line-height:1.3}
+.hub-shell .bleaf-card{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px}
+.hub-shell .bleaf-cta{width:auto;text-align:center}
+.hub-shell .section-head{gap:10px;align-items:baseline;flex-wrap:wrap}
+.hub-shell .section-head button{padding:4px 0;text-align:left}
+.hub-shell .actions button{min-height:42px}
+.hub-shell .place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:13px 15px}
+.hub-shell .place>div{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.hub-shell .place a{font-size:13px;font-weight:650;white-space:nowrap}
+.hub-shell .visit-record{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.hub-shell .visit-record small{grid-column:1}.hub-shell .visit-record a{grid-column:2;grid-row:2}
+.back-overview{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;margin:0 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--elev);color:#bceac7;font-size:14px;font-weight:700}
+.back-overview .hub-icon{width:17px;height:17px}
+.hub-shell .preview-panel>p{color:var(--muted);margin:8px 0 14px}
+@media(max-width:760px){
+ .hub-shell .personal-activity{grid-template-columns:1fr}
+ .hub-shell .hub-top{gap:10px}
+ .hub-shell .stats{gap:8px}
+ .hub-shell .stats button{padding:12px;gap:9px}
+ .hub-shell .stat-symbol{width:32px;height:32px}
+ .hub-shell .stat-symbol .hub-icon{width:18px;height:18px}
+ .bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+ .bottom-nav button{min-width:0!important;min-height:48px;align-content:center;gap:3px!important;padding:4px 2px}
+ .bottom-nav button span{font-size:11px;line-height:1.2}
+ .bottom-nav button .hub-icon{width:20px;height:20px}
+}
+@media(max-width:520px){
+ .hub-shell .stat-heading{display:contents}
+ .hub-shell .stats button{grid-template-rows:32px auto auto;gap:5px;align-content:start}
+ .hub-shell .stats strong{font-size:20px}
+ .hub-shell .stat-label{font-size:12px}
+ .hub-shell .bleaf-card{grid-template-columns:42px minmax(0,1fr)}
+ .hub-shell .bleaf-cta{grid-column:1/-1;width:100%}
+ .hub-shell .place{grid-template-columns:minmax(0,1fr);gap:5px}
+ .hub-shell .place a{white-space:normal}
+}
+@media(max-width:360px){
+ .hub-shell .stats button{padding:9px}
+ .hub-shell .stats strong{font-size:17px}
+ .hub-shell .stat-label{font-size:11px}
+ .hub-shell .personal-mix{grid-template-columns:88px minmax(0,1fr);gap:10px}
+ .hub-shell .personal-ring{width:88px;height:88px}.hub-shell .personal-ring>div{width:66px;height:66px}
+}
