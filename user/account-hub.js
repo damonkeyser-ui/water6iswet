@@ -39,23 +39,7 @@
  deletion.onsubmit=async e=>{e.preventDefault();if(!confirm('Permanently delete your account and cancel your subscription?'))return;try{await W6Auth.request('/api/account/delete',{method:'POST',body:{password:deletion.elements.password.value}});W6Auth.setSession(null,null);location.replace('index.html')}catch(err){message(err.message)}};
  if(user.role==='master'){const b=document.createElement('button');b.textContent='👑 Management';b.onclick=()=>page('manage');document.querySelector('.actions').append(b);const analytics=document.createElement('a');analytics.href='../management/analytics.html';analytics.textContent='Management analytics';document.querySelector('.actions').append(analytics)}
  const profile=$('profile-form');profile.elements.name.value=user.name||'';profile.elements.email.value=user.email||'';
- $('detect-province').onclick=async()=>{
-   try{
-     const res=await fetch((window.W6_SITE_BASE||'')+'/api/region',{cache:'no-store'});
-     if(!res.ok)throw Error();const result=await res.json();
-     if(!result.province||![...profile.elements.province.options].some(o=>o.value===result.province))throw Error();
-     profile.elements.province.value=result.province;message('Suggested province selected. Save your profile to share it.');
-   }catch{message('An approximate province is unavailable. You can choose one yourself.')}
- };
- profile.onsubmit=async e=>{
-   e.preventDefault();const name=profile.elements.name.value,province=profile.elements.province.value;
-   try{
-     let r;
-     if(guest){const local=W6Auth.guestData();local.prefs={...local.prefs,name,province};W6Auth.saveGuest(local);r={user:{...user,name}}}
-     else {r=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name}});await W6Auth.request('/api/user/data',{method:'PUT',body:{prefs:{province}}})}
-     user=r.user;$('greeting').textContent='Welcome back, '+user.name.split(/\s+/)[0];message('Profile saved.');
-   }catch(err){message(err.message)}
- };
+ profile.onsubmit=async e=>{e.preventDefault();try{let r;if(guest){const local=W6Auth.guestData();local.prefs={...local.prefs,name:profile.elements.name.value};W6Auth.saveGuest(local);r={user:{...user,name:local.prefs.name}}}else r=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:profile.elements.name.value}});user=r.user;$('greeting').textContent='Welcome back, '+user.name.split(/\s+/)[0];message('Profile saved.')}catch(err){message(err.message)}};
  const reportForm=$('report-form');
  reportForm.onsubmit=async e=>{
    e.preventDefault();const status=$('report-status'),button=reportForm.querySelector('button');button.disabled=true;status.textContent='Sending…';
@@ -131,7 +115,7 @@
  window.addEventListener('storage',event=>{if(event.key==='w6_profile_updated')refreshPlaces()});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshPlaces()});
  try{
-   data=guest?W6Auth.guestData():await W6Auth.getUserData();profile.elements.province.value=data.prefs?.province||'';renderPlaces();
+   data=guest?W6Auth.guestData():await W6Auth.getUserData();renderPlaces();
    access=guest?{plan:'free',status:'Guest',endsAt:null}:await W6Auth.request('/api/billing/access');
    $('plan-name').textContent=user.role==='master'?'Master':access.plan==='free'?'No plan':access.plan;
    $('membership-title').textContent=user.role==='master'?'Master access':access.plan==='free'?'No active membership':access.plan+' membership';
