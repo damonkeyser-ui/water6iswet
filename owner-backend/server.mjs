@@ -9,6 +9,8 @@ import { registerPromotions } from './promotions.mjs';
 import { registerBilling, entitled, billingReady } from './billing.mjs';
 import { registerAccountFlows } from './account-flows.mjs';
 import { registerMasterListings } from './master-listings.mjs';
+import { installSecurity } from './security.mjs';
+import { registerPrivacy } from './privacy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -20,7 +22,7 @@ if (!MASTER_EMAILS[0] || !process.env.MASTER_PASSWORD) throw new Error('Set MAST
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 
 app.set('trust proxy', 1);
-app.use(cors({ origin: true, credentials: true }));
+installSecurity(app, cors);
 app.use('/api/billing/webhook', express.raw({type:'application/json',limit:'256kb'}));
 app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -186,10 +188,12 @@ registerPromotions(app, db, saveDb, requireAuth, canManageStore, getListings);
 app.get('/api/health', (req, res) => res.json({ ok: true, auth: true, storage: storage.kind }));
 
 registerAccountFlows(app, db, saveDb, {hashPassword,checkPassword,newToken,publicUser,requireAuth});
+registerPrivacy(app, db, saveDb, requireAuth, storage);
 app.post('/api/auth/register-owner',(req,res)=>res.status(410).json({error:'Owner registration is closed.'}));
 app.post('/api/auth/login', (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
+  if (email.length > 254 || password.length > 256) return res.status(401).json({error:'Invalid email or password'});
   const user = db.users.find((u) => u.email === email);
   if (!user || !checkPassword(password, user.passwordHash)) return res.status(401).json({ error: 'Invalid email or password' });
   if (user.role!=='master' && !user.emailVerified) return res.status(403).json({error:'Confirm your email before signing in.',code:'EMAIL_UNVERIFIED'});
@@ -442,6 +446,11 @@ app.get('/api/analytics/summary', (req, res) => {
 });
 
 app.get('/', (req, res) => res.send('Water6 backend · auth + billing + analytics'));
+app.use((err,req,res,next)=>{
+  if(res.headersSent)return next(err);
+  const status=err.status===400||err.status===413?err.status:500;
+  res.status(status).json({error:status===413?'Request too large.':status===400?'Invalid request.':'Service error. Please try again.'});
+});
 await storage.flush();
 app.listen(PORT, () => console.log(`Server on ${PORT} using ${storage.kind} storage`));
 

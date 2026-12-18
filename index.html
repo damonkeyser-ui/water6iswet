@@ -3251,6 +3251,7 @@
  #app #w6-profile-btn{width:40px!important;min-width:40px!important;min-height:40px!important}
 }
 </style>
+<style>#save-gh-backup-btn,#clear-gh-backup-btn,#gh-token-btn,#import-visited-gh,#gh-token-modal{display:none!important}.w6-legal-link{color:#a5b7a9;font:600 13px/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}</style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -3361,6 +3362,7 @@
         <button class="btn btn-ghost" type="button" id="exit-btn">Exit</button>
         <button class="btn btn-primary" type="button" id="enter-btn" onclick="window.__w6RequestEntry()">I am 18+</button>
       </div>
+      <p><a class="w6-legal-link" href="legal.html">Terms &amp; privacy</a></p>
       <div class="w6-gate-notice" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #243028;text-align:left;font-family:system-ui,sans-serif;font-size:0.78rem;line-height:1.45;color:#8fa8a0">
         <p style="margin:0 0 0.4rem;font-weight:600;color:#e8f0e9">&copy; 2026 Tristan Keyser</p>
         <p style="margin:0 0 0.4rem">This personal map is owned by Tristan Keyser. Its design, code and compilation are protected by copyright and may not be copied, scraped or republished, in whole or in part, without written permission.</p>
@@ -10121,16 +10123,9 @@ function clearRouteStopsAndNear(keepNear) {
     const GH_REPO_BRANCH = 'main';
     const GH_TOKEN_KEY = 'w6iw-gh-token';
 
-    function getGhToken() {
-      try { return (localStorage.getItem(GH_TOKEN_KEY) || '').trim(); } catch (e) { return ''; }
-    }
-    function setGhToken(t) {
-      try {
-        t = String(t || '').trim();
-        if (t) localStorage.setItem(GH_TOKEN_KEY, t);
-        else localStorage.removeItem(GH_TOKEN_KEY);
-      } catch (e) {}
-    }
+    // Public GitHub repositories are not a safe backup destination for visit data.
+    function getGhToken() { try { localStorage.removeItem(GH_TOKEN_KEY); } catch(e) {} return ''; }
+    function setGhToken() { try { localStorage.removeItem(GH_TOKEN_KEY); } catch(e) {} }
 
     function w6RefreshGhTokenStatus() {
       var el = document.getElementById('gh-token-status');
@@ -10232,6 +10227,7 @@ function clearRouteStopsAndNear(keepNear) {
     }
 
     function pushBackupToGitHub(payload) {
+      return Promise.reject(new Error('Public GitHub backups are disabled. Use a local export.'));
       var token = getGhToken();
       if (!token) return Promise.reject(new Error('NO_TOKEN'));
       var content = JSON.stringify(payload, null, 2);
@@ -10371,6 +10367,7 @@ function clearRouteStopsAndNear(keepNear) {
     }
     // Read the current backup through the GitHub API (not the CDN copy, which can lag behind)
     function fetchRemoteBackup() {
+      return Promise.resolve(null);
       var token = getGhToken();
       var api = 'https://api.github.com/repos/' + GH_REPO_OWNER + '/' + GH_REPO_NAME + '/contents/' + GH_BACKUP_PATH + '?ref=' + encodeURIComponent(GH_REPO_BRANCH);
       return fetch(api, { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token } })
@@ -10599,6 +10596,7 @@ function clearRouteStopsAndNear(keepNear) {
     }
 
     function importFromGitHub() {
+      alert('Public GitHub backup imports are disabled. Use Import file.'); return;
       if (!w6ConfirmGuide('Import from GitHub — step by step\n\n1. Only works after Save for GitHub from a device.\n2. Downloads that online backup onto this device.\n3. Merges with visits already here.\n\nContinue?')) return;
 
       var btn = document.getElementById('import-visited-gh');

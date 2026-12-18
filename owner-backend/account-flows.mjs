@@ -29,8 +29,9 @@ export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,new
    if(!enabled()||!emailReady())return res.status(503).json({error:'Registration is awaiting email and database setup.'});
    const email=String(req.body?.email||'').trim().toLowerCase(),password=String(req.body?.password||''),name=String(req.body?.name||'').trim().slice(0,80);
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8||password.length>256||!name)return res.status(400).json({error:'Enter your name, a valid email and a password of at least 8 characters.'});
+   if(req.body?.termsVersion!=='2026-12-18-v1'||req.body?.ageConfirmed!==true)return res.status(400).json({error:'Confirm the terms and that you are at least 18.'});
    if(db.users.some(u=>u.email===email))return res.status(400).json({error:'Email already registered. Sign in or reset your password.'});
-   const u={id:crypto.randomUUID(),email,name,role:'user',plan:'free',passwordHash:hashPassword(password),storeIds:[],emailVerified:false,subscriptionStatus:'inactive',createdAt:new Date().toISOString()};
+   const u={id:crypto.randomUUID(),email,name,role:'user',termsVersion:'2026-12-18-v1',termsAcceptedAt:new Date().toISOString(),ageConfirmed:true,plan:'free',passwordHash:hashPassword(password),storeIds:[],emailVerified:false,subscriptionStatus:'inactive',createdAt:new Date().toISOString()};
    db.users.push(u);save();
    try{await sendLink(u,'verify');res.json({pendingVerification:true})}
    catch{res.status(503).json({error:'Account created. Email could not be sent; use resend confirmation.'})}
@@ -71,6 +72,7 @@ export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,new
    db.users=db.users.filter(x=>x.id!==u.id);delete db.userData[u.id];
    for(const [t,s] of Object.entries(db.sessions))if(s.userId===u.id)delete db.sessions[t];
    db.claims=db.claims.filter(c=>c.userId!==u.id);
+   if(db.activitySeen)delete db.activitySeen[u.id];
    save();res.json({ok:true});
  });
 }

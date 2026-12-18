@@ -13,6 +13,7 @@
      link('Create account',W6Auth.sitePath('user/auth-actions.html')+'?mode=register');
    }
    const retry=document.createElement('button');retry.type='button';retry.textContent='Check access again';retry.onclick=check;actions.append(retry);
+   const legal=document.createElement('a');legal.href=W6Auth.sitePath('legal.html');legal.textContent='Terms & privacy';actions.append(legal);
    document.body.append(screen);
  }
  function result(allowed,message,signedIn){

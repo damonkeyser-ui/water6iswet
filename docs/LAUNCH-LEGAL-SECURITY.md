@@ -1,0 +1,30 @@
+# Launch checklist · South Africa
+
+This checklist is an engineering aid. Obtain advice from a South African legal practitioner before launch. The published PAIA page is a draft until the operator supplies and verifies its details.
+
+## Legal and privacy
+- Identify the responsible party and publish its legal name, physical address, email, telephone and Information Officer contact on the PAIA manual and privacy notice. Register the Information Officer with the Information Regulator.
+- Complete and maintain the PAIA section 51 manual where applicable, including records, access procedures, prescribed forms and applicable fees. Check whether additional public disclosures are required under ECTA section 43 and consumer law.
+- Review the actual processing inventory, lawful bases, retention periods, processor agreements and cross-border transfers under POPIA. Document decisions, rights-request handling and a breach response procedure. Review the privacy notice against the deployed services.
+- Review the cannabis listing, advertising, subscription and outbound link model with local counsel. The Cannabis for Private Purposes Act does not generally authorize commercial cannabis sales. Check commencement and current regulations, medicines rules and any relevant jurisdictional restrictions. Do not imply listed businesses are licensed.
+- Review terms, subscription price and renewal disclosures, refunds and cancellation with counsel. Display terms before checkout. Preserve statutory consumer rights. Do not claim a disclaimer eliminates liability.
+- Registration records acceptance of terms version 2026-12-18-v1 and an 18+ self-declaration. Review how to obtain updated acceptance from existing users when material terms change.
+- Monitor Management → Privacy requests. Verify identity before releasing information. Formal PAIA requests may require prescribed forms and separate handling.
+
+## Infrastructure
+- Configure a managed PostgreSQL database, test durable writes and backups, configure Resend sender/domain and Stripe prices, keys and verified webhook. Test registration, verification, login, checkout, renewal, cancellation, deletion and recovery end to end.
+- IMPORTANT: the static map and data files are publicly downloadable. The client access screen does not protect paid data. Move private data to an authenticated, entitlement-checked API and remove public copies and cached artifacts before selling access. Git history may retain earlier copies.
+- Set NODE_ENV=production and explicitly configure CORS_ORIGINS for any additional trusted frontend origins. Store secrets in the hosting environment, never in Git or browser storage. Rotate any GitHub token previously entered into the map.
+- A legacy public GitHub visit backup was removed from the current branch. Assess exposure, review repository history, forks and caches, and arrange sensitive-data removal with GitHub as appropriate. Check whether notification duties apply.
+- Cloudflare Pages applies _headers to static responses. Pages Functions need their own headers. Configure a custom domain in your Cloudflare zone to use zone WAF and rate-limiting rules, enable available managed protections and review security events. The pages.dev hostname does not give the operator control of a zone WAF.
+- Backend rate limits are in memory per instance. Use shared rate limiting and edge protection for multiple instances. Review proxy configuration, dependency updates, server logs, monitoring, access controls and least-privilege credentials.
+- Test headers and origin handling on the real deployed domains. Review the large inline map and third-party scripts for XSS, then plan a stricter nonce/hash CSP. Current CSP only restricts objects, base URLs and framing.
+- Maintain an incident contact, access review, patch schedule, tested restores and breach response. Notify the Regulator and affected data subjects as required under POPIA section 22.
+
+## Official references
+- POPIA https://www.justice.gov.za/legislation/acts/2013-004.pdf
+- Information Regulator https://inforegulator.org.za/popia/ and https://inforegulator.org.za/paia/
+- ECTA https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf
+- Cannabis policy context https://www.gov.za/news/media-statements/justice-and-constitutional-development-draft-regulations-under-cannabis
+- Cloudflare headers https://developers.cloudflare.com/pages/configuration/headers/
+- Cloudflare WAF https://developers.cloudflare.com/waf/get-started/

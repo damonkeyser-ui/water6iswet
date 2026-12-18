@@ -8,9 +8,14 @@
  if(mode==='register')field('name','Display name','text','name');
  if(['register','forgot','resend'].includes(mode))field('email','Email address','email','email');
  if(['register','reset'].includes(mode))field('password','Password','password','new-password',8);
+ if(mode==='register'){
+   const label=document.createElement('label'),check=document.createElement('input');label.style.cssText='display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400';check.type='checkbox';check.required=true;check.name='acceptTerms';check.style.cssText='width:20px;height:20px;flex:none';
+   const words=document.createElement('span');words.append('I am at least 18 and agree to the ');const terms=document.createElement('a');terms.href='../legal.html#terms';terms.target='_blank';terms.rel='noopener';terms.textContent='terms';words.append(terms,' and acknowledge the ');const privacy=document.createElement('a');privacy.href='../legal.html#privacy';privacy.target='_blank';privacy.rel='noopener';privacy.textContent='privacy notice';words.append(privacy,'.');label.append(check,words);form.append(label);
+ }
  const button=document.createElement('button');button.className='btn block';button.type='submit';button.textContent=info[2];form.append(button);
  form.onsubmit=async e=>{e.preventDefault();button.disabled=true;result.textContent='Please wait…';const d=Object.fromEntries(new FormData(form));
  try{
+   if(mode==='register'){if(!d.acceptTerms)throw Error('Please confirm the terms.');delete d.acceptTerms;d.termsVersion='2026-12-18-v1';d.ageConfirmed=true;}
    const path=mode==='register'?'/api/auth/register':'/api/account/'+mode;
    if(mode==='verify'||mode==='reset')d.token=hash.get(mode);
    const r=await W6Auth.request(path,{method:'POST',body:d});
