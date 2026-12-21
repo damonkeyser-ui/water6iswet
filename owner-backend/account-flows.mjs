@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 const digest=t=>crypto.createHash('sha256').update(t).digest('hex');
-export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,newToken,publicUser,requireAuth}){
+export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,newToken,publicUser,requireAuth,issueSession}){
  const site=(process.env.PUBLIC_SITE_URL||'https://water6iswet.pages.dev').replace(/\/$/,'');
  const enabled=()=>true;
  const emailReady=()=>!!(process.env.RESEND_API_KEY&&process.env.AUTH_EMAIL_FROM&&process.env.DATABASE_URL);
@@ -15,7 +15,7 @@ export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,new
    const link=site+'/user/auth-actions.html#'+kind+'='+token;
    await mail(u.email,kind==='verify'?'Confirm your water6iswet account':'Reset your water6iswet password','<p>'+(kind==='verify'?'Confirm your email to finish setting up your account.':'Use this link to reset your password.')+'</p><p><a href="'+link+'">'+(kind==='verify'?'Confirm email':'Reset password')+'</a></p><p>This link expires in one hour. If you did not request it, ignore this email.</p>');
  }
- function session(u){const token=newToken();db.sessions[token]={userId:u.id,expiresAt:Date.now()+90*864e5};save();return {token,user:publicUser(u)}}
+ function session(u){return issueSession(u)}
  const attempts=new Map();
  app.use(['/api/account','/api/auth/register'],(req,res,next)=>{
    if(req.method!=='POST')return next();
