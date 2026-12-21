@@ -7977,5 +7977,2995 @@
     "date": "2026-12-21",
     "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
     "sources": []
+  },
+  {
+    "record": {
+      "id": 438,
+      "name": "Poort 420 Lounge",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Silvertondale",
+      "suburb": "Silvertondale",
+      "address": "216 Perry Ave, Eersterust, Pretoria, 0021",
+      "lat": -25.715963,
+      "lng": 28.308217,
+      "rating": 5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": "Mon: 12:00 PM - 10:00 PM; Tue: 6:00 AM - 10:00 PM; Wed: 6:00 AM - 10:00 PM...",
+      "phone": "075 209 4471",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "poort-420-lounge"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 440,
+      "name": "420 High Street Club",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Emfuleni Local Municipality",
+      "suburb": "",
+      "address": "14 Vaal Dr, Sylviavale, Vanderbijlpark, 1911",
+      "lat": -26.735393,
+      "lng": 27.820588,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": "Mon–Thu 08:30–18:00; Fri 08:30–19:00; Sat 09:00–19:00; Sun 09:00–16:00",
+      "phone": null,
+      "verified": true,
+      "description": "Google Sunday hours read as 09:00–04:00, taken as 16:00, check.",
+      "website": null,
+      "tags": [
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "420-high-street-club"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 441,
+      "name": "F-Pop 420",
+      "type": "Dispensary",
+      "province": "North West",
+      "city": "Madibeng Local Municipality",
+      "suburb": "Madibeng Ward 29",
+      "address": "156 Paul Kruger Ave, Kosmos, Madibeng Ward 29, Madibeng Local Municipality, North West, 0261",
+      "lat": -25.73526,
+      "lng": 27.85268,
+      "rating": 4.5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": null,
+      "phone": "083 708 6355",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "f-pop-420"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 443,
+      "name": "Bud Meister 420",
+      "type": "Dispensary",
+      "province": "North West",
+      "city": "Mahikeng",
+      "suburb": "Imperial Reserve",
+      "address": "Shop 14, Plaza Shopping Centre, Imperial Reserve, Mahikeng, North West, 2745",
+      "lat": -25.860413,
+      "lng": 25.64356,
+      "rating": 4.7,
+      "reviews": 10,
+      "openNow": true,
+      "hours": "Mon: 10:30 AM - 3:30 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": "0663595782",
+      "verified": true,
+      "description": "Shop 14 , Plaza Shopping Centre , Cnr Nelson Mandela rd, Hatchard St, Golf View, Mahikeng, 2745",
+      "website": "https://canna-all.org/contact-us/",
+      "tags": [
+        "Health"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "bud-meister-420"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.cannasearch.co.za/canna-listings/bud-meister-420"
+    ]
+  },
+  {
+    "record": {
+      "id": 445,
+      "name": "Labyrinth Social Club",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Tshwane Ward 77",
+      "suburb": "Tshwane Ward 77",
+      "address": "16 Oost Rd, Mnandi AH, Tshwane Ward 77, Tshwane Ward 77, Gauteng, 0157",
+      "lat": -25.887137,
+      "lng": 28.067867,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": null,
+      "phone": "081 613 7675",
+      "verified": true,
+      "description": null,
+      "website": "http://labyrinthsocial.co.za/",
+      "tags": [
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "labyrinth-social-club"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://420.camp/weed/south-africa/pretoria/labyrinth-social-club-johannesburg"
+    ]
+  },
+  {
+    "record": {
+      "id": 447,
+      "name": "The African Cannamed CO",
+      "type": "Consultant",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "Risidale",
+      "address": "Beyers Naudé, Northcliff, Risidale, Johannesburg, Gauteng, 2195",
+      "lat": -26.138091,
+      "lng": 27.976809,
+      "rating": 4.9,
+      "reviews": 12,
+      "openNow": true,
+      "hours": null,
+      "phone": "071 414 8721",
+      "verified": true,
+      "description": null,
+      "website": "http://www.africancannamed.co.za/",
+      "tags": [
+        "Health",
+        "Consultant"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "the-african-cannamed-co"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://rsa.worldorgs.com/catalog/johannesburg/health-consultant/the-african-cannamed-co"
+    ]
+  },
+  {
+    "record": {
+      "id": 449,
+      "name": "Hush Rustenburg",
+      "type": "Dispensary",
+      "province": "North West",
+      "city": "Rustenburg",
+      "suburb": "",
+      "address": "Cnr Arend &, Safari Gardens Shopping Centre, Rustenburg, North West, 2999",
+      "lat": -25.693424,
+      "lng": 27.224387,
+      "rating": 5,
+      "reviews": 336,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 8:00 PM; Tue: 9:00 AM - 9:00 PM; Wed: 9:00 AM - 9:00 PM...",
+      "phone": "074 828 4346",
+      "verified": true,
+      "description": "Cannabis dispensary — Safari Avenue Rustenburg.",
+      "website": "https://hush-healing.com/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "hush-rustenburg",
+      "instagram": "hushcpt"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://cannabisshop.com/stores/hush-rustenburg/"
+    ]
+  },
+  {
+    "record": {
+      "id": 450,
+      "name": "Weed Guy",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Roodepoort",
+      "suburb": "Georginia",
+      "address": "4 Quentin Ave, Georginia, Georginia, Roodepoort, Gauteng, 1724",
+      "lat": -26.168036,
+      "lng": 27.88095,
+      "rating": 5,
+      "reviews": 1,
+      "openNow": null,
+      "hours": null,
+      "phone": "082 652 1148",
+      "verified": true,
+      "description": null,
+      "website": "https://myweedguy.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "weed-guy",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "public-listing-confirmed",
+      "verificationSources": [
+        "https://sl.cybo.com/ZA/roodepoort/storitve-za-e-trgovanje",
+        "https://myweedguy.co.za/map?province=Gauteng"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://myweedguy.co.za/map?province=Gauteng"
+    ]
+  },
+  {
+    "record": {
+      "id": 456,
+      "name": "11 Seeds",
+      "type": "Dispensary",
+      "province": "North West",
+      "city": "Vanderbijlpark",
+      "suburb": "",
+      "address": "1 Col Gordon St, Vanderbijlpark S.E. 7, Vanderbijlpark, 1911",
+      "lat": -26.712069,
+      "lng": 27.860444,
+      "rating": 5,
+      "reviews": 8,
+      "openNow": true,
+      "hours": "Mon–Thu 08:00–22:00; Fri–Sat 08:00–23:30; Sun 08:00–22:00",
+      "phone": null,
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "11-seeds",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=11%20Seeds%201%20Col%20Gordon%20St%2C%20Vanderbijlpark%20S.E.%207%2C%20Vanderbijlpark%2C%201911"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 458,
+      "name": "420 Herbal",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Midrand",
+      "suburb": "",
+      "address": "South Africa, Workpods Cnr Brand Road &, Midrand, Gauteng, 1685",
+      "lat": -26.00325,
+      "lng": 28.142307,
+      "rating": 5,
+      "reviews": 39,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 1:00 PM; Tue: 8:00 AM - 9:00 PM; Wed: 8:00 AM - 9:00 PM...",
+      "phone": "074 771 0005",
+      "verified": false,
+      "description": "420 Herbal dispensary & eatery — KwaMashu.",
+      "website": "https://earthlingemily.com/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "420-herbal",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-9498c70f0769"
+    ]
+  },
+  {
+    "record": {
+      "id": 460,
+      "name": "420 Natural",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "",
+      "address": "9 Old Main Rd, Hillcrest, Durban, 3610",
+      "lat": -29.788805,
+      "lng": 30.7729,
+      "rating": 4.5,
+      "reviews": 15,
+      "openNow": true,
+      "hours": "Mon–Thu 08:00–18:30; Fri–Sat 09:00–18:30; Sun 09:00–16:00",
+      "phone": "083 403 6066",
+      "verified": true,
+      "description": null,
+      "website": "https://www.instagram.com/420natural_/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "420-natural"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://southafrica-socialclubs.com/kwazulu-natal/ethekwini/durban/420-natural"
+    ]
+  },
+  {
+    "record": {
+      "id": 461,
+      "name": "420 on High",
+      "type": "Dispensary",
+      "province": "Eastern Cape",
+      "city": "Gqeberha",
+      "suburb": "",
+      "address": "33 Highfield Rd, Korsten, Gqeberha, 6020",
+      "lat": -33.936062,
+      "lng": 25.581277,
+      "rating": 3.7,
+      "reviews": 6,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 3:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "076 700 9226",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "420-on-high"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-d24599054e56"
+    ]
+  },
+  {
+    "record": {
+      "id": 467,
+      "name": "African Highs",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Worcester",
+      "suburb": "",
+      "address": "South Africa, 6850, Worcester, Western Cape, 6850",
+      "lat": -33.746885,
+      "lng": 19.492417,
+      "rating": 4.8,
+      "reviews": 120,
+      "openNow": true,
+      "hours": null,
+      "phone": null,
+      "verified": false,
+      "description": null,
+      "website": "http://www.highafrica.com/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "african-highs",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 469,
+      "name": "All Walks of Life (AWOL)",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Kempton Park",
+      "suburb": "",
+      "address": "285/3 West St, Pomona AH, Kempton Park, 1619",
+      "lat": -26.10788,
+      "lng": 28.274576,
+      "rating": 4.7,
+      "reviews": 38,
+      "openNow": true,
+      "hours": null,
+      "phone": "082 866 5339",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "all-walks-of-life-awol"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-4e5cfc765094"
+    ]
+  },
+  {
+    "record": {
+      "id": 471,
+      "name": "Amazol",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "South Africa, Johannesburg, Johannesburg, Gauteng, 1818",
+      "lat": -26.19804,
+      "lng": 28.030737,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": null,
+      "phone": "061 969 7788",
+      "verified": false,
+      "description": null,
+      "website": "https://amazolsa.com/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "amazol",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Official site describes online delivery; no public storefront address corroborated.",
+    "sources": [
+      "https://amazolsa.com/"
+    ]
+  },
+  {
+    "record": {
+      "id": 472,
+      "name": "Amsterdamage",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "",
+      "address": "Bloomfield Place, 256 Dey Street, Brooklyn, Nieuw Muckleneuk, Pretoria, 0181",
+      "lat": -25.7720287,
+      "lng": 28.2310439,
+      "rating": 5,
+      "reviews": 3,
+      "openNow": true,
+      "hours": "Mon–Thu 10:00–20:00; Fri–Sat 10:00–22:00; Sun 10:00–20:00",
+      "phone": null,
+      "verified": true,
+      "description": "Coffee shop. Check the type.",
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "amster-damage-coffee",
+      "verificationSources": [
+        "https://www.google.com/maps/place/Amsterdamage/@-25.7720287,28.2310439,17z/",
+        "https://askmaryj.com/en-za/listing/amster-damage-coffee"
+      ],
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 479,
+      "name": "AWAKEN",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Pretoria West",
+      "suburb": "",
+      "address": "South Africa, Elandsfontein 352-Jr, Pretoria West, Gauteng, 0184",
+      "lat": -25.770578,
+      "lng": 27.998535,
+      "rating": 4.8,
+      "reviews": 34,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 5:00 PM; Tue: 9:00 AM - 5:00 PM; Wed: 9:00 AM - 5:00 PM...",
+      "phone": "001 075 1024",
+      "verified": false,
+      "description": null,
+      "website": "http://awakensanctuary.africa/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "awaken",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.findmy.co.za/services/business/awaken-sanctuary-for-awareness/1744"
+    ]
+  },
+  {
+    "record": {
+      "id": 481,
+      "name": "Baked (Blouberg)",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "South Africa, Table View, Cape Town, Western Cape, 7441",
+      "lat": -33.821294,
+      "lng": 18.493048,
+      "rating": 4.2,
+      "reviews": 280,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 11:00 PM; Tue: 9:00 AM - 11:00 PM; Wed: 9:00 AM - 11:00 PM...",
+      "phone": "067 946 0767",
+      "verified": false,
+      "description": null,
+      "website": "http://store67126258.shop.netcash.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "baked-blouberg",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-5b84f9e9f9cc"
+    ]
+  },
+  {
+    "record": {
+      "id": 482,
+      "name": "Baked",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "1 Delta Rd, Birnam, Johannesburg, 2196",
+      "lat": -26.129683,
+      "lng": 28.06766,
+      "rating": 4.6,
+      "reviews": 31,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 3:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "067 363 7362",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "baked"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/baked-on-melrose"
+    ]
+  },
+  {
+    "record": {
+      "id": 489,
+      "name": "Betty's Blunt Shop",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "",
+      "address": "653 Meyer St, Wonderboom South, Pretoria, 0084",
+      "lat": -26.046958,
+      "lng": 27.96967,
+      "rating": 5,
+      "reviews": 14,
+      "openNow": true,
+      "hours": null,
+      "phone": "072 084 1871",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "bettys-blunt-shop",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Betty's%20Blunt%20Shop%20653%20Meyer%20St%2C%20Wonderboom%20South%2C%20Pretoria%2C%200084"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-d42f79b9b4b8"
+    ]
+  },
+  {
+    "record": {
+      "id": 494,
+      "name": "Blissful Heights",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Roodepoort",
+      "suburb": "",
+      "address": "757 Victoria Ave, Little Falls, Roodepoort, 1735",
+      "lat": -26.117964,
+      "lng": 27.888686,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": "Mon: 12:00 PM - 4:00 PM; Tue: 12:00 PM - 7:00 PM; Wed: 12:00 PM - 7:00 PM...",
+      "phone": "072 957 5924",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "blissful-heights"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://daggaspot.co.za/clubs/roodepoort/blissful-heights"
+    ]
+  },
+  {
+    "record": {
+      "id": 495,
+      "name": "blom 420",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "167 Beyers Naudé Dr, Northcliff, Johannesburg, 2195",
+      "lat": -26.144844,
+      "lng": 27.98135,
+      "rating": 5,
+      "reviews": 30,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 5:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "082 777 9498",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "blom-420"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-5eaf37d184e00468"
+    ]
+  },
+  {
+    "record": {
+      "id": 497,
+      "name": "Bongz 'n Records",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "33 De Korte St, Braamfontein, Johannesburg, 2017",
+      "lat": -26.193839,
+      "lng": 28.030914,
+      "rating": 5,
+      "reviews": 11,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 3:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "073 475 1472",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "bongz-n-records"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://ra.co/clubs/272173"
+    ]
+  },
+  {
+    "record": {
+      "id": 499,
+      "name": "Botanical Bliss",
+      "type": "Dispensary",
+      "province": "Limpopo",
+      "city": "Thabazimbi",
+      "suburb": "",
+      "address": "1 Rietbok St, Thabazimbi, 0387",
+      "lat": -24.58965,
+      "lng": 27.409613,
+      "rating": 4.7,
+      "reviews": 3,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 3:00 PM; Tue: 8:30 AM - 6:00 PM; Wed: 8:30 AM - 6:00 PM...",
+      "phone": "076 110 2227",
+      "verified": true,
+      "description": "Botanical BlissThis business has opted to remove details from their listing.",
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "botanical-bliss"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://daggaspot.co.za/clubs/thabazimbi/botanical-bliss"
+    ]
+  },
+  {
+    "record": {
+      "id": 502,
+      "name": "Bud Brothers",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg North",
+      "suburb": "",
+      "address": "South Africa, corner Church and, Johannesburg North, Gauteng, 2188",
+      "lat": -26.029867,
+      "lng": 27.974887,
+      "rating": 3.9,
+      "reviews": 22,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 2:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": null,
+      "verified": false,
+      "description": null,
+      "website": "https://www.budboxjhb.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "bud-brothers",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 503,
+      "name": "Bud Harbour",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Germiston",
+      "suburb": "",
+      "address": "11 Riley Rd, Bedfordview, Germiston, 2008",
+      "lat": -26.16915,
+      "lng": 28.15124,
+      "rating": 5,
+      "reviews": 35,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 7:00 PM; Tue: 10:00 AM - 8:00 PM; Wed: 10:00 AM - 8:00 PM...",
+      "phone": "063 051 4178",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "bud-harbour"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-fb09987414d18572"
+    ]
+  },
+  {
+    "record": {
+      "id": 504,
+      "name": "Budbrothers",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "Entrance F, Collingwood Place, 10 Anson St, Observatory, Cape Town, 8001",
+      "lat": -33.936881,
+      "lng": 18.470378,
+      "rating": 4.6,
+      "reviews": 13,
+      "openNow": true,
+      "hours": "Daily 09:00–23:00",
+      "phone": "081 235 1013",
+      "verified": true,
+      "description": null,
+      "website": "http://budbrothersza.com/?utm_source=google&utm_medium=wix_google_business_profile&utm_campaign=17323779161221114095",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "budbrothers"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://magicpin.com/south-africa/Cape-Town/Observatory-Ct/Other/Budbrothers/store/243424c"
+    ]
+  },
+  {
+    "record": {
+      "id": 505,
+      "name": "Buddha Lounge",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "eMkhomazi",
+      "suburb": "",
+      "address": "4 Reynolds St, eMkhomazi, 4170",
+      "lat": -30.206553,
+      "lng": 30.799124,
+      "rating": 4.9,
+      "reviews": 33,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 3:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "073 014 5373",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "buddha-lounge"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 512,
+      "name": "Burning Bush",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "",
+      "address": "South Africa, Moregloed, Pretoria, Gauteng, 1158",
+      "lat": -25.711188,
+      "lng": 28.243399,
+      "rating": 4.9,
+      "reviews": 8,
+      "openNow": true,
+      "hours": "Mon: 7:00 AM - 7:00 PM; Tue: 7:00 AM - 7:00 PM; Wed: 7:00 AM - 7:30 PM...",
+      "phone": null,
+      "verified": false,
+      "description": null,
+      "website": "http://www.burning-bush.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "burning-bush",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.cannasearch.co.za/canna-listings/burning-bush-"
+    ]
+  },
+  {
+    "record": {
+      "id": 513,
+      "name": "Cafe420",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Sandton",
+      "suburb": "",
+      "address": "102 Sandton Dr, Parkmore, Sandton, 2195",
+      "lat": -26.10199,
+      "lng": 28.039267,
+      "rating": 4.5,
+      "reviews": 201,
+      "openNow": true,
+      "hours": "Daily 10:00–19:00",
+      "phone": "061 505 4042",
+      "verified": false,
+      "description": "Google name is 420 Café Sandton. Check the name.",
+      "website": "https://cafe420.co.za/",
+      "tags": [
+        "dispensary",
+        "Seeds",
+        "Grow supplies"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cafe420",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-9725cf6d67dc"
+    ]
+  },
+  {
+    "record": {
+      "id": 514,
+      "name": "California Consulting",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Kempton Park",
+      "suburb": "",
+      "address": "130C Main Road, Diep River, Cape Town, 7800",
+      "lat": -26.044098,
+      "lng": 28.227943,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": "Mon–Sun 09:00–22:00",
+      "phone": "082 463 3097",
+      "verified": false,
+      "description": "Cannabis shop and community spot. Flower, edibles, glass, bongs, rolling trays and accessories. Phone also used for WhatsApp.",
+      "website": "https://www.instagram.com/californiaconsultingshop/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "california-consulting",
+      "social": [
+        "https://www.instagram.com/californiaconsultingshop/",
+        "https://www.facebook.com/p/CaliforniaConsulting-61573211347240/"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 515,
+      "name": "Can-i-bis",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Rustenburg",
+      "suburb": "",
+      "address": "149 Kruger St, Rustenburg, 0299",
+      "lat": -25.672009,
+      "lng": 27.236585,
+      "rating": 4.7,
+      "reviews": 15,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 3:00 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": "060 703 8097",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "can-i-bis"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 517,
+      "name": "Canna Bake",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "",
+      "address": "Shop B1, Dynamo Centre, 196 Chatsworth Main Rd, Umhlatuzana, Durban, 4092",
+      "lat": -29.910783,
+      "lng": 30.922125,
+      "rating": 4,
+      "reviews": 4,
+      "openNow": null,
+      "hours": "Mon: 8:30 AM - 10:00 PM; Tue: 8:00 AM - 10:00 PM; Wed: 8:00 AM - 10:00 PM...",
+      "phone": "079 067 3347",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-bake",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed",
+      "verificationSource": "https://www.google.com/maps/place/Canna+Bake/@-29.9107834,30.9195498,17z/data=!3m1!4b1!4m6!3m5!1s0x1ef7ab0f46eb12b3:0x1435a104f75ebcc!8m2!3d-29.9107834!4d30.9221247"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-4e8b792814890b6b"
+    ]
+  },
+  {
+    "record": {
+      "id": 523,
+      "name": "Canna Herb Hub",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "",
+      "address": "242 Enkeldoorn Avenue, corner of Bougainvillea Drive, Montana, Pretoria, 0159",
+      "lat": -25.667347,
+      "lng": 28.255077,
+      "rating": null,
+      "reviews": 0,
+      "openNow": null,
+      "hours": null,
+      "phone": "070 903 6237",
+      "verified": true,
+      "description": null,
+      "website": "https://www.facebook.com/profile.php?id=61572242174945",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-herb-hub",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "public-listing-confirmed",
+      "verificationSources": [
+        "https://askmaryj.com/en-za/listing/canna-herb-hub",
+        "https://www.findglocal.com/ZA/Pretoria/1477269-14/genre/145118935550090/Medical%2B%26%2BHealth/7"
+      ],
+      "locationPrecision": "existing-pin-unconfirmed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/canna-herb-hub"
+    ]
+  },
+  {
+    "record": {
+      "id": 525,
+      "name": "Canna Manor",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Boksburg",
+      "suburb": "",
+      "address": "South Africa, 1459 Watermeyer St, Boksburg, Gauteng, 1459",
+      "lat": -26.242798,
+      "lng": 28.263098,
+      "rating": 4.8,
+      "reviews": 94,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 3:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "079 460 0111",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-manor"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://daggaspot.co.za/clubs/boksburg/canna-manor"
+    ]
+  },
+  {
+    "record": {
+      "id": 528,
+      "name": "Canna World",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Roodepoort",
+      "suburb": "",
+      "address": "38 Mimosa St, Wilro Park, Roodepoort, 1724",
+      "lat": -26.126266,
+      "lng": 27.848412,
+      "rating": 4.4,
+      "reviews": 22,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 2:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "078 172 3426",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-world"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-183d3caa709eb2c8"
+    ]
+  },
+  {
+    "record": {
+      "id": 529,
+      "name": "Canna-Bar",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "South Africa, Pretoria St, Johannesburg, Gauteng, 2192",
+      "lat": -26.146421,
+      "lng": 28.063689,
+      "rating": 5,
+      "reviews": 86,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 10:00 PM; Tue: 10:00 AM - 10:00 PM; Wed: 10:00 AM - 10:00 PM...",
+      "phone": null,
+      "verified": false,
+      "description": null,
+      "website": "https://tasteofcannabis.co.za/canna-collective",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-bar",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.cannasearch.co.za/canna-listings/canna-bar-bluff"
+    ]
+  },
+  {
+    "record": {
+      "id": 532,
+      "name": "Cannabinoid Nutrition",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "South Africa, Glenhazel, Johannesburg, Gauteng, 2192",
+      "lat": -26.137668,
+      "lng": 28.096982,
+      "rating": 4.3,
+      "reviews": 63,
+      "openNow": true,
+      "hours": null,
+      "phone": "076 225 2993",
+      "verified": false,
+      "description": null,
+      "website": "https://www.feelhealthy.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cannabinoid-nutrition",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-78c89248179b"
+    ]
+  },
+  {
+    "record": {
+      "id": 535,
+      "name": "Cannabis Kiosk",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "",
+      "address": "South Africa, Fehrsen St, Pretoria, Gauteng, 0145",
+      "lat": -25.772017,
+      "lng": 28.234627,
+      "rating": 5,
+      "reviews": 51,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 5:00 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": null,
+      "verified": false,
+      "description": null,
+      "website": "https://tasteofcannabis.co.za/canna-collective/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cannabis-kiosk",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-7ed834db3e60"
+    ]
+  },
+  {
+    "record": {
+      "id": 539,
+      "name": "Cannabyss",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "South Africa, 452 Koeberg Rd, Cape Town, Western Cape, 7441",
+      "lat": -33.869602,
+      "lng": 18.508047,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": null,
+      "phone": "072 562 4798",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cannabyss"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/cannabyss"
+    ]
+  },
+  {
+    "record": {
+      "id": 550,
+      "name": "CannaVital",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Robertson",
+      "suburb": "",
+      "address": "32 Voortrekker Ave, Robertson, 6705",
+      "lat": -33.807612,
+      "lng": 19.877963,
+      "rating": 4,
+      "reviews": 4,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 8:00 PM; Tue: 7:00 AM - 9:00 PM; Wed: 7:00 AM - 9:00 PM...",
+      "phone": "079 281 1740",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cannavital"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://business.co.za/company/cannavital"
+    ]
+  },
+  {
+    "record": {
+      "id": 553,
+      "name": "Cheeba Delicious",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "South Africa, 4th Ave, Johannesburg, Gauteng, 2128",
+      "lat": -26.062718,
+      "lng": 28.061478,
+      "rating": 4.8,
+      "reviews": 11,
+      "openNow": true,
+      "hours": null,
+      "phone": "+27 83 823 3939",
+      "verified": false,
+      "description": "Private cannabis club — Rivonia / Edenburg. Members only.",
+      "website": "http://www.cheebaafrica.com/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cheeba-delicious",
+      "instagram": "cheebadelicious_",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.cheebadelicious.com/"
+    ]
+  },
+  {
+    "record": {
+      "id": 554,
+      "name": "Chronic & Co.",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "2 Fairdale Rd, Diep River, Cape Town, 7800",
+      "lat": -34.031598,
+      "lng": 18.465875,
+      "rating": 5,
+      "reviews": 7,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 8:00 PM; Tue: 10:00 AM - 8:00 PM; Wed: 10:00 AM - 8:00 PM...",
+      "phone": "065 347 9320",
+      "verified": true,
+      "description": "Private members club / 420 wellness store — Diep River. 21+.",
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "chronic-co"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://spotlist.co.za/shop/chronic-co"
+    ]
+  },
+  {
+    "record": {
+      "id": 556,
+      "name": "Chronic Farmacy",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Midrand",
+      "suburb": "",
+      "address": "Shop 30, Kyalami Downs Shopping Centre, Khayalami Park, Midrand, 1684",
+      "lat": -25.99279,
+      "lng": 28.075638,
+      "rating": 4.9,
+      "reviews": 12,
+      "openNow": true,
+      "hours": "Mon–Thu 09:00–19:00; Fri–Sat 09:00–20:00; Sun 09:00–16:00",
+      "phone": "076 628 0528",
+      "verified": true,
+      "description": null,
+      "website": "http://www.chronicfarmacy.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "chronic-farmacy"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.threegigs.co.za/platform/-s3ifQ69AkeI-zG9NWNb7Q"
+    ]
+  },
+  {
+    "record": {
+      "id": 557,
+      "name": "Chronic Pharm",
+      "type": "Dispensary",
+      "province": "North West",
+      "city": "Vanderbijlpark",
+      "suburb": "",
+      "address": "136 Rossini Blvd, Vanderbijlpark, 1911",
+      "lat": -26.713187,
+      "lng": 27.823927,
+      "rating": 5,
+      "reviews": 13,
+      "openNow": true,
+      "hours": "Mon: 11:00 AM - 3:00 PM; Tue: 10:00 AM - 6:00 PM; Wed: 10:00 AM - 6:00 PM...",
+      "phone": "069 645 1977",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "chronic-pharm"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.findhealthclinics.org/ZA/Vanderbijlpark/100244358621951/Chronic-Pharm"
+    ]
+  },
+  {
+    "record": {
+      "id": 558,
+      "name": "Cloud Nine Headshop",
+      "type": "Headshop",
+      "province": "Eastern Cape",
+      "city": "Gqeberha",
+      "suburb": "",
+      "address": "Kings Court Center, Buffelsfontein Rd, Walmer Heights, Gqeberha, 6070",
+      "lat": -33.990854,
+      "lng": 25.554074,
+      "rating": 5,
+      "reviews": 93,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 3:00 PM; Tue: 8:30 AM - 6:30 PM; Wed: 8:30 AM - 6:30 PM...",
+      "phone": "077 372 6397",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cloud-nine-headshop"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.cloudninegq.com/"
+    ]
+  },
+  {
+    "record": {
+      "id": 560,
+      "name": "Coffee to Grow",
+      "type": "Grow Shop",
+      "province": "Gauteng",
+      "city": "Randburg",
+      "suburb": "",
+      "address": "16 Gerhardus St, Strydompark, Randburg, 2169",
+      "lat": -26.082785,
+      "lng": 27.97324,
+      "rating": 4.6,
+      "reviews": 17,
+      "openNow": true,
+      "hours": null,
+      "phone": "071 150 7997",
+      "verified": true,
+      "description": "A review says this address was hard to find. Check the location.",
+      "website": "http://www.coffeetogrow.co.za/",
+      "tags": [
+        "dispensary",
+        "Grow Shop"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "coffee-to-grow"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.tripadvisor.co.za/Restaurant_Review-g319720-d23777531-Reviews-Coffee_To_Grow_420_Grow_Op-Randburg_Johannesburg_Greater_Johannesburg_Gauteng.html"
+    ]
+  },
+  {
+    "record": {
+      "id": 565,
+      "name": "Cura Bliss",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "",
+      "address": "South Africa, Hazelwood, Pretoria, Gauteng, 0084",
+      "lat": -25.775699,
+      "lng": 28.257767,
+      "rating": 4.8,
+      "reviews": 22,
+      "openNow": true,
+      "hours": null,
+      "phone": "+27 72 641 6598",
+      "verified": false,
+      "description": null,
+      "website": "https://www.curabliss.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cura-bliss",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-7da55c4b6caf"
+    ]
+  },
+  {
+    "record": {
+      "id": 567,
+      "name": "D'raven BGF",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "",
+      "address": "South Africa, Durban, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.830138,
+      "lng": 31.012326,
+      "rating": 4.5,
+      "reviews": 302,
+      "openNow": true,
+      "hours": "Daily 08:00–19:00",
+      "phone": "083 895 0945",
+      "verified": true,
+      "description": null,
+      "website": "https://www.instagram.com/dravenbgf/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "draven-bgf"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.waze.com/live-map/directions/za/kzn/durban/draven-bgf-%28formerly-bohemian-beach-bums%29?to=place.ChIJUb6L1DoH9x4R9dHOjIktGaA"
+    ]
+  },
+  {
+    "record": {
+      "id": 568,
+      "name": "Dank District",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Benoni",
+      "suburb": "",
+      "address": "7 Landau St, Morehill, Benoni, 1501",
+      "lat": -26.169179,
+      "lng": 28.347428,
+      "rating": 5,
+      "reviews": 3,
+      "openNow": true,
+      "hours": "Mon–Sat 10:00–22:00; Sun 10:00–14:00",
+      "phone": "074 525 094",
+      "verified": true,
+      "description": null,
+      "website": "https://dev-dankdistrict.pantheonsite.io/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "dank-district",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Dank%20District%207%20Landau%20St%2C%20Morehill%2C%20Benoni%2C%201501"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.quicket.co.za/events/327774-revolution-day-party-dank-district/"
+    ]
+  },
+  {
+    "record": {
+      "id": 569,
+      "name": "Dank Street Social Club",
+      "type": "Private Club",
+      "province": "Western Cape",
+      "city": "Plettenberg Bay",
+      "suburb": "",
+      "address": "7 Strand St, Plettenberg Bay, 6600",
+      "lat": -34.056578,
+      "lng": 23.372291,
+      "rating": 4.9,
+      "reviews": 13,
+      "openNow": true,
+      "hours": "Mon–Fri 09:00–18:00; Sat 09:00–15:00; Sun closed",
+      "phone": "083 369 3875",
+      "verified": true,
+      "description": null,
+      "website": "https://www.dankstreet.co.za/",
+      "tags": [
+        "dispensary",
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "dank-street-social-club"
+    },
+    "date": "2026-12-21",
+    "reason": "Sources conflict between 7 Strand Street and Shop 20 Hillhouse; current branch address unconfirmed.",
+    "sources": [
+      "https://420.camp/weed/south-africa/plettenberg-bay/dank-street-social-club-plettenberg-bay"
+    ]
+  },
+  {
+    "record": {
+      "id": 570,
+      "name": "DankDrop",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Randburg",
+      "suburb": "",
+      "address": "Shop 12, Bram Fischer Centre, 95 Bram Fischer Dr, Ferndale, Randburg, 2194",
+      "lat": -26.111321,
+      "lng": 27.999961,
+      "rating": 4.4,
+      "reviews": 19,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 7:00 PM; Tue: 10:00 AM - 8:00 PM; Wed: 10:00 AM - 8:00 PM...",
+      "phone": "072 740 0912",
+      "verified": true,
+      "description": null,
+      "website": "https://www.dankdrop.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "dankdrop"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.waze.com/live-map/directions/za/gp/randburg/dankdrop?to=place.ChIJo3ww9fp1lR4RsCjYzWHU2Bg"
+    ]
+  },
+  {
+    "record": {
+      "id": 574,
+      "name": "Die Pothole",
+      "type": "Dispensary",
+      "province": "North West",
+      "city": "Potchefstroom",
+      "suburb": "",
+      "address": "Shop 7, Uitsig Arcade, 98 Steve Biko St, Potchefstroom, 2531",
+      "lat": -26.695096,
+      "lng": 27.095175,
+      "rating": 3.5,
+      "reviews": 6,
+      "openNow": true,
+      "hours": null,
+      "phone": "072 289 8321",
+      "verified": true,
+      "description": null,
+      "website": "https://www.facebook.com/diepotholepotch",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "die-pothole"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://daggaspot.co.za/clubs/potchefstroom/die-pothole"
+    ]
+  },
+  {
+    "record": {
+      "id": 576,
+      "name": "Door Fourteen Club",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "",
+      "address": "South Africa, Doringkloof, Centurion, Gauteng, 0157",
+      "lat": -25.861804,
+      "lng": 28.219149,
+      "rating": 4.2,
+      "reviews": 40,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 4:00 PM; Tue: 7:00 AM - 10:00 PM; Wed: 7:00 AM - 10:00 PM...",
+      "phone": "+27 64 841 6570",
+      "verified": false,
+      "description": null,
+      "website": "http://club14.co.za/",
+      "tags": [
+        "dispensary",
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "door-fourteen-club",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-99e012fabd54"
+    ]
+  },
+  {
+    "record": {
+      "id": 581,
+      "name": "EARDLEAF",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "10 Marine Promenade, Table View, Cape Town, 7441",
+      "lat": -33.820241,
+      "lng": 18.477241,
+      "rating": 4.3,
+      "reviews": 85,
+      "openNow": true,
+      "hours": "Mon closed; Tue–Fri 09:30–18:00; Sat 09:30–15:00; Sun 10:00–13:00",
+      "phone": "082 221 9292",
+      "verified": true,
+      "description": null,
+      "website": "https://www.facebook.com/eardleafcapetown/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "eardleaf"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://eardleaf.capetown/contact/"
+    ]
+  },
+  {
+    "record": {
+      "id": 584,
+      "name": "Elevate*",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "",
+      "address": "South Africa, Doringkloof, Pretoria, Gauteng, 0157",
+      "lat": -25.89198,
+      "lng": 28.258515,
+      "rating": 4.7,
+      "reviews": 27,
+      "openNow": true,
+      "hours": null,
+      "phone": null,
+      "verified": false,
+      "description": null,
+      "website": "https://www.elevatesupplements.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "elevate",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Official site identifies a supplement retailer; cannabis relevance was not corroborated.",
+    "sources": [
+      "https://www.elevatesupplements.co.za/policies/contact-information"
+    ]
+  },
+  {
+    "record": {
+      "id": 588,
+      "name": "Flower Kulture",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Randburg",
+      "suburb": "",
+      "address": "267 Market St, Johannesburg North, Randburg, 2188",
+      "lat": -26.029877,
+      "lng": 27.97662,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 7:00 PM; Tue: 10:00 AM - 7:00 PM; Wed: 10:00 AM - 7:00 PM...",
+      "phone": "060 418 5257",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "flower-kulture"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 589,
+      "name": "Four20SA",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Sandton",
+      "suburb": "",
+      "address": "South Africa, Sandton, Sandton, Gauteng, 2191",
+      "lat": -26.048369,
+      "lng": 28.02621,
+      "rating": 5,
+      "reviews": 1,
+      "openNow": true,
+      "hours": null,
+      "phone": "013 159 9646",
+      "verified": false,
+      "description": null,
+      "website": "http://four20sa.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "four20sa",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Official site describes delivery and courier service; no public physical storefront confirmed.",
+    "sources": [
+      "https://four20sa.co.za/pages/contact"
+    ]
+  },
+  {
+    "record": {
+      "id": 590,
+      "name": "Freedom Club",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "",
+      "address": "488 Steve Biko Rd, Gezina, Pretoria, 0031",
+      "lat": -25.71912,
+      "lng": 28.203192,
+      "rating": 5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 7:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "064 320 7462",
+      "verified": true,
+      "description": "Private social club — Gezina Pretoria. Free membership.",
+      "website": null,
+      "tags": [
+        "dispensary",
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "freedom-club",
+      "instagram": "freedomclubpta",
+      "verificationStatus": "public-listing-confirmed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://toke.co.za/business/freedom-club/"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://toke.co.za/business/freedom-club/"
+    ]
+  },
+  {
+    "record": {
+      "id": 592,
+      "name": "Funny Lady Edibles",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "",
+      "address": "Above House of Curries, 275 Florida Rd, Morningside, Durban, 4001",
+      "lat": -29.830442,
+      "lng": 31.012947,
+      "rating": 5,
+      "reviews": 8,
+      "openNow": true,
+      "hours": null,
+      "phone": "081 786 0021",
+      "verified": true,
+      "description": null,
+      "website": "https://www.funnylady.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "funny-lady-edibles"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-a210321c74a5"
+    ]
+  },
+  {
+    "record": {
+      "id": 594,
+      "name": "Ganja Peace",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "South Africa, Booysens, Johannesburg, Gauteng, 2091",
+      "lat": -26.23113,
+      "lng": 28.024188,
+      "rating": 5,
+      "reviews": 5,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 9:00 PM; Tue: 8:30 AM - 10:30 PM; Wed: 8:30 AM - 10:30 PM...",
+      "phone": null,
+      "verified": false,
+      "description": null,
+      "website": "http://ganja-paradise.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "ganja-peace",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-147cc07ce356"
+    ]
+  },
+  {
+    "record": {
+      "id": 596,
+      "name": "Go Smoke Social Club",
+      "type": "Private Club",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "86 Lower Main Rd, Observatory, Cape Town, 7925",
+      "lat": -33.938622,
+      "lng": 18.469054,
+      "rating": 4.6,
+      "reviews": 9,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 6:00 PM; Tue: 10:30 AM - 9:00 PM; Wed: 10:30 AM - 9:00 PM...",
+      "phone": null,
+      "verified": true,
+      "description": null,
+      "website": "https://www.instagram.com/gosmokesocialclub/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "go-smoke",
+      "verificationSources": [
+        "https://www.zazamap.com/en/south-africa/cape-town/club/go-smoke-social-club",
+        "https://magicpin.com/south-africa/Cape-Town/Observatory-Ct/Other/Go-Smoke-Social-Club/store/23b8925"
+      ],
+      "verificationStatus": "public-listing-confirmed",
+      "verificationCheckedAt": "2026-12-18",
+      "locationNeedsReview": true
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://magicpin.com/south-africa/Cape-Town/Observatory-Ct/Other/Go-Smoke-Social-Club/store/23b8925"
+    ]
+  },
+  {
+    "record": {
+      "id": 607,
+      "name": "Green House Club",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "South Africa, Fredman Dr, Johannesburg, Gauteng, 2031",
+      "lat": -26.101933,
+      "lng": 28.056766,
+      "rating": 4.1,
+      "reviews": 993,
+      "openNow": true,
+      "hours": null,
+      "phone": "+27 60 663 9733",
+      "verified": false,
+      "description": null,
+      "website": "http://greenhousejhb.co.za/",
+      "tags": [
+        "dispensary",
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "green-house-club",
+      "instagram": "greenhouseclubza",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-3813476bbd32"
+    ]
+  },
+  {
+    "record": {
+      "id": 609,
+      "name": "Green Pearl",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "",
+      "address": "Lifestyle Centre, Cliff Ave, Waterkloof Ridge, Centurion, 0181",
+      "lat": -25.813954,
+      "lng": 28.241736,
+      "rating": 4.9,
+      "reviews": 13,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 3:00 PM; Tue: 10:00 AM - 9:00 PM; Wed: 9:00 AM - 9:00 PM...",
+      "phone": "061 882 1548",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "green-pearl",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Green%20Pearl%20Lifestyle%20Centre%2C%20Cliff%20Ave%2C%20Waterkloof%20Ridge%2C%20Centurion%2C%200181"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 615,
+      "name": "Grow Bro Farms",
+      "type": "Grow Shop",
+      "province": "Free State",
+      "city": "Welkom",
+      "suburb": "",
+      "address": "146 B Craib Ave, Riebeeckstad, Welkom, 9469",
+      "lat": -27.935017,
+      "lng": 26.818113,
+      "rating": 5,
+      "reviews": 8,
+      "openNow": true,
+      "hours": "Mon–Thu 09:00–21:00; Fri–Sat 11:00–23:00; Sun 12:00–18:00",
+      "phone": null,
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary",
+        "Grow Shop"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "grow-bro-farms",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Grow%20Bro%20Farms%20146%20B%20Craib%20Ave%2C%20Riebeeckstad%2C%20Welkom%2C%209469"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-bfbbb1e924f2cbf7"
+    ]
+  },
+  {
+    "record": {
+      "id": 616,
+      "name": "Growing Green Club",
+      "type": "Private Club",
+      "province": "North West",
+      "city": "Klerksdorp",
+      "suburb": "",
+      "address": "92 Elandsheuvel St, Elandia, Klerksdorp, 2571",
+      "lat": -26.854622,
+      "lng": 26.651764,
+      "rating": 4.6,
+      "reviews": 18,
+      "openNow": true,
+      "hours": "Daily 08:00–19:00",
+      "phone": "072 876 3867",
+      "verified": true,
+      "description": null,
+      "website": "http://growinggreenclub.co.za/",
+      "tags": [
+        "Private Club",
+        "dispensary",
+        "Grow Shop"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "growing-green-club"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://b2bhint.com/en/company/za/growing-green-club--K2020691006"
+    ]
+  },
+  {
+    "record": {
+      "id": 621,
+      "name": "Hashtag Health",
+      "type": "Dispensary",
+      "province": "Mpumalanga",
+      "city": "eMalahleni",
+      "suburb": "",
+      "address": "South Africa, Zeekoewater 311-Js, eMalahleni, Mpumalanga, 1034",
+      "lat": -25.884945,
+      "lng": 29.270893,
+      "rating": 2.6,
+      "reviews": 7,
+      "openNow": true,
+      "hours": "Mon: 12:00 PM - 6:00 PM; Tue: 10:00 AM - 8:00 PM; Wed: 10:00 AM - 8:00 PM...",
+      "phone": "078 084 1806",
+      "verified": true,
+      "description": null,
+      "website": "http://hashtaghealth.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "hashtag-health"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://cannabisoilresearch.com/mpumalanga-stores-hashtag-health-wellness"
+    ]
+  },
+  {
+    "record": {
+      "id": 622,
+      "name": "Haze & Heal",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Delmas",
+      "suburb": "",
+      "address": "32 Griessel St, Delmas, 2210",
+      "lat": -26.145066,
+      "lng": 28.675773,
+      "rating": 5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": "Mon–Fri 08:30–18:00; Sat 09:00–16:00; Sun 09:00–15:00",
+      "phone": "081 077 3846",
+      "verified": true,
+      "description": null,
+      "website": "https://www.hazeandheal.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "haze-heal"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/haze-heal"
+    ]
+  },
+  {
+    "record": {
+      "id": 623,
+      "name": "Haze Club",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "",
+      "address": "South Africa, Summit Place, Pretoria, Gauteng, 0181",
+      "lat": -25.786029,
+      "lng": 28.271546,
+      "rating": 3.7,
+      "reviews": 1495,
+      "openNow": true,
+      "hours": "Mon: 12:00 PM - 9:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "082 317 7180",
+      "verified": false,
+      "description": null,
+      "website": "https://retrohaze.co.za/",
+      "tags": [
+        "dispensary",
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "haze-club",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.zazamap.com/en/south-africa/pretoria/club/retro-haze"
+    ]
+  },
+  {
+    "record": {
+      "id": 624,
+      "name": "Herb Brothers",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Boksburg",
+      "suburb": "",
+      "address": "676 Trichardt Rd, Beyers Park, Boksburg, 1459",
+      "lat": -26.182083,
+      "lng": 28.25394,
+      "rating": 5,
+      "reviews": 1,
+      "openNow": true,
+      "hours": "Mon–Fri 10:00–18:00; Sat 10:00–16:00; Sun closed",
+      "phone": "060 260 4745",
+      "verified": true,
+      "description": null,
+      "website": "https://www.facebook.com/profile.php?id=61565124440279&mibextid=ZbWKwL",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "herb-brothers"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-429f3d5896b1"
+    ]
+  },
+  {
+    "record": {
+      "id": 625,
+      "name": "Herb Heaven",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Bronkhorstspruit",
+      "suburb": "",
+      "address": "33 Church St, Erasmus, Bronkhorstspruit, 1020",
+      "lat": -25.805575,
+      "lng": 28.741244,
+      "rating": 5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 4:00 PM; Tue: 8:00 AM - 6:00 PM; Wed: 8:00 AM - 6:00 PM...",
+      "phone": "071 250 6684",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "herb-heaven"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 626,
+      "name": "Herb Shack",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "",
+      "address": "Container 1, Ease Centre, 8 Jean Ave, Die Hoewes, Centurion, 0163",
+      "lat": -25.84608,
+      "lng": 28.193043,
+      "rating": 4.4,
+      "reviews": 18,
+      "openNow": true,
+      "hours": "Mon–Sat 10:00–20:00; Sun 10:00–17:00",
+      "phone": "082 823 9091",
+      "verified": false,
+      "description": null,
+      "website": "https://www.herbshack.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "herb-shack",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Official site lists Bylsbridge Promenade, Bloukrans Road; recorded 8 Jean Avenue address conflicts.",
+    "sources": [
+      "https://herbshack.co.za/contact-us/"
+    ]
+  },
+  {
+    "record": {
+      "id": 630,
+      "name": "Hidden Leaf Wellness",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "Shop 2, 34 Main Rd, Fish Hoek, Cape Town, 7974",
+      "lat": -34.134147,
+      "lng": 18.433597,
+      "rating": 4.7,
+      "reviews": 8,
+      "openNow": true,
+      "hours": "Mon–Fri 10:00–18:00; Sat 10:00–16:00; Sun closed",
+      "phone": "071 100 1056",
+      "verified": true,
+      "description": "Apothecary store and private members club — Fish Hoek / False Bay.",
+      "website": "http://www.hiddenleafwellness.com/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "hidden-leaf-wellness"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 631,
+      "name": "High Bar And Lounge",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Midrand",
+      "suburb": "",
+      "address": "420 Monicas Pl, Noordwyk, Midrand, 1687",
+      "lat": -25.967208,
+      "lng": 28.120309,
+      "rating": 4.7,
+      "reviews": 50,
+      "openNow": true,
+      "hours": "Mon–Thu 08:30–22:00; Fri–Sat 08:30–00:00; Sun 08:30–22:00",
+      "phone": "064 507 6758",
+      "verified": true,
+      "description": null,
+      "website": "https://www.instagram.com/high_bar_and_lounge?igsh=b3Ftd3Rrcm4xMGU1",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-bar-and-lounge"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-69a5884b2a4f"
+    ]
+  },
+  {
+    "record": {
+      "id": 632,
+      "name": "High End Budtique",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "137 Uys Krige Dr, Plattekloof 1, Cape Town, 7540",
+      "lat": -33.883817,
+      "lng": 18.59063,
+      "rating": 3.7,
+      "reviews": 15,
+      "openNow": true,
+      "hours": null,
+      "phone": "079 193 3709",
+      "verified": true,
+      "description": "Google lists this as High End 420 Hotel OASIS & Cannabis Club. Check the name.",
+      "website": "https://www.highend420hotel.com/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-end-budtique"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://business.co.za/company/high-end-budtique"
+    ]
+  },
+  {
+    "record": {
+      "id": 633,
+      "name": "High Five",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Boksburg",
+      "suburb": "",
+      "address": "154 N Rand Rd, Klipfontein, Boksburg, 1459",
+      "lat": -26.178433,
+      "lng": 28.271798,
+      "rating": 5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": "Mon–Sat 10:00–20:00; Sun 10:00–15:00",
+      "phone": null,
+      "verified": false,
+      "description": "Google name High 5 Canna Boksburg, same address.",
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-five",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://highfivevibe.co.za/pages/store-locator"
+    ]
+  },
+  {
+    "record": {
+      "id": 634,
+      "name": "High 5 Collection Point",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Benoni",
+      "suburb": "",
+      "address": "24 Webb St, Northmead, Benoni, 1511",
+      "lat": -26.161543,
+      "lng": 28.31452,
+      "rating": 5,
+      "reviews": 10,
+      "openNow": true,
+      "hours": "Mon–Wed 09:00–20:00; Thu–Sat 09:00–22:00; Sun 10:00–18:00",
+      "phone": "081 318 9256",
+      "verified": false,
+      "description": "Also known as High Five Private Club / High 5 Benoni. Same number as Huff and Puff (1350), check.",
+      "website": "http://www.high5benoni.co.za/",
+      "tags": [
+        "dispensary",
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-five-private-club",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 635,
+      "name": "High Life",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "",
+      "address": "South Africa, Hennopspark, Centurion, Gauteng, 0157",
+      "lat": -25.859557,
+      "lng": 28.166854,
+      "rating": 4.7,
+      "reviews": 285,
+      "openNow": true,
+      "hours": null,
+      "phone": "+27 76 913 5059",
+      "verified": false,
+      "description": null,
+      "website": "https://onelife.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-life",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-ffaae7bea5e5"
+    ]
+  },
+  {
+    "record": {
+      "id": 636,
+      "name": "High Maintenance",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "South Africa, Dobsonville, Johannesburg, Gauteng, 1863",
+      "lat": -26.220516,
+      "lng": 27.854458,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": "Mon–Fri 09:00–18:00; Sat–Sun 09:00–16:00",
+      "phone": "+27682485643",
+      "verified": false,
+      "description": "Google lists High Maintenance Studios at Monaisa St, Dobsonville (wholesaler/service). Check whether this duplicates 329 High Maintenance.",
+      "website": "https://www.highmaintenancepcc.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-maintenance",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.highmaintenancepcc.co.za/"
+    ]
+  },
+  {
+    "record": {
+      "id": 643,
+      "name": "High Tide",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "South Africa, Kew, Johannesburg, Gauteng, 2090",
+      "lat": -26.118223,
+      "lng": 28.089085,
+      "rating": 4.2,
+      "reviews": 5,
+      "openNow": true,
+      "hours": null,
+      "phone": "+27 10 018 1256",
+      "verified": false,
+      "description": null,
+      "website": "http://www.thebrandinghub.co.za/",
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-tide",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-0bab5ae11aba"
+    ]
+  },
+  {
+    "record": {
+      "id": 645,
+      "name": "High Tide 420 (Melkbos)",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "Cnr R27 and M19, Melkbosstrand, Cape Town, 7441",
+      "lat": -33.725343,
+      "lng": 18.457237,
+      "rating": 4.4,
+      "reviews": 7,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 4:00 PM; Tue: 10:00 AM - 7:00 PM; Wed: 10:00 AM - 7:00 PM...",
+      "phone": "071 619 2161",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-tide-420-melkbos"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/high-tide-420-melkbos"
+    ]
+  },
+  {
+    "record": {
+      "id": 647,
+      "name": "High Tides Holistic Club",
+      "type": "Private Club",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "",
+      "address": "South Africa, Tableview, Cape Town, Western Cape, 7439",
+      "lat": -33.821819,
+      "lng": 18.509516,
+      "rating": 5,
+      "reviews": 6,
+      "openNow": true,
+      "hours": null,
+      "phone": "+27 63 075 7988",
+      "verified": false,
+      "description": null,
+      "website": "https://www.hightidesholisticclub.com/",
+      "tags": [
+        "dispensary",
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-tides-holistic-club",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://hightidesholisticclub.com/contact-us/"
+    ]
+  },
+  {
+    "record": {
+      "id": 654,
+      "name": "Highrollers Café",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "",
+      "address": "Shop 15, 8 Logan Ave, Highveld, Centurion, 0157",
+      "lat": -25.880304,
+      "lng": 28.195075,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": null,
+      "phone": "071 354 9079",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "highveld",
+      "verificationStatus": "public-listing-confirmed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.zazamap.com/en/south-africa/centurion/club/highrollers-cafe-centurion"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.zazamap.com/en/south-africa/centurion/club/highrollers-cafe-centurion"
+    ]
+  },
+  {
+    "record": {
+      "id": 659,
+      "name": "Humboldt Smoke Lounge",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Sandton",
+      "suburb": "",
+      "address": "Shop 26, Cramerview Village Shopping Centre, 277 Main Rd, Bryanston, Sandton, 2191",
+      "lat": -26.073431,
+      "lng": 28.0129,
+      "rating": 5,
+      "reviews": 13,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 4:30 PM; Tue: 9:00 AM - 6:30 PM; Wed: 9:00 AM - 6:30 PM...",
+      "phone": "078 288 8095",
+      "verified": true,
+      "description": "Smoke lounge / social club — Bryanston.",
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "humboldt-smoke-lounge"
+    },
+    "date": "2026-12-21",
+    "reason": "Venue source describes a bar; cannabis relevance was not corroborated.",
+    "sources": [
+      "https://joburg.co.za/food-drink/humboldt-smoke-lounge"
+    ]
+  },
+  {
+    "record": {
+      "id": 661,
+      "name": "Hybrid Lounge",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "",
+      "address": "31 Solstice Rd, Umhlanga, Durban, 4019",
+      "lat": -29.720639,
+      "lng": 31.061054,
+      "rating": 4.4,
+      "reviews": 9,
+      "openNow": true,
+      "hours": "Mon–Thu 07:00–21:00; Fri 07:00–22:00; Sat 07:00–03:00; Sun 08:00–20:00",
+      "phone": "067 557 2887",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "hybrid-lounge"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/hybrid-lounge"
+    ]
+  },
+  {
+    "record": {
+      "id": 662,
+      "name": "Hydro Fly Thu",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Benoni",
+      "suburb": "",
+      "address": "137 Pretoria Rd, Rynfield, Benoni, 1514",
+      "lat": -26.151867,
+      "lng": 28.338587,
+      "rating": 4,
+      "reviews": 17,
+      "openNow": true,
+      "hours": null,
+      "phone": "066 011 3860",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "hydro-fly-thu"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/hydro-fly-thu"
+    ]
+  },
+  {
+    "record": {
+      "id": 663,
+      "name": "Hydro Kings",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "141 Queen St, South Kensington, Johannesburg, 2094",
+      "lat": -26.189017,
+      "lng": 28.107653,
+      "rating": 4.6,
+      "reviews": 5,
+      "openNow": true,
+      "hours": null,
+      "phone": "079 381 4434",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "hydro-kings"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.zazamap.com/en/south-africa/johannesburg/club/hydro-kings"
+    ]
+  },
+  {
+    "record": {
+      "id": 666,
+      "name": "Infinity Herbs",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "",
+      "address": "Clay Oven Junction Lifestyle, Cnr Main and Witkoppen Rd, Paulshof, Johannesburg, 2191",
+      "lat": -26.02784,
+      "lng": 28.029582,
+      "rating": 4.5,
+      "reviews": 8,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 4:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "079 958 7217",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "infinity-herbs"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.chifsa.org.za/chifsa-verification-infinity-herbs-sa-pty-ltd/"
+    ]
+  },
+  {
+    "record": {
+      "id": 669,
+      "name": "Joint Culture",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Alberton",
+      "suburb": "",
+      "address": "27 Louis Trichardt St, Alberton, 1450",
+      "lat": -26.260387,
+      "lng": 28.124125,
+      "rating": 5,
+      "reviews": 15,
+      "openNow": true,
+      "hours": null,
+      "phone": "066 356 1272",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "joint-culture"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://daggaspot.co.za/clubs/alberton/joint-culture"
+    ]
+  },
+  {
+    "record": {
+      "id": 670,
+      "name": "Jozi Joint",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Midrand",
+      "suburb": "",
+      "address": "Memories Corner, 86 Whisken Ave, Crowthorne AH, Midrand, 1685",
+      "lat": -26.012856,
+      "lng": 28.123981,
+      "rating": 5,
+      "reviews": 12,
+      "openNow": true,
+      "hours": "Mon: 11:00 AM - 3:00 PM; Tue: 10:30 AM - 7:00 PM; Wed: 10:30 AM - 7:00 PM...",
+      "phone": "081 629 7856",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "jozi-joint"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted name and address searches did not corroborate cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://b2bhint.com/en/company/za/jozi-joint--K2024046020"
+    ]
   }
 ]
