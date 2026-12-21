@@ -114,7 +114,7 @@ function ensureMasterSeed() {
       if (user.role !== 'master') { user.role = 'master'; changed = true; }
       if (!checkPassword(pass, user.passwordHash)) {
         user.passwordHash = hashPassword(pass);
-        for (const [token, session] of Object.entries(db.sessions)) if (session.userId === user.id) delete db.sessions[sessionKey(token)];
+        for (const [token, session] of Object.entries(db.sessions)) if (session.userId === user.id) delete db.sessions[token];
         changed = true;
       }
     }
@@ -122,7 +122,7 @@ function ensureMasterSeed() {
   for (const user of db.users) {
     if (user.role === 'master' && !MASTER_EMAILS.includes(user.email)) {
       user.role = 'user';
-      for (const [token, session] of Object.entries(db.sessions)) if (session.userId === user.id) delete db.sessions[sessionKey(token)];
+      for (const [token, session] of Object.entries(db.sessions)) if (session.userId === user.id) delete db.sessions[token];
       changed = true;
     }
   }
