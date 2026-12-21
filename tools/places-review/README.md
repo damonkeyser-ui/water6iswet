@@ -1,51 +1,51 @@
-# Places review tool
+# Store and event discovery
 
-Requires Node.js 20 or newer. Run commands from this directory.
+Requires Node.js 20+. Search results are leads. Check the business's own website or organiser's page before updating the map. Confirm physical address, current operation, independent coordinates and permission to reuse the facts. Never copy Google Maps content into the map.
 
-## Google searches
+## Search
 
-Enable Places API (New) and billing in your Google Cloud project. Restrict the key to Places API and, where available, your server IP. Set it in your shell without committing it or sharing it in chat.
+Create a key with [Tavily](https://www.tavily.com/pricing) or [Brave Search](https://brave.com/search/api/). Basic Tavily searches currently use one credit each. Check your provider's current allowance, pricing and terms. Brave storage rights may require a separate plan. Keep results temporary and use independently sourced facts for updates.
 
-PowerShell:
+PowerShell examples
 
-    $env:GOOGLE_PLACES_API_KEY = Read-Host 'Google Places API key'
-    node places.mjs scan sa-queries.json --live --limit=5
-    Remove-Item Env:GOOGLE_PLACES_API_KEY
+    $env:TAVILY_API_KEY = Read-Host 'Tavily API key'
+    node places.mjs scan event-queries.json --live --limit=10
+    node places.mjs scan sa-queries.json --live --limit=10
+    Remove-Item Env:TAVILY_API_KEY
 
-The command makes up to the specified number of billable requests, one page per query. Edit the query file to search other towns. Results are temporary terminal output. A quota error stops the run. Server errors get at most two retries within the request budget. Set daily quotas in Google Cloud to limit spending. Billing alerts alone do not stop requests.
+For Brave, set BRAVE_SEARCH_API_KEY and add --provider=brave. Each run makes at most --limit requests, default 5, maximum 50. Quota errors stop the run. Edit the query lists to rotate cities and event sources. The {year} placeholder resolves to the current South African year. Search results print to the terminal and are never published automatically.
 
-Google Maps results and status can be incomplete or outdated. Check a business's own website or contact it before treating a location as open. Google Places content has restrictions on storage and use with non-Google maps. Do not copy API results into the Leaflet map or save them as a directory. Place IDs can be stored under Google's terms. The tool does not save API responses or publish them. See https://developers.google.com/maps/documentation/places/web-service/policies
+## Review and update
 
-## Update the local map from independent sources
-
-Create a JSON array using information independently obtained from the business or another source that permits reuse. Each entry needs a current review, an independent HTTPS source, independently sourced coordinates, and an operational status. Example structure:
+Create a JSON array of independently reviewed stores. Example values are fictional.
 
     [{
-      "reviewed": true,
-      "independentSource": true,
-      "status": "OPERATIONAL",
+      "reviewed": true, "independentSource": true, "status": "OPERATIONAL",
       "sourceUrls": ["https://example.org/contact"],
-      "store": {
-        "name": "Example shop",
-        "type": "Grow Shop",
-        "country": "South Africa",
-        "province": "Western Cape",
-        "city": "Cape Town",
-        "address": "1 Example Street",
-        "lat": -33.9,
-        "lng": 18.4
-      }
+      "store": {"name":"Example shop","type":"Grow Shop","country":"South Africa",
+        "province":"Western Cape","city":"Cape Town","address":"1 Example Street",
+        "lat":-33.9,"lng":18.4}
     }]
 
-These are illustrative values. Add an `id` alongside `store` to update an existing record. Closed or unverified entries are rejected; the tool never deletes listings. Review any closures separately. The flags are reviewer attestations and the tool cannot verify their truth.
+An optional id updates an existing store. Closed, duplicate and unreviewed records are rejected. The review flags are attestations, and the tool cannot verify their truth. Approximate street pins should be clearly described as such. Review closures separately.
 
     node places.mjs apply reviewed.json ../../index.html
     node places.mjs apply reviewed.json ../../index.html --write
 
-The first command previews IDs only. The second writes the local file after creating a timestamped backup. Review the diff before committing and pushing to GitHub. No deployment or schedule is created by this tool.
+For events use apply-events with a reviewed JSON array. Dates must be future or today, and the event must have a published venue and date. Example values are fictional.
+
+    [{
+      "reviewed":true, "status":"SCHEDULED",
+      "sourceUrls":["https://example.org/event"],
+      "event":{"title":"Example conference","day":"23","month":"Apr","year":2027,
+        "city":"Cape Town","country":"South Africa","loc":"Example venue",
+        "lat":-33.9,"lng":18.4,"type":"Conference","time":"TBA"}
+    }]
+
+    node places.mjs apply-events reviewed-events.json ../../index.html --write
+
+Write mode creates a timestamped backup. Review the full map diff and verify the published map after pushing. This tool does not deploy or schedule itself. Use an appropriate scheduler and configure API keys as secrets. Respect each source's terms and OpenStreetMap attribution and ODbL where applicable. Public Nominatim is unsuitable for automated bulk geocoding.
 
 ## Tests
 
     npm test
-
-Tests use mocked API responses and require no key or billing.
