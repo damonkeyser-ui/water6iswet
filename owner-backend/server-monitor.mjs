@@ -11,12 +11,14 @@ const plans = {
 
 export function createServerMonitor({ getUserId = () => null, plan = process.env.W6_SERVER_PLAN } = {}) {
   const started = Date.now(), buckets = new Map(), users = new Map();
-  let lastCpu = process.cpuUsage(), lastTime = performance.now(), cpuSamples = [];
+  let lastCpu = process.cpuUsage(), lastTime = performance.now(), cpuSamples = [], resourceSamples = [];
   function sampleCpu() {
     const current = process.cpuUsage(), now = performance.now(), elapsed = now - lastTime;
     if (elapsed > 0) {
       const cores = ((current.user - lastCpu.user) + (current.system - lastCpu.system)) / (elapsed * 1000);
       cpuSamples.push(cores);
+      resourceSamples.push({ at: Date.now(), cores, rssMb: process.memoryUsage().rss / 1048576 });
+      if (resourceSamples.length > 720) resourceSamples.shift();
       if (cpuSamples.length > 12) cpuSamples.shift();
     }
     lastCpu = current; lastTime = now;
@@ -35,10 +37,11 @@ export function createServerMonitor({ getUserId = () => null, plan = process.env
     res.once('finish', () => {
       const now = Date.now(), minute = Math.floor(now / 60000);
       let b = buckets.get(minute);
-      if (!b) { b = { count: 0, errors: 0, samples: [] }; buckets.set(minute, b); }
+      if (!b) { b = { count: 0, errors: 0, totalMs: 0, samples: [] }; buckets.set(minute, b); }
       b.count++;
       if (res.statusCode >= 500) b.errors++;
       const ms = performance.now() - start;
+      b.totalMs += ms;
       // Bounded reservoir for approximate latency percentiles.
       if (b.samples.length < 128) b.samples.push(ms);
       else { const i = Math.floor(Math.random() * b.count); if (i < 128) b.samples[i] = ms; }
@@ -49,16 +52,22 @@ export function createServerMonitor({ getUserId = () => null, plan = process.env
   function snapshot(db, storageKind) {
     prune();
     const now = Date.now(), spec = plans[plan] || null, hour = Math.floor(now / 3600000);
-    const hours = Array.from({ length: 24 }, (_, i) => ({ hour: (hour - 23 + i) * 3600000, requests: 0 }));
+    const hours = Array.from({ length: 24 }, (_, i) => ({ hour: (hour - 23 + i) * 3600000, requests: 0, errors: 0, averageMs: null }));
+    const durationByHour = Array(24).fill(0);
     let requests = 0, errors = 0, recent = 0, recentErrors = 0, samples = [];
     for (const [minute, b] of buckets) {
       const h = Math.floor(minute / 60), index = h - (hour - 23);
-      if (index >= 0 && index < 24) hours[index].requests += b.count;
+      if (index >= 0 && index < 24) {
+        hours[index].requests += b.count;
+        hours[index].errors += b.errors;
+        durationByHour[index] += b.totalMs || 0;
+      }
       requests += b.count; errors += b.errors;
       if (minute >= Math.floor(now / 60000) - 59) {
         recent += b.count; recentErrors += b.errors; samples.push(...b.samples);
       }
     }
+    hours.forEach((h,i) => { h.averageMs = h.requests ? Math.round(durationByHour[i] / h.requests) : null; });
     samples.sort((a,b) => a-b);
     const p95 = samples.length ? Math.round(samples[Math.ceil(samples.length * .95) - 1]) : null;
     const cpu = cpuSamples.length ? cpuSamples.reduce((a,b)=>a+b,0)/cpuSamples.length : null;
@@ -67,6 +76,21 @@ export function createServerMonitor({ getUserId = () => null, plan = process.env
     const ramPct = spec ? Math.round(rss / spec.ram * 100) : null;
     const members = db.users.filter(u => u.role !== 'master');
     const registrations = members.filter(u => Date.parse(u.createdAt) >= now - 7*86400000).length;
+    const memberDaily = Array.from({ length: 14 }, (_, i) => {
+      const date = new Date(now + 7200000 - (13-i)*86400000).toISOString().slice(0,10);
+      return { date, registered: 0, verified: 0 };
+    });
+    const dayMap = new Map(memberDaily.map(d=>[d.date,d]));
+    for (const u of members) {
+      const t=Date.parse(u.createdAt);
+      if (!Number.isFinite(t)) continue;
+      const day=dayMap.get(new Date(t+7200000).toISOString().slice(0,10));
+      if(day){day.registered++;if(u.emailVerified)day.verified++;}
+    }
+    const resourceHistory = Array.from({length:12},(_,i)=>({at:Math.floor(now/300000)*300000-(11-i)*300000, cores:null, rssMb:null, cpuPercent:null, memoryPercent:null}));
+    const resourceBuckets=Array.from({length:12},()=>[]);
+    for(const sample of resourceSamples){const i=(Math.floor(sample.at/300000)*300000-resourceHistory[0].at)/300000;if(i>=0&&i<12)resourceBuckets[i].push(sample);}
+    resourceHistory.forEach((row,i)=>{const a=resourceBuckets[i];if(!a.length)return;row.cores=Number((a.reduce((n,s)=>n+s.cores,0)/a.length).toFixed(2));row.rssMb=Math.round(a.reduce((n,s)=>n+s.rssMb,0)/a.length);if(spec){row.cpuPercent=Math.round(row.cores/spec.cpu*100);row.memoryPercent=Math.round(row.rssMb/spec.ram*100);}});
     const reasons = [];
     if (cpuPct !== null && cpuPct >= 70) reasons.push('Sustained process CPU is high.');
     if (ramPct !== null && ramPct >= 80) reasons.push('Process memory is near the configured limit.');
@@ -77,7 +101,7 @@ export function createServerMonitor({ getUserId = () => null, plan = process.env
       !ready ? 'Collect at least 15 minutes of activity before judging capacity.' :
       reasons.length ? 'Investigate bottlenecks and consider the next compute size.' : 'No immediate capacity warning in this process.';
     return { measuredAt: now, uptimeSeconds: Math.floor((now-started)/1000), scope: 'Current API process; resets on restart', 
-      plan: spec ? plan : null, allocation: spec ? { cpu: spec.cpu, ramMb: spec.ram } : null,
+      memberDaily, resourceHistory, plan: spec ? plan : null, allocation: spec ? { cpu: spec.cpu, ramMb: spec.ram } : null,
       cpuCores: cpu, cpuPercent: cpuPct, rssMb: rss, memoryPercent: ramPct,
       totalUsers: members.length, activeUsers24h: users.size, registrations7d: registrations,
       verifiedUsers: members.filter(u=>u.emailVerified).length,
