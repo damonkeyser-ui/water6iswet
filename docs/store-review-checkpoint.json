@@ -24,21 +24,23 @@
   ],
   "nextId": 26,
   "reviewed": 20,
-  "updated": 9,
+  "detailsUpdated": 9,
   "removed": [
     21
   ],
   "followUp": [
     3,
+    4,
     5,
     7,
     8,
     9,
     12,
     14,
+    15,
     17,
     20,
     22
   ],
-  "note": "Source-listed means public source corroboration, not confirmation of current opening. Review follow-ups before declaring complete. Append results and advance by existing ID."
+  "note": "Source-listed indicates published business details, not a live opening check. Directory-only and conflicting cases have no green tick. Append results and advance by existing ID."
 }
