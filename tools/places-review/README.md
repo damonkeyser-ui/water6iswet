@@ -4,7 +4,7 @@ Requires Node.js 20+. Search results are leads. Check the business's own website
 
 ## Search
 
-Create a key with [Tavily](https://www.tavily.com/pricing) or [Brave Search](https://brave.com/search/api/). Basic Tavily searches currently use one credit each. Check your provider's current allowance, pricing and terms. Brave storage rights may require a separate plan. Keep results temporary and use independently sourced facts for updates.
+Create a key with [Tavily](https://www.tavily.com/pricing) or [Brave Search](https://brave.com/search/api/) or [Exa](https://dashboard.exa.ai/). Basic Tavily searches currently use one credit each. Check your provider's current allowance, pricing and terms. Brave storage rights may require a separate plan. Keep results temporary and use independently sourced facts for updates.
 
 PowerShell examples
 
@@ -13,7 +13,7 @@ PowerShell examples
     node places.mjs scan sa-queries.json --live --limit=10
     Remove-Item Env:TAVILY_API_KEY
 
-For Brave, set BRAVE_SEARCH_API_KEY and add --provider=brave. Each run makes at most --limit requests, default 5, maximum 50. Quota errors stop the run. Edit the query lists to rotate cities and event sources. The {year} placeholder resolves to the current South African year. Search results print to the terminal and are never published automatically.
+For Brave, set BRAVE_SEARCH_API_KEY and add --provider=brave. For Exa, set EXA_API_KEY and add --provider=exa. Run each provider separately to compare leads without automatically spending credits across all three. Each run makes at most --limit requests, default 5, maximum 50. Quota errors stop the run. Edit the query lists to rotate cities and event sources. The {year} placeholder resolves to the current South African year. Search results print to the terminal and are never published automatically.
 
 ## Review and update
 

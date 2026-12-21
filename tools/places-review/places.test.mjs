@@ -36,3 +36,13 @@ test('search obeys limits and stops on quota errors', async () => {
   const brave=await searchWeb(['one'],{key:'test',provider:'brave',fetcher:async()=>({ok:true,json:async()=>({web:{results:[{title:'A',url:'https://example.org'}]}})})});
   assert.equal(brave.results[0].leads[0].title,'A');
 });
+
+test('Exa uses its search endpoint and returns highlights', async () => {
+  const result=await searchWeb(['test'],{key:'test',provider:'exa',fetcher:async (url,options)=>{
+    assert.equal(url,'https://api.exa.ai/search');
+    assert.equal(options.headers['x-api-key'],'test');
+    assert.equal(JSON.parse(options.body).query,'test');
+    return {ok:true,json:async()=>({results:[{title:'Example',url:'https://example.org',highlights:['Lead']}]})};
+  }});
+  assert.equal(result.results[0].leads[0].snippet,'Lead');
+});

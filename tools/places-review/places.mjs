@@ -104,7 +104,7 @@ async function main(args) {
     const year = new Date().toLocaleDateString('sv-SE', { timeZone: 'Africa/Johannesburg' }).slice(0,4);
     const queries = JSON.parse(await readFile(file, 'utf8')).map(q => q.replaceAll('{year}', year));
     const provider = options.find(x => x.startsWith('--provider='))?.split('=')[1] ?? 'tavily';
-    const key = provider === 'brave' ? process.env.BRAVE_SEARCH_API_KEY : process.env.TAVILY_API_KEY;
+    const key = { brave: process.env.BRAVE_SEARCH_API_KEY, tavily: process.env.TAVILY_API_KEY, exa: process.env.EXA_API_KEY }[provider];
     const result = await searchWeb(queries, { key, limit, provider });
     console.log(JSON.stringify(result, null, 2));
   } else if (command === 'apply' || command === 'apply-events') {
@@ -121,7 +121,7 @@ async function main(args) {
       console.log('Backup:', backup);
     }
     console.log(JSON.stringify({ written: flags.includes('--write'), added: result.added, updated: result.updated }));
-  } else throw new Error('Commands: scan queries.json --live [--limit=N] [--provider=tavily|brave] | apply|apply-events reviewed.json index.html [--write]');
+  } else throw new Error('Commands: scan queries.json --live [--limit=N] [--provider=tavily|brave|exa] | apply|apply-events reviewed.json index.html [--write]');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
