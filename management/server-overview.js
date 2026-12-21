@@ -41,3 +41,26 @@
     busy=true;try{const api=(window.W6_OWNER_API||location.origin).replace(/\/$/,'');const r=await fetch(api+'/api/ops/overview',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error(r.status===403?'Master access required.':'Server metrics unavailable.');render(await r.json())}catch(e){el('so-updated').textContent=e.message+' Check the backend deployment.'}finally{busy=false}}
   el('so-refresh').onclick=refresh;refresh();setInterval(()=>{if(!document.hidden)refresh()},30000);
 })();
+(function(){
+  const root=document.getElementById('server-overview');if(!root)return;
+  const panel=document.createElement('div');panel.className='so-panel';panel.innerHTML='<h3>Connected services</h3><p class="so-muted" id="service-status">Loading provider analytics...</p><div class="so-grid" id="service-cards"></div>';root.append(panel);
+  async function refresh(){
+    const status=document.getElementById('service-status'),cards=document.getElementById('service-cards');
+    const token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token');if(!token){status.textContent='Master sign-in required.';return}
+    try{
+      const api=(window.W6_OWNER_API||location.origin).replace(/\/$/,'');
+      const r=await fetch(api+'/api/ops/services',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();
+      const d=await r.json();status.textContent='Provider data refreshed '+new Date(d.updatedAt).toLocaleTimeString()+' · cached for 5 minutes';
+      cards.replaceChildren();
+      for(const s of d.services){
+        const card=document.createElement('div');card.className='so-card';
+        const title=document.createElement('strong');title.textContent=s.name;
+        const state=document.createElement('p');state.className='so-muted';state.textContent=s.state+' · '+s.detail;
+        card.append(title,state);
+        for(const [label,value] of Object.entries(s.metrics)){const row=document.createElement('div');row.className='so-muted';row.textContent=label+': '+String(value);card.append(row)}
+        cards.append(card);
+      }
+    }catch{status.textContent='Provider analytics unavailable. Check the backend deployment.'}
+  }
+  refresh();setInterval(()=>{if(!document.hidden)refresh()},300000);
+})();
