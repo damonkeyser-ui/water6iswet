@@ -417,11 +417,15 @@ app.delete('/api/stores/:storeId/events/:eventId', (req, res) => {
   db.storeEvents[storeId] = remaining; saveDb(); res.json({ ok: true });
 });
 
-app.post('/api/analytics/track', (req, res) => {
+app.post('/api/analytics/track', async (req, res, next) => {
   const { storeId, event } = req.body || {};
   if (!/^[1-9]\d{0,8}$/.test(String(storeId)) || !['pin_open', 'directions', 'website', 'phone'].includes(event)) {
     return res.status(400).json({ error: 'Valid listing and activity required' });
   }
+  try {
+    const listings = await getListings();
+    if (!listings.has(String(storeId))) return res.status(400).json({ error: 'Unknown listing.' });
+  } catch (error) { return next(error); }
   const counts = db.analyticsCounts[String(storeId)] ||= {};
   counts[event] = (counts[event] || 0) + 1;
   db.analytics.push({ storeId: Number(storeId), event, at: new Date().toISOString() });
