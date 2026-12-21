@@ -97,6 +97,11 @@
   }
   async function login(email, password) {
     var data = await request('/api/auth/login', { method: 'POST', body: { email: email, password: password } });
+    if (data.mfaRequired) {
+      var code = global.prompt('Enter your authenticator code or recovery code');
+      if (!code) throw new Error('Authentication cancelled.');
+      data = await request('/api/auth/mfa', { method: 'POST', body: { challenge: data.challenge, code: code } });
+    }
     setSession(data.token, data.user);
     try { await mergeGuest(); } catch (_) {}
     return data.user;
