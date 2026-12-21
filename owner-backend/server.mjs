@@ -11,6 +11,7 @@ import { registerAccountFlows } from './account-flows.mjs';
 import { registerMasterListings } from './master-listings.mjs';
 import { installSecurity } from './security.mjs';
 import { createServerMonitor } from './server-monitor.mjs';
+import { createServiceInsights } from './service-insights.mjs';
 import { registerPrivacy } from './privacy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -71,6 +72,7 @@ function refreshSubscription(u) {
 const storage = await openStore(DATA_DIR);
 const db = storage.db;
 const saveDb = storage.save;
+const serviceInsights=createServiceInsights();
 const serverMonitor = createServerMonitor({ getUserId: req => authUser(req)?.id });
 app.use(serverMonitor.middleware);
 const getListings = createListingCache(__dirname);
@@ -143,6 +145,11 @@ function requireAuth(req, res) {
   return u;
 }
 
+app.get('/api/ops/services', async (req,res,next) => {
+  const user=requireAuth(req,res);if(!user)return;
+  if(user.role!=='master')return res.status(403).json({error:'Master access required.'});
+  try{return res.json(await serviceInsights.snapshot());}catch(error){return next(error);}
+});
 app.get('/api/ops/overview', (req,res) => {
   const user=requireAuth(req,res); if(!user)return;
   if(user.role!=='master')return res.status(403).json({error:'Master access required.'});
