@@ -10,6 +10,7 @@ import { registerBilling, entitled, billingReady } from './billing.mjs';
 import { registerAccountFlows } from './account-flows.mjs';
 import { registerMasterListings } from './master-listings.mjs';
 import { installSecurity } from './security.mjs';
+import { accountAbuseGuard } from './account-abuse-guard.mjs';
 import { registerPrivacy } from './privacy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -25,6 +26,7 @@ app.set('trust proxy', 1);
 installSecurity(app, cors);
 app.use('/api/billing/webhook', express.raw({type:'application/json',limit:'256kb'}));
 app.use(express.json({ limit: '256kb' }));
+app.use(accountAbuseGuard());
 app.use(express.static(path.join(__dirname, 'public')));
 const authAttempts = new Map();
 app.use(['/api/auth/login', '/api/auth/register', '/api/auth/register-owner'], (req, res, next) => {
@@ -415,11 +417,15 @@ app.delete('/api/stores/:storeId/events/:eventId', (req, res) => {
   db.storeEvents[storeId] = remaining; saveDb(); res.json({ ok: true });
 });
 
-app.post('/api/analytics/track', (req, res) => {
+app.post('/api/analytics/track', async (req, res, next) => {
   const { storeId, event } = req.body || {};
   if (!/^[1-9]\d{0,8}$/.test(String(storeId)) || !['pin_open', 'directions', 'website', 'phone'].includes(event)) {
     return res.status(400).json({ error: 'Valid listing and activity required' });
   }
+  try {
+    const listings = await getListings();
+    if (!listings.has(String(storeId))) return res.status(400).json({ error: 'Unknown listing.' });
+  } catch (error) { return next(error); }
   const counts = db.analyticsCounts[String(storeId)] ||= {};
   counts[event] = (counts[event] || 0) + 1;
   db.analytics.push({ storeId: Number(storeId), event, at: new Date().toISOString() });
