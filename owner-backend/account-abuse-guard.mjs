@@ -34,7 +34,7 @@ export function accountAbuseGuard() {
     if (!email || email.length > 254) return next();
     const addressId = createHash('sha256').update(email).digest('hex');
     // Share the mail budget across registration, resend and reset requests.
-    const result = consume((isMail ? 'mail:' : 'login:') + addressId, isMail ? 3 : 15, 15 * 60 * 1000);
+    const result = consume((isMail ? 'mail:' + addressId : 'login:' + req.ip + ':' + addressId), isMail ? 3 : 15, 15 * 60 * 1000);
     if (!result.allowed) {
       res.setHeader('Retry-After', String(result.retryAfter));
       return res.status(429).json({ error: 'Too many requests. Please try again later.' });
