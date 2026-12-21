@@ -102,7 +102,7 @@
     960,
     962
   ],
-  "nextId": 963,
+  "nextId": null,
   "reviewedTotal": 530,
   "lastBatchRetained": 33,
   "lastBatchRemoved": [
@@ -568,5 +568,9 @@
     962
   ],
   "followUp": [],
-  "note": "Source-listed means public evidence corroborates identity and address; opening status was not checked in person. Removed-unverified means insufficient evidence or conflicting details, not confirmed closure. Original removed records are archived in store-review-removed.json. Append audit rows and advance by existing ID."
+  "note": "Owner requested restoration of the complete pre-audit 1,572-store dataset. Previous audit records are historical. Do not resume automatic removal.",
+  "status": "restored-owner-request",
+  "restoredAt": "2026-12-21",
+  "restoredStoreCount": 1572,
+  "restoredListings": 382
 }
