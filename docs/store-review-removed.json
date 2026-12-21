@@ -2694,5 +2694,2715 @@
     "date": "2026-12-21",
     "reason": "Targeted searches did not corroborate both the cannabis business and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
     "sources": []
+  },
+  {
+    "record": {
+      "id": 168,
+      "name": "Alphagram CBD Dispensary",
+      "type": "CBD Shop",
+      "province": "Western Cape",
+      "city": "Parklands",
+      "suburb": "Parklands",
+      "address": "Unit 5a, Leonardo Park, Parklands, Parklands, Western Cape, 7530",
+      "lat": -33.815535,
+      "lng": 18.497148,
+      "rating": 3.6,
+      "reviews": 54,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 8:00 PM; Tue: 10:00 AM - 9:30 PM; Wed: 10:00 AM - 9:30 PM...",
+      "phone": "072 059 0839",
+      "verified": true,
+      "description": null,
+      "website": "http://alphagram.co.za/",
+      "tags": [
+        "CBD"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "alphagram-cbd-dispensary",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Alphagram%20CBD%20Dispensary%20Unit%205a%2C%20Leonardo%20Park%2C%20Parklands%2C%20Parklands%2C%20Western%20Cape%2C%207530"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-de6b0daf2f8f"
+    ]
+  },
+  {
+    "record": {
+      "id": 169,
+      "name": "Potter's Social Club",
+      "type": "Private Club",
+      "province": "Western Cape",
+      "city": "Mitchells Plain",
+      "suburb": "Eastridge",
+      "address": "Station Plaza Shopping Centre, Seventh Ave, Eastridge, Mitchells Plain, Western Cape, 7785",
+      "lat": -34.049769,
+      "lng": 18.619861,
+      "rating": 4.9,
+      "reviews": 23,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 2:00 PM; Tue: 9:00 AM - 5:00 PM; Wed: 9:00 AM - 5:00 PM...",
+      "phone": "065 175 0783",
+      "verified": true,
+      "description": null,
+      "website": "http://cannaplain.co.za/",
+      "tags": [
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "potters-social-club",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Potter's%20Social%20Club%20Station%20Plaza%20Shopping%20Centre%2C%20Seventh%20Ave%2C%20Eastridge%2C%20Mitchells%20Plain%2C%20Western%20Cape%2C%207785"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://dankmaps.co.za/dispensary/western-cape/mitchells-plain/potters-social-club"
+    ]
+  },
+  {
+    "record": {
+      "id": 172,
+      "name": "Canna Kingdom Paarden Eiland",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "Cape Town Ward 115",
+      "address": "53 Section St, Paarden Eiland, Cape Town Ward 115, Cape Town, Western Cape, 7405",
+      "lat": -33.914736,
+      "lng": 18.476233,
+      "rating": 4.4,
+      "reviews": 61,
+      "openNow": true,
+      "hours": "Mon: 7:00 AM - 7:00 PM; Tue: 7:00 AM - 7:00 PM; Wed: 7:00 AM - 7:00 PM...",
+      "phone": "069 650 9961",
+      "verified": true,
+      "description": null,
+      "website": "http://cannakingdom.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-kingdom-paarden-eiland",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Canna%20Kingdom%20Paarden%20Eiland%2053%20Section%20St%2C%20Paarden%20Eiland%2C%20Cape%20Town%20Ward%20115%2C%20Cape%20Town%2C%20Western%20Cape%2C%207405"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/canna-kingdom-paarden-eiland"
+    ]
+  },
+  {
+    "record": {
+      "id": 173,
+      "name": "Stoner Tribe Grow and Headshop",
+      "type": "Headshop",
+      "province": "Western Cape",
+      "city": "Saldanha Bay Local Municipality",
+      "suburb": "Saldanha Bay Ward 6",
+      "address": "Cnr Hoof &, Bree St, Saldanha Bay Ward 6, Saldanha Bay Local Municipality, Western Cape, 7357",
+      "lat": -33.091435,
+      "lng": 18.03246,
+      "rating": 3.8,
+      "reviews": 13,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 5:00 PM; Tue: 9:00 AM - 8:00 PM; Wed: 9:00 AM - 8:00 PM...",
+      "phone": "084 614 0197",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Grow Shop"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "stoner-tribe-grow-and-headshop",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Stoner%20Tribe%20Grow%20and%20Headshop%20Cnr%20Hoof%20%26%2C%20Bree%20St%2C%20Saldanha%20Bay%20Ward%206%2C%20Saldanha%20Bay%20Local%20Municipality%2C%20Western%20Cape%2C%207357"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://daggaspot.co.za/clubs/langebaan/stoner-tribe-grow-and-headshop"
+    ]
+  },
+  {
+    "record": {
+      "id": 175,
+      "name": "Canna Buddies Inc",
+      "type": "Private Club",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "Okavango Park",
+      "address": "35 Patrys Crescent, Okavango Park, Cape Town, 7560",
+      "lat": -33.863269,
+      "lng": 18.700149,
+      "rating": 4.9,
+      "reviews": 55,
+      "openNow": null,
+      "hours": "Mon: 10:00 AM - 7:30 PM; Tue: 9:00 AM - 7:30 PM; Wed: 9:00 AM - 7:30 PM...",
+      "phone": "+27 63 740 2886",
+      "verified": true,
+      "description": null,
+      "website": "https://www.cannabuddiesinc.online/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-buddies-inc",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-listing-corroborated",
+      "verificationSources": [
+        "https://www.zazamap.com/en/south-africa/cape-town/club/canna-buddies-inc",
+        "https://420.camp/weed/south-africa/cape-town/canna-buddies-inc-cape-town",
+        "https://www.google.com/maps/dir/?api=1&destination=-33.863269%2C18.700149"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.zazamap.com/en/south-africa/cape-town/club/canna-buddies-inc"
+    ]
+  },
+  {
+    "record": {
+      "id": 177,
+      "name": "At The Tree Natural Healing",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Saldanha Bay Local Municipality",
+      "suburb": "Saldanha Bay Ward 11",
+      "address": "Shop 15, De Palm Lifestyle Centre, Saldanha Bay Ward 11, Saldanha Bay Local Municipality, Western Cape, 7390",
+      "lat": -32.752297,
+      "lng": 18.012111,
+      "rating": 5,
+      "reviews": 9,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 6:00 PM; Tue: 8:00 AM - 6:00 PM; Wed: 8:00 AM - 6:00 PM...",
+      "phone": "060 939 2332",
+      "verified": true,
+      "description": null,
+      "website": "https://atthetree.my.canva.site/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "at-the-tree-natural-healing",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=At%20The%20Tree%20Natural%20Healing%20Shop%2015%2C%20De%20Palm%20Lifestyle%20Centre%2C%20Saldanha%20Bay%20Ward%2011%2C%20Saldanha%20Bay%20Local%20Municipality%2C%20Western%20Cape%2C%207390"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://atthetree.my.canva.site/"
+    ]
+  },
+  {
+    "record": {
+      "id": 179,
+      "name": "HOLISTIC GREEN",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Somerset West",
+      "suburb": "Cape Town Ward 84",
+      "address": "Cnr Victoria and, Unit 9 2nd Floor, Cape Town Ward 84, Somerset West, Western Cape, 7130",
+      "lat": -34.085921,
+      "lng": 18.846814,
+      "rating": 4.8,
+      "reviews": 15,
+      "openNow": true,
+      "hours": null,
+      "phone": "068 431 8470",
+      "verified": true,
+      "description": null,
+      "website": "http://www.holisticgreen.co.za/",
+      "tags": [
+        "Health"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "holistic-green"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.waze.com/live-map/directions/za/wc/cape-town/holistic-green?to=place.ChIJv6j_POrLzR0RQ1yvnk37luI"
+    ]
+  },
+  {
+    "record": {
+      "id": 185,
+      "name": "Hemporium Westlake",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Westlake",
+      "suburb": "Westlake",
+      "address": "15 Bell Cres, Westlake, Westlake, Westlake, Western Cape, 7945",
+      "lat": -34.078104,
+      "lng": 18.436646,
+      "rating": 4.6,
+      "reviews": 74,
+      "openNow": true,
+      "hours": "Mon–Fri 9:00 AM–4:00 PM; Sat–Sun closed",
+      "phone": "021 702 4988",
+      "verified": true,
+      "description": null,
+      "website": "http://www.hemporium.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "hemporium-westlake",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Hemporium%20Westlake%2015%20Bell%20Cres%2C%20Westlake%2C%20Westlake%2C%20Westlake%2C%20Western%20Cape%2C%207945"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.waze.com/live-map/directions/za/wc/cape-town/hemporium-westlake?to=place.ChIJpYqtjm9nzB0R_gNlrF7WGgo"
+    ]
+  },
+  {
+    "record": {
+      "id": 186,
+      "name": "Hempco",
+      "type": "Health",
+      "province": "Gauteng",
+      "city": "Alberton",
+      "suburb": "Raceview",
+      "address": "19 Clinton Rd, New Redruth, Alberton, 1449",
+      "lat": -26.266109,
+      "lng": 28.120675,
+      "rating": 5,
+      "reviews": 1,
+      "openNow": true,
+      "hours": "Mon–Fri 08:00–17:00; Sat–Sun closed",
+      "phone": null,
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Health"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "hempco",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Hempco%2019%20Clinton%20Rd%2C%20New%20Redruth%2C%20Alberton%2C%201449"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 187,
+      "name": "Hemp Africa (Pty) Ltd",
+      "type": "Grow Facility",
+      "province": "Maseru",
+      "city": "Maseru",
+      "suburb": "",
+      "address": "MFMP+XQ7, Maseru, Lesotho, Maseru",
+      "lat": -29.315077,
+      "lng": 27.486923,
+      "rating": 3.7,
+      "reviews": 3,
+      "openNow": true,
+      "hours": null,
+      "phone": "082 454 0276",
+      "verified": true,
+      "description": "Licensed medical cannabis cultivation facility near Maseru, Lesotho. Export-oriented. Not a retail shop.",
+      "website": "http://hempafrica.net/",
+      "tags": [
+        "Cannabis",
+        "Grow Facility"
+      ],
+      "category": "Facility",
+      "country": "Lesotho",
+      "slug": "hemp-africa-(pty)-ltd"
+    },
+    "date": "2026-12-21",
+    "reason": "Located in Lesotho, outside the South Africa and UK scope.",
+    "sources": [
+      "https://en.nbd.ltd/"
+    ]
+  },
+  {
+    "record": {
+      "id": 188,
+      "name": "VitaCann Pharm (Pty) Ltd",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Johannesburg",
+      "suburb": "Riverlea",
+      "address": "Main Reef Road, Kelvin St, Riverlea, Johannesburg, Gauteng, 2093",
+      "lat": -26.201305,
+      "lng": 27.971742,
+      "rating": 4.8,
+      "reviews": 6,
+      "openNow": true,
+      "hours": null,
+      "phone": "010 447 6661",
+      "verified": true,
+      "description": null,
+      "website": "https://www.vitacannpharm.com/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "vitacann-pharm-(pty)-ltd",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=VitaCann%20Pharm%20(Pty)%20Ltd%20Main%20Reef%20Road%2C%20Kelvin%20St%2C%20Riverlea%2C%20Johannesburg%2C%20Gauteng%2C%202093"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Pharmaceutical company; public retail shop at this address not confirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 191,
+      "name": "PotAround Centurion",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "",
+      "address": "Old Railroad, 68 Botha Ave, Centurion, Gauteng, 0064",
+      "lat": -25.833917,
+      "lng": 28.209466,
+      "rating": 5,
+      "reviews": 8,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 2:00 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": "074 851 6374",
+      "verified": false,
+      "description": null,
+      "website": "https://www.potaroundcenturion.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "potaround-centurion",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.potaround.com/"
+    ]
+  },
+  {
+    "record": {
+      "id": 192,
+      "name": "Nature's Nursery",
+      "type": "Grow Shop",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "Lyttelton Manor",
+      "address": "Cnr Vindhella & Godiva Rd, Valhalla, Centurion, Gauteng, 0185",
+      "lat": -25.8056507,
+      "lng": 28.1599395,
+      "rating": 4.8,
+      "reviews": 80,
+      "openNow": true,
+      "hours": null,
+      "phone": "070 341 1055",
+      "verified": true,
+      "description": null,
+      "website": "http://www.naturesnursery.co.za/",
+      "tags": [
+        "Grow Shop",
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "natures-nursery"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://pretoria.co.za/place/natures-nursery"
+    ]
+  },
+  {
+    "record": {
+      "id": 193,
+      "name": "The Divine Collective",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Bellville",
+      "suburb": "Cape Town Ward 70",
+      "address": "Shop 1, Cascades 4, Cape Town Ward 70, Bellville, Western Cape, 7530",
+      "lat": -33.876246,
+      "lng": 18.628537,
+      "rating": 5,
+      "reviews": 431,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 6:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "077 466 1572",
+      "verified": true,
+      "description": null,
+      "website": "https://www.thedivinecollective.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "the-divine-collective",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=The%20Divine%20Collective%20Shop%201%2C%20Cascades%204%2C%20Cape%20Town%20Ward%2070%2C%20Bellville%2C%20Western%20Cape%2C%207530"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://thedivinecollective.co.za/"
+    ]
+  },
+  {
+    "record": {
+      "id": 194,
+      "name": "The Flower Emporium",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town Ward 44",
+      "suburb": "Cape Town Ward 44",
+      "address": "Sneeuberg Rd, Heideveld, Cape Town Ward 44, Cape Town Ward 44, Western Cape, 7764",
+      "lat": -33.970815,
+      "lng": 18.559959,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 4:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "067 913 1344",
+      "verified": true,
+      "description": null,
+      "website": "https://thefloweremporium.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "the-flower-emporium"
+    },
+    "date": "2026-12-21",
+    "reason": "No cannabis relevance confirmed for the listed flower business.",
+    "sources": [
+      "https://thefloweremporium.co.za/"
+    ]
+  },
+  {
+    "record": {
+      "id": 195,
+      "name": "CBD Care George",
+      "type": "CBD Shop",
+      "province": "Western Cape",
+      "city": "George",
+      "suburb": "",
+      "address": "Shop 9, Witfontein &, George, Western Cape, 6529",
+      "lat": -33.950855,
+      "lng": 22.433066,
+      "rating": 5,
+      "reviews": 5,
+      "openNow": true,
+      "hours": null,
+      "phone": "082 330 2611",
+      "verified": true,
+      "description": "Shop 9, Witfontein &, Shopping Centre cnr, Pine Rd, Heather Park, George, 6529",
+      "website": "https://www.cbdcare.co.za/",
+      "tags": [
+        "Health",
+        "CBD",
+        "Food Store",
+        "Food"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cbd-care-george"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://distributors.oxygenproducts.org/listing/cbd-care-george-2/"
+    ]
+  },
+  {
+    "record": {
+      "id": 196,
+      "name": "Tree of Life Wellness Durbanville",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Durban",
+      "suburb": "",
+      "address": "1st Floor, Cobble Walk, Durban, Western Cape, 7550",
+      "lat": -33.843926,
+      "lng": 18.678041,
+      "rating": 4.9,
+      "reviews": 185,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 3:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "079 231 3004",
+      "verified": true,
+      "description": "1st Floor, Cobble Walk, cnr Legato Road, Verdi Blvd, Sonstraal Heights, Cape Town, 7550",
+      "website": "http://treeoflifewellness.co.za/",
+      "tags": [
+        "Health"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "tree-of-life-wellness-durbanville"
+    },
+    "date": "2026-12-21",
+    "reason": "City is recorded as Durban while Cobble Walk is in Durbanville; branch details require corroboration.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 197,
+      "name": "CBD Care Sedgefield",
+      "type": "CBD Shop",
+      "province": "Western Cape",
+      "city": "Garden Route District Municipality",
+      "suburb": "Knysna Ward 2",
+      "address": "Shop 8, The Sedge, Knysna Ward 2, Garden Route District Municipality, Western Cape, 6573",
+      "lat": -34.013047,
+      "lng": 22.797797,
+      "rating": 5,
+      "reviews": 15,
+      "openNow": true,
+      "hours": "Mon–Fri 9:00 AM–5:00 PM; Sat–Sun 9:00 AM–1:00 PM",
+      "phone": "082 330 2611",
+      "verified": true,
+      "description": "Shop 8, The Sedge, Main Service Rd, Sedgefield, 6573",
+      "website": "http://www.cbdcare.co.za/",
+      "tags": [
+        "CBD"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cbd-care-sedgefield",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=CBD%20Care%20Sedgefield%20Shop%208%2C%20The%20Sedge%2C%20Knysna%20Ward%202%2C%20Garden%20Route%20District%20Municipality%2C%20Western%20Cape%2C%206573"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-64b827504731"
+    ]
+  },
+  {
+    "record": {
+      "id": 199,
+      "name": "Garden Route Green",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Garden Route District Municipality",
+      "suburb": "Diasstrand",
+      "address": "Die Voorbaai, 21 Mascador St, Diasstrand, Garden Route District Municipality, Western Cape, 6520",
+      "lat": -34.151354,
+      "lng": 22.100248,
+      "rating": 4.9,
+      "reviews": 49,
+      "openNow": true,
+      "hours": null,
+      "phone": "044 695 2810",
+      "verified": true,
+      "description": null,
+      "website": "http://www.gardenroutegreen.com/",
+      "tags": [
+        "Deli",
+        "Pet Store",
+        "Food Store",
+        "Food"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "garden-route-green"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://toke.co.za/business/garden-route-green/"
+    ]
+  },
+  {
+    "record": {
+      "id": 200,
+      "name": "Uncanni",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Dieprivier",
+      "suburb": "Dieprivier",
+      "address": "23 Kendal Rd, Diep River, Dieprivier, Dieprivier, Western Cape, 7800",
+      "lat": -34.034169,
+      "lng": 18.463151,
+      "rating": 4.5,
+      "reviews": 153,
+      "openNow": true,
+      "hours": "Mon: 7:45 AM - 3:00 PM; Tue: 7:45 AM - 5:00 PM; Wed: 7:45 AM - 5:00 PM...",
+      "phone": "081 844 5955",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "uncanni",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Uncanni%2023%20Kendal%20Rd%2C%20Diep%20River%2C%20Dieprivier%2C%20Dieprivier%2C%20Western%20Cape%2C%207800"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 201,
+      "name": "The Baked Pineapple",
+      "type": "Dispensary",
+      "province": "Western Cape",
+      "city": "Cape Town",
+      "suburb": "Cape Town Ward 57",
+      "address": "87 Durban Rd, Mowbray, Cape Town Ward 57, Cape Town, Western Cape, 7700",
+      "lat": -33.94892,
+      "lng": 18.480942,
+      "rating": 4.5,
+      "reviews": 52,
+      "openNow": null,
+      "hours": "Mon: 9:00 AM - 6:00 PM; Tue: 9:00 AM - 9:00 PM; Wed: 9:00 AM - 9:00 PM...",
+      "phone": "081 869 3440",
+      "verified": false,
+      "description": "Cannabis lifestyle store listed at 87 Durban Road, Mowbray. Public listing mentions cannabis accessories, edibles and CBD products. Confirm current hours before visiting.",
+      "website": null,
+      "tags": [
+        "Cannabis",
+        "Dispensary",
+        "CBD Shop"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "the-baked-pineapple",
+      "verificationStatus": "public-listing-confirmed",
+      "verificationCheckedAt": "2026-12-21",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=The%20Baked%20Pineapple%2087%20Durban%20Rd%2C%20Mowbray%2C%20Cape%20Town%20Ward%2057%2C%20Cape%20Town%2C%20Western%20Cape%2C%207700"
+      ],
+      "sourceUrls": [
+        "https://fliphtml5.com/gezuc/aqqr/Cannabisters%3A_Luxury_Cannabis_Lounge_%26amp%3B_Herbal_Apothecary_Experience/122/"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-fc25987e3aa5"
+    ]
+  },
+  {
+    "record": {
+      "id": 202,
+      "name": "High Society Umhlanga",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Umhlanga Rocks",
+      "suburb": "Somerset Park",
+      "address": "27 Equinox Rd, Umhlanga Ridge, Somerset Park, Umhlanga Rocks, KwaZulu-Natal, 4320",
+      "lat": -29.720462,
+      "lng": 31.062949,
+      "rating": 5,
+      "reviews": 180,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 10:30 PM; Tue: 10:00 AM - 10:00 PM; Wed: 10:00 AM - 10:00 PM...",
+      "phone": "071 454 3898",
+      "verified": true,
+      "description": null,
+      "website": "https://www.instagram.com/highsociety_umhlanga?igsh=MXdrNHhiZTY2NHdwdw==&utm_source=qr",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-society-umhlanga",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=High%20Society%20Umhlanga%2027%20Equinox%20Rd%2C%20Umhlanga%20Ridge%2C%20Somerset%20Park%2C%20Umhlanga%20Rocks%2C%20KwaZulu-Natal%2C%204320"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.waze.com/live-map/directions/za/kzn/durban/high-society-umhlanga?to=place.ChIJv59fzbYF9x4RyuJJ5h0UyG0"
+    ]
+  },
+  {
+    "record": {
+      "id": 203,
+      "name": "Canna Kings Dispensary - Umbilo",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Umbilo",
+      "address": "94 Fenniscowles Rd, Umbilo, Durban, 4001",
+      "lat": -29.890108,
+      "lng": 30.979714,
+      "rating": 4.8,
+      "reviews": 56,
+      "openNow": true,
+      "hours": "Mon–Sat 07:00–19:00; Sun 08:00–18:00",
+      "phone": "+27871508953",
+      "verified": true,
+      "description": "Canna Kings Health multi-branch (Umbilo, Pinetown, Hillary, Montclair, Glenwood, Durban North, PMB).",
+      "website": "https://cannakingshealth.com/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-kings-dispensary---umbilo",
+      "verificationSources": [
+        "https://www.google.com/maps/place/Canna+Kings+Dispensary+-+Umbilo/data=!4m7!3m6!1s0x1ef7abea0bfdd0cd:0xacede1d0fc043392!8m2!3d-29.8901083!4d30.9797144"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://findweed.co.za/listing/canna-kings-dispensary-umbilo"
+    ]
+  },
+  {
+    "record": {
+      "id": 205,
+      "name": "Canna Central",
+      "type": "Wellness Center",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Overport",
+      "address": "10 Booth Ave, Sydenham, Overport, Durban, KwaZulu-Natal, 4039",
+      "lat": -29.838279,
+      "lng": 30.986834,
+      "rating": 5,
+      "reviews": 30,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 8:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "064 517 1108",
+      "verified": true,
+      "description": "Cannabis store — Booth Ave.",
+      "website": null,
+      "tags": [
+        "Health",
+        "Wellness Center"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-central",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Canna%20Central%2010%20Booth%20Ave%2C%20Sydenham%2C%20Overport%2C%20Durban%2C%20KwaZulu-Natal%2C%204039"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://420.camp/weed/south-africa/durban/canna-central-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 206,
+      "name": "OG Dispensaries Waterfall",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Forest Hills",
+      "suburb": "Waterfall",
+      "address": "Unit 2, The Plane Tree, Waterfall, Forest Hills, KwaZulu-Natal, 3652",
+      "lat": -29.749968,
+      "lng": 30.817162,
+      "rating": 4.8,
+      "reviews": 11,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 6:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "065 900 2148",
+      "verified": true,
+      "description": "Unit 2, The Plane Tree, 38 David Dr, Waterfall, Durban, 3652",
+      "website": "https://oghealthandwellness.my.canva.site/profile",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "og-dispensaries-waterfall",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=OG%20Dispensaries%20Waterfall%20Unit%202%2C%20The%20Plane%20Tree%2C%20Waterfall%2C%20Forest%20Hills%2C%20KwaZulu-Natal%2C%203652"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Only directory evidence located for the listed branch; original public shop address unconfirmed.",
+    "sources": [
+      "https://dankmaps.co.za/dispensary/kwazulu-natal/forest-hills/og-dispensaries-waterfall"
+    ]
+  },
+  {
+    "record": {
+      "id": 207,
+      "name": "Greenleaf Cannabis Club Salt Rock",
+      "type": "Private Club",
+      "province": "KwaZulu-Natal",
+      "city": "KwaDukuza Local Municipality",
+      "suburb": "KwaDukuza Ward 22",
+      "address": "Basil Hulett Dr, Salt Rock, KwaDukuza Ward 22, KwaDukuza Local Municipality, KwaZulu-Natal, 4420",
+      "lat": -29.50266,
+      "lng": 31.237699,
+      "rating": 4.9,
+      "reviews": 108,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 5:00 PM; Tue: 8:00 AM - 6:00 PM; Wed: 8:00 AM - 6:00 PM...",
+      "phone": "032 648 0083",
+      "verified": true,
+      "description": "Smoke & vape / cannabis club — Salt Rock.",
+      "website": null,
+      "tags": [
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "greenleaf-cannabis-club-salt-rock",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Greenleaf%20Cannabis%20Club%20Salt%20Rock%20Basil%20Hulett%20Dr%2C%20Salt%20Rock%2C%20KwaDukuza%20Ward%2022%2C%20KwaDukuza%20Local%20Municipality%2C%20KwaZulu-Natal%2C%204420"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://cannabisshop.com/stores/greenleaf-cannabis-club-salt-rock/"
+    ]
+  },
+  {
+    "record": {
+      "id": 208,
+      "name": "OG Dispensaries Queensburgh",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Queensburgh",
+      "suburb": "Northdene",
+      "address": "Shop 4, 670 Main Road Northdene Queensburgh, Northdene, Queensburgh, KwaZulu-Natal, 4093",
+      "lat": -29.863355,
+      "lng": 30.88523,
+      "rating": 4.6,
+      "reviews": 13,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 6:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "063 500 1362",
+      "verified": true,
+      "description": null,
+      "website": "https://oghealthandwellness.my.canva.site/profile",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "og-dispensaries-queensburgh",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=OG%20Dispensaries%20Queensburgh%20Shop%204%2C%20670%20Main%20Road%20Northdene%20Queensburgh%2C%20Northdene%2C%20Queensburgh%2C%20KwaZulu-Natal%2C%204093"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Directory results do not corroborate the listed branch address with a business source.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 210,
+      "name": "Green Age Health Durban North",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "",
+      "address": "1 Swapo Rd, Durban North, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.783912,
+      "lng": 31.037248,
+      "rating": 4.1,
+      "reviews": 42,
+      "openNow": true,
+      "hours": "Mon: 8:30 AM - 4:00 PM; Tue: 8:30 AM - 7:00 PM; Wed: 8:30 AM - 7:00 PM...",
+      "phone": "060 790 7566",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "green-age-health-durban-north",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Green%20Age%20Health%20Durban%20North%201%20Swapo%20Rd%2C%20Durban%20North%2C%20Durban%2C%20KwaZulu-Natal%2C%204001"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://cannabisshop.com/stores/green-age-health-durban-north/"
+    ]
+  },
+  {
+    "record": {
+      "id": 211,
+      "name": "Green Drop- Bluff",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Wentworth",
+      "address": "400 Tara Rd, Wentworth, Wentworth, Durban, KwaZulu-Natal, 4052",
+      "lat": -29.930389,
+      "lng": 30.99856,
+      "rating": 4.7,
+      "reviews": 58,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 8:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "064 434 3567",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "green-drop--bluff",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Green%20Drop-%20Bluff%20400%20Tara%20Rd%2C%20Wentworth%2C%20Wentworth%2C%20Durban%2C%20KwaZulu-Natal%2C%204052"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://rsa.worldorgs.com/catalog/bluff/cannabis-store/green-drop-bluff-pty-ltd"
+    ]
+  },
+  {
+    "record": {
+      "id": 212,
+      "name": "Cannabis Palace",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "uMdoni Local Municipality",
+      "suburb": "Lakeview Lifestyle Village",
+      "address": "18 Cordiner St, South Coast, Lakeview Lifestyle Village, uMdoni Local Municipality, KwaZulu-Natal, 4180",
+      "lat": -30.282471,
+      "lng": 30.755812,
+      "rating": 5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": "Mon: 7:00 AM - 8:00 PM; Tue: 6:00 AM - 8:00 PM; Wed: 6:00 AM - 8:00 PM...",
+      "phone": "078 447 3296",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cannabis-palace",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Cannabis%20Palace%2018%20Cordiner%20St%2C%20South%20Coast%2C%20Lakeview%20Lifestyle%20Village%2C%20uMdoni%20Local%20Municipality%2C%20KwaZulu-Natal%2C%204180"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/csv-shop-3404de215360"
+    ]
+  },
+  {
+    "record": {
+      "id": 215,
+      "name": "Goodfellas bud",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "eThekwini Ward 27",
+      "address": "Florida Rd, Windermere, eThekwini Ward 27, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.831386,
+      "lng": 31.014521,
+      "rating": 4.4,
+      "reviews": 72,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 7:00 PM; Tue: 10:00 AM - 8:00 PM; Wed: 9:00 AM - 9:00 PM...",
+      "phone": "068 383 4650",
+      "verified": true,
+      "description": "Cannabis store — Florida Rd area.",
+      "website": "https://www.facebook.com/goodfellasbud/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "goodfellas-bud"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://b2bhint.com/en/company/za/goodfellas-bud--K2021439682"
+    ]
+  },
+  {
+    "record": {
+      "id": 216,
+      "name": "420 NATION",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Pietermaritzburg",
+      "suburb": "Msunduzi Ward 27",
+      "address": "151 Victoria Rd, Pietermaritzburg, Msunduzi Ward 27, Pietermaritzburg, KwaZulu-Natal, 3201",
+      "lat": -29.598694,
+      "lng": 30.368907,
+      "rating": 4.7,
+      "reviews": 26,
+      "openNow": true,
+      "hours": "Mon: 8:30 AM - 9:00 PM; Tue: 8:30 AM - 8:00 PM; Wed: 8:30 AM - 8:00 PM...",
+      "phone": "083 387 6171",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "420-nation"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://www.waze.com/live-map/directions/za/kzn/pmb/420-nation?to=place.ChIJVx5QeY299h4RyGt1PlKcGHc"
+    ]
+  },
+  {
+    "record": {
+      "id": 217,
+      "name": "CannaGodz CDD Dispensary",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "oThongathi",
+      "suburb": "Gandhinagar",
+      "address": "3 Watson St, Gandhinagar oThongathi, Gandhinagar, oThongathi, KwaZulu-Natal, 4399",
+      "lat": -29.571943,
+      "lng": 31.119132,
+      "rating": 5,
+      "reviews": 1,
+      "openNow": true,
+      "hours": "Mon: 7:00 AM - 8:30 PM; Tue: 7:00 AM - 8:30 PM; Wed: 7:00 AM - 8:30 PM...",
+      "phone": "073 099 4176",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cannagodz-cdd-dispensary",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=CannaGodz%20CDD%20Dispensary%203%20Watson%20St%2C%20Gandhinagar%20oThongathi%2C%20Gandhinagar%2C%20oThongathi%2C%20KwaZulu-Natal%2C%204399"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 218,
+      "name": "OG Dispensaries Hillcrest",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Hillcrest",
+      "suburb": "Hillcrest Park",
+      "address": "59, Shop 27, Hillcrest Park, Hillcrest, KwaZulu-Natal, 3652",
+      "lat": -29.780092,
+      "lng": 30.762698,
+      "rating": 4.9,
+      "reviews": 40,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 6:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "065 900 2148",
+      "verified": true,
+      "description": "59, Shop 27, Richdens Village Centre, 61 Old Main Rd, Hillcrest, Durban, 3652",
+      "website": "https://oghealthandwellness.my.canva.site/profile",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "og-dispensaries-hillcrest",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=OG%20Dispensaries%20Hillcrest%2059%2C%20Shop%2027%2C%20Hillcrest%20Park%2C%20Hillcrest%2C%20KwaZulu-Natal%2C%203652"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Listed address differs from branch-specific map result; no original source confirmed.",
+    "sources": [
+      "https://www.waze.com/live-map/directions/za/kzn/durban/og-dispensaries-hillcrest?to=place.ChIJr5Gfpg_79h4Rtgsr7GJPN78"
+    ]
+  },
+  {
+    "record": {
+      "id": 220,
+      "name": "Your Highness Cbd Dispensary",
+      "type": "CBD Shop",
+      "province": "KwaZulu-Natal",
+      "city": "Durban North",
+      "suburb": "Glen Hills",
+      "address": "160 Rinaldo Rd, Durban North, Glen Hills, Durban North, KwaZulu-Natal, 4051",
+      "lat": -29.761207,
+      "lng": 31.037877,
+      "rating": 4.9,
+      "reviews": 16,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 3:00 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": "063 707 3666",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "CBD"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "your-highness-cbd-dispensary"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://420.camp/weed/south-africa/durban/your-highness-cbd-dispensary-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 221,
+      "name": "Canna Joint",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Ladysmith",
+      "suburb": "Reservoir Hill",
+      "address": "27b Francis Rd, Hospital Park, Reservoir Hill, Ladysmith, KwaZulu-Natal, 3370",
+      "lat": -28.554586,
+      "lng": 29.773188,
+      "rating": 4.7,
+      "reviews": 6,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 8:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "068 735 1568",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-joint",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Canna%20Joint%2027b%20Francis%20Rd%2C%20Hospital%20Park%2C%20Reservoir%20Hill%2C%20Ladysmith%2C%20KwaZulu-Natal%2C%203370"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/canna-joint"
+    ]
+  },
+  {
+    "record": {
+      "id": 222,
+      "name": "Marijuana Gallery",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "uMgeni Local Municipality",
+      "suburb": "Hilton",
+      "address": "basement parking, siding shopping centre, Hilton, uMgeni Local Municipality, KwaZulu-Natal, 3245",
+      "lat": -29.551125,
+      "lng": 30.300804,
+      "rating": 5,
+      "reviews": 15,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 4:30 PM; Tue: 8:30 AM - 5:30 PM; Wed: 8:30 AM - 5:30 PM...",
+      "phone": "073 835 8151",
+      "verified": false,
+      "description": null,
+      "website": "https://marijuanagallery.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "marijuana-gallery",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 223,
+      "name": "High maintenance weed",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Chatsworth",
+      "suburb": "Umhlatuzana",
+      "address": "12-52nd Avenue Umhlazana Township Chatsworth Durban 12-52nd Avenue Umhlazana Township Chatsworth Durban, Chatsworth, Umhlatuzana, Chatsworth, KwaZulu-Natal, 4092",
+      "lat": -29.903654,
+      "lng": 30.916706,
+      "rating": 4.6,
+      "reviews": 9,
+      "openNow": true,
+      "hours": "Open 24 hours",
+      "phone": "073 292 8156",
+      "verified": false,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Market"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-maintenance-weed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-bd87a91e79e0fabd"
+    ]
+  },
+  {
+    "record": {
+      "id": 224,
+      "name": "Weed Chronicle",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Queensburgh",
+      "suburb": "Hillary",
+      "address": "1418 Sarnia Road, Hillary, Durban, KwaZulu-Natal, 4094",
+      "lat": -29.887728,
+      "lng": 30.939259,
+      "rating": 2.3,
+      "reviews": 3,
+      "openNow": null,
+      "hours": "Mon: 8:30 AM - 6:00 PM; Tue: 8:30 AM - 8:00 PM; Wed: 8:30 AM - 8:00 PM...",
+      "phone": "072 842 2050",
+      "verified": false,
+      "description": "Cannabis shop listed at 1418 Sarnia Road. Confirm hours before visiting.",
+      "website": null,
+      "tags": [
+        "Cannabis",
+        "Dispensary"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "weed-chronicle",
+      "verificationStatus": "public-listing-confirmed",
+      "sourceUrls": [
+        "https://daggaspot.co.za/clubs/durban/weed-chronicle",
+        "https://dankmaps.co.za/dispensary/kwazulu-natal/queensburgh/weed-chronicle"
+      ],
+      "verificationCheckedAt": "2026-12-21"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://dankmaps.co.za/dispensary/kwazulu-natal/queensburgh/weed-chronicle"
+    ]
+  },
+  {
+    "record": {
+      "id": 227,
+      "name": "Sativa Premium",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Grosvenor",
+      "address": "300 Watsonia Rd, bluff, Grosvenor, Durban, KwaZulu-Natal, 4052",
+      "lat": -29.920293,
+      "lng": 31.004782,
+      "rating": 4.6,
+      "reviews": 34,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 6:00 PM; Tue: 9:00 AM - 8:00 PM; Wed: 9:00 AM - 8:00 PM...",
+      "phone": "069 314 5394",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "sativa-premium"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://findweed.co.za/listing/sativa-premium-express-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 229,
+      "name": "The Harvest Cannabis Store",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "KwaDukuza Local Municipality",
+      "suburb": "KwaDukuza Ward 22",
+      "address": "12, Home and Decor Centre, KwaDukuza Ward 22, KwaDukuza Local Municipality, KwaZulu-Natal, 4420",
+      "lat": -29.529923,
+      "lng": 31.19813,
+      "rating": 5,
+      "reviews": 34,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 8:00 PM; Tue: 10:00 AM - 10:00 PM; Wed: 10:00 AM - 10:00 PM...",
+      "phone": "071 673 1580",
+      "verified": true,
+      "description": "12, Home and Decor Centre, 3 Douglas Crowe Dr, Ballito, 4420",
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "the-harvest-cannabis-store"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 230,
+      "name": "Canna.Com Chatsworth",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Chatsworth",
+      "suburb": "Westcliff",
+      "address": "320 Florence Nightingale Dr, Chatsworth, Westcliff, Chatsworth, KwaZulu-Natal, 4092",
+      "lat": -29.908386,
+      "lng": 30.886519,
+      "rating": 5,
+      "reviews": 23,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 10:30 PM; Tue: 9:00 AM - 10:30 PM; Wed: 9:00 AM - 10:30 PM...",
+      "phone": "063 800 3962",
+      "verified": true,
+      "description": null,
+      "website": "http://cannacarechats.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna.com-chatsworth"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://daggaspot.co.za/clubs/chatsworth/canna-com-chatsworth"
+    ]
+  },
+  {
+    "record": {
+      "id": 233,
+      "name": "Village Green 420",
+      "type": "Health",
+      "province": "KwaZulu-Natal",
+      "city": "Umhlanga Rocks",
+      "suburb": "Westridge",
+      "address": "45 Lighthouse Rd, Umhlanga, Westridge, Umhlanga Rocks, KwaZulu-Natal, 4051",
+      "lat": -29.726209,
+      "lng": 31.08467,
+      "rating": 5,
+      "reviews": 7,
+      "openNow": true,
+      "hours": "Mon: 9:30 AM - 5:00 PM; Tue: 9:30 AM - 6:30 PM; Wed: 9:30 AM - 6:30 PM...",
+      "phone": "079 219 2054",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Health",
+        "Food Store",
+        "Food"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "village-green-420"
+    },
+    "date": "2026-12-21",
+    "reason": "No original source corroborated the listed physical address.",
+    "sources": [
+      "https://co-co-creative.wixsite.com/vg420/about"
+    ]
+  },
+  {
+    "record": {
+      "id": 238,
+      "name": "420 Central Lifestyle Helderkruin",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Roodepoort",
+      "suburb": "Horisonpark",
+      "address": "Unit 10B, 139 Ontdekkers Rd, Horisonpark, Roodepoort, Gauteng, 1724",
+      "lat": -26.138583,
+      "lng": 27.866387,
+      "rating": 5,
+      "reviews": 1,
+      "openNow": true,
+      "hours": "Mon–Thu 8:00 AM–8:00 PM; Fri–Sat 8:00 AM–10:00 PM; Sun 10:00 AM–3:00 PM",
+      "phone": "076 996 0064",
+      "verified": true,
+      "description": null,
+      "website": "https://bio.site/420CentralLifestyle",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "420-central-lifestyle-helderkruin"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 240,
+      "name": "Empire Lounge",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "eThekwini Ward 28",
+      "address": "40 Mona Rd, Durban Central, eThekwini Ward 28, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.85926,
+      "lng": 31.029357,
+      "rating": 5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 7:00 PM; Tue: 9:00 AM - 9:00 PM; Wed: 9:00 AM - 9:00 PM...",
+      "phone": "082 574 8487",
+      "verified": true,
+      "description": "Cannabis store — Mona Rd Durban.",
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "empire-lounge",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Empire%20Lounge%2040%20Mona%20Rd%2C%20Durban%20Central%2C%20eThekwini%20Ward%2028%2C%20Durban%2C%20KwaZulu-Natal%2C%204001"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://420.camp/weed/south-africa/durban/empire-lounge-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 241,
+      "name": "Space Bar",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "KwaDukuza Local Municipality",
+      "suburb": "KwaDukuza Ward 22",
+      "address": "Stewart Dr, Ballito, KwaDukuza Ward 22, KwaDukuza Local Municipality, KwaZulu-Natal, 4420",
+      "lat": -29.524583,
+      "lng": 31.198082,
+      "rating": 5,
+      "reviews": 24,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 5:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "065 181 4202",
+      "verified": false,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "space-bar",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-49dd33b809e7"
+    ]
+  },
+  {
+    "record": {
+      "id": 243,
+      "name": "Green Growth Cannabis & CBD Lounge",
+      "type": "Grow Shop",
+      "province": "KwaZulu-Natal",
+      "city": "KwaDukuza Local Municipality",
+      "suburb": "KwaDukuza Ward 22",
+      "address": "12 Garlicke Dr, Ballito, KwaDukuza Ward 22, KwaDukuza Local Municipality, KwaZulu-Natal, 4399",
+      "lat": -29.5271976,
+      "lng": 31.1978591,
+      "rating": 5,
+      "reviews": 81,
+      "openNow": true,
+      "hours": "Mon 09:00–20:00; Tue–Sun 07:00–20:00 (confirm)",
+      "phone": "065 747 7988",
+      "verified": true,
+      "description": null,
+      "website": "https://tap2view.net/green-growth-ballito/",
+      "tags": [
+        "CBD",
+        "Grow Shop"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "green-growth-cannabis-and-cbd-lounge"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/csv-shop-f4ccc5a8a992"
+    ]
+  },
+  {
+    "record": {
+      "id": 244,
+      "name": "D2D Canna Lounge",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Pietermaritzburg",
+      "suburb": "Northern Park",
+      "address": "144 Sanctuary Rd, Chasedene, Northern Park, Pietermaritzburg, KwaZulu-Natal, 3201",
+      "lat": -29.578448,
+      "lng": 30.371586,
+      "rating": 3,
+      "reviews": 1,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 5:00 PM; Tue: 9:00 AM - 5:00 PM; Wed: 9:00 AM - 5:00 PM...",
+      "phone": "079 127 7736",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "d2d-canna-lounge"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-c42dcb303e726d97"
+    ]
+  },
+  {
+    "record": {
+      "id": 245,
+      "name": "Cured Members Club",
+      "type": "Private Club",
+      "province": "KwaZulu-Natal",
+      "city": "KwaDukuza Local Municipality",
+      "suburb": "KwaDukuza Ward 6",
+      "address": "Shop 7, 16 Compensation Beach Rd, KwaDukuza Ward 6, KwaDukuza Local Municipality, KwaZulu-Natal, 4420",
+      "lat": -29.5441,
+      "lng": 31.21498,
+      "rating": 5,
+      "reviews": 65,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 5:00 PM; Tue: 9:00 AM - 8:00 PM; Wed: 9:00 AM - 8:00 PM...",
+      "phone": "071 246 0140",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cured-members-club"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/csv-shop-95064f3d9895"
+    ]
+  },
+  {
+    "record": {
+      "id": 247,
+      "name": "Mug & Green CBD Wellness Store And Members Lounge(PTY)",
+      "type": "CBD Shop",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Grosvenor",
+      "address": "24 Stableford Rd, Bluff, Grosvenor, Durban, KwaZulu-Natal, 4052",
+      "lat": -29.916045,
+      "lng": 31.003071,
+      "rating": 5,
+      "reviews": 1,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 6:00 PM; Tue: 8:00 AM - 6:00 PM; Wed: 8:00 AM - 6:00 PM...",
+      "phone": "078 878 6885",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "CBD"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "mug-and-green-cbd-wellness-store-and-members-lounge(pty)"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://rsa.worldorgs.com/catalog/durban/cannabis-store/mug-green-cbd-wellness-store-and-members-loungepty"
+    ]
+  },
+  {
+    "record": {
+      "id": 248,
+      "name": "The Chronic 420",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Pietermaritzburg",
+      "suburb": "Lotusville",
+      "address": "70 Bangalore Rd, Northdale, Lotusville, Pietermaritzburg, KwaZulu-Natal, 3201",
+      "lat": -29.566646,
+      "lng": 30.402869,
+      "rating": 5,
+      "reviews": 1,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 7:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "061 413 3826",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "the-chronic-420"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-e85974cffc968f73"
+    ]
+  },
+  {
+    "record": {
+      "id": 249,
+      "name": "CannaKush",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "eThekwini Ward 90",
+      "suburb": "eThekwini Ward 90",
+      "address": "340 Park Station Road, Greenwood Park, Durban",
+      "lat": -29.991849,
+      "lng": 30.921989,
+      "rating": 4.7,
+      "reviews": 9,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 7:00 PM; Tue: 7:00 AM - 8:00 PM; Wed: 7:00 AM - 8:00 PM...",
+      "phone": "+27615093542",
+      "verified": false,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cannakush",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "needs-review"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://ethekwini.co.za/places/cannakush/"
+    ]
+  },
+  {
+    "record": {
+      "id": 250,
+      "name": "The La'Fing Herb",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Chatsworth",
+      "suburb": "Westcliff",
+      "address": "121 Covent Garden Terrace, Westcliff, Westcliff, Chatsworth, KwaZulu-Natal, 4092",
+      "lat": -29.910983,
+      "lng": 30.896304,
+      "rating": 5,
+      "reviews": 3,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 4:00 PM; Tue: 8:00 AM - 7:00 PM; Wed: 8:00 AM - 7:00 PM...",
+      "phone": "069 125 7516",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "the-lafing-herb"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://findweed.co.za/listing/the-lafing-herb-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 251,
+      "name": "Green Age Health Umhlanga",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Umhlanga Rocks",
+      "suburb": "Somerset Park",
+      "address": "15 Zenith Dr, Umhlanga, Somerset Park, Umhlanga Rocks, KwaZulu-Natal, 4019",
+      "lat": -29.721123,
+      "lng": 31.063649,
+      "rating": 4.6,
+      "reviews": 37,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 4:00 PM; Tue: 9:00 AM - 8:00 PM; Wed: 9:00 AM - 8:00 PM...",
+      "phone": "060 790 7566",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "green-age-health-umhlanga"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://rsa.worldorgs.com/catalog/durban/cannabis-store/green-age-health-umhlanga"
+    ]
+  },
+  {
+    "record": {
+      "id": 253,
+      "name": "Central Perk 420",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "eThekwini Ward 26",
+      "address": "28 Kent Rd, Berea, eThekwini Ward 26, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.840654,
+      "lng": 31.021379,
+      "rating": 4.8,
+      "reviews": 50,
+      "openNow": true,
+      "hours": "Mon: 8:30 AM - 6:00 PM; Tue: 8:30 AM - 7:00 PM; Wed: 8:30 AM - 7:00 PM...",
+      "phone": "078 799 0906",
+      "verified": true,
+      "description": "Cannabis store / cafe-style — Kent Rd Durban.",
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "central-perk-420"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://420.camp/weed/south-africa/durban/central-perk-420-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 255,
+      "name": "Nature's lounge",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Chatsworth",
+      "suburb": "Westcliff",
+      "address": "311 Florence Nightingale Dr, Westcliff, Westcliff, Chatsworth, KwaZulu-Natal, 4092",
+      "lat": -29.908208,
+      "lng": 30.889578,
+      "rating": 5,
+      "reviews": 3,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 6:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "067 357 7036",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "natures-lounge",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Nature's%20lounge%20311%20Florence%20Nightingale%20Dr%2C%20Westcliff%2C%20Westcliff%2C%20Chatsworth%2C%20KwaZulu-Natal%2C%204092"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 256,
+      "name": "Modern Medicine Cartel",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "KwaDukuza Local Municipality",
+      "suburb": "KwaDukuza Ward 22",
+      "address": "Unit 14, Gregory park, KwaDukuza Ward 22, KwaDukuza Local Municipality, KwaZulu-Natal, 4301",
+      "lat": -29.527695,
+      "lng": 31.199544,
+      "rating": 5,
+      "reviews": 3,
+      "openNow": true,
+      "hours": "Mon: 6:00 AM - 10:30 PM; Tue: 6:00 AM - 10:30 PM; Wed: 6:00 AM - 10:30 PM...",
+      "phone": "081 353 6086",
+      "verified": true,
+      "description": "Unit 14, Gregory park, 14 Garlicke Dr, Ballito, 4301",
+      "website": "https://www.modern-medicine.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "modern-medicine-cartel-717"
+    },
+    "date": "2026-12-21",
+    "reason": "Official branch page lists different addresses; Gregory Park location unconfirmed.",
+    "sources": [
+      "https://www.modern-medicine.co.za/contact/"
+    ]
+  },
+  {
+    "record": {
+      "id": 259,
+      "name": "Mary Jane Cure",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "eThekwini Ward 28",
+      "address": "32 Albany Grove, Durban Central, eThekwini Ward 28, Durban, KwaZulu-Natal, 4051",
+      "lat": -29.860039,
+      "lng": 31.02771,
+      "rating": 5,
+      "reviews": 3,
+      "openNow": true,
+      "hours": null,
+      "phone": "062 407 6119",
+      "verified": true,
+      "description": null,
+      "website": "https://www.maryjanecure.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "mary-jane-cure-720"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://420.camp/weed/south-africa/durban/mary-jane-cure-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 260,
+      "name": "Canna Kings Health - Pinetown",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Caversham Glen",
+      "suburb": "Caversham Glen",
+      "address": "138 Mariannridge Dr, Caversham Glen, Caversham Glen, Caversham Glen, KwaZulu-Natal, 3616",
+      "lat": -29.837614,
+      "lng": 30.846984,
+      "rating": 5,
+      "reviews": 18,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 6:00 PM; Tue: 8:00 AM - 7:00 PM; Wed: 8:00 AM - 7:00 PM...",
+      "phone": "071 089 3197",
+      "verified": true,
+      "description": "Canna Kings Health multi-branch (Umbilo, Pinetown, Hillary, Montclair, Glenwood, Durban North, PMB).",
+      "website": "https://cannakingshealth.com/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-kings-health---pinetown"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 261,
+      "name": "CBD Emporium Umhlanga",
+      "type": "CBD Shop",
+      "province": "KwaZulu-Natal",
+      "city": "Umhlanga Rocks",
+      "suburb": "Westridge",
+      "address": "7 McCausland Cres, Umhlanga Rocks, Westridge, Umhlanga Rocks, KwaZulu-Natal, 4051",
+      "lat": -29.726573,
+      "lng": 31.08733,
+      "rating": 4,
+      "reviews": 5,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 3:00 PM; Tue: 9:00 AM - 6:00 PM; Wed: 9:00 AM - 6:00 PM...",
+      "phone": "084 379 8267",
+      "verified": true,
+      "description": null,
+      "website": "https://www.instagram.com/cbdemporiumumhlanga/",
+      "tags": [
+        "CBD"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cbd-emporium-umhlanga"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://daggaspot.co.za/clubs/umhlanga/cbd-emporium-umhlanga"
+    ]
+  },
+  {
+    "record": {
+      "id": 262,
+      "name": "Legacy CBD",
+      "type": "CBD Shop",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Montclair",
+      "address": "137 Montclair Rd, Montclair, Montclair, Durban, KwaZulu-Natal, 4006",
+      "lat": -29.925075,
+      "lng": 30.967609,
+      "rating": 4.7,
+      "reviews": 13,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 3:00 PM; Tue: 7:00 AM - 7:00 PM; Wed: 7:00 AM - 7:00 PM...",
+      "phone": "072 358 7458",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "CBD"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "legacy-cbd"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/legacy-cbd-montclair"
+    ]
+  },
+  {
+    "record": {
+      "id": 264,
+      "name": "CBD NEAR ME",
+      "type": "CBD Shop",
+      "province": "KwaZulu-Natal",
+      "city": "Kloof",
+      "suburb": "eThekwini Ward 10",
+      "address": "Robyndale Centre, 8 Msenga Rd, eThekwini Ward 10, Kloof, KwaZulu-Natal, 3610",
+      "lat": -29.792292,
+      "lng": 30.825949,
+      "rating": 2,
+      "reviews": 3,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 9:00 PM; Tue: 9:00 AM - 9:00 PM; Wed: 9:00 AM - 9:00 PM...",
+      "phone": "061 847 5045",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "CBD"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cbd-near-me"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 265,
+      "name": "CBD Beyond",
+      "type": "CBD Shop",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Reservoir Hills",
+      "address": "19 Pridley Rd, Reservoir Hills, Reservoir Hills, Durban, KwaZulu-Natal, 4091",
+      "lat": -29.804056,
+      "lng": 30.937929,
+      "rating": null,
+      "reviews": 0,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 6:00 PM; Tue: 9:00 AM - 6:30 PM; Wed: 9:00 AM - 6:30 PM...",
+      "phone": "083 749 8873",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Health",
+        "CBD"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cbd-beyond"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-700d92a44a14"
+    ]
+  },
+  {
+    "record": {
+      "id": 266,
+      "name": "Budcity",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "eThekwini Ward 25",
+      "address": "153 Crescent St, Overport, eThekwini Ward 25, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.829826,
+      "lng": 30.996975,
+      "rating": 4.3,
+      "reviews": 30,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 8:00 PM; Tue: 8:00 AM - 8:00 PM; Wed: 8:00 AM - 8:00 PM...",
+      "phone": "084 094 2111",
+      "verified": true,
+      "description": "Cannabis store — Crescent St.",
+      "website": "http://www.budcity.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "budcity"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://findweed.co.za/listing/budcity-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 267,
+      "name": "Canna Fresh",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Sparks",
+      "address": "180 Randles Rd, Berea, Sparks, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.841951,
+      "lng": 30.983584,
+      "rating": 1.8,
+      "reviews": 5,
+      "openNow": true,
+      "hours": "Mon–Fri 8:00 AM–11:00 PM; Sat–Sun open 24 hours",
+      "phone": "067 986 4352",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-fresh"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://420.camp/weed/south-africa/durban/canna-fresh-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 269,
+      "name": "Canna Kings Health - Pietermaritzburg",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Pietermaritzburg",
+      "suburb": "",
+      "address": "151 Victoria Rd, Pietermaritzburg, Pietermaritzburg, KwaZulu-Natal, 3201",
+      "lat": -29.598647,
+      "lng": 30.36896,
+      "rating": 4.9,
+      "reviews": 12,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 7:00 PM; Tue: 8:00 AM - 7:00 PM; Wed: 8:00 AM - 7:00 PM...",
+      "phone": "087 150 8953",
+      "verified": true,
+      "description": "Canna Kings Health multi-branch (Umbilo, Pinetown, Hillary, Montclair, Glenwood, Durban North, PMB).",
+      "website": "https://www.cannakingshealth.com/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-kings-health---pietermaritzburg"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://daggaspot.co.za/clubs/pietermaritzburg/canna-kings-health-pietermaritzburg"
+    ]
+  },
+  {
+    "record": {
+      "id": 271,
+      "name": "Canna.Co",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "KwaDukuza Local Municipality",
+      "suburb": "Erasmus Dam",
+      "address": "7 Blaine St, KwaDukuza Central, Erasmus Dam, KwaDukuza Local Municipality, KwaZulu-Natal, 4450",
+      "lat": -29.336156,
+      "lng": 31.288238,
+      "rating": 5,
+      "reviews": 1,
+      "openNow": true,
+      "hours": "Mon: 7:00 AM - 8:00 PM; Tue: 7:00 AM - 8:00 PM; Wed: 7:00 AM - 8:00 PM...",
+      "phone": "072 259 0906",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna.co"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-f6c753e2751e"
+    ]
+  },
+  {
+    "record": {
+      "id": 272,
+      "name": "Da Kronic",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Umbilo",
+      "address": "200 Feilden Dr, Umbilo, Umbilo, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.887753,
+      "lng": 30.970823,
+      "rating": 5,
+      "reviews": 11,
+      "openNow": true,
+      "hours": "Mon: 7:00 AM - 8:00 PM; Tue: 7:00 AM - 8:00 PM; Wed: 7:00 AM - 8:00 PM...",
+      "phone": "068 033 9250",
+      "verified": true,
+      "description": null,
+      "website": "https://wa.me/27680339250",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "da-kronic"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 273,
+      "name": "Groweed Africa",
+      "type": "Grow Shop",
+      "province": "KwaZulu-Natal",
+      "city": "Illovo Beach",
+      "suburb": "Illovo Beach",
+      "address": "40 Elizabeth Avenue, Illovo Beach, KwaZulu-Natal, 4126",
+      "lat": -30.120976,
+      "lng": 30.846294,
+      "rating": 4.8,
+      "reviews": 17,
+      "openNow": true,
+      "hours": "Mon–Sat 08:00–16:30; Sun 08:00–16:00",
+      "phone": "067 756 2867",
+      "verified": true,
+      "description": null,
+      "website": "https://groweed.africa/",
+      "tags": [
+        "Grow Shop",
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "groweed-africa"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://findweed.co.za/listing/groweed-africa-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 274,
+      "name": "CannaSpensary",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Pietermaritzburg",
+      "suburb": "Lotusville",
+      "address": "575 Dr Chota Motala Rd, Raisethorpe, Lotusville, Pietermaritzburg, KwaZulu-Natal, 3201",
+      "lat": -29.563829,
+      "lng": 30.407179,
+      "rating": 4.5,
+      "reviews": 15,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 4:00 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": "071 325 9369",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "cannaspensary"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-5eb6fb99944c752d"
+    ]
+  },
+  {
+    "record": {
+      "id": 276,
+      "name": "The Hemp House Cleland",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Pietermaritzburg",
+      "suburb": "Mkondeni",
+      "address": "2 Cosmos Rd, Cleland, Mkondeni, Pietermaritzburg, KwaZulu-Natal, 3201",
+      "lat": -29.652734,
+      "lng": 30.424405,
+      "rating": 5,
+      "reviews": 5,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 6:00 PM; Tue: 7:00 AM - 7:00 PM; Wed: 7:00 AM - 7:00 PM...",
+      "phone": "060 907 5926",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "the-hemp-house-cleland"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-cfd49236eba7498b"
+    ]
+  },
+  {
+    "record": {
+      "id": 277,
+      "name": "High Herb Society",
+      "type": "Health",
+      "province": "KwaZulu-Natal",
+      "city": "Umhlanga Rocks",
+      "suburb": "Somerset Park",
+      "address": "Shop No. 8, Unit 8 Sentinel, Somerset Park, Umhlanga Rocks, KwaZulu-Natal, 4319",
+      "lat": -29.721395,
+      "lng": 31.064049,
+      "rating": 4.3,
+      "reviews": 23,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 4:00 PM; Tue: 10:00 AM - 6:00 PM; Wed: 10:00 AM - 6:00 PM...",
+      "phone": "061 547 7058",
+      "verified": true,
+      "description": "Shop No. 8, Unit 8 Sentinel, 18 Zenith Dr, Umhlanga Ridge, Durban, 4319",
+      "website": null,
+      "tags": [
+        "Health"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "high-herb-society"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-91916860539009c7"
+    ]
+  },
+  {
+    "record": {
+      "id": 280,
+      "name": "Medi 420",
+      "type": "Health",
+      "province": "KwaZulu-Natal",
+      "city": "Hillcrest",
+      "suburb": "Clifton Park",
+      "address": "1 Clifton Rd, Clifton Park, Clifton Park, Hillcrest, KwaZulu-Natal, 3603",
+      "lat": -29.79627,
+      "lng": 30.790225,
+      "rating": 4.6,
+      "reviews": 9,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 3:00 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": "078 556 9038",
+      "verified": true,
+      "description": null,
+      "website": "http://www.medi420.co.za/",
+      "tags": [
+        "Health"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "medi-420"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": []
+  },
+  {
+    "record": {
+      "id": 281,
+      "name": "Next Level Inc",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "New Dawn Park",
+      "address": "27 Marbleray Dr, Newlands West, New Dawn Park, Durban, KwaZulu-Natal, 4037",
+      "lat": -29.783979,
+      "lng": 30.976103,
+      "rating": 4.9,
+      "reviews": 68,
+      "openNow": true,
+      "hours": "Mon: 9:30 AM - 8:00 PM; Tue: 7:30 AM - 8:30 PM; Wed: 7:30 AM - 8:30 PM...",
+      "phone": "079 983 2502",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "next-level-inc"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://askmaryj.com/en-za/listing/next-level-inc"
+    ]
+  },
+  {
+    "record": {
+      "id": 282,
+      "name": "Sativa Premium Express",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "Bulwer",
+      "address": "120 Helen Joseph Rd, Berea, Bulwer, Durban, KwaZulu-Natal, 4038",
+      "lat": -29.860321,
+      "lng": 30.998946,
+      "rating": 4.6,
+      "reviews": 11,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 8:00 PM; Tue: 9:00 AM - 9:00 PM; Wed: 9:00 AM - 9:00 PM...",
+      "phone": "069 314 5294",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "sativa-premium-express"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://findweed.co.za/listing/sativa-premium-express-durban"
+    ]
+  },
+  {
+    "record": {
+      "id": 283,
+      "name": "Green Age Health Windermere",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "eThekwini Ward 27",
+      "address": "112 Lilian Ngoyi Rd, Windermere, eThekwini Ward 27, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.835088,
+      "lng": 31.019975,
+      "rating": 4.3,
+      "reviews": 23,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 3:00 PM; Tue: 8:00 AM - 6:30 PM; Wed: 8:00 AM - 6:30 PM...",
+      "phone": "060 790 7566",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "green-age-health-windermere",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Green%20Age%20Health%20Windermere%20112%20Lilian%20Ngoyi%20Rd%2C%20Windermere%2C%20eThekwini%20Ward%2027%2C%20Durban%2C%20KwaZulu-Natal%2C%204001"
+      ],
+      "verificationCheckedAt": "2026-12-18",
+      "verificationStatus": "google-maps-listed"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://ethekwini.co.za/places/green-age-health-windermere/"
+    ]
+  },
+  {
+    "record": {
+      "id": 284,
+      "name": "Smokers Joint",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "KwaDukuza Local Municipality",
+      "suburb": "KwaDukuza Ward 22",
+      "address": "Lemon Reef Park, 12 Douglas Crowe Dr, KwaDukuza Ward 22, KwaDukuza Local Municipality, KwaZulu-Natal, 4301",
+      "lat": -29.528966,
+      "lng": 31.199134,
+      "rating": 4.9,
+      "reviews": 64,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 4:00 PM; Tue: 8:00 AM - 6:00 PM; Wed: 8:00 AM - 6:00 PM...",
+      "phone": "083 762 9392",
+      "verified": true,
+      "description": "Vape, CBD & THC products — Ballito. Hang-out area.",
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "smokers-joint"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://vapestores.co.za/za/kwazulu-natal/ballito/smokers-joint-ballito-ballito-kwazulu-natal"
+    ]
+  },
+  {
+    "record": {
+      "id": 285,
+      "name": "Haze Shack",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Pietermaritzburg",
+      "suburb": "Chasedene",
+      "address": "Shop 21, 1 Chasedene Rd, Chasedene, Pietermaritzburg, KwaZulu-Natal, 3201",
+      "lat": -29.577551,
+      "lng": 30.371959,
+      "rating": 4.8,
+      "reviews": 25,
+      "openNow": true,
+      "hours": "Mon: 8:00 AM - 4:00 PM; Tue: 7:00 AM - 6:00 PM; Wed: 7:00 AM - 6:00 PM...",
+      "phone": "073 139 3936",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "haze-shack"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/crawl-f0b56ac57f01"
+    ]
+  },
+  {
+    "record": {
+      "id": 286,
+      "name": "Canna Central Amazimtoti",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "eThekwini Ward 97",
+      "address": "18 Rosslyn Rd, Amazimtoti, Durban, 4120",
+      "lat": -30.055541,
+      "lng": 30.8827,
+      "rating": 4.7,
+      "reviews": 67,
+      "openNow": true,
+      "hours": "Mon–Thu 08:30–20:30; Fri–Sun 08:30–22:00",
+      "phone": "067 646 7083",
+      "verified": true,
+      "description": null,
+      "website": "http://www.cannacentral.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "canna-central-amazimtoti"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/cannabis/emanzimtoti"
+    ]
+  },
+  {
+    "record": {
+      "id": 287,
+      "name": "Relief leaf",
+      "type": "Dispensary",
+      "province": "KwaZulu-Natal",
+      "city": "Durban",
+      "suburb": "eThekwini Ward 25",
+      "address": "593 Felix Dlamini Rd, Overport, eThekwini Ward 25, Durban, KwaZulu-Natal, 4001",
+      "lat": -29.827002,
+      "lng": 30.996392,
+      "rating": 5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 6:30 PM; Tue: 8:00 AM - 7:00 PM; Wed: 8:00 AM - 7:00 PM...",
+      "phone": "062 294 2246",
+      "verified": true,
+      "description": null,
+      "website": "https://reliefleaf.shop/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "relief-leaf"
+    },
+    "date": "2026-12-21",
+    "reason": "Targeted searches did not corroborate both cannabis relevance and the listed physical address with a reliable business or venue source. Closure is unconfirmed.",
+    "sources": [
+      "https://go-toker.com/shop/ssot-53d5a5db64fce8db"
+    ]
   }
 ]
