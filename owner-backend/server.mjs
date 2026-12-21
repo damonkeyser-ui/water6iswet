@@ -10,6 +10,7 @@ import { registerBilling, entitled, billingReady } from './billing.mjs';
 import { registerAccountFlows } from './account-flows.mjs';
 import { registerMasterListings } from './master-listings.mjs';
 import { installSecurity } from './security.mjs';
+import { accountAbuseGuard } from './account-abuse-guard.mjs';
 import { registerPrivacy } from './privacy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -25,6 +26,7 @@ app.set('trust proxy', 1);
 installSecurity(app, cors);
 app.use('/api/billing/webhook', express.raw({type:'application/json',limit:'256kb'}));
 app.use(express.json({ limit: '256kb' }));
+app.use(accountAbuseGuard());
 app.use(express.static(path.join(__dirname, 'public')));
 const authAttempts = new Map();
 app.use(['/api/auth/login', '/api/auth/register', '/api/auth/register-owner'], (req, res, next) => {
