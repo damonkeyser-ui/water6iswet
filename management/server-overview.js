@@ -39,14 +39,14 @@
   '#server-overview .ph-spark{height:23px;width:100%;display:block;margin-top:7px}'+
   '@media(max-width:760px){#server-overview .ph-layout{grid-template-columns:1fr}#server-overview .ph-chart svg{height:155px}#server-overview .ph-card{padding:12px}}';
   document.head.append(style);
-  root.innerHTML='<header class="ph-head"><div><div class="ph-kicker">WATER6ISWET · OPERATIONS</div><h2>Platform health</h2><p class="ph-muted" id="ph-updated" role="status">Loading live metrics…</p></div><div class="ph-row"><span class="ph-pill"><i class="ph-dot"></i> Master analytics</span><button type="button" id="ph-refresh">↻ Refresh</button></div></header>'+
+  root.innerHTML='<header class="ph-head"><div><div class="ph-kicker">WATER6ISWET \u00b7 OPERATIONS</div><h2>Platform health</h2><p class="ph-muted" id="ph-updated" role="status">Loading live metrics\u2026</p></div><div class="ph-row"><span class="ph-pill"><i class="ph-dot"></i> Master analytics</span><button type="button" id="ph-refresh">\u21bb Refresh</button></div></header>'+
   '<div class="ph-kpis" id="ph-kpis"></div>'+
   '<div class="ph-layout"><section class="ph-card"><div class="ph-row"><div><h3>API activity</h3><p class="ph-muted">Hourly measurements from this API process</p></div></div>'+
   '<div class="ph-row" style="margin-top:12px"><div class="ph-controls" id="ph-metrics" aria-label="Chart metric"></div><div class="ph-controls" id="ph-period" aria-label="Chart period"></div></div>'+
   '<div class="ph-chart" id="ph-chart"></div><div class="ph-axis" id="ph-axis"></div><div class="ph-readout" id="ph-readout"></div></section>'+
   '<section class="ph-card"><h3>Compute resources</h3><p class="ph-muted" id="ph-plan">Waiting for resource data</p><div id="ph-gauges"></div></section></div>'+
-  '<section class="ph-card ph-advice"><h3>Capacity guidance</h3><div id="ph-advice" class="ph-muted">Waiting for measurements…</div></section>'+
-  '<section class="ph-card"><div class="ph-row"><div><h3>Connected services</h3><p class="ph-muted" id="ph-services-status">Loading provider summaries…</p></div></div><div class="ph-services" id="ph-services"></div></section>'+
+  '<section class="ph-card ph-advice"><h3>Capacity guidance</h3><div id="ph-advice" class="ph-muted">Waiting for measurements\u2026</div></section>'+
+  '<section class="ph-card"><div class="ph-row"><div><h3>Connected services</h3><p class="ph-muted" id="ph-services-status">Loading provider summaries\u2026</p></div></div><div class="ph-services" id="ph-services"></div></section>'+
   '<p class="ph-muted">Process metrics reset on restart and cover this instance. Provider reporting windows vary. Resource percentages compare process usage with the configured plan.</p>';
   const $=id=>document.getElementById('ph-'+id), ns='http://www.w3.org/2000/svg';
   const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
@@ -61,10 +61,10 @@
   function spark(rows,key){const s=svg('svg',{viewBox:'0 0 150 24',preserveAspectRatio:'none',class:'ph-spark','aria-hidden':'true'});const vals=rows.map(r=>Number(r[key])||0),max=Math.max(1,...vals);const d=vals.map((v,i)=>(i?'L':'M')+(i*150/Math.max(1,vals.length-1))+','+(22-v/max*20)).join(' ');s.append(svg('path',{d,fill:'none',stroke:'#35cf79','stroke-width':1.7,'vector-effect':'non-scaling-stroke','stroke-linecap':'round','stroke-linejoin':'round'}));return s}
   function kpis(d){const host=$('kpis');host.replaceChildren();const items=[
     ['users','Registered users',num(d.totalUsers),num(d.verifiedUsers)+' email verified',null],
-    ['active','Active accounts',num(d.activeUsers24h),'Seen in 24h · process',null],
+    ['active','Active accounts',num(d.activeUsers24h),'Seen in 24h \u00b7 process',null],
     ['new','New accounts',num(d.registrations7d),'Last 7 days',null],
-    ['traffic','API requests',num(d.requests24h),'Last 24h · process','requests'],
-    ['latency','Response p95',d.p95Ms==null?'—':num(d.p95Ms)+' ms','Last 60 minutes',null],
+    ['traffic','API requests',num(d.requests24h),'Last 24h \u00b7 process','requests'],
+    ['latency','Response p95',d.p95Ms==null?'\u2014':num(d.p95Ms)+' ms','Last 60 minutes',null],
     ['error','Server errors',num(d.errors60m),'Last 60 minutes','errors']];
     for(const [key,label,value,detail,series] of items){const card=node('article','ph-card ph-kpi');card.append(icon(key),node('div','ph-number',value),node('p','',label),node('p','ph-muted',detail));if(series)card.append(spark(d.hourly,series));host.append(card)}
   }
@@ -79,20 +79,20 @@
     vals.forEach((v,i)=>{if(v===null){if(segment.length)segments.push(segment);segment=[]}else segment.push(xy(i,v))});if(segment.length)segments.push(segment);
     for(const pts of segments){const line=pts.map(([x,y],i)=>(i?'L':'M')+x+','+y).join(' ');s.append(svg('path',{d:line+' L'+pts.at(-1)[0]+','+(h-p)+' L'+pts[0][0]+','+(h-p)+' Z',fill:'url(#ph-area)'}),svg('path',{d:line,fill:'none',stroke:'#48db86','stroke-width':2.5,'vector-effect':'non-scaling-stroke','stroke-linejoin':'round','stroke-linecap':'round'}))}
     const label=i=>new Date(rows[i].hour).toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Johannesburg'});
-    const describe=i=>label(i)+' · '+(vals[i]===null?'No samples':num(vals[i])+(metric==='averageMs'?' ms':' '+metric))+' SAST';
+    const describe=i=>label(i)+' \u00b7 '+(vals[i]===null?'No samples':num(vals[i])+(metric==='averageMs'?' ms':' '+metric))+' SAST';
     const marker=svg('circle',{r:4,fill:'#a5f4bd',stroke:'#101914','stroke-width':2,visibility:'hidden'});s.append(marker);
     s.addEventListener('pointermove',e=>{const box=s.getBoundingClientRect(),i=Math.max(0,Math.min(rows.length-1,Math.round(((e.clientX-box.left)/box.width*w-p)/(w-2*p)*(rows.length-1))));$('readout').textContent=describe(i);if(vals[i]!==null){const [x,y]=xy(i,vals[i]);marker.setAttribute('cx',x);marker.setAttribute('cy',y);marker.setAttribute('visibility','visible')}else marker.setAttribute('visibility','hidden')});
     s.addEventListener('pointerleave',()=>marker.setAttribute('visibility','hidden'));
-    host.append(s);$('axis').append(node('span','',label(0)),node('span','','Peak '+num(max)+(metric==='averageMs'?' ms':'')),node('span','',label(rows.length-1)));$('readout').textContent='Latest hour · '+describe(rows.length-1);
+    host.append(s);$('axis').append(node('span','',label(0)),node('span','','Peak '+num(max)+(metric==='averageMs'?' ms':'')),node('span','',label(rows.length-1)));$('readout').textContent='Latest hour \u00b7 '+describe(rows.length-1);
   }
-  function gauges(d){$('plan').textContent='Configured plan · '+(d.plan||'Not configured');const host=$('gauges');host.replaceChildren();
+  function gauges(d){$('plan').textContent='Configured plan \u00b7 '+(d.plan||'Not configured');const host=$('gauges');host.replaceChildren();
     for(const [label,value,pct,color] of [['CPU',d.cpuCores==null?'Sampling':d.cpuCores.toFixed(2)+' cores',d.cpuPercent,'#35cf79'],['Memory',num(d.rssMb)+' MB',d.memoryPercent,'#58b5ed']]){
-      const row=node('div','ph-gauge'),ring=node('div','ph-ring'),n=pct==null?0:Math.max(0,Math.min(100,pct));ring.style.background='conic-gradient('+color+' '+n+'%, #293b30 0)';ring.append(node('b','',pct==null?'—':pct+'%'));const desc=node('div');desc.append(node('strong','',label),node('p','ph-muted',value));row.append(ring,desc);host.append(row)
+      const row=node('div','ph-gauge'),ring=node('div','ph-ring'),n=pct==null?0:Math.max(0,Math.min(100,pct));ring.style.background='conic-gradient('+color+' '+n+'%, #293b30 0)';ring.append(node('b','',pct==null?'\u2014':pct+'%'));const desc=node('div');desc.append(node('strong','',label),node('p','ph-muted',value));row.append(ring,desc);host.append(row)
     }
-    host.append(node('p','ph-muted','Uptime · '+Math.floor(d.uptimeSeconds/3600)+'h '+Math.floor(d.uptimeSeconds%3600/60)+'m'));
-    const a=$('advice');a.replaceChildren(node('p','',d.advice));for(const r of d.reasons||[])a.append(node('p','','• '+r));if(d.nextPlan)a.append(node('p','','Next compute option · '+d.nextPlan+' (review pricing before upgrading).'));
+    host.append(node('p','ph-muted','Uptime \u00b7 '+Math.floor(d.uptimeSeconds/3600)+'h '+Math.floor(d.uptimeSeconds%3600/60)+'m'));
+    const a=$('advice');a.replaceChildren(node('p','',d.advice));for(const r of d.reasons||[])a.append(node('p','','\u2022 '+r));if(d.nextPlan)a.append(node('p','','Next compute option \u00b7 '+d.nextPlan+' (review pricing before upgrading).'));
   }
-  function services(d){$('services-status').textContent='Provider summaries · '+new Date(d.updatedAt).toLocaleTimeString();const host=$('services');host.replaceChildren();
+  function services(d){$('services-status').textContent='Provider summaries \u00b7 '+new Date(d.updatedAt).toLocaleTimeString();const host=$('services');host.replaceChildren();
     for(const service of d.services){const box=node('article','ph-service'),head=node('div','ph-row'),state=node('span','ph-state'+(service.state==='available'?' good':' bad'),service.state);head.append(node('strong','',service.name),state);box.append(head,node('p','ph-muted',service.detail));for(const [k,v] of Object.entries(service.metrics||{})){const row=node('div','ph-metric');row.append(node('span','ph-muted',k),node('strong','',typeof v==='number'?num(v):String(v)));box.append(row)}host.append(box)}
   }
 
@@ -108,9 +108,9 @@
   '#server-overview .ph-legend i{width:9px;height:9px;border-radius:3px;background:#4fd88a}'+
   '@media(max-width:760px){#server-overview .ph-deep{grid-template-columns:1fr}}';
   const deep=node('div','ph-deep');
-  deep.innerHTML='<section class="ph-card"><h3>Member growth</h3><p class="ph-muted">Registrations by day · 14 days · SAST</p><div id="ph-member-bars" class="ph-bars" role="img" aria-label="Daily registrations"></div><div class="ph-axis" id="ph-member-axis"></div><div class="ph-legend"><i></i> Email verified <i style="background:#286444"></i> Awaiting verification</div></section>'+
-  '<section class="ph-card"><h3>Request outcomes</h3><p class="ph-muted">Observed API responses · up to 24 hours</p><div class="ph-traffic" id="ph-outcomes"></div></section>'+
-  '<section class="ph-card"><h3>Resource history</h3><p class="ph-muted">Five-minute averages · last hour · current process</p><div class="ph-resource-row"><div class="ph-row"><strong>CPU</strong><span class="ph-muted" id="ph-cpu-last"></span></div><div id="ph-cpu-chart"></div></div><div class="ph-resource-row"><div class="ph-row"><strong>Memory</strong><span class="ph-muted" id="ph-ram-last"></span></div><div id="ph-ram-chart"></div></div><div class="ph-axis"><span>60 min ago</span><span>Now</span></div></section>'+
+  deep.innerHTML='<section class="ph-card"><h3>Member growth</h3><p class="ph-muted">Registrations by day \u00b7 14 days \u00b7 SAST</p><div id="ph-member-bars" class="ph-bars" role="img" aria-label="Daily registrations"></div><div class="ph-axis" id="ph-member-axis"></div><div class="ph-legend"><i></i> Email verified <i style="background:#286444"></i> Awaiting verification</div></section>'+
+  '<section class="ph-card"><h3>Request outcomes</h3><p class="ph-muted">Observed API responses \u00b7 up to 24 hours</p><div class="ph-traffic" id="ph-outcomes"></div></section>'+
+  '<section class="ph-card"><h3>Resource history</h3><p class="ph-muted">Five-minute averages \u00b7 last hour \u00b7 current process</p><div class="ph-resource-row"><div class="ph-row"><strong>CPU</strong><span class="ph-muted" id="ph-cpu-last"></span></div><div id="ph-cpu-chart"></div></div><div class="ph-resource-row"><div class="ph-row"><strong>Memory</strong><span class="ph-muted" id="ph-ram-last"></span></div><div id="ph-ram-chart"></div></div><div class="ph-axis"><span>60 min ago</span><span>Now</span></div></section>'+
   '<section class="ph-card"><h3>Traffic momentum</h3><p class="ph-muted">Latest hourly bucket compared with the previous bucket</p><div id="ph-momentum"></div></section>';
   root.querySelector('.ph-advice').before(deep);
   function deepRender(d){
@@ -121,18 +121,18 @@
     bars.setAttribute('aria-label',days.map(x=>x.date+': '+x.registered+' registrations, '+x.verified+' verified').join('; '));
     if(days.length)axis.append(node('span','',days[0].date.slice(5)),node('span','','Peak '+num(max===1&&days.every(x=>!x.registered)?0:max)),node('span','',days.at(-1).date.slice(5)));
     const total=Number(d.requests24h)||0,errors=Number(d.errors24h)||0,pct=total?errors/total*100:0,out=$('outcomes');out.replaceChildren();
-    const ring=node('div','ph-donut'),center=node('b','',total?(100-pct).toFixed(1)+'%':'—');
+    const ring=node('div','ph-donut'),center=node('b','',total?(100-pct).toFixed(1)+'%':'\u2014');
     ring.style.background=total?'conic-gradient(#35cf79 '+(100-pct)+'%, #f18a65 0)':'#293b30';ring.append(center);out.append(ring);
-    const info=node('div');for(const [label,n,color] of [['Non-5xx',total-errors,'#35cf79'],['Server errors',errors,'#f18a65']]){const l=node('div','ph-legend'),dot=node('i');dot.style.background=color;l.append(dot,node('span','',label+' · '+num(n)));info.append(l)}
+    const info=node('div');for(const [label,n,color] of [['Non-5xx',total-errors,'#35cf79'],['Server errors',errors,'#f18a65']]){const l=node('div','ph-legend'),dot=node('i');dot.style.background=color;l.append(dot,node('span','',label+' \u00b7 '+num(n)));info.append(l)}
     info.append(node('p','ph-muted',total?'Share without a server error':'No requests observed yet'));out.append(info);
     function resource(key,hostId,lastId,unit,color){
       const rows=d.resourceHistory||[],vals=rows.map(x=>x[key]),known=vals.filter(x=>x!=null),host=$(hostId);host.replaceChildren();
-      if(!known.length){host.append(node('p','ph-muted','Collecting samples…'));$(lastId).textContent='No samples';return}
+      if(!known.length){host.append(node('p','ph-muted','Collecting samples\u2026'));$(lastId).textContent='No samples';return}
       const max=Math.max(1,...known),s=svg('svg',{viewBox:'0 0 300 65',preserveAspectRatio:'none',role:'img','aria-label':key+' five-minute averages'});
       for(let y=10;y<=60;y+=25)s.append(svg('line',{x1:0,x2:300,y1:y,y2:y,stroke:'#293b30','vector-effect':'non-scaling-stroke'}));
       let path='',prev=false;vals.forEach((v,i)=>{if(v==null){prev=false;return}const x=i*294/Math.max(1,vals.length-1)+3,y=60-v/max*50;path+=(prev?' L':' M')+x+','+y;prev=true});
       s.append(svg('path',{d:path,fill:'none',stroke:color,'stroke-width':2,'vector-effect':'non-scaling-stroke','stroke-linecap':'round','stroke-linejoin':'round'}));host.append(s);
-      $(lastId).textContent=known.at(-1)+' '+unit+' · peak '+max+' '+unit;
+      $(lastId).textContent=known.at(-1)+' '+unit+' \u00b7 peak '+max+' '+unit;
     }
     resource('cores','cpu-chart','cpu-last','cores','#35cf79');resource('rssMb','ram-chart','ram-last','MB','#58b5ed');
     const m=$('momentum');m.replaceChildren();const hours=d.hourly||[],last=hours.at(-1),prior=hours.at(-2);
@@ -148,7 +148,7 @@
     if(busy)return;const token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token');if(!token){$('updated').textContent='Master sign-in required.';return}
     busy=true;$('refresh').disabled=true;const api=(window.W6_OWNER_API||location.origin).replace(/\/$/,'');
     const get=async path=>{const r=await fetch(api+path,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error(r.status===403?'Master access required.':'Metrics unavailable.');return r.json()};
-    try{data=await get('/api/ops/overview');kpis(data);chart();gauges(data);deepRender(data);$('updated').textContent='Updated '+new Date(data.measuredAt).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST · '+data.scope}
+    try{data=await get('/api/ops/overview');kpis(data);chart();gauges(data);deepRender(data);$('updated').textContent='Updated '+new Date(data.measuredAt).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST \u00b7 '+data.scope}
     catch(e){$('updated').textContent=e.message}
     try{services(await get('/api/ops/services'))}catch(e){$('services-status').textContent='Provider summaries unavailable.'}
     busy=false;$('refresh').disabled=false;
