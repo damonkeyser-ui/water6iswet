@@ -11,6 +11,7 @@ import { registerAccountFlows } from './account-flows.mjs';
 import { registerMasterListings } from './master-listings.mjs';
 import { installSecurity } from './security.mjs';
 import { accountAbuseGuard } from './account-abuse-guard.mjs';
+import { sessionKey, migrateSessions, registerMasterMfa } from './master-mfa.mjs';
 import { registerPrivacy } from './privacy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -71,7 +72,9 @@ function refreshSubscription(u) {
 }
 const storage = await openStore(DATA_DIR);
 const db = storage.db;
+migrateSessions(db);
 const saveDb = storage.save;
+saveDb();
 const getListings = createListingCache(__dirname);
 registerMasterListings(app, db, saveDb, requireAuth, createListingCache(__dirname, true));
 if (!db.analyticsCounts) {
@@ -111,7 +114,7 @@ function ensureMasterSeed() {
       if (user.role !== 'master') { user.role = 'master'; changed = true; }
       if (!checkPassword(pass, user.passwordHash)) {
         user.passwordHash = hashPassword(pass);
-        for (const [token, session] of Object.entries(db.sessions)) if (session.userId === user.id) delete db.sessions[token];
+        for (const [token, session] of Object.entries(db.sessions)) if (session.userId === user.id) delete db.sessions[sessionKey(token)];
         changed = true;
       }
     }
@@ -119,7 +122,7 @@ function ensureMasterSeed() {
   for (const user of db.users) {
     if (user.role === 'master' && !MASTER_EMAILS.includes(user.email)) {
       user.role = 'user';
-      for (const [token, session] of Object.entries(db.sessions)) if (session.userId === user.id) delete db.sessions[token];
+      for (const [token, session] of Object.entries(db.sessions)) if (session.userId === user.id) delete db.sessions[sessionKey(token)];
       changed = true;
     }
   }
@@ -131,9 +134,9 @@ function authUser(req) {
   const h = req.headers.authorization || '';
   const token = h.startsWith('Bearer ') ? h.slice(7) : req.headers['x-session-token'];
   if (!token) return null;
-  const sess = db.sessions[token];
+  const sess = db.sessions[sessionKey(token)];
   if (!sess) return null;
-  if (sess.expiresAt && Date.now() > sess.expiresAt) { delete db.sessions[token]; return null; }
+  if (sess.expiresAt && Date.now() > sess.expiresAt) { delete db.sessions[sessionKey(token)]; return null; }
   return db.users.find((u) => u.id === sess.userId) || null;
 }
 function requireAuth(req, res) {
@@ -189,7 +192,13 @@ registerPromotions(app, db, saveDb, requireAuth, canManageStore, getListings);
 
 app.get('/api/health', (req, res) => res.json({ ok: true, auth: true, storage: storage.kind }));
 
-registerAccountFlows(app, db, saveDb, {hashPassword,checkPassword,newToken,publicUser,requireAuth});
+const issueSession = user => {
+  const token=newToken();
+  db.sessions[sessionKey(token)]={userId:user.id,expiresAt:Date.now()+30*864e5};
+  saveDb(); return {token,user:publicUser(user)};
+};
+const {beginMfa}=registerMasterMfa(app,{db,save:saveDb,requireAuth,checkPassword,issueSession});
+registerAccountFlows(app, db, saveDb, {hashPassword,checkPassword,newToken,publicUser,requireAuth,issueSession});
 registerPrivacy(app, db, saveDb, requireAuth, storage);
 app.post('/api/auth/register-owner',(req,res)=>res.status(410).json({error:'Owner registration is closed.'}));
 app.post('/api/auth/login', (req, res) => {
@@ -200,16 +209,16 @@ app.post('/api/auth/login', (req, res) => {
   if (!user || !checkPassword(password, user.passwordHash)) return res.status(401).json({ error: 'Invalid email or password' });
   if (user.role!=='master' && !user.emailVerified) return res.status(403).json({error:'Confirm your email before signing in.',code:'EMAIL_UNVERIFIED'});
   refreshSubscription(user);
-  const token = newToken();
-  db.sessions[token] = { userId: user.id, expiresAt: Date.now() + 30 * 864e5 };
-  saveDb();
-  res.json({ token, user: publicUser(user) });
+  if(user.role==='master' && user.mfaSecret){
+    try{return res.json(beginMfa(user));}catch{return res.status(503).json({error:'MFA unavailable.'});}
+  }
+  res.json(issueSession(user));
 });
 
 app.post('/api/auth/logout', (req, res) => {
   const h = req.headers.authorization || '';
   const token = h.startsWith('Bearer ') ? h.slice(7) : req.headers['x-session-token'];
-  if (token) delete db.sessions[token];
+  if (token) delete db.sessions[sessionKey(token)];
   saveDb();
   res.json({ ok: true });
 });
@@ -300,10 +309,7 @@ app.get('/api/owner/listings', async (req, res) => {
 function isAdmin(req) {
   const user = authUser(req);
   if (user?.role === 'master') return true;
-  const key = req.headers['x-admin-key'];
-  if (!ADMIN_KEY || typeof key !== 'string') return false;
-  const supplied = Buffer.from(key), expected = Buffer.from(ADMIN_KEY);
-  return supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
+  return false;
 }
 app.get('/api/admin/claims', (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
