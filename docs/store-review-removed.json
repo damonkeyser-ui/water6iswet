@@ -1,0 +1,330 @@
+[
+  {
+    "record": {
+      "id": 21,
+      "name": "MBOSA Marijuana Board Of South Africa",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Thembisa",
+      "suburb": "Ekurhuleni Ward 12",
+      "address": "1821 Khoza St, Phomolong, Ekurhuleni Ward 12, Thembisa, Gauteng, 1632",
+      "lat": -26.040819,
+      "lng": 28.179435,
+      "rating": 5,
+      "reviews": 4,
+      "openNow": true,
+      "hours": null,
+      "phone": "067 979 4023",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "mbosa-marijuana-board-of-south-africa"
+    },
+    "date": "2026-12-21",
+    "reason": "Retail address did not match official organization office.",
+    "sources": [
+      "https://mbosa.online/"
+    ]
+  },
+  {
+    "record": {
+      "id": 7,
+      "name": "Green Street",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "Eldoraigne",
+      "address": "1032 Saxby Ave, Eldoraigne, Centurion, 0157",
+      "lat": -25.8425558,
+      "lng": 28.1609937,
+      "rating": 4.9,
+      "reviews": 51,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 7:00 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": "073 741 4533",
+      "verified": false,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "green-street-465",
+      "verificationStatus": "needs-review",
+      "verificationCheckedAt": "2026-12-21",
+      "verificationSources": [
+        "https://daggaspot.co.za/clubs/centurion/green-street-eldoraigne"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Directories match but no independent original business source was found.",
+    "sources": [
+      "https://pretoria.co.za/place/green-street"
+    ]
+  },
+  {
+    "record": {
+      "id": 8,
+      "name": "Hush Centurion",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "",
+      "address": "Corner Center, 1 Lyttelton Rd, Centurion, Gauteng, 0014",
+      "lat": -25.840266,
+      "lng": 28.174164,
+      "rating": 4.9,
+      "reviews": 165,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 7:30 PM; Tue: 7:00 AM - 8:00 PM; Wed: 7:00 AM - 8:00 PM...",
+      "phone": "067 485 0661",
+      "verified": false,
+      "description": null,
+      "website": "http://hush-healing.com/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "hush-centurion",
+      "instagram": "hushcpt",
+      "verificationStatus": "needs-review",
+      "verificationCheckedAt": "2026-12-21",
+      "verificationSources": [
+        "https://hush-healing.com/"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Listed website is parked; branch address appears only in directory and third-party social references.",
+    "sources": [
+      "https://hush-healing.com/",
+      "https://dankmaps.co.za/dispensary/gauteng/centurion/hush-centurion"
+    ]
+  },
+  {
+    "record": {
+      "id": 20,
+      "name": "Sinuous Centurion",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Centurion",
+      "suburb": "",
+      "address": "Oak Ave, Highveld, Centurion, Gauteng, 0157",
+      "lat": -25.878836,
+      "lng": 28.184583,
+      "rating": 4,
+      "reviews": 6,
+      "openNow": null,
+      "hours": "Mon: 9:00 AM - 2:00 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": "067 299 4856",
+      "verified": false,
+      "description": null,
+      "website": "https://sinuouscenturion.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "sinuous-centurion",
+      "verificationCheckedAt": "2026-12-21",
+      "verificationStatus": "needs-review",
+      "verificationSource": "https://www.google.com/maps/place/Sinuous+Centurion/@-25.8788356,28.1820085,17z/data=!3m1!4b1!4m6!3m5!1s0x1e956516bd156fb5:0xe0d802984a4d20d8!8m2!3d-25.8788356!4d28.1845834",
+      "verificationSources": [
+        "https://sinuouscenturion.co.za/"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Website could not be read; directory places the business in Rooihuiskraal North, conflicting with the stored Oak Avenue location.",
+    "sources": [
+      "https://sinuouscenturion.co.za/",
+      "https://et.cybo.com/ZA/midrand/marihuaana-ambulants"
+    ]
+  },
+  {
+    "record": {
+      "id": 22,
+      "name": "R&R Weed and Cannabis",
+      "type": "Health",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "Trevenna",
+      "address": "10 Robert Sobukwe St, Sunnyside, Trevenna, Pretoria, Gauteng, 0002",
+      "lat": -25.752289,
+      "lng": 28.2055,
+      "rating": 5,
+      "reviews": 7,
+      "openNow": true,
+      "hours": "Mon: 9:30 AM - 9:00 PM; Tue: 8:00 AM - 10:00 PM; Wed: 8:00 AM - 10:00 PM...",
+      "phone": "065 846 4615",
+      "verified": false,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Health"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "randr-weed-and-cannabis",
+      "verificationStatus": "needs-review",
+      "verificationCheckedAt": "2026-12-21",
+      "verificationSources": [
+        "https://myweedguy.co.za/map?province=Gauteng"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Street number conflicts between 10 and 210 Robert Sobukwe; no reliable resolution.",
+    "sources": [
+      "https://www.medioq.com/ZA/Pretoria/966278723227041/R%26R-Weed-and-Cannabis-Social-Club",
+      "https://myweedguy.co.za/map?province=Gauteng"
+    ]
+  },
+  {
+    "record": {
+      "id": 30,
+      "name": "SOUL - CBD Wellness Social Club",
+      "type": "Private Club",
+      "province": "Gauteng",
+      "city": "Sandton",
+      "suburb": "Sunninghill",
+      "address": "The Core Shopping Centre, Leeuwkop Rd, Sunninghill, Sandton, Gauteng, 2157",
+      "lat": -26.036094,
+      "lng": 28.065192,
+      "rating": 4.9,
+      "reviews": 19,
+      "openNow": true,
+      "hours": "Mon: 9:00 AM - 3:00 PM; Tue: 9:00 AM - 7:00 PM; Wed: 9:00 AM - 7:00 PM...",
+      "phone": "060 584 2424",
+      "verified": true,
+      "description": null,
+      "website": "http://www.soulonline.co.za/",
+      "tags": [
+        "CBD",
+        "Private Club"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "soul---cbd-wellness-social-club"
+    },
+    "date": "2026-12-21",
+    "reason": "Website does not identify this branch; shopping-centre directory names 420 Soul with a different phone. Identity unresolved.",
+    "sources": [
+      "https://soulonline.co.za/",
+      "https://www.waze.com/live-map/directions/za/gp/johannesburg/soul-sunninghill-cbd-wellness-social-club?to=place.ChIJDyNU9hZzlR4R9rpjJbcvSMI"
+    ]
+  },
+  {
+    "record": {
+      "id": 31,
+      "name": "420 Twig on Rubenstein",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Pretoria",
+      "suburb": "Tshwane Ward 47",
+      "address": "653 Rubenstein Dr, Moreleta Park, Tshwane Ward 47, Pretoria, Gauteng, 0057",
+      "lat": -25.819982,
+      "lng": 28.287432,
+      "rating": 5,
+      "reviews": 20,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 4:00 PM; Tue: 8:00 AM - 10:30 PM; Wed: 8:00 AM - 10:00 PM...",
+      "phone": "087 702 5417",
+      "verified": true,
+      "description": null,
+      "website": null,
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "420-twig-on-rubenstein",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=420%20Twig%20on%20Rubenstein%20653%20Rubenstein%20Dr%2C%20Moreleta%20Park%2C%20Tshwane%20Ward%2047%2C%20Pretoria%2C%20Gauteng%2C%200057"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Directory phone and street wording conflict with the stored record; original business page unavailable.",
+    "sources": [
+      "https://clubhub420.com/clubs/420-twig-on-rubenstein",
+      "https://www.zazamap.com/es/south-africa/pretoria/club/420-twig-on-rubenstein"
+    ]
+  },
+  {
+    "record": {
+      "id": 33,
+      "name": "Four Twenty Cartel",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Sandton",
+      "suburb": "Rivonia",
+      "address": "353 Rivonia Blvd, Edenburg, Rivonia, Sandton, Gauteng, 2128",
+      "lat": -26.054665,
+      "lng": 28.059966,
+      "rating": 4.9,
+      "reviews": 62,
+      "openNow": true,
+      "hours": "Mon: 10:00 AM - 10:00 PM; Tue: 10:00 AM - 10:00 PM; Wed: 10:00 AM - 10:00 PM...",
+      "phone": "067 755 1674",
+      "verified": true,
+      "description": null,
+      "website": "https://fourtwentycartel.co.za/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "four-twenty-cartel",
+      "verificationStatus": "google-maps-listed",
+      "verificationCheckedAt": "2026-12-18",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Four%20Twenty%20Cartel%20353%20Rivonia%20Blvd%2C%20Edenburg%2C%20Rivonia%2C%20Sandton%2C%20Gauteng%2C%202128"
+      ]
+    },
+    "date": "2026-12-21",
+    "reason": "Directory listings trace to the same map profile; original business page could not be read.",
+    "sources": [
+      "https://fourtwentycartel.co.za/",
+      "https://www.zazamap.com/en/south-africa/sandton/club/four-twenty-cartel-rivonia"
+    ]
+  },
+  {
+    "record": {
+      "id": 34,
+      "name": "420 Twig on Wekker",
+      "type": "Dispensary",
+      "province": "Gauteng",
+      "city": "Tshwane Ward 91",
+      "suburb": "Tshwane Ward 91",
+      "address": "944 Wekker Rd, Moreleta Park, Tshwane Ward 91, Tshwane Ward 91, Gauteng, 0181",
+      "lat": -25.833033,
+      "lng": 28.299504,
+      "rating": 4.6,
+      "reviews": 55,
+      "openNow": true,
+      "hours": null,
+      "phone": "087 702 5417",
+      "verified": true,
+      "description": null,
+      "website": "http://www.420twig.com/",
+      "tags": [
+        "Cannabis"
+      ],
+      "category": "Store",
+      "country": "South Africa",
+      "slug": "420-twig-on-wekker"
+    },
+    "date": "2026-12-21",
+    "reason": "Only map-derived directory evidence found; original business page could not be read.",
+    "sources": [
+      "https://www.zazamap.com/es/south-africa/pretoria/club/420-twig-on-wekker",
+      "http://www.420twig.com/"
+    ]
+  }
+]
