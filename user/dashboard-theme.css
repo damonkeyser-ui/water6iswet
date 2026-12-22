@@ -327,3 +327,26 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .section-title{font-si
  body.user-dashboard-theme:not(.w6-master-view) .bottom-nav .hub-emoji{font-size:17px!important}
  body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button span:not(.hub-emoji){font-size:10px}
 }
+
+/* Compact account layout */
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .actions{gap:6px}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .actions :is(button,a){min-height:34px;padding:5px 9px;font-size:13px;gap:5px}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .personal-panel{padding:10px;margin:8px 0;min-height:0}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .personal-panel-head{padding:0 0 6px;margin:0 0 6px;gap:6px}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .personal-panel p{font-size:13px;line-height:1.45}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .personal-panel h2{font-size:17px}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-card{padding:10px;gap:7px;margin:10px 0}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.bleaf-socials a,.bleaf-cta){min-height:34px;padding:5px 9px;font-size:13px}
+@media(max-width:760px){
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav{
+  height:calc(46px + env(safe-area-inset-bottom,0px));align-items:start;
+  background:#0e1611!important;border-radius:0
+ }
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button{
+  position:relative;isolation:isolate;height:44px!important;min-height:0!important;
+  padding:2px 1px!important;border-radius:0!important;background:transparent!important
+ }
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button.on::before{
+  content:"";position:absolute;inset:2px 3px;z-index:-1;background:#193322;border-radius:8px
+ }
+}
