@@ -279,3 +279,24 @@ body.user-dashboard-theme .master-shell .is-issue{
  border:1px solid #67383a!important;background:#27191b;color:#ffb4b4
 }
 body.user-dashboard-theme .master-shell :is(.is-alert.warn,.is-issue) :is(strong,p){color:#ff9b9b}
+
+/* Capacity and alert cards */
+body.user-dashboard-theme .master-shell #server-overview .ph-card.ph-advice{
+ border:1px solid #35b968!important;border-left-width:1px!important
+}
+body.user-dashboard-theme .master-shell :is(.is-alert.warn,.is-issue){
+ border:1px solid #29382f!important;background:#171c18;color:#ff9b9b
+}
+body.user-dashboard-theme .master-shell :is(.is-alert.warn,.is-issue) :is(strong,p){color:#ff9b9b}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.surface,.place,.personal-panel,.bleaf-card,.stats button,.hero){
+ border:1px solid #29382f!important;box-shadow:none!important;border-radius:12px
+}
+@media(max-width:760px){
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav{
+  padding:5px 5px 0;gap:3px;background:#0e1611
+ }
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button{
+  border-radius:10px 10px 0 0;padding:4px 2px max(6px,env(safe-area-inset-bottom,0px));
+  align-content:center
+ }
+}
