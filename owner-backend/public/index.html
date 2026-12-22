@@ -9239,6 +9239,9 @@ function clearRouteStopsAndNear(keepNear) {
     function updateEventMarkers() {
       if (!map) return;
       if (eventLayer) { map.removeLayer(eventLayer); eventLayer = null; }
+      // Keep event diamonds below shop markers and cluster counts at every zoom.
+      const eventPane = map.getPane('w6Events') || map.createPane('w6Events');
+      eventPane.style.zIndex = '590';
       eventLayer = L.layerGroup();
       liveEvents().forEach(e => {
         if (e.lat == null) return;
@@ -9247,7 +9250,7 @@ function clearRouteStopsAndNear(keepNear) {
           html: '<div style="width:12px;height:12px;background:#ec4899;border:none;transform:rotate(45deg);box-shadow:0 2px 6px rgba(236,72,153,0.55);border-radius:2px"></div>',
           iconSize: [12,12], iconAnchor: [6,6], popupAnchor: [0,-8]
         });
-        const m = L.marker([e.lat, e.lng], { icon: icon, zIndexOffset: 600 });
+        const m = L.marker([e.lat, e.lng], { icon: icon, pane: 'w6Events', zIndexOffset: 0 });
         m.bindPopup(eventPopupHtml(e));
         eventLayer.addLayer(m);
       });

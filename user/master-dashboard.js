@@ -43,7 +43,10 @@ window.W6MasterDashboard={mount(){
  /* Keep navigation in place while each dashboard section scrolls independently. */
  .master-shell{box-sizing:border-box;position:fixed;inset:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:clamp(14px,2.5vw,28px);padding-bottom:max(12px,env(safe-area-inset-bottom));background:#0b120e}
  .master-header,.master-heading,.master-status,.master-navigation{flex:none}
- .master-heading{margin:20px 0 2px}.master-heading h1{font-size:clamp(30px,4vw,42px)}
+ .master-heading{margin:20px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:6}
+ .master-heading h1{font-size:clamp(30px,4vw,42px)}
+ .master-heading .master-menu-toggle span{font-family:inherit;font-size:14px;letter-spacing:normal;color:inherit}
+ .master-heading .master-menu-toggle .master-menu-icon{width:17px}
  .master-navigation{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 14px;border-bottom:1px solid #243028;margin-bottom:16px;z-index:5}
  .master-navigation .master-tabs{display:flex;gap:6px;margin:0;flex-wrap:wrap}
  .master-shell .master-tabs button,.master-shell .master-menu-toggle,.master-shell .master-menu-link{background:#111914;color:#c4d4c8;border:0;box-shadow:none;min-height:42px;border-radius:11px;padding:9px 14px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer}
@@ -77,7 +80,7 @@ window.W6MasterDashboard={mount(){
    .master-navigation .master-tabs{gap:4px;flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
    .master-navigation .master-tabs button{flex:none}
    .master-shell .master-tabs button,.master-shell .master-menu-toggle{min-height:36px;padding:7px 9px;font-size:12px;gap:4px}
-   .master-menu-toggle .master-menu-text{display:none}
+   .master-heading .master-menu-toggle .master-menu-text{display:inline}
    .master-menu-pop{max-height:60dvh}
    .master-content{scrollbar-gutter:auto;padding-right:0}
    .master-shell .master-tile,.master-shell .master-chart{padding:12px}
@@ -94,9 +97,12 @@ window.W6MasterDashboard={mount(){
  const navigation=document.createElement('div');navigation.className='master-navigation';
  nav.before(navigation);navigation.append(nav);
  const content=document.createElement('div');content.className='master-content';content.setAttribute('role','region');content.setAttribute('aria-label','Dashboard content');content.tabIndex=0;
+ const briefing=document.createElement('section');briefing.dataset.masterPanel='overview';briefing.textContent='Loading daily briefing…';panels.unshift(briefing);
  shell.append(content);panels.forEach(p=>content.append(p));const note=shell.querySelector('.master-note');if(note)content.append(note);
  let insightView='overview',activePanel='overview';
- const menuWrap=document.createElement('div');menuWrap.className='master-menu-wrap';navigation.append(menuWrap);
+ const heading=root.querySelector('.master-heading'),titleBlock=document.createElement('div');
+ while(heading.firstChild)titleBlock.append(heading.firstChild);heading.append(titleBlock);
+ const menuWrap=document.createElement('div');menuWrap.className='master-menu-wrap';heading.append(menuWrap);
  const toggle=document.createElement('button');toggle.type='button';toggle.className='master-menu-toggle';toggle.setAttribute('aria-label','Dashboard menu');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','master-menu-pop');
  toggle.innerHTML='<span class="master-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="master-menu-text">Menu</span>';menuWrap.append(toggle);
  const pop=document.createElement('nav');pop.id='master-menu-pop';pop.className='master-menu-pop';pop.hidden=true;pop.setAttribute('aria-label','Dashboard menu');
@@ -174,6 +180,10 @@ window.W6MasterDashboard={mount(){
  });
  document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateMenu()});
  updateMenu();
+ const briefingScript=document.createElement('script');briefingScript.src='../management/daily-briefing.js?v=1';
+ briefingScript.onload=()=>window.W6DailyBriefing?.mount(briefing,view=>openInsight(view));
+ briefingScript.onerror=()=>{briefing.textContent='Daily briefing could not be loaded. Refresh the dashboard to retry.'};
+ document.head.append(briefingScript);
  let reportLoaded=false,reportBusy=false;
  async function loadReports(){
    if(reportBusy)return;reportBusy=true;
