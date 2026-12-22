@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // Cloudflare receives only browser assets. Backend source, reports and tools stay out.
 const rootFiles = [
-  '_headers','index.html','auth-client.js','legal.css','legal.html','legal.js',
+  '_headers','404.html','index.html','auth-client.js','legal.css','legal.html','legal.js',
   'map-access.js','map-events.js','map-experience.js','master-access.html',
   'owner-config.js','paia.html','profile-sync.js','shop-card-live.js',
   'shop-feature.css','shop-feature.js','shop-preview.html','site-tools.js',
