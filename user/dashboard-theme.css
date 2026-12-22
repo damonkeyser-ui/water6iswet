@@ -229,3 +229,32 @@ body.user-dashboard-theme:not(.w6-master-view) .master-switch-mobile{display:non
  body.user-dashboard-theme:not(.w6-master-view) .master-switch-mobile:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 9px;background:#17271c;color:#c8e8cf;border-radius:9px;font-size:12px;font-weight:700;text-decoration:none;margin-left:auto}
  body.user-dashboard-theme:not(.w6-master-view) .master-switch-mobile:not([hidden])+.avatar{margin-left:0}
 }
+
+/* Match the management palette and keep account actions clear on phones. */
+body.user-dashboard-theme:not(.w6-master-view){
+ --w6-bg:#0b0f0c;--w6-panel:#0d1612;--w6-raised:#121a14;--w6-line:#243028;
+ --w6-text:#e8f0e9;--w6-muted:#8fa894;--w6-green:#22c55e;--w6-bright:#22c55e;
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .hero{
+ background:#0d1612;border:1px solid #243028;border-radius:14px;box-shadow:none
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .hero::after{display:none}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.personal-panel,.stats button,.surface,.place){
+ background:#0d1612;border-color:#243028;border-radius:14px;box-shadow:none
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(h1,h2,h3){color:#e8f0e9;letter-spacing:-.035em;font-weight:750}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(p,small){color:#8fa894}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .primary{background:#22c55e;color:#052e16!important}
+@media(max-width:760px){
+ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .hub-top{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  height:auto;min-height:64px;gap:8px 12px;padding:10px 14px;
+ }
+ body.user-dashboard-theme:not(.w6-master-view) .hub-top .mobile-brand{grid-column:1;grid-row:1;justify-self:start;font-size:18px!important}
+ body.user-dashboard-theme:not(.w6-master-view) .hub-top>div{grid-column:1;grid-row:2;min-width:0}
+ body.user-dashboard-theme:not(.w6-master-view) .hub-top .avatar{grid-column:2;grid-row:1;justify-self:end;margin:0}
+ body.user-dashboard-theme:not(.w6-master-view) .hub-top .master-switch-mobile:not([hidden]){grid-column:2;grid-row:2;margin:0;max-width:160px;text-align:center}
+ body.user-dashboard-theme:not(.w6-master-view) .hub-top>div{line-height:1.2}
+ body.user-dashboard-theme:not(.w6-master-view) .hub-top .eyebrow{font-size:10px}
+}
