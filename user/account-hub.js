@@ -78,7 +78,7 @@
    }catch(err){deletion.elements.password.value='';deleteError.textContent=err.message||'Could not delete your account. Please try again.';deleteError.hidden=false}
    finally{button.disabled=false}
  };
- if(user.role==='master'){const b=document.createElement('button');b.textContent='👑 Management';b.onclick=()=>page('manage');document.querySelector('.actions').append(b);const analytics=document.createElement('a');analytics.href='../management/analytics.html';analytics.textContent='Management analytics';document.querySelector('.actions').append(analytics)}
+
  const profile=$('profile-form');profile.elements.name.value=user.name||'';profile.elements.email.value=user.email||'';
  w6ProvinceField(profile.elements.province,user.province||'');
  profile.onsubmit=async e=>{e.preventDefault();try{let r;if(guest){const local=W6Auth.guestData();local.prefs={...local.prefs,name:profile.elements.name.value,province:profile.elements.province.value};W6Auth.saveGuest(local);r={user:{...user,name:local.prefs.name,province:profile.elements.province.value}}}else r=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:profile.elements.name.value,province:profile.elements.province.value}});user=r.user;$('greeting').textContent='Welcome back, '+user.name.split(/\s+/)[0];message('Profile saved.')}catch(err){message(err.message)}};
@@ -110,7 +110,7 @@
    items.forEach(item=>{
      const row=document.createElement('article');row.className='place';const copy=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
      title.textContent=item.name||'Place';meta.textContent=item.city||'';copy.append(title,meta);row.append(copy);
-     const key=item.storeId||item.id;if(/^\d+$/.test(String(key||''))){const a=document.createElement('a');a.href='../index.html?w6open=1&store='+encodeURIComponent(key);a.textContent='Open on map ↗';row.append(a)}
+     const key=item.storeId||item.id;if(/^\d+$/.test(String(key||''))){const a=document.createElement('a');a.href='../index.html?w6open=1&mode=member&store='+encodeURIComponent(key);a.textContent='Open on map ↗';row.append(a)}
      box.append(row);
    });
  }
@@ -144,7 +144,7 @@
    const badge=document.createElement('span');badge.className='visit-badge';badge.textContent='Visited';
    row.append(title,badge);
    const date=new Date(item.when||item.date||'');if(Number.isFinite(date.getTime())){const meta=document.createElement('small');meta.textContent=date.toLocaleDateString();row.append(meta)}
-   const id=item.storeId||item.id;if(/^\d+$/.test(String(id||''))){const link=document.createElement('a');link.href='../index.html?w6open=1&store='+encodeURIComponent(id);link.textContent='Open on map ↗';row.append(link)}
+   const id=item.storeId||item.id;if(/^\d+$/.test(String(id||''))){const link=document.createElement('a');link.href='../index.html?w6open=1&mode=member&store='+encodeURIComponent(id);link.textContent='Open on map ↗';row.append(link)}
    group.append(row);
   }
   box.append(group);

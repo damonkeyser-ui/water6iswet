@@ -70,6 +70,7 @@
   <script>
     (function(){
       window.w6CanManageMap=false;
+      window.w6MapViewMode='member';
       document.documentElement.classList.add('w6-limited-map');
       function isMasterOnlyLabel(value){return /facilit(?:y|ies)|processing|testing lab|laboratory|\bfarm\b/i.test(value||'');}
       function syncMapAccess(){
@@ -80,19 +81,51 @@
         document.querySelectorAll('#chips [data-f]').forEach(function(chip){
           if(isMasterOnlyLabel(chip.textContent||''))chip.hidden=!allowed;
         });
+        if(!allowed){
+          var select=document.getElementById('filter-type');
+          if(select&&isMasterOnlyLabel(select.value)){select.value='';select.dispatchEvent(new Event('change'));}
+        }
+      }
+      function applyMode(mode){
+        window.w6MapViewMode=mode;
+        window.w6CanManageMap=mode==='master';
+        document.documentElement.classList.toggle('w6-limited-map',!window.w6CanManageMap);
+        syncMapAccess();
+        window.dispatchEvent(new Event('w6-role-ready'));
       }
       document.addEventListener('DOMContentLoaded',syncMapAccess);
       window.addEventListener('w6-role-ready',syncMapAccess);
+      var ready=document.readyState==='loading'?new Promise(function(resolve){
+        document.addEventListener('DOMContentLoaded',resolve,{once:true});
+      }):Promise.resolve();
       if(window.W6Auth&&window.W6Auth.getToken()){
-        window.W6Auth.me().then(function(user){
-          window.w6CanManageMap=!!(user&&user.role==='master');
-          document.documentElement.classList.toggle('w6-limited-map',!window.w6CanManageMap);
-          window.dispatchEvent(new Event('w6-role-ready'));
-        }).catch(function(){
-          window.w6CanManageMap=false;
-          document.documentElement.classList.add('w6-limited-map');
-          window.dispatchEvent(new Event('w6-role-ready'));
-        });
+        Promise.all([window.W6Auth.me(),ready]).then(function(result){
+          var user=result[0], mode='member';
+          if(user&&user.role==='master'){
+            var key='w6_dashboard_mode_'+user.id, params=new URLSearchParams(location.search);
+            var requested=params.get('mode');
+            mode=requested==='member'||requested==='master'?requested:'master';
+            try{
+              if(requested==='member'||requested==='master')localStorage.setItem(key,requested);
+              else {var saved=localStorage.getItem(key);if(saved==='member'||saved==='master')mode=saved;}
+            }catch(e){}
+            if(requested==='member'||requested==='master'){
+              params.delete('mode');
+              try{history.replaceState(history.state,'',location.pathname+(params.toString()?'?'+params.toString():'')+location.hash);}catch(e){}
+            }
+            function checkSavedMode(){
+              try{
+                var saved=localStorage.getItem(key)||'master';
+                if((saved==='member'||saved==='master')&&saved!==mode)location.reload();
+              }catch(e){}
+            }
+            window.addEventListener('storage',function(e){if(e.key===key)checkSavedMode();});
+            window.addEventListener('pageshow',function(e){if(e.persisted)checkSavedMode();});
+          }
+          applyMode(mode);
+        }).catch(function(){applyMode('member');});
+      }else{
+        ready.then(function(){applyMode('member');});
       }
     })();
   </script>
@@ -3295,6 +3328,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
   #modal-box .w6-hours-extra,#modal-box .w6-hours-note{font-size:.78rem;line-height:1.45;overflow-wrap:anywhere;color:#a8bcae}
   #modal-box .w6-hours-note{margin-top:.4rem;color:#d9bf86}
 </style>
+<style id="w6-role-separation">html.w6-limited-map #map-legend .item:has(.cov-swatch){display:none!important}html:not(.w6-limited-map) #personal-visited-content{display:none!important}</style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -5399,7 +5433,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
       try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
       scheduleAutoSave();
     }
-    function isDeadWeb(id) { return loadIdList(DEAD_WEB_KEY).map(Number).includes(Number(id)); }
+    function isDeadWeb(id) { return window.w6CanManageMap && loadIdList(DEAD_WEB_KEY).map(Number).includes(Number(id)); }
     function toggleDeadWeb(id) {
       let a = loadIdList(DEAD_WEB_KEY).map(Number);
       id = Number(id);
@@ -5409,6 +5443,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
     }
     var _hidRaw = null, _hidSet = new Set();
     function hiddenSet() {
+      if (!window.w6CanManageMap) return new Set();
       var raw = '[]';
       try { raw = localStorage.getItem(HIDDEN_KEY) || '[]'; } catch (e) {}
       if (raw !== _hidRaw) { _hidRaw = raw; _hidSet = new Set(loadIdList(HIDDEN_KEY).map(Number)); }
@@ -5495,6 +5530,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
     // Inline onclick handlers can only reach window globals, so expose it like unhideStoreFromUI
     window.deleteStoreFromUI = deleteStoreFromUI;
     function closedSet() {
+      if (!window.w6CanManageMap) return new Set();
       try { return new Set(loadIdList(CLOSED_KEY).map(Number)); } catch (e) { return new Set(); }
     }
     function isClosed(id) { return closedSet().has(Number(id)); }
@@ -5598,6 +5634,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
       STORES.forEach(function(s) { byId[Number(s.id)] = s; });
       customs.forEach(function(c) {
         if (!c || c.id == null) return;
+        if (!window.w6CanManageMap && /facility|processing|testing lab|laboratory|\bfarm\b/i.test(String(c.type||'')+' '+String(c.name||''))) return;
         var id = Number(c.id);
         var row = {
           id: id,
@@ -6264,6 +6301,7 @@ function exportVisitedCsv() {
     /* In-memory caches — parsing localStorage on every tap was a big lag source */
     var _visCache = null, _unsCache = null;
     function loadVisited() {
+      if (!window.w6CanManageMap) return new Set();
       if (_visCache) return _visCache;
       try {
         var arr = JSON.parse(localStorage.getItem(VISITED_KEY) || '[]') || [];
@@ -6279,6 +6317,7 @@ function exportVisitedCsv() {
     function isVisited(id) { return loadVisited().has(Number(id)); }
 
     function loadUnsuccess() {
+      if (!window.w6CanManageMap) return new Set();
       if (_unsCache) return _unsCache;
       try {
         var arr = JSON.parse(localStorage.getItem(UNSUCCESS_KEY) || '[]') || [];
