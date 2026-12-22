@@ -19,7 +19,7 @@ test('Pages build excludes backend and private files', async () => {
     await fs.writeFile(path.join(root,'user','server.mjs'),'private');
     await buildPages(root);
     await fs.access(path.join(root,'dist','user','example.js'));
-    for(const file of ['owner-backend','docs','user/.env','user/server.mjs'])
+    for(const file of ['owner-backend','docs','owner','user/.env','user/server.mjs'])
       await assert.rejects(fs.access(path.join(root,'dist',file)));
   } finally { await fs.rm(root,{recursive:true,force:true}); }
 });
