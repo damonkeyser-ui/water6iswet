@@ -38,8 +38,38 @@ export function createServiceInsights(){
   async function stripe(){
     const key=process.env.STRIPE_SECRET_KEY;
     if(!key)return result('Stripe','not configured',{},'Subscription analytics requires Stripe configuration.');
-    const d=await json('https://api.stripe.com/v1/subscriptions?status=active&limit=100',{headers:bearer(key)});
-    return result('Stripe','available',{'Active subscriptions':(d.data?.length||0)+(d.has_more?'+':'')},'Up to 100 records counted.');
+    const headers=bearer(key);
+    async function list(status){
+      const rows=[];let after='',more=false;
+      for(let page=0;page<5;page++){
+        const params=new URLSearchParams({status,limit:'100'});
+        if(after)params.set('starting_after',after);
+        const d=await json('https://api.stripe.com/v1/subscriptions?'+params,{headers});
+        const batch=Array.isArray(d.data)?d.data:[];rows.push(...batch);
+        more=!!d.has_more;if(!more||!batch.length)break;after=batch.at(-1).id;
+      }
+      return {rows,more};
+    }
+    const [active,canceled]=await Promise.all([list('active'),list('canceled')]);
+    const currencies={},factors={day:365.25/12,week:52/12,month:1,year:1/12};
+    let unsupported=0;
+    for(const sub of active.rows){
+      if(sub.items?.has_more)unsupported++;
+      for(const item of sub.items?.data||[]){
+        const p=item.price,r=p?.recurring,amount=Number(p?.unit_amount_decimal??p?.unit_amount);
+        if(!r||r.usage_type==='metered'||p?.unit_amount===null||!Number.isFinite(amount)||!factors[r.interval]||!p.currency){unsupported++;continue}
+        const qty=Number(item.quantity??1),factor=factors[r.interval]/Math.max(1,r.interval_count||1);
+        if(!Number.isFinite(qty)||qty<0){unsupported++;continue}
+        const currency=p.currency.toUpperCase();currencies[currency]=(currencies[currency]||0)+amount*qty*factor;
+      }
+    }
+    for(const currency of Object.keys(currencies))currencies[currency]=Math.round(currencies[currency]);
+    const cutoff=Math.floor(Date.now()/1000)-30*86400;
+    const cancelCount=canceled.rows.filter(s=>Number(s.canceled_at)>=cutoff).length;
+    const service=result('Stripe','available',{'Active subscriptions':active.rows.length+(active.more?'+':''),'Cancellations · 30d':cancelCount+(canceled.more?'+':'')},'Read-only subscription summaries; lists capped at 500 each.');
+    service.revenue={monthlyMinorUnits:currencies,partial:active.more||unsupported>0,unsupported,cancellationsPartial:canceled.more,
+      note:'Estimated recurring list price before discounts, tax and refunds. Excludes metered and unsupported prices.'};
+    return service;
   }
   async function bird(){
     const key=process.env.BIRD_API_KEY,region=key?.match(/^bk_(us1|eu1)_/)?.[1];

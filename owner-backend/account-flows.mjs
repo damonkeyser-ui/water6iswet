@@ -73,6 +73,7 @@ export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,new
    for(const [t,s] of Object.entries(db.sessions))if(s.userId===u.id)delete db.sessions[t];
    db.claims=db.claims.filter(c=>c.userId!==u.id);
    if(db.activitySeen)delete db.activitySeen[u.id];
+   if(db.insightMetrics?.memberDays)delete db.insightMetrics.memberDays[u.id];
    save();res.json({ok:true});
  });
 }

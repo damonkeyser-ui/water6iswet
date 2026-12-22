@@ -13,6 +13,7 @@ import { installSecurity } from './security.mjs';
 import { createServerMonitor } from './server-monitor.mjs';
 import { createServiceInsights } from './service-insights.mjs';
 import { registerPrivacy } from './privacy.mjs';
+import { createAnalyticsInsights } from './analytics-insights.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -28,6 +29,11 @@ installSecurity(app, cors);
 app.use('/api/billing/webhook', express.raw({type:'application/json',limit:'256kb'}));
 app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+// Record only aggregate login outcomes; never capture credentials or addresses.
+app.use('/api/auth/login',(req,res,next)=>{
+  if(req.method==='POST')res.once('finish',()=>insights.auth(res.statusCode));
+  next();
+});
 const authAttempts = new Map();
 app.use(['/api/auth/login', '/api/auth/register', '/api/auth/register-owner'], (req, res, next) => {
   if (req.method !== 'POST') return next();
@@ -72,6 +78,7 @@ function refreshSubscription(u) {
 const storage = await openStore(DATA_DIR);
 const db = storage.db;
 const saveDb = storage.save;
+const insights=createAnalyticsInsights(db,saveDb);
 const serviceInsights=createServiceInsights();
 const serverMonitor = createServerMonitor({ getUserId: req => authUser(req)?.id });
 app.use(serverMonitor.middleware);
@@ -150,6 +157,11 @@ app.get('/api/ops/services', async (req,res,next) => {
   if(user.role!=='master')return res.status(403).json({error:'Master access required.'});
   try{return res.json(await serviceInsights.snapshot());}catch(error){return next(error);}
 });
+app.get('/api/ops/insights',async(req,res,next)=>{
+  const user=requireAuth(req,res);if(!user)return;
+  if(user.role!=='master')return res.status(403).json({error:'Master access required.'});
+  try{return res.json(insights.snapshot(req.query.days,await getListings()));}catch(error){return next(error);}
+});
 app.get('/api/ops/overview', (req,res) => {
   const user=requireAuth(req,res); if(!user)return;
   if(user.role!=='master')return res.status(403).json({error:'Master access required.'});
@@ -166,7 +178,8 @@ db.activitySeen ||= {};
 app.post('/api/activity/heartbeat',(req,res)=>{
   const u=requireAuth(req,res);if(!u)return;
   const now=Date.now();
-  if(now-(db.activitySeen[u.id]||0)>55000){db.activitySeen[u.id]=now;saveDb();}
+  const newDay=u.role!=='master'&&insights.heartbeat(u.id);
+  if(now-(db.activitySeen[u.id]||0)>55000||newDay){db.activitySeen[u.id]=now;saveDb();}
   res.json({ok:true});
 });
 app.get('/api/admin/site-analytics',(req,res)=>{
@@ -431,11 +444,21 @@ app.delete('/api/stores/:storeId/events/:eventId', (req, res) => {
   db.storeEvents[storeId] = remaining; saveDb(); res.json({ ok: true });
 });
 
-app.post('/api/analytics/track', (req, res) => {
+const trackingLimits=new Map();
+setInterval(()=>trackingLimits.clear(),60000).unref();
+app.post('/api/analytics/track', async (req, res, next) => {
+  const key=req.ip, hits=trackingLimits.get(key)||0;
+  if(hits>=120||(!trackingLimits.has(key)&&trackingLimits.size>=20000))return res.status(429).json({error:'Too many requests.'});
+  trackingLimits.set(key,hits+1);
   const { storeId, event } = req.body || {};
   if (!/^[1-9]\d{0,8}$/.test(String(storeId)) || !['pin_open', 'directions', 'website', 'phone'].includes(event)) {
     return res.status(400).json({ error: 'Valid listing and activity required' });
   }
+  try {
+    if(String(storeId)!=='999999999'&&!(await getListings()).has(String(storeId)))return res.status(404).json({error:'Listing not found.'});
+  } catch(error){return next(error);}
+  insights.action(storeId,event);
+  insights.live(event,storeId);
   const counts = db.analyticsCounts[String(storeId)] ||= {};
   counts[event] = (counts[event] || 0) + 1;
   db.analytics.push({ storeId: Number(storeId), event, at: new Date().toISOString() });

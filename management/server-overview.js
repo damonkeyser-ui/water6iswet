@@ -148,10 +148,11 @@
     if(busy)return;const token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token');if(!token){$('updated').textContent='Master sign-in required.';return}
     busy=true;$('refresh').disabled=true;const api=(window.W6_OWNER_API||location.origin).replace(/\/$/,'');
     const get=async path=>{const r=await fetch(api+path,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error(r.status===403?'Master access required.':'Metrics unavailable.');return r.json()};
-    try{data=await get('/api/ops/overview');kpis(data);chart();gauges(data);deepRender(data);$('updated').textContent='Updated '+new Date(data.measuredAt).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST \u00b7 '+data.scope}
+    try{data=await get('/api/ops/overview');root.w6PlatformData=data;root.dispatchEvent(new Event('w6-platform'));kpis(data);chart();gauges(data);deepRender(data);$('updated').textContent='Updated '+new Date(data.measuredAt).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST \u00b7 '+data.scope}
     catch(e){$('updated').textContent=e.message}
-    try{services(await get('/api/ops/services'))}catch(e){$('services-status').textContent='Provider summaries unavailable.'}
+    try{const svc=await get('/api/ops/services');root.w6ServiceData=svc;services(svc);root.dispatchEvent(new Event('w6-services'))}catch(e){$('services-status').textContent='Provider summaries unavailable.'}
     busy=false;$('refresh').disabled=false;
   }
+  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=1';document.head.append(studio);
   $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();
