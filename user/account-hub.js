@@ -15,13 +15,25 @@
  window.w6HubIdentity=String(user.id||'')+':'+user.role;
  const reveal=()=>document.documentElement.classList.remove('account-pending');
  const params=new URLSearchParams(location.search);
- if(user.role==='master'&&params.get('mode')!=='member'&&params.get('view')!=='profile'){window.W6MasterDashboard.mount();reveal();return}
+ if(user.role==='master'){
+   const key='w6_dashboard_mode_'+user.id;
+   let remembered='master';
+   try{
+     const chosen=params.get('mode');
+     if(chosen==='member'||chosen==='master')localStorage.setItem(key,chosen);
+     remembered=localStorage.getItem(key)||'master';
+   }catch(_){}
+   const mode=params.get('mode')||remembered;
+   if(mode!=='member'&&params.get('view')!=='profile'){
+     window.W6MasterDashboard.mount();reveal();return
+   }
+ }
  let data={saved:[],visited:[]},access=null,stores=[],studioLoaded=false;
  const names={home:'Overview',saved:'Favourites',visits:'Visits',membership:'Membership',profile:'Profile',report:'Report an issue'};
  const aliases={visited:'visits',dashboard:'home',admin:'manage',owner:'home'};
  function page(name,push=true){
    name=aliases[name]||name;
-   if(user.role==='master'&&name==='manage'){location.assign('dashboard.html?view=home');return}
+   if(user.role==='master'&&name==='manage'){location.assign('dashboard.html?view=home&mode=master');return}
    if(!names[name]||name==='studio'||(name==='manage'&&user.role!=='master'))name='home';
    $('back-overview').hidden=name==='home';
    panels.forEach(p=>p.hidden=p.dataset.panel!==name);
