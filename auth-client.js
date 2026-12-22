@@ -145,6 +145,22 @@
     location.href = mapUrl();
   }
 
+  // Visible signed-in activity supports aggregate audience and retention analytics.
+  // The server enforces account-level throttling and excludes master accounts.
+  var lastHeartbeat=0,heartbeatBusy=false;
+  function sendHeartbeat() {
+    var user=getUser(),token=getToken(),now=Date.now();
+    if(document.hidden||!token||!user||user.role==='master'||heartbeatBusy||now-lastHeartbeat<60000)return;
+    lastHeartbeat=now;heartbeatBusy=true;
+    request('/api/activity/heartbeat',{method:'POST'}).catch(function(){}).finally(function(){heartbeatBusy=false});
+  }
+  if(typeof document!=='undefined'){
+    document.addEventListener('visibilitychange',sendHeartbeat);
+    global.addEventListener('storage',sendHeartbeat);
+    global.setInterval(sendHeartbeat,60000);
+    sendHeartbeat();
+  }
+
   global.W6Auth = {
     apiBase: apiBase, getToken: getToken, getUser: getUser, setSession: setSession,
     guestData: guestData, saveGuest: saveGuest, mergeGuest: mergeGuest,
