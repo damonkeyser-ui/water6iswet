@@ -14,6 +14,7 @@ import { createServerMonitor } from './server-monitor.mjs';
 import { createServiceInsights } from './service-insights.mjs';
 import { registerPrivacy } from './privacy.mjs';
 import { createAnalyticsInsights } from './analytics-insights.mjs';
+import { createAdvancedInsights, deviceClass, resolveReportRange } from './advanced-insights.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -31,7 +32,7 @@ app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 // Record only aggregate login outcomes; never capture credentials or addresses.
 app.use('/api/auth/login',(req,res,next)=>{
-  if(req.method==='POST')res.once('finish',()=>insights.auth(res.statusCode));
+  if(req.method==='POST')res.once('finish',()=>{insights.auth(res.statusCode);advanced.auth(res.statusCode)});
   next();
 });
 const authAttempts = new Map();
@@ -79,9 +80,22 @@ const storage = await openStore(DATA_DIR);
 const db = storage.db;
 const saveDb = storage.save;
 const insights=createAnalyticsInsights(db,saveDb);
+const advanced=createAdvancedInsights(db,saveDb);
 const serviceInsights=createServiceInsights();
 const serverMonitor = createServerMonitor({ getUserId: req => authUser(req)?.id });
 app.use(serverMonitor.middleware);
+function checkOperations(){
+  try{advanced.sampleBilling();advanced.evaluate(serverMonitor.snapshot(db,storage.kind));}
+  catch(error){console.error('Operations check failed:',error.message);}
+}
+setTimeout(checkOperations,15000).unref();
+setInterval(checkOperations,60000).unref();
+async function checkProviders(){
+  try{advanced.providers(await serviceInsights.health());}
+  catch(error){console.error('Provider check failed:',error.message);}
+}
+setTimeout(checkProviders,30000).unref();
+setInterval(checkProviders,600000).unref();
 const getListings = createListingCache(__dirname);
 registerMasterListings(app, db, saveDb, requireAuth, createListingCache(__dirname, true));
 if (!db.analyticsCounts) {
@@ -160,7 +174,11 @@ app.get('/api/ops/services', async (req,res,next) => {
 app.get('/api/ops/insights',async(req,res,next)=>{
   const user=requireAuth(req,res);if(!user)return;
   if(user.role!=='master')return res.status(403).json({error:'Master access required.'});
-  try{return res.json(insights.snapshot(req.query.days,await getListings()));}catch(error){return next(error);}
+  let range=null;
+  if(req.query.start||req.query.end){try{range=resolveReportRange(req.query.start,req.query.end)}catch(error){return res.status(400).json({error:error.message})}}
+  try{const listings=await getListings(),base=insights.snapshot(req.query.days,listings,range);
+    return res.json({...base,advanced:advanced.snapshot(base.series.map(d=>d.date),listings)});
+  }catch(error){return next(error);}
 });
 app.get('/api/ops/overview', (req,res) => {
   const user=requireAuth(req,res); if(!user)return;
@@ -179,7 +197,8 @@ app.post('/api/activity/heartbeat',(req,res)=>{
   const u=requireAuth(req,res);if(!u)return;
   const now=Date.now();
   const newDay=u.role!=='master'&&insights.heartbeat(u.id);
-  if(now-(db.activitySeen[u.id]||0)>55000||newDay){db.activitySeen[u.id]=now;saveDb();}
+  const newDevice=u.role!=='master'&&advanced.device(u.id,deviceClass(req.headers['user-agent']));
+  if(now-(db.activitySeen[u.id]||0)>55000||newDay||newDevice){db.activitySeen[u.id]=now;saveDb();}
   res.json({ok:true});
 });
 app.get('/api/admin/site-analytics',(req,res)=>{
@@ -205,7 +224,7 @@ app.get('/api/admin/site-analytics',(req,res)=>{
     subscribers:members.filter(x=>entitled(x)).length,active,saved,visits,counts,series,
     new24h:members.filter(x=>Date.parse(x.createdAt)>now-86400000).length});
 });
-registerBilling(app, db, saveDb, requireAuth);
+registerBilling(app, db, saveDb, requireAuth, advanced);
 app.use('/api/stores', (req,res,next)=>{
   if(!billingReady()||!['POST','DELETE'].includes(req.method)||!/^\/[^/]+\/(deals|events|promotions)(\/|$)/.test(req.path))return next();
   const user=requireAuth(req,res);if(!user)return;
@@ -458,6 +477,7 @@ app.post('/api/analytics/track', async (req, res, next) => {
     if(String(storeId)!=='999999999'&&!(await getListings()).has(String(storeId)))return res.status(404).json({error:'Listing not found.'});
   } catch(error){return next(error);}
   insights.action(storeId,event);
+  if(String(storeId)==='999999999'&&event==='website')advanced.placement(req.body?.placement);
   insights.live(event,storeId);
   const counts = db.analyticsCounts[String(storeId)] ||= {};
   counts[event] = (counts[event] || 0) + 1;

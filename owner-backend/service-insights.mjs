@@ -67,7 +67,7 @@ export function createServiceInsights(){
     const cutoff=Math.floor(Date.now()/1000)-30*86400;
     const cancelCount=canceled.rows.filter(s=>Number(s.canceled_at)>=cutoff).length;
     const service=result('Stripe','available',{'Active subscriptions':active.rows.length+(active.more?'+':''),'Cancellations · 30d':cancelCount+(canceled.more?'+':'')},'Read-only subscription summaries; lists capped at 500 each.');
-    service.revenue={monthlyMinorUnits:currencies,partial:active.more||unsupported>0,unsupported,cancellationsPartial:canceled.more,
+    service.revenue={mode:key.startsWith('sk_live_')||key.startsWith('rk_live_')?'live':key.startsWith('sk_test_')||key.startsWith('rk_test_')?'test':'unknown',monthlyMinorUnits:currencies,partial:active.more||unsupported>0,unsupported,cancellationsPartial:canceled.more,
       note:'Estimated recurring list price before discounts, tax and refunds. Excludes metered and unsupported prices.'};
     return service;
   }
@@ -95,5 +95,21 @@ export function createServiceInsights(){
     })).then(services=>{cached={updatedAt:Date.now(),services};expires=Date.now()+300000;return cached}).finally(()=>{pending=null});
     return pending;
   }
-  return {snapshot};
+  // Lightweight connection checks for the in-app operations monitor.
+  async function health(){
+    async function stripeHealth(){
+      const key=process.env.STRIPE_SECRET_KEY;if(!key)return result('Stripe','not configured');
+      await json('https://api.stripe.com/v1/subscriptions?limit=1',{headers:bearer(key)});
+      return result('Stripe','available');
+    }
+    async function resendHealth(){
+      const key=process.env.RESEND_API_KEY;if(!key)return result('Resend','not configured');
+      await json('https://api.resend.com/emails?limit=1',{headers:bearer(key)});
+      return result('Resend','available');
+    }
+    return Promise.all([['GitHub',github],['Cloudflare',cloudflare],['Stripe',stripeHealth],['Bird',bird],['Resend',resendHealth]].map(async([name,fn])=>{
+      try{return await fn()}catch{return result(name,'unavailable');}
+    }));
+  }
+  return {snapshot,health};
 }

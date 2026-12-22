@@ -26,7 +26,7 @@
    if(checking)return;checking=true;
    try{
      if(!window.W6Auth||!W6Auth.getToken()){result(false,'Create an account or sign in. An active monthly membership is required.');return}
-     const a=await W6Auth.request('/api/billing/access');
+     const a=await W6Auth.request('/api/billing/access?source=map');
      if(a.access){result(true);return}
      result(false,'Your account needs an active monthly membership to open the map.',true);
    }catch(e){

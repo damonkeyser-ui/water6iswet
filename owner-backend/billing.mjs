@@ -8,7 +8,7 @@ export function entitled(user,plan='member'){
   if(!user.subscriptionEndsAt||Date.parse(user.subscriptionEndsAt)<=Date.now())return false;
   return plan==='member'||user.plan==='owner';
 }
-export function registerBilling(app,db,save,requireAuth){
+export function registerBilling(app,db,save,requireAuth,advanced){
   const secret=process.env.STRIPE_SECRET_KEY,webhook=process.env.STRIPE_WEBHOOK_SECRET;
   const prices={member:process.env.STRIPE_PRICE_MEMBER_V2,owner:process.env.STRIPE_PRICE_OWNER_V2};
   const site=(process.env.PUBLIC_SITE_URL||'https://water6iswet.pages.dev').replace(/\/$/,'');
@@ -20,6 +20,7 @@ export function registerBilling(app,db,save,requireAuth){
   app.get('/api/billing/config',(req,res)=>res.json({enforced:true,checkoutAvailable:billingReady()}));
   app.get('/api/billing/access',(req,res)=>{
     const u=requireAuth(req,res);if(!u)return;
+    if(req.query.source==='map'&&entitled(u)&&advanced?.milestone(u,'map'))save();
     res.json({access:entitled(u),ownerAccess:entitled(u,'owner'),plan:u.plan||'free',status:u.subscriptionStatus,endsAt:u.subscriptionEndsAt||null,checkoutAvailable:billingReady()});
   });
   app.post('/api/billing/checkout',async(req,res)=>{
@@ -40,6 +41,7 @@ export function registerBilling(app,db,save,requireAuth){
         'metadata[userId]':u.id,'metadata[plan]':plan,'subscription_data[metadata][userId]':u.id,'subscription_data[metadata][plan]':plan};
       if(u.stripeCustomer)params.customer=u.stripeCustomer;else params.customer_email=u.email;
       const session=await stripe('checkout/sessions',params);
+      if(advanced?.milestone(u,'checkout'))save();
       res.json({url:session.url});
     }catch(error){res.status(503).json({error:error.message})}
   });
@@ -73,13 +75,19 @@ export function registerBilling(app,db,save,requireAuth){
     if(['customer.subscription.created','customer.subscription.updated','customer.subscription.deleted'].includes(event.type)){
       const sub=event.data.object,u=db.users.find(x=>x.id===sub.metadata?.userId);
       if(u&&u.role!=='master'&&event.created>=(u.billingEventAt||0)){
+        const wasActive=!!u.stripeSubscription&&u.subscriptionStatus==='active';
+        const hadSubscription=!!u.stripeSubscription;
         const price=sub.items?.data?.[0]?.price?.id;
         const plan=Object.keys(prices).find(k=>prices[k]&&prices[k]===price) || (price&&price===process.env.STRIPE_PRICE_MEMBER?'member':price&&price===process.env.STRIPE_PRICE_OWNER?'owner':null);
         const end=sub.current_period_end||sub.items?.data?.[0]?.current_period_end;
         u.billingEventAt=event.created;u.stripeCustomer=typeof sub.customer==='string'?sub.customer:sub.customer?.id;
         u.stripeSubscription=event.type==='customer.subscription.deleted'?null:sub.id;
         u.plan=plan||'free';u.subscriptionStatus=event.type!=='customer.subscription.deleted'&&['active','trialing'].includes(sub.status)&&plan?'active':'inactive';
-        u.subscriptionEndsAt=end?new Date(end*1000).toISOString():null;save();
+        u.subscriptionEndsAt=end?new Date(end*1000).toISOString():null;
+        const active=!!u.stripeSubscription&&u.subscriptionStatus==='active';
+        if(active){advanced?.milestone(u,'paid');if(!wasActive)advanced?.billing(event.id,'activated');}
+        if(event.type==='customer.subscription.deleted'&&hadSubscription)advanced?.billing(event.id,'canceled');
+        save();
       }
     }
     res.json({received:true});
