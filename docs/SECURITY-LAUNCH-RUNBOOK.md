@@ -91,3 +91,8 @@ Cloudflare Pages should build with `node tools/build-pages.mjs` and publish
 credentials. Verify the deployed map and profile, and confirm backend source
 URLs return 404. Historical deployment URLs and public Git history require
 separate review. Changing repository visibility can affect GitHub Pages.
+
+GitHub Pages also uses `.github/workflows/publish-static-pages.yml` to publish
+only `dist`. The repository remains public by owner choice. Anyone can still
+read the repository and browser-delivered code. Verify the Pages deployment
+and source URLs after changing its publishing source.
