@@ -52,7 +52,7 @@ window.W6MasterDashboard={mount(){
  .master-shell .master-tabs button,.master-shell .master-menu-toggle,.master-shell .master-menu-link{background:#111914;color:#c4d4c8;border:0;box-shadow:none;min-height:42px;border-radius:11px;padding:9px 14px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer}
  .master-shell .master-tabs button:hover,.master-shell .master-menu-toggle:hover,.master-shell .master-menu-link:hover{background:#1a2a1e;color:#e8f0e9;box-shadow:none}
  .master-shell .master-tabs button[aria-pressed=true],.master-shell .master-menu-toggle[aria-expanded=true],.master-shell .master-menu-link[aria-current=page]{background:#22c55e;color:#052e16;border:0;box-shadow:none}
- .master-shell button:focus-visible{outline:2px solid #e8f0e9;outline-offset:3px}
+ .master-shell button:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
  .master-menu-wrap{position:relative;flex:none}
  .master-shell .master-menu-toggle{display:inline-flex;align-items:center;gap:9px}
  .master-menu-icon{display:inline-flex;flex-direction:column;gap:4px;width:17px}
@@ -136,7 +136,7 @@ window.W6MasterDashboard={mount(){
 
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=15';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=16';document.head.append(platformScript);
  const commandTab=document.createElement('button');commandTab.type='button';commandTab.dataset.masterTab='command';commandTab.setAttribute('aria-pressed','false');commandTab.textContent='Command center';root.querySelector('.master-tabs').append(commandTab);
  const commandPanel=document.createElement('section');commandPanel.dataset.masterPanel='command';commandPanel.hidden=true;commandPanel.id='w6-command-panel';root.querySelector('.master-shell').append(commandPanel);
  const exportTab=document.createElement('button');exportTab.type='button';exportTab.dataset.masterTab='exports';exportTab.setAttribute('aria-pressed','false');exportTab.textContent='Reports & export';root.querySelector('.master-tabs').append(exportTab);

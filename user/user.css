@@ -219,3 +219,6 @@ button { cursor: pointer; border: none; background: none; }
 .auth-simple .auth-form input{background:#0b0f0c;border-color:#243028;border-radius:10px;color:#e8f0e9;font-size:16px}
 .auth-simple .auth-form .btn{background:#22c55e;color:#052e16;border-radius:10px;font-weight:700}
 .auth-simple .auth-form .btn:hover{background:#4ade80}
+
+.auth-form select{width:100%;min-height:44px;padding:10px 12px;background:#101a14;color:#e8f0e9;border:1px solid #345441;border-radius:10px;font:inherit;font-size:16px}
+.auth-form small,.profile-form small{display:block;color:#9db5a3;font-size:12px;line-height:1.5;margin-top:4px}

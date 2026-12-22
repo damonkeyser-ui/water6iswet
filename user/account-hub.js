@@ -3,7 +3,7 @@
  const message=(text)=>{const el=$('hub-message');el.textContent=text;el.hidden=!text};
  const guest=new URLSearchParams(location.search).get('guest')==='1';
  let user;
- try{user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',email:'',role:'guest'}:await W6Auth.me(true)}
+ try{user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',province:W6Auth.guestData().prefs?.province||'',email:'',role:'guest'}:await W6Auth.me(true)}
  catch(err){
    const box=document.createElement('div');box.style.cssText='padding:24px;color:#e8f0e9;font:16px system-ui';
    const text=document.createElement('p');text.textContent='Your session could not be checked. Please retry.';
@@ -68,7 +68,8 @@
  };
  if(user.role==='master'){const b=document.createElement('button');b.textContent='👑 Management';b.onclick=()=>page('manage');document.querySelector('.actions').append(b);const analytics=document.createElement('a');analytics.href='../management/analytics.html';analytics.textContent='Management analytics';document.querySelector('.actions').append(analytics)}
  const profile=$('profile-form');profile.elements.name.value=user.name||'';profile.elements.email.value=user.email||'';
- profile.onsubmit=async e=>{e.preventDefault();try{let r;if(guest){const local=W6Auth.guestData();local.prefs={...local.prefs,name:profile.elements.name.value};W6Auth.saveGuest(local);r={user:{...user,name:local.prefs.name}}}else r=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:profile.elements.name.value}});user=r.user;$('greeting').textContent='Welcome back, '+user.name.split(/\s+/)[0];message('Profile saved.')}catch(err){message(err.message)}};
+ w6ProvinceField(profile.elements.province,user.province||'');
+ profile.onsubmit=async e=>{e.preventDefault();try{let r;if(guest){const local=W6Auth.guestData();local.prefs={...local.prefs,name:profile.elements.name.value,province:profile.elements.province.value};W6Auth.saveGuest(local);r={user:{...user,name:local.prefs.name,province:profile.elements.province.value}}}else r=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:profile.elements.name.value,province:profile.elements.province.value}});user=r.user;$('greeting').textContent='Welcome back, '+user.name.split(/\s+/)[0];message('Profile saved.')}catch(err){message(err.message)}};
  const reportForm=$('report-form');
  reportForm.onsubmit=async e=>{
    e.preventDefault();const status=$('report-status'),button=reportForm.querySelector('button');button.disabled=true;status.textContent='Sending…';

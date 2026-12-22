@@ -80,10 +80,38 @@
     .master-shell #insight-studio input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#22c55e}
     .master-shell #insight-studio .is-detail button:focus-visible{outline:2px solid #22c55e;outline-offset:2px}
   `;
+  navigationStyle.textContent+=`
+    .master-shell :is(section,article,div,h1,h2,h3,h4,p,svg):focus{outline:none!important;box-shadow:none!important}
+    .master-shell #insight-studio .is-alert.warn{border:1px solid #f05252;border-left:4px solid #ff4545;background:linear-gradient(110deg,#3a171b,#191416);color:#ffe4e4}
+    .master-shell #insight-studio .is-attention-title{font-size:18px;color:#ff7777}
+    .master-shell #insight-studio .is-alert:not(.warn) .is-attention-title{color:#48e785}
+    .master-shell #insight-studio .is-attention-list{display:grid;gap:9px}
+    .master-shell #insight-studio .is-issue{display:grid;gap:3px;padding:12px;border-radius:10px;background:#351c20;border-left:3px solid #ff5252;color:#ffd8d8;overflow-wrap:anywhere}
+    .master-shell #insight-studio .is-issue.warning{background:#382a16;border-color:#ffb547;color:#ffe2a6}
+    .master-shell #insight-studio .is-issue p{font-size:13px;line-height:1.5}
+    .master-shell #insight-studio button{touch-action:manipulation;cursor:pointer;min-height:42px}
+    .master-shell #insight-studio button:focus-visible,.master-shell #insight-studio input:focus-visible{outline:2px solid #4ade80!important;outline-offset:2px}
+    .master-shell #insight-studio svg [tabindex]:focus{outline:none;stroke:#4ade80;stroke-width:2}
+    .master-shell #insight-studio .is-tiles>.is-tile{border-top:3px solid var(--tile-accent,#22c55e);background:linear-gradient(145deg,#16251d,#101813)}
+    .master-shell #insight-studio .is-tiles>.is-tile:nth-child(4n+2){--tile-accent:#49bfff}
+    .master-shell #insight-studio .is-tiles>.is-tile:nth-child(4n+3){--tile-accent:#b58aff}
+    .master-shell #insight-studio .is-tiles>.is-tile:nth-child(4n+4){--tile-accent:#ffb84d}
+    .master-shell #insight-studio .is-tiles>.is-tile .is-tile-hint{color:var(--tile-accent,#4ade80)}
+    .master-shell #insight-studio .is-rank-button{display:grid;gap:7px;width:100%;text-align:left}
+    .master-shell #insight-studio .is-attention-link{justify-self:start}
+    .master-shell #insight-studio .is-mobile-nav{display:none}
+    .master-shell #insight-studio .is-alert:not(.warn) .is-attention-title{color:#4ade80}
+    .master-shell #insight-studio .is-mobile-nav select{width:100%;min-height:46px;border:1px solid #315641;background:#14251c;color:#e8f0e9;border-radius:10px;font:inherit;padding:8px 12px}
+    @media(max-width:760px){.master-shell #insight-studio .is-mobile-nav{display:grid;gap:6px;color:#8fe5ac;font-weight:650}}
+    .master-shell #insight-studio :is(button,select,summary){touch-action:manipulation}
+    .master-shell #insight-studio :is(select,summary):focus-visible{outline:2px solid #4ade80;outline-offset:2px}
+    .master-shell #insight-studio :is(section,article,div,h1,h2,h3,p,svg):focus-visible{outline:none!important}
+    .master-shell #insight-studio .is-tiles>.is-tile:hover{background:#1b3023}
+  `;
   document.head.append(navigationStyle);
   const host=document.createElement('section');host.id='insight-studio';
   host.innerHTML='<div class="is-head"><div><div class="is-kicker">ANALYTICS STUDIO</div><h2>Site intelligence</h2><p class="is-muted" id="is-status" role="status">Loading insights...</p></div><div class="is-controls" id="is-period" aria-label="Date range"></div></div>'+
-  '<div class="is-panel is-alert" id="is-signals" role="status"></div>'+
+  '<div class="is-panel is-alert" id="is-signals" role="region" aria-label="Platform alerts"></div>'+
   '<div class="is-workspace"><details class="is-nav-menu" id="is-nav-menu" open><summary>🧭 Sections <span id="is-nav-current"></span></summary><label class="is-nav-search"><span>Find a section</span><input id="is-nav-search" type="search" placeholder="Search sections"></label><nav class="is-tabs" id="is-tabs" aria-label="Analytics sections"></nav><p id="is-nav-empty" class="is-muted" hidden>No matching sections.</p></details>'+
   '<div class="is-main"><div class="is-section-head"><h3 id="is-section-title"></h3><button type="button" id="is-pin">☆ Pin section</button></div><div id="is-content"></div><div id="is-platform" hidden></div></div></div>'+
   '<div class="is-row"><p class="is-muted">Aggregate reports contain no account identities.</p><button type="button" id="is-export">Download CSV</button></div>';
@@ -121,13 +149,22 @@
     {id:'ops',icon:'🛡️',name:'Operations',views:[['platform','Platform health'],['operations','Operations'],['reliability','Reliability'],['security','Security'],['live','Live feed']]},
     {id:'support',icon:'🛠️',name:'Manage',views:[['support','Support'],['quality','Data quality'],['reports','Reports']]}
   ];
+  const mobileNav=el('label','is-mobile-nav','📊 Dashboard section'),mobileSelect=el('select');
+  mobileSelect.setAttribute('aria-label','Dashboard section');
+  for(const g of groups){
+    const group=el('optgroup');group.label=g.name;
+    for(const [id,name] of g.views){const option=el('option','',name);option.value=id;group.append(option)}
+    mobileSelect.append(group);
+  }
+  mobileSelect.value=tab;mobileNav.append(mobileSelect);host.querySelector('.is-head').after(mobileNav);
+  mobileSelect.onchange=()=>selectView(mobileSelect.value);
   function groupFor(id){return groups.find(g=>g.views.some(v=>v[0]===id))||groups[0]}
   if(window.__w6InsightView&&groups.some(g=>g.views.some(v=>v[0]===window.__w6InsightView))){tab=window.__w6InsightView;delete window.__w6InsightView}
   const viewIcons={overview:'🏠',compare:'📊',explorer:'🗂️',audience:'👥',funnel:'🔄',devices:'📱',map:'🗺️',discovery:'🔎',engagement:'⭐',geography:'🌍',business:'🌿',revenue:'💳',platform:'🖥️',operations:'⚙️',reliability:'🛡️',security:'🔐',live:'📡',support:'💬',quality:'📋',reports:'📑'};
   let pins=[];try{pins=JSON.parse(localStorage.getItem('w6_insight_pins')||'[]');if(!Array.isArray(pins))pins=[]}catch{}
   const compact=window.matchMedia('(max-width: 760px)');
   function selectView(id,focus=false){
-    tab=id;metric=id==='map'?'actions':id==='security'?'loginRejected':id==='business'?'bleaf':'registrations';
+    tab=id;mobileSelect.value=id;metric=id==='map'?'actions':id==='security'?'loginRejected':id==='business'?'bleaf':'registrations';
     controls();render();if(compact.matches)$('nav-menu').open=false;
     document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:id}));
     // Keep focus on the navigation control and preserve the scroll position.
@@ -261,7 +298,28 @@
     }
     p.append(list,el('p','is-muted','Steps are counted in order. Checkout and map access are recorded when observed.'));content.append(p);
   }
+  let provinceMetric='active';
+  function provincePanel(){
+    const p=panel('🇿🇦 Province insights','Optional profile selections · selected period · signed-in accounts');
+    const rows=data?.provinceAnalytics;
+    if(!Array.isArray(rows)){p.append(el('p','is-muted','Province analytics are awaiting the backend update.'));return p}
+    const controls=el('div','is-controls');
+    for(const [key,label] of [['active','Active accounts'],['signups','New signups'],['accounts','All accounts']])
+      button(controls,label,provinceMetric===key,()=>{provinceMetric=key;render()});
+    p.append(controls);
+    const max=Math.max(1,...rows.map(r=>r[provinceMetric]||0));
+    for(const r of [...rows].sort((a,b)=>b[provinceMetric]-a[provinceMetric]||a.name.localeCompare(b.name))){
+      const row=el('button','is-rank-button');row.type='button';
+      const head=el('span','is-row');head.append(el('strong','',r.name),el('span','is-read',fmt(r[provinceMetric])));
+      const track=el('span','is-track'),fill=el('i');fill.style.width=(r[provinceMetric]/max*100)+'%';track.append(fill);row.append(head,track);
+      row.onclick=()=>showDetail(r.name,fmt(r[provinceMetric]),fmt(r.signups)+' new signups · '+fmt(r.active)+' active accounts · '+fmt(r.accounts)+' total accounts. Based on current optional profile choices.',[]);
+      p.append(row);
+    }
+    p.append(el('p','is-muted','Province is self-reported and may change. Accounts without a selection appear under Not specified. Activity uses signed-in daily check-ins; history is available for up to 90 days.'));
+    return p;
+  }
   function geography(content){
+    content.append(provincePanel());
     const p=panel('Map activity heatmap','Half-degree grid of listing locations with at least 3 actions. No visitor location is collected.');
     const controls=el('div','is-controls');for(const r of ['South Africa','United Kingdom'])button(controls,r,r===heatRegion,()=>{heatRegion=r;render()});p.append(controls);
     const cells=(data.advanced?.heatmap||[]).filter(c=>c.region===heatRegion);
@@ -334,25 +392,28 @@
     const url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='water6-report-'+source.series[0].date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function signals(){
-    const h=$('signals');h.replaceChildren();const ops=root.w6PlatformData,services=root.w6ServiceData?.services||[];
-    const warnings=[];
-    if(ops?.reasons?.length)warnings.push(...ops.reasons);
-    for(const a of data?.advanced?.alerts.open||[])warnings.push(a.key+': '+a.detail);
-    if(data&&(data.totals.loginLimited>0))warnings.push('Rate-limited sign-ins recorded in this period.');
-    const unavailable=services.filter(s=>s.state==='unavailable');if(unavailable.length)warnings.push('Provider checks unavailable: '+unavailable.map(s=>s.name).join(', '));
-    const unconfigured=services.filter(s=>s.state==='not configured');
-    const attention=[...unconfigured,...unavailable];
-    const recommendations={Cloudflare:'Configure a scoped analytics token and account or zone ID.',Bird:'Verify the sender domain and check the email API key.',Render:'Check the service deployment and instance health.'};
-    const row=el('div','is-row');row.append(el('strong','',warnings.length?'Attention needed':ops?'No current threshold warnings':'Checking platform signals'),el('span','is-muted',services.length?services.filter(s=>s.state==='available').length+' / '+services.length+' providers available':'Provider checks pending'));h.append(row);
-    for(const w of warnings)h.append(el('p','is-warn',w));
-    if(unconfigured.length)h.append(el('p','is-muted','Not configured: '+unconfigured.map(s=>s.name).join(', ')));
-    if(attention.length){const tasks=el('div','is-list');tasks.append(el('strong','','Actions to review'));
-      for(const service of attention)tasks.append(el('p','is-muted',service.name+' · '+(recommendations[service.name]||'Review configuration and connection status.')));
-      h.append(tasks);}
-    if(ops?.requests60m>=30&&ops?.p95Ms>750)h.append(el('p','is-warn','Response times are elevated. Review slow endpoints before considering a larger instance.'));
-    if(ops?.memoryPercent>=80)h.append(el('p','is-warn','Memory is approaching the configured limit. Review sustained usage and restart history.'));
-
-    h.classList.toggle('warn',warnings.length>0);
+    const host=$('signals');host.replaceChildren();
+    const ops=root.w6PlatformData,services=root.w6ServiceData?.services||[],issues=[],seen=new Set();
+    const add=(title,detail,kind='critical')=>{const key=title+'|'+detail;if(!seen.has(key)){seen.add(key);issues.push({title,detail,kind})}};
+    for(const reason of ops?.reasons||[])add('Platform health',reason+' Review Platform health for measurements.');
+    for(const alert of data?.advanced?.alerts?.open||[])add(alert.key,alert.detail);
+    if(data?.totals?.loginLimited>0)add('Sign-in rate limits', 'Rate-limited sign-ins were recorded in this period. Review security activity.','warning');
+    const advice={Cloudflare:'Configure a scoped analytics token and account or zone ID.',Bird:'Verify the sender domain and check the email API key.',Render:'Review deployment and instance health.'};
+    for(const service of services){
+      if(service.state==='unavailable'||service.state==='not configured')
+        add(service.name+' · '+service.state,advice[service.name]||service.detail||'Review provider configuration.',service.state==='unavailable'?'critical':'warning');
+    }
+    if(ops?.requests60m>=30&&ops?.p95Ms>750)add('Response time','Review slow endpoints and dependencies before considering an upgrade.','warning');
+    if(ops?.memoryPercent>=80)add('Memory capacity','Review sustained memory use and the instance limit.','warning');
+    const heading=el('div','is-row');heading.append(el('strong','is-attention-title',issues.length?'🚨 Attention needed':ops?'✅ No current alerts':'⏳ Checking platform signals'),
+      el('span','is-muted',services.length?services.filter(s=>s.state==='available').length+' / '+services.length+' providers available':'Provider checks pending'));
+    host.append(heading);host.classList.toggle('warn',issues.length>0);
+    if(issues.length){
+      const list=el('div','is-attention-list');
+      for(const issue of issues){const row=el('div','is-issue '+issue.kind);row.append(el('strong','',issue.title),el('p','',issue.detail));list.append(row)}
+      host.append(list);
+    }else if(ops)host.append(el('p','is-muted','No recorded threshold warnings in the latest process measurements.'));
+    const next=el('button','is-attention-link','🖥️ Open platform health');next.type='button';next.onclick=()=>selectView('platform');host.append(next);
   }
   function discovery(content){
     const e=data.experience;if(!e){content.append(el('p','is-muted','Discovery metrics are not available yet.'));return}
@@ -503,7 +564,7 @@
     for(const [label,value,id] of [['🛠️ Open reports',ex?.support?.open||0,'support'],['📋 Listing review',ex?.quality?.review?.length||0,'quality'],['🛡️ API errors · 60m',ops?.errors60m||0,'reliability']]){
       const b=el('button','is-action-row');b.type='button';b.append(el('span','',label),el('strong','',fmt(value)));b.onclick=()=>selectView(id,true);attention.append(b);
     }
-    grid.append(attention);content.append(grid);
+    grid.append(attention);content.append(grid,provincePanel());
     const peak=data.series.reduce((a,b)=>!a||b.actions>a.actions?b:a,null),gaps=ex?.totals,searches=gaps?gaps.zero+gaps.few+gaps.many:0;
     const highlights=panel('Period highlights','Calculated from recorded activity');
     if(peak&&peak.actions)highlights.append(el('p','is-muted','📈 Busiest map day · '+peak.date+' · '+fmt(peak.actions)+' actions'));

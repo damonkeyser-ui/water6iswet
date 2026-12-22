@@ -258,3 +258,13 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .primary{background:#2
  body.user-dashboard-theme:not(.w6-master-view) .hub-top>div{line-height:1.2}
  body.user-dashboard-theme:not(.w6-master-view) .hub-top .eyebrow{font-size:10px}
 }
+
+/* Dashboard controls and non-interactive surfaces */
+body.user-dashboard-theme .master-shell :is(section,article,div,h1,h2,h3,p,svg):focus{outline:none!important;box-shadow:none!important}
+body.user-dashboard-theme :is(.master-shell,.hub-shell,.bottom-nav) :is(button,a,summary,select){touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:rgba(74,222,128,.18)}
+body.user-dashboard-theme :is(.master-shell,.hub-shell,.bottom-nav) :is(button,a,summary,select,input,textarea):focus-visible{outline:2px solid #4ade80!important;outline-offset:2px}
+body.user-dashboard-theme .profile-form select{width:100%;min-height:44px;background:#101a14;color:#e8f0e9;border:1px solid #345441;border-radius:10px;padding:10px;font:inherit}
+@media(max-width:760px){
+ body.user-dashboard-theme :is(.master-shell,.hub-shell) :is(button,select,input,textarea){font-size:16px}
+ body.user-dashboard-theme :is(.master-shell,.hub-shell,.bottom-nav) :is(button,summary,select){min-height:44px}
+}

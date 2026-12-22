@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { normalizeProvince } from './province-insights.mjs';
 import {createMailLimiter} from './mail-limiter.mjs';
 import {emailConfigured,sendTransactionalEmail} from './email-delivery.mjs';
 const digest=t=>crypto.createHash('sha256').update(t).digest('hex');
@@ -35,9 +36,11 @@ export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,new
    if(!enabled()||!emailReady())return res.status(503).json({error:'Registration is awaiting email and database setup.'});
    const email=String(req.body?.email||'').trim().toLowerCase(),password=String(req.body?.password||''),name=String(req.body?.name||'').trim().slice(0,80);
    if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8||password.length>256||!name)return res.status(400).json({error:'Enter your name, a valid email and a password of at least 8 characters.'});
+   const province=normalizeProvince(req.body?.province);
+   if(province===undefined)return res.status(400).json({error:'Choose a valid province.'});
    if(req.body?.termsVersion!=='2026-12-18-v1'||req.body?.ageConfirmed!==true)return res.status(400).json({error:'Confirm the terms and that you are at least 18.'});
    if(db.users.some(u=>u.email===email))return res.status(400).json({error:'Email already registered. Sign in or reset your password.'});
-   const u={id:crypto.randomUUID(),email,name,role:'user',termsVersion:'2026-12-18-v1',termsAcceptedAt:new Date().toISOString(),ageConfirmed:true,plan:'free',passwordHash:hashPassword(password),storeIds:[],emailVerified:false,subscriptionStatus:'inactive',createdAt:new Date().toISOString()};
+   const u={id:crypto.randomUUID(),email,name,province,role:'user',termsVersion:'2026-12-18-v1',termsAcceptedAt:new Date().toISOString(),ageConfirmed:true,plan:'free',passwordHash:hashPassword(password),storeIds:[],emailVerified:false,subscriptionStatus:'inactive',createdAt:new Date().toISOString()};
    db.users.push(u);save();
    try{await sendLink(u,'verify');res.json({pendingVerification:true})}
    catch{res.status(503).json({error:'Account created. Email could not be sent; use resend confirmation.'})}

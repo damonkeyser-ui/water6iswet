@@ -9,6 +9,12 @@
  if(['register','forgot','resend'].includes(mode))field('email','Email address','email','email');
  if(['register','reset'].includes(mode))field('password','Password','password','new-password',8);
  if(mode==='register'){
+   const label=document.createElement('label'),select=document.createElement('select'),hint=document.createElement('small');
+   label.textContent='Province (optional)';select.name='province';W6Provinces && w6ProvinceField(select,'');
+   hint.textContent='Used for grouped signup and activity analytics. You can change it in your profile.';
+   label.append(select,hint);form.append(label);
+ }
+ if(mode==='register'){
    const label=document.createElement('label'),check=document.createElement('input');label.style.cssText='display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400';check.type='checkbox';check.required=true;check.name='acceptTerms';check.style.cssText='width:20px;height:20px;flex:none';
    const words=document.createElement('span');words.append('I am at least 18 and agree to the ');const terms=document.createElement('a');terms.href='../legal.html#terms';terms.target='_blank';terms.rel='noopener';terms.textContent='terms';words.append(terms,' and acknowledge the ');const privacy=document.createElement('a');privacy.href='../legal.html#privacy';privacy.target='_blank';privacy.rel='noopener';privacy.textContent='privacy notice';words.append(privacy,'.');label.append(check,words);form.append(label);
  }

@@ -209,8 +209,11 @@
     busy=false;$('refresh').disabled=false;
   }
   style.textContent+=`
-    #server-overview .ph-service{border-left:3px solid var(--service-color);background:linear-gradient(110deg,color-mix(in srgb,var(--service-color) 8%,#101814),#101814 70%)}
+    #server-overview .ph-service{border-left:3px solid var(--service-color);background:linear-gradient(110deg,color-mix(in srgb,var(--service-color) 18%,#101814),#101814 70%)}
     #server-overview .ph-service .ph-row strong{color:var(--service-color)}
+    #server-overview .ph-service{border-left-width:4px}
+    #server-overview .ph-state.good{background:#125333;color:#a7ffca}
+    #server-overview .ph-state.bad{background:#572425;color:#ffb4ae}
     #server-overview .ph-state.hold{background:#26352e;color:#a6c6b0}
     #server-overview .ph-next{color:#ffc08b;font-size:12px;margin-top:8px}
     #server-overview .ph-health-guide{display:grid;gap:8px;border-top:1px solid #243028;padding-top:12px;margin-top:10px}
@@ -221,6 +224,6 @@
     #server-overview .ph-health-status.critical{background:#482822;color:#ffad98}
     #server-overview :is(button,input):focus-visible{outline:2px solid #22c55e;outline-offset:2px}
   `;
-  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=9';document.head.append(studio);
+  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=10';document.head.append(studio);
   $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();

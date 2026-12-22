@@ -14,6 +14,7 @@ import { createServerMonitor } from './server-monitor.mjs';
 import { createServiceInsights } from './service-insights.mjs';
 import { registerPrivacy } from './privacy.mjs';
 import { createAnalyticsInsights } from './analytics-insights.mjs';
+import { normalizeProvince, provinceSnapshot } from './province-insights.mjs';
 import { createExperienceInsights } from './experience-insights.mjs';
 import { registerSupportReports } from './support-reports.mjs';
 import { registerReportExport } from './report-export.mjs';
@@ -67,7 +68,7 @@ function newToken() { return crypto.randomBytes(24).toString('hex'); }
 function monthFromNow() { return new Date(Date.now() + 90 * 864e5).toISOString(); }
 function publicUser(u) {
   return {
-    id: u.id, email: u.email, name: u.name, role: u.role, emailVerified: !!u.emailVerified || u.role==='master',
+    id: u.id, email: u.email, name: u.name, province:normalizeProvince(u.province)||null, role: u.role, emailVerified: !!u.emailVerified || u.role==='master',
     plan: u.plan || 'free', storeIds: u.storeIds || [],
     subscriptionStatus: u.subscriptionStatus || 'active',
     subscriptionEndsAt: u.subscriptionEndsAt || null,
@@ -185,7 +186,7 @@ app.get('/api/ops/insights',async(req,res,next)=>{
   let range=null;
   if(req.query.start||req.query.end){try{range=resolveReportRange(req.query.start,req.query.end)}catch(error){return res.status(400).json({error:error.message})}}
   try{const listings=await getListings(),base=insights.snapshot(req.query.days,listings,range);
-    return res.json({...base,advanced:advanced.snapshot(base.series.map(d=>d.date),listings),experience:experience.snapshot(base.series.map(d=>d.date),await getAllListings())});
+    return res.json({...base,provinceAnalytics:provinceSnapshot(db.users,db.insightMetrics?.memberDays||{},base.series.map(d=>d.date)),advanced:advanced.snapshot(base.series.map(d=>d.date),listings),experience:experience.snapshot(base.series.map(d=>d.date),await getAllListings())});
   }catch(error){return next(error);}
 });
 app.get('/api/ops/overview', (req,res) => {
@@ -310,6 +311,11 @@ app.put('/api/user/data', (req, res) => {
 
 app.patch('/api/user/profile', (req, res) => {
   const u = requireAuth(req, res); if (!u) return;
+  if ('province' in (req.body||{})) {
+    const province=normalizeProvince(req.body.province);
+    if(province===undefined)return res.status(400).json({error:'Choose a valid province.'});
+    u.province=province;
+  }
   if (req.body?.name) u.name = String(req.body.name).trim().slice(0, 80);
   saveDb();
   res.json({ user: publicUser(u) });
