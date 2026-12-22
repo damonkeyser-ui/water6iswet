@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import { openStore } from './storage.mjs';
+import { installTurnstile } from './turnstile.mjs';
 import { createListingCache } from './listings.mjs';
 import { registerPromotions } from './promotions.mjs';
 import { registerBilling, entitled } from './billing.mjs';
@@ -32,6 +33,7 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 app.set('trust proxy', 1);
 installSecurity(app, cors);
 app.use(express.json({ limit: '256kb' }));
+installTurnstile(app);
 app.use(express.static(path.join(__dirname, 'public')));
 // Record only aggregate login outcomes; never capture credentials or addresses.
 app.use('/api/auth/login',(req,res,next)=>{
