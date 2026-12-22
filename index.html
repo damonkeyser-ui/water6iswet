@@ -3329,6 +3329,13 @@ html.w6-limited-map #master-visited-content{display:none!important}
   #modal-box .w6-hours-note{margin-top:.4rem;color:#d9bf86}
 </style>
 <style id="w6-role-separation">html.w6-limited-map #map-legend .item:has(.cov-swatch){display:none!important}html:not(.w6-limited-map) #personal-visited-content{display:none!important}</style>
+<style id="w6-bleaf-header">
+#app .header .header-right{align-items:center!important;gap:6px!important}
+#app .header .bleaf-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0 8px!important;border:0!important;border-radius:12px!important;background:#14251b!important;color:#b7eac4!important;text-decoration:none!important}
+#app .header .bleaf-link span{display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;white-space:nowrap}
+#app .header .bleaf-link:hover{background:#1b3423!important}
+@media(max-width:420px){#app .header .bleaf-link{height:36px!important;min-height:36px!important;min-width:36px!important;padding:0 5px!important}#app .header .bleaf-link span{font-size:15px}}
+</style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -3456,7 +3463,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
         <button type="button" data-view="events" onclick="window.showView&&window.showView('events')">Events</button>
         <button type="button" data-view="visited" onclick="window.showView&&window.showView('visited')">Visited</button>
       </nav>
-      <div class="header-right"><a class="bleaf-link" href="https://b-leaf.co.za/" target="_blank" rel="noopener noreferrer" aria-label="Visit B-Leaf, opens in a new tab">B-Leaf ↗</a><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/dashboard.html?view=home" title="Profile" aria-label="Open profile"><svg class="w6-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/></svg></a></div></div>
+      <div class="header-right"><a class="bleaf-link" href="https://b-leaf.co.za/" target="_blank" rel="noopener noreferrer" aria-label="Visit B-Leaf website, opens in a new tab" title="B-Leaf website"><span aria-hidden="true">🌿🛒</span></a><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/dashboard.html?view=home" title="Profile" aria-label="Open profile"><svg class="w6-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/></svg></a></div></div>
     </header>
 
     <div class="chips country-chips" id="country-chips">

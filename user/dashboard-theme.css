@@ -365,3 +365,8 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.bleaf-socials a,.
   inset:1px 3px;border-radius:8px
  }
 }
+
+/* B-Leaf links */
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-affiliate{background:#1a3523;color:#a9edbc;border-color:#335840}
+@media(max-width:520px){body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{width:100%}body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions a{flex:1 1 auto;width:auto;white-space:normal;text-align:center}}
