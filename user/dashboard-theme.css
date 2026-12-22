@@ -203,3 +203,29 @@ body.user-dashboard-theme:not(.w6-master-view) .cancel-first strong{display:bloc
 body.user-dashboard-theme:not(.w6-master-view) .cancel-first p{color:#e5c7a8;margin:5px 0 9px}
 body.user-dashboard-theme:not(.w6-master-view) .cancel-first button{min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:#493321;color:#ffcf94;font-weight:700;cursor:pointer}
 body.user-dashboard-theme:not(.w6-master-view) .cancel-first button:hover{background:#59402a}
+
+/* Profile settings */
+body.user-dashboard-theme:not(.w6-master-view) .profile-heading{margin:0 0 16px;padding:0;border:0}
+body.user-dashboard-theme:not(.w6-master-view) .profile-heading h1{font-size:clamp(30px,3.2vw,42px);letter-spacing:-.04em;margin:5px 0;color:#e8f0e9}
+body.user-dashboard-theme:not(.w6-master-view) .profile-heading p{color:#a1b3a4;font-size:15px;line-height:1.5}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell h1:focus{outline:none}
+body.user-dashboard-theme:not(.w6-master-view) .profile-form{max-width:760px;padding:clamp(18px,2.4vw,28px);gap:16px;background:#101913;border:1px solid #29392d;border-radius:16px}
+body.user-dashboard-theme:not(.w6-master-view) .profile-form-heading{padding-bottom:12px;border-bottom:1px solid #26352a}
+body.user-dashboard-theme:not(.w6-master-view) .profile-form-heading h2{font-size:19px;letter-spacing:-.02em;color:#e8f0e9}
+body.user-dashboard-theme:not(.w6-master-view) .profile-form-heading p{font-size:14px;color:#a1b3a4;margin-top:3px}
+body.user-dashboard-theme:not(.w6-master-view) .profile-form label{color:#c5d5c8;font-weight:650;font-size:14px;gap:7px}
+body.user-dashboard-theme:not(.w6-master-view) .profile-form input{background:#0b120e;color:#e8f0e9;border-color:#2b3c30;min-height:46px}
+body.user-dashboard-theme:not(.w6-master-view) .profile-form .primary{justify-self:start}
+body.user-dashboard-theme:not(.w6-master-view) [data-panel="profile"]>.quiet{margin-top:12px;min-height:44px}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger{max-width:760px;background:#131a15;border-color:#344138}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger h2{color:#e8f0e9}
+body.user-dashboard-theme:not(.w6-master-view) .danger-heading>span{background:#25372a}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .cancel-first{background:#20271b;border-color:#49543a;border-left-color:#a3b86a}
+body.user-dashboard-theme:not(.w6-master-view) .cancel-first strong{color:#d4dfaa}
+body.user-dashboard-theme:not(.w6-master-view) .cancel-first p{color:#c3cfb0}
+body.user-dashboard-theme:not(.w6-master-view) .cancel-first button{background:#2d3a25;color:#d4dfaa}
+body.user-dashboard-theme:not(.w6-master-view) .master-switch-mobile{display:none}
+@media(max-width:760px){
+ body.user-dashboard-theme:not(.w6-master-view) .master-switch-mobile:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 9px;background:#17271c;color:#c8e8cf;border-radius:9px;font-size:12px;font-weight:700;text-decoration:none;margin-left:auto}
+ body.user-dashboard-theme:not(.w6-master-view) .master-switch-mobile:not([hidden])+.avatar{margin-left:0}
+}
