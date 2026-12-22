@@ -350,3 +350,18 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.bleaf-socials a,.
   content:"";position:absolute;inset:2px 3px;z-index:-1;background:#193322;border-radius:8px
  }
 }
+
+@media(max-width:760px){
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav{
+  bottom:0!important;padding:3px 5px env(safe-area-inset-bottom,0px)!important;
+  height:auto!important;align-items:center;background:#0e1611!important;
+  border-top:1px solid #243428
+ }
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button{
+  height:42px!important;border-radius:9px!important;gap:2px!important;
+  padding:2px!important;align-content:center
+ }
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button.on::before{
+  inset:1px 3px;border-radius:8px
+ }
+}
