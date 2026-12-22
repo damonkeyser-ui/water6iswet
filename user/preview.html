@@ -1,3 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My space</title><script>
-const p=new URLSearchParams(location.search);p.set('guest','1');p.delete('mode');if(!p.has('view'))p.set('view','home');location.replace('dashboard.html?'+p.toString());
-</script></head><body><a href="dashboard.html?guest=1">Open guest profile</a></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0f0c"><title>My dashboard · water6iswet</title>
+<script>
+(function(){
+ const p=new URLSearchParams(location.search);
+ const allowed=['home','saved','visits','membership','profile','report'];
+ const view=allowed.includes(p.get('view'))?p.get('view'):'home';
+ location.replace('dashboard.html?view='+encodeURIComponent(view)+'&mode=member');
+})();
+</script></head><body style="background:#0b0f0c;color:#e8f0e9;font:16px system-ui"><a style="color:#4ade80" href="dashboard.html?view=home&amp;mode=member">Open your dashboard</a></body></html>
