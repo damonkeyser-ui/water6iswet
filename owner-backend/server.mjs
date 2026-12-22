@@ -16,6 +16,7 @@ import { registerPrivacy } from './privacy.mjs';
 import { createAnalyticsInsights } from './analytics-insights.mjs';
 import { createExperienceInsights } from './experience-insights.mjs';
 import { registerSupportReports } from './support-reports.mjs';
+import { registerReportExport } from './report-export.mjs';
 import { createAdvancedInsights, deviceClass, resolveReportRange } from './advanced-insights.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -99,6 +100,7 @@ async function checkProviders(){
 setTimeout(checkProviders,30000).unref();
 setInterval(checkProviders,600000).unref();
 const getListings = createListingCache(__dirname);
+registerReportExport(app,{insights,getListings,serverMonitor,db,storage});
 const getAllListings = createListingCache(__dirname,true);
 registerMasterListings(app, db, saveDb, requireAuth, getAllListings);
 if (!db.analyticsCounts) {

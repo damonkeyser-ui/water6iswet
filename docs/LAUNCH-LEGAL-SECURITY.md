@@ -37,3 +37,11 @@ This checklist is an engineering aid. Obtain advice from a South African legal p
 - [ ] Configure PostgreSQL and migrate existing account data. Test persistence across a restart and a second device.
 - [ ] Review the private-note changes in PR #52 and deploy them after durable storage is ready.
 - [ ] Stitch payments remain on hold until the owner is ready.
+
+## Private reporting · 2026-12-22
+- [x] Created private repository `damonkeyser-ui/water6iswet-private-reports` with a daily report workflow.
+- [x] Prepared the aggregate-only, read-only report endpoint in backend source. It requires PostgreSQL and a dedicated report token.
+- [ ] Configure durable PostgreSQL and securely migrate existing Render data before deploying the backend.
+- [ ] Set the same strong random `W6_REPORT_TOKEN` in Render and the private repository's Actions secrets. Keep it out of Git and chat.
+- [ ] Deploy the backend, run the workflow manually and confirm the private report appears. The workflow is scheduled for 09:00 SAST daily.
+- [ ] Confirm the public support contact and publish an email draft flow to replace the GitHub issue form.
