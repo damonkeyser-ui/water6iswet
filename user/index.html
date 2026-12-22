@@ -26,7 +26,7 @@
           <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
           <button class="btn block" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
         </form>
-        <p class="auth-error" id="auth-error" role="alert" hidden></p>
+        <p id="deleted-notice" role="status" hidden>Your account has been deleted.</p><p class="auth-error" id="auth-error" role="alert" hidden></p>
         <div class="auth-links"><a href="auth-actions.html?mode=register">Create account</a><a href="auth-actions.html?mode=forgot">Forgot password?</a><a href="auth-actions.html?mode=resend">Resend confirmation</a><a href="report.html">Report a sign-in issue</a></div>
         <a class="back-link" href="../">← Back to map</a>
       </section>
@@ -35,6 +35,7 @@
   (()=>{
     const forms={login:document.getElementById('login-form')};
     const error=document.getElementById('auth-error');
+    if(new URLSearchParams(location.search).get('deleted')==='1'){document.getElementById('deleted-notice').hidden=false;const url=new URL(location.href);url.searchParams.delete('deleted');history.replaceState({},'',url)}
     const busy=(form,on)=>{const button=form.querySelector('button[type="submit"]');button.disabled=on;button.classList.toggle('busy',on)};
     function showError(message){error.textContent=message;error.hidden=false}
     async function complete(user){const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/')&&!next.startsWith('//')){location.replace(next);return}let target=window.W6Auth.dashboardForRole(user?.role)||'dashboard.html';if(user?.role!=='master'){try{const access=await W6Auth.request('/api/billing/access');target=access.access?W6Auth.mapUrl():'plans.html'}catch{target='plans.html'}}location.replace(target+(target.includes('?')?'&':'?')+'fresh='+Date.now())}
