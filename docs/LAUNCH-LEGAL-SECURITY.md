@@ -44,4 +44,7 @@ This checklist is an engineering aid. Obtain advice from a South African legal p
 - [ ] Configure durable PostgreSQL and securely migrate existing Render data before deploying the backend.
 - [ ] Set the same strong random `W6_REPORT_TOKEN` in Render and the private repository's Actions secrets. Keep it out of Git and chat.
 - [ ] Deploy the backend, run the workflow manually and confirm the private report appears. The workflow is scheduled for 09:00 SAST daily.
-- [ ] Confirm the public support contact and publish an email draft flow to replace the GitHub issue form.
+- [x] Prepared private server-side support email delivery and removed the GitHub issue form from the site source.
+- [ ] Configure `SUPPORT_EMAIL_TO` privately in Render, plus `RESEND_API_KEY` and a verified `AUTH_EMAIL_FROM` if using Resend. No recipient address belongs in public source.
+- [ ] Deploy the backend after durable storage is ready, then test delivery from both signed-out and signed-in forms.
+- [ ] Configure durable rate limiting and Turnstile for public support submissions before high traffic.

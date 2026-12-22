@@ -48,11 +48,22 @@
  reportForm.onsubmit=async e=>{
    e.preventDefault();const status=$('report-status'),button=reportForm.querySelector('button');button.disabled=true;status.textContent='Sending…';
    try{
-     if(guest)throw Error('Sign in to send a private report.');
-     await W6Auth.request('/api/support/reports',{method:'POST',body:{category:reportForm.elements.category.value,title:reportForm.elements.title.value,details:reportForm.elements.details.value}});
-     reportForm.reset();status.textContent='Your report was sent to the site owner.';
-   }catch(err){status.textContent=err.status===404?'Private reporting is not enabled yet. Your message has not been sent.':err.message}
+     await window.w6SendSupportReport({category:reportForm.elements.category.value,title:reportForm.elements.title.value,details:reportForm.elements.details.value,replyEmail:reportForm.elements.replyEmail.value});
+     reportForm.reset();status.textContent='Your report was sent privately to site support.';
+   }catch(err){status.textContent=err.message}
    finally{button.disabled=false}
+ };
+ const inboxButton=$('report-inbox');
+ if(inboxButton) inboxButton.onclick=async()=>{
+   const status=$('report-status');
+   if(!reportForm.reportValidity())return;
+   if(guest){status.textContent='Sign in to use the private support inbox.';return}
+   inboxButton.disabled=true;status.textContent='Saving…';
+   try{
+     await W6Auth.request('/api/support/reports',{method:'POST',body:{category:reportForm.elements.category.value,title:reportForm.elements.title.value,details:reportForm.elements.details.value}});
+     reportForm.reset();status.textContent='Saved to the owner’s private support inbox. No email was sent.';
+   }catch(err){status.textContent=err.message}
+   finally{inboxButton.disabled=false}
  };
 
  function places(id,items){

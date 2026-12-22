@@ -11,17 +11,26 @@
   }
   document.addEventListener('click',track,true);
   document.addEventListener('auxclick',event=>{if(event.button===1)track(event)},true);
-  document.addEventListener('submit',event=>{
+  window.w6SendSupportReport=async function(values){
+    const base=(window.W6_OWNER_API||'').replace(/\/$/,'');
+    if(!base)throw Error('Email support is not available yet. Your report has not been sent.');
+    let response;
+    try{response=await fetch(base+'/api/support/email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values),signal:AbortSignal.timeout(15000)})}
+    catch{throw Error('Could not reach email support. Your report has not been sent.')}
+    if(!response.ok){
+      const body=await response.json().catch(()=>({}));
+      throw Error(response.status===404?'Email support is not available yet. Your report has not been sent.':(body.error||'Your report could not be sent. Please try again later.'));
+    }
+  };
+  document.addEventListener('submit',async event=>{
     const form=event.target.closest?.('[data-issue-form]');if(!form)return;
-    event.preventDefault();
-    if(!form.reportValidity())return;
-    const values=new FormData(form),category=String(values.get('category')||'Other'),title=String(values.get('title')||'').trim(),details=String(values.get('details')||'').trim();
-    if(!title||!details)return;
-    const url=new URL('https://github.com/damonkeyser-ui/water6iswet/issues/new');
-    url.searchParams.set('title','[Site report] '+category+': '+title);
-    url.searchParams.set('body','Category: '+category+'\n\n'+details);
-    window.open(url.toString(),'_blank','noopener,noreferrer');
-    const status=form.querySelector('.issue-note');
-    if(status){status.replaceChildren(document.createTextNode('Review and submit the public issue on GitHub. '));const link=document.createElement('a');link.href=url.toString();link.target='_blank';link.rel='noopener noreferrer';link.className='issue-link';link.textContent='Open draft again';status.append(link)}
+    event.preventDefault();if(!form.reportValidity())return;
+    const values=new FormData(form),button=form.querySelector('button[type=submit]'),status=form.querySelector('.issue-note');
+    if(button)button.disabled=true;if(status)status.textContent='Sending…';
+    try{
+      await window.w6SendSupportReport({category:values.get('category'),title:values.get('title'),details:values.get('details'),replyEmail:values.get('replyEmail')||'',website:values.get('website')||''});
+      form.reset();if(status)status.textContent='Your report was sent privately to site support.';
+    }catch(err){if(status)status.textContent=err.message}
+    finally{if(button)button.disabled=false}
   });
 })();
