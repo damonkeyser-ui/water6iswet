@@ -180,3 +180,19 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .section-head{border-b
 /* Stretch the illustration into its allocated grid column. */
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .hero{justify-items:stretch}
 body.user-dashboard-theme:not(.w6-master-view) .hero-map-art{width:100%;min-width:0;justify-self:stretch}
+
+/* Account deletion */
+body.user-dashboard-theme:not(.w6-master-view) .account-danger{margin:24px 0;padding:20px;border:1px solid #55332f;border-radius:16px;background:#1b1714}
+body.user-dashboard-theme:not(.w6-master-view) .danger-heading{display:flex;gap:12px;align-items:flex-start}
+body.user-dashboard-theme:not(.w6-master-view) .danger-heading>span{display:grid;place-items:center;width:38px;height:38px;flex:none;background:#35221f;border-radius:10px;font-size:20px}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger h2{font-size:19px;color:#f3d8d3}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger p{color:#c1aaa4;font-size:14px;line-height:1.5}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger summary{width:fit-content;cursor:pointer;color:#ffaba0;font-weight:700;padding:10px 0;min-height:44px}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .form{border-top:1px solid #55332f;padding-top:14px;max-width:480px}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .danger-check{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:500}
+body.user-dashboard-theme:not(.w6-master-view) .danger-check input{width:18px;height:18px;flex:none;accent-color:#e16b5b}
+body.user-dashboard-theme:not(.w6-master-view) .danger-actions{display:flex;flex-wrap:wrap;gap:9px}
+body.user-dashboard-theme:not(.w6-master-view) .danger-submit{min-height:44px;padding:10px 15px;border:0;border-radius:10px;background:#a73228;color:#fff;font-weight:700;cursor:pointer}
+body.user-dashboard-theme:not(.w6-master-view) .danger-submit:hover{background:#bd3b30}
+body.user-dashboard-theme:not(.w6-master-view) .danger-submit:disabled{opacity:.65;cursor:wait}
+body.user-dashboard-theme:not(.w6-master-view) #delete-account-error{color:#ffb4a9}
