@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import {createMailLimiter} from './mail-limiter.mjs';
 import {emailConfigured,sendTransactionalEmail} from './email-delivery.mjs';
 const digest=t=>crypto.createHash('sha256').update(t).digest('hex');
 export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,newToken,publicUser,requireAuth}){
@@ -15,20 +16,25 @@ export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,new
    const link=site+'/user/auth-actions.html#'+kind+'='+token;
    await mail(u.email,kind==='verify'?'Confirm your water6iswet account':'Reset your water6iswet password','<p>'+(kind==='verify'?'Confirm your email to finish setting up your account.':'Use this link to reset your password.')+'</p><p><a href="'+link+'">'+(kind==='verify'?'Confirm email':'Reset password')+'</a></p><p>This link expires in one hour. If you did not request it, ignore this email.</p>');
  }
- function session(u){const token=newToken();db.sessions[token]={userId:u.id,expiresAt:Date.now()+90*864e5};save();return {token,user:publicUser(u)}}
+ function session(u){const token=newToken();db.sessions[token]={userId:u.id,expiresAt:Date.now()+30*864e5};save();return {token,user:publicUser(u)}}
+ const consumeMail=createMailLimiter();
  const attempts=new Map();
  app.use(['/api/account','/api/auth/register'],(req,res,next)=>{
    if(req.method!=='POST')return next();
    const key=req.ip,now=Date.now(),entry=attempts.get(key);
    if(!entry||entry.until<now)attempts.set(key,{count:1,until:now+600000});
    else if(++entry.count>25)return res.status(429).json({error:'Please try again later.'});
+   if(['/api/auth/register','/api/account/resend','/api/account/forgot'].includes(req.originalUrl.split('?')[0])){
+     const limit=consumeMail(req.body?.email);
+     if(!limit.allowed){res.set('Retry-After',String(limit.retryAfter));return res.status(429).json({error:'Please try again later.'});}
+   }
    next();
  });
  setInterval(()=>{for(const [k,v] of attempts)if(v.until<Date.now())attempts.delete(k)},600000).unref();
  app.post('/api/auth/register',async(req,res)=>{
    if(!enabled()||!emailReady())return res.status(503).json({error:'Registration is awaiting email and database setup.'});
    const email=String(req.body?.email||'').trim().toLowerCase(),password=String(req.body?.password||''),name=String(req.body?.name||'').trim().slice(0,80);
-   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8||password.length>256||!name)return res.status(400).json({error:'Enter your name, a valid email and a password of at least 8 characters.'});
+   if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8||password.length>256||!name)return res.status(400).json({error:'Enter your name, a valid email and a password of at least 8 characters.'});
    if(req.body?.termsVersion!=='2026-12-18-v1'||req.body?.ageConfirmed!==true)return res.status(400).json({error:'Confirm the terms and that you are at least 18.'});
    if(db.users.some(u=>u.email===email))return res.status(400).json({error:'Email already registered. Sign in or reset your password.'});
    const u={id:crypto.randomUUID(),email,name,role:'user',termsVersion:'2026-12-18-v1',termsAcceptedAt:new Date().toISOString(),ageConfirmed:true,plan:'free',passwordHash:hashPassword(password),storeIds:[],emailVerified:false,subscriptionStatus:'inactive',createdAt:new Date().toISOString()};
@@ -39,7 +45,7 @@ export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,new
  app.post('/api/account/resend',async(req,res)=>{
    if(!emailReady())return res.status(503).json({error:'Email is not configured.'});
    const email=String(req.body?.email||'').trim().toLowerCase(),u=db.users.find(x=>x.email===email);
-   if(u&&!u.emailVerified&&u.role!=='master')try{await sendLink(u,'verify')}catch{return res.status(503).json({error:'Email delivery is temporarily unavailable.'})}
+   if(u&&!u.emailVerified&&u.role!=='master')try{await sendLink(u,'verify')}catch{/* Avoid revealing whether an account exists. */}
    res.json({ok:true});
  });
  app.post('/api/account/forgot',async(req,res)=>{
