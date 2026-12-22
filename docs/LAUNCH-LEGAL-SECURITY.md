@@ -56,3 +56,8 @@ This checklist is an engineering aid. Obtain advice from a South African legal p
 2. Set `BIRD_API_KEY` and `AUTH_EMAIL_FROM` in Render's secret environment settings. The sender must be on the verified domain. Never commit or paste the key into chat.
 3. Back up and migrate the current file store to PostgreSQL before deploying the backend. Keep `SUPPORT_EMAIL_TO` private in Render.
 4. Test confirmation, password reset and support delivery with a controlled account. Bird acceptance is asynchronous, so check its delivery status.
+
+## PostgreSQL migration safety
+The backend refuses to initialize an empty PostgreSQL state unless explicitly opted in. Export the current running file store to a private, encrypted location first. Keep the backup outside GitHub and verify it can be read. The current live service does not expose a full-state export endpoint.
+
+With the private backup available and `DATABASE_URL` securely set in a trusted environment, run `node migrate-file-to-postgres.mjs /private/path/db.json` from `owner-backend`. The script only inserts into an empty target and checks the stored JSON before committing. Verify counts and account sign-in before retiring the backup. Never deploy or restart the file-backed service before obtaining its current data.

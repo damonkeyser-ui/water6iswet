@@ -21,7 +21,10 @@ export async function openStore(directory) {
     const result = await pool.query('SELECT data FROM water6_state WHERE id = 1');
     if (result.rows.length) db = { ...emptyState(), ...result.rows[0].data };
     else {
-      db = readFile();
+      // Never silently replace existing accounts with an empty database on deploy.
+      if (process.env.W6_ALLOW_EMPTY_DATABASE_INIT !== '1')
+        throw new Error('PostgreSQL is unseeded. Import the verified private backup before starting.');
+      db = emptyState();
       await pool.query('INSERT INTO water6_state (id, data) VALUES (1, $1::jsonb) ON CONFLICT (id) DO NOTHING', [JSON.stringify(db)]);
     }
   } else db = readFile();
