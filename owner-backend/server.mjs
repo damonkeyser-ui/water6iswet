@@ -316,6 +316,25 @@ app.put('/api/user/data', (req, res) => {
   res.json(cur);
 });
 
+app.patch('/api/user/places/:kind/:id/note',async(req,res)=>{
+  const u=requireAuth(req,res);if(!u)return;
+  const {kind,id}=req.params;
+  if(!['saved','visited'].includes(kind)||!/^[1-9]\d{0,8}$/.test(id)||typeof req.body?.note!=='string'||req.body.note.length>500)
+    return res.status(400).json({error:'Enter a note of up to 500 characters.'});
+  const items=db.userData[u.id]?.[kind];
+  const item=Array.isArray(items)&&items.find(x=>String(x?.storeId||x?.id)===id);
+  if(!item)return res.status(404).json({error:'Place not found in your profile.'});
+  const previous=item.note;
+  try{
+    item.note=req.body.note.trim();saveDb();await storage.flush();
+    res.json({item});
+  }catch{
+    if(previous===undefined)delete item.note;else item.note=previous;
+    try{saveDb();await storage.flush()}catch{}
+    res.status(503).json({error:'Could not save your note. Please try again.'});
+  }
+});
+
 app.patch('/api/user/profile', (req, res) => {
   const u = requireAuth(req, res); if (!u) return;
   if (req.body?.name) u.name = String(req.body.name).trim().slice(0, 80);
