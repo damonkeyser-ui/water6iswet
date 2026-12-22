@@ -14,13 +14,14 @@
  if(!user){location.replace('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+location.search));return}
  window.w6HubIdentity=String(user.id||'')+':'+user.role;
  const reveal=()=>document.documentElement.classList.remove('account-pending');
- if(user.role==='master'&&new URLSearchParams(location.search).get('view')!=='profile'){window.W6MasterDashboard.mount();reveal();return}
+ const params=new URLSearchParams(location.search);
+ if(user.role==='master'&&params.get('mode')!=='member'&&params.get('view')!=='profile'){window.W6MasterDashboard.mount();reveal();return}
  let data={saved:[],visited:[]},access=null,stores=[],studioLoaded=false;
  const names={home:'Overview',saved:'Favourites',visits:'Visits',membership:'Membership',studio:'Shop studio',manage:'Management',profile:'Profile',report:'Report an issue'};
  const aliases={visited:'visits',dashboard:'home',admin:'manage',owner:'studio'};
  function page(name,push=true){
    name=aliases[name]||name;
-   if(user.role==='master'&&name!=='profile'){location.assign('dashboard.html?view=home');return}
+   if(user.role==='master'&&name==='manage'){location.assign('dashboard.html?view=home');return}
    if(!names[name]||name==='studio'||(name==='manage'&&user.role!=='master'))name='home';
    $('back-overview').hidden=name==='home';
    panels.forEach(p=>p.hidden=p.dataset.panel!==name);
@@ -35,7 +36,7 @@
  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
  window.addEventListener('popstate',()=>page(new URLSearchParams(location.search).get('view')||'home',false));
  $('profile-button').onclick=()=>page('profile');
- $('back-overview').onclick=()=>{if(user.role==='master'){location.assign('dashboard.html?view=home');return}page('home');$('greeting').setAttribute('tabindex','-1');$('greeting').focus({preventScroll:true})};
+ $('back-overview').onclick=()=>{page('home');$('greeting').setAttribute('tabindex','-1');$('greeting').focus({preventScroll:true})};
  async function logout(){if(!guest)await W6Auth.logout();location.replace('index.html')}
  $('logout-side').onclick=logout;$('logout-profile').onclick=logout;
  $('greeting').textContent='Welcome back, '+(user.name||'friend').split(/\s+/)[0];
@@ -44,19 +45,17 @@
  const deletion=$('delete-account'),deletionPanel=$('account-deletion'),deleteError=$('delete-account-error');
  deletionPanel.hidden=guest;
  if(user.role==='master'){
-   deletionPanel.querySelector('details').hidden=true;
-   deletionPanel.querySelector('.danger-heading h2').textContent='Account settings';
-   deletionPanel.querySelector('.danger-heading p').textContent='Master accounts are protected from self-deletion.';
+   const details=deletionPanel.querySelector('details');
+   details.querySelector('p').textContent='Your master account is protected from self-deletion. Regular members can confirm their password to delete their account.';
+   details.querySelectorAll('input,[type="submit"]').forEach(el=>el.disabled=true);
    deletionPanel.querySelector('.cancel-first p').textContent='Members must cancel any linked subscription before deleting their account. Your master account does not require a subscription.';
-   deletionPanel.querySelector('.cancel-first button').hidden=true;
-   $('back-overview').querySelector('span').textContent='Back to management';
-   document.querySelectorAll('.hub-nav [data-page],.bottom-nav [data-page]').forEach(b=>{if(b.dataset.page!=='profile'&&b.dataset.page!=='manage')b.hidden=true});
+   const switchLink=$('master-switch');if(switchLink)switchLink.hidden=false;
  }
  const deletionDetails=deletionPanel.querySelector('details');
  $('cancel-delete').onclick=()=>{deletion.reset();deleteError.hidden=true;deleteError.textContent='';deletionDetails.open=false;deletionDetails.querySelector('summary').focus()};
  deletionDetails.addEventListener('toggle',()=>{if(!deletionDetails.open){deletion.reset();deleteError.hidden=true;deleteError.textContent=''}});
  deletion.onsubmit=async e=>{
-   e.preventDefault();if(!deletion.reportValidity())return;
+   e.preventDefault();if(user.role==='master'||!deletion.reportValidity())return;
    const button=deletion.querySelector('[type="submit"]');if(button.disabled)return;
    button.disabled=true;deleteError.hidden=true;deleteError.textContent='';
    try{
