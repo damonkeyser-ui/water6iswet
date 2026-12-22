@@ -1,12 +1,12 @@
 window.W6MasterDashboard={mount(){
  const root=document.body;
- root.innerHTML='<main class="master-shell"><header class="master-header"><a class="master-brand" href="../index.html?w6open=1"><span>W6</span> water6iswet</a><div><a href="../index.html?w6open=1">Open map</a><button id="master-logout">Sign out</button></div></header><section class="master-heading"><span>MANAGEMENT</span><h1>Site analytics</h1><p>Live activity across your water6iswet map.</p></section><div class="master-status" role="status" id="master-status">Loading analytics…</div><section class="master-grid" id="master-grid" aria-label="Site overview"></section><section class="master-charts"><article class="master-chart"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id="actions-chart"></div></article><article class="master-chart"><h2>New members</h2><p>Registrations · last 7 days</p><div id="members-chart"></div></article><article class="master-chart"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id="breakdown"></div></article></section><p class="master-note">Active members are signed-in map visitors seen in the last 5 minutes. Activity charts use retained records, up to 5,000 recent actions. Dates use South African time.</p></main>';
+ root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Dashboard</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"platform\" aria-pressed=\"false\">Analytics studio</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Activity over 7 days</h2><p>Recorded map actions</p><div id=\"overview-activity\"></div></article><article class=\"master-chart\"><h2>Activity mix</h2><p>Recorded action types</p><div class=\"master-mix\" id=\"overview-mix\"></div></article></section><section class=\"master-grid master-secondary\" id=\"master-secondary\" data-master-panel=\"overview\" aria-label=\"More site activity\"></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Member growth</h2><p>New registered members · last 7 days</p><div id=\"overview-members\"></div></article><article class=\"master-chart\"><h2>Interaction breakdown</h2><p>All recorded map actions by type</p><div id=\"overview-breakdown\"></div></article></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Member engagement</h2><p>Recorded collections across accounts</p><div id=\"engagement-ratios\"></div></article><article class=\"master-chart\"><h2>B-Leaf referrals</h2><p>Tracked clicks to B-Leaf online</p><div id=\"bleaf-analytics\">Loading…</div></article></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>B-Leaf clicks · 30 days</h2><p>Daily tracked referral clicks</p><div id=\"bleaf-daily\">Loading…</div></article></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article><article class=\"master-chart\"><h2>Map interactions · 30 days</h2><p>Daily pin opens</p><div id=\"trend-pins\">Loading…</div></article><article class=\"master-chart\"><h2>B-Leaf referrals · 30 days</h2><p>Daily website clicks</p><div id=\"trend-bleaf\">Loading…</div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article><div class=\"master-charts\"><article class=\"master-chart\"><h2>Directions · 30 days</h2><div id=\"break-directions\">Loading…</div></article><article class=\"master-chart\"><h2>Website clicks · 30 days</h2><div id=\"break-websites\">Loading…</div></article></div></section><section data-master-panel=\"platform\" hidden><div id=\"server-overview\"></div></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports inbox</h2><p>Private messages submitted through water6iswet.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh inbox</button></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
  const style=document.createElement('style');style.textContent=`
- .master-shell{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
+ .master-shell{overflow-anchor:none;max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
  .master-header{padding-bottom:18px;border-bottom:1px solid #243028}.master-brand{font-size:18px;font-weight:750}
  .master-brand span{display:inline-grid;place-items:center;background:#22c55e;color:#052e16;width:34px;height:34px;border-radius:9px;font-size:13px}
- .master-header button,.master-header>div a{padding:9px 14px;border:1px solid #243028;background:#121a14;color:#e8f0e9;border-radius:10px;font:600 14px system-ui}
+ .master-header button,.master-header>div a{padding:9px 14px;border:1px solid #243028;background:#121a14;color:#e8f0e9;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600}
  .master-heading{margin:30px 0 16px}.master-heading span{font-size:11px;letter-spacing:.12em;color:#22c55e;font-weight:700}
  .master-heading h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:6px 0}
  .master-heading p,.master-status,.master-note,.master-tile span,.master-chart p{color:#8fa894}
@@ -21,11 +21,165 @@ window.W6MasterDashboard={mount(){
  .master-bar-value,.master-bar-date{font-size:11px;color:#8fa894}.master-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:7px}
  .master-break{display:grid;gap:10px}.master-break-row{display:grid;grid-template-columns:minmax(85px,1fr) 2fr auto;align-items:center;gap:8px;font-size:13px;color:#e8f0e9}
  .master-track{height:8px;background:#121a14;border:1px solid #243028;border-radius:9px;overflow:hidden}.master-fill{height:100%;background:#22c55e;border-radius:9px}
- @media(max-width:700px){.master-charts{grid-template-columns:1fr}}
+ .master-shell{max-width:1200px;padding:clamp(12px,2.5vw,26px)}
+ .master-header{padding-bottom:10px}.master-heading{margin:14px 0 2px}.master-heading h1{font-size:clamp(25px,3vw,34px);margin:2px 0}
+ .master-status{margin:4px 0 10px}.master-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .master-tile,.master-chart{padding:12px;border-radius:11px}.master-tile{gap:3px}
+ .master-tile strong{font-size:24px}.master-tile span{font-size:12px}
+ .master-tabs{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
+ .master-tabs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;justify-content:center;border:1px solid #243028;background:#121a14;color:#8fa894;border-radius:9px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:650;cursor:pointer}
+ .master-tabs button[aria-pressed=true]{color:#22c55e;border-color:#365640;background:#14291c}
+ .master-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+ .master-explore,.master-tabs button{font-family:inherit;color:#66dc91;background:#0b100d;border:1px solid #24442e;border-radius:10px;cursor:pointer}
+ .master-explore{min-height:42px;padding:9px 14px;font-size:14px;font-weight:650}
+ .master-explore:hover,.master-tabs button:hover,.master-explore[aria-pressed=true],.master-tabs button[aria-pressed=true]{color:#4ade80;background:#101b13;border-color:#22c55e;box-shadow:inset 0 -2px 0 #22c55e,0 0 10px #22c55e25}
+ .master-explore:focus-visible,.master-tabs button:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
+ .master-tabs button span{display:inline-grid;place-items:center;width:20px;height:22px;line-height:1;font-size:16px}
+ @media(max-width:560px){.master-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.master-tabs button{padding:8px;min-width:0}}
+ .master-charts{margin-top:0;gap:8px}.master-chart p{margin-bottom:8px}.master-bars{height:120px}
+ .master-shell [hidden]{display:none!important}
+ @media(max-width:760px){.master-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.master-charts{grid-template-columns:1fr}.master-tile{padding:9px}.master-note{margin:8px 0}}
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const labels=[['active','Active now'],['members','Registered members'],['subscribers','Active subscribers'],['new24h','New members · 24h'],['saved','Saved places'],['visits','Recorded visits'],['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=12';document.head.append(platformScript);
+ const navIcons={overview:'🏠',trends:'📈',breakdown:'📊',platform:'🧭',reports:'🛠️'};
+ const tabs=[...root.querySelectorAll('[data-master-tab]')];
+ for(const b of tabs){const icon=document.createElement('span');icon.textContent=navIcons[b.dataset.masterTab]||'•';icon.setAttribute('aria-hidden','true');b.prepend(icon)}
+ const shortcuts=document.createElement('div');shortcuts.className='master-shortcuts';shortcuts.setAttribute('aria-label','Dashboard shortcuts');
+ const panels=[...root.querySelectorAll('[data-master-panel]')];
+ let insightView='overview',activePanel='overview';
+ function updateShortcuts(){
+   shortcuts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(activePanel==='platform'&&b.dataset.view===insightView)));
+ }
+ function showPanel(name){
+   activePanel=name;
+   tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.masterTab===name)));
+   panels.forEach(panel=>panel.hidden=panel.dataset.masterPanel!==name);
+   updateShortcuts();
+ }
+ function openInsight(view){
+   insightView=view;showPanel('platform');
+   if(window.w6SelectInsight){window.w6SelectInsight(view);delete window.__w6InsightView}
+   else window.__w6InsightView=view;
+ }
+ for(const [label,view] of [['🧭 Analytics studio','overview'],['🖥️ Platform health','platform'],['🗂️ Daily data explorer','explorer']]){
+   const button=document.createElement('button');button.type='button';button.className='master-explore';button.textContent=label;
+   button.dataset.view=view;button.setAttribute('aria-pressed','false');button.onclick=()=>openInsight(view);shortcuts.append(button);
+ }
+ root.querySelector('.master-heading').after(shortcuts);
+ document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateShortcuts()});
+ let reportLoaded=false,reportBusy=false;
+ async function loadReports(){
+   if(reportBusy)return;reportBusy=true;
+   const host=document.getElementById('report-list');host.textContent='Loading inbox…';
+   try{
+     const result=await W6Auth.request('/api/admin/site-reports');host.replaceChildren();
+     const rows=result.reports||[];
+     if(!rows.length)host.textContent='No reports yet.';
+     for(const row of rows){
+       const item=el('article','report-item');item.append(el('strong','',row.title),el('small','',row.category+' · '+new Date(row.createdAt).toLocaleString()+' · '+row.status),el('p','',row.details));
+       const button=el('button','',row.status==='resolved'?'Reopen':'Mark resolved');button.onclick=async()=>{
+         button.disabled=true;try{await W6Auth.request('/api/admin/site-reports/'+encodeURIComponent(row.id),{method:'PATCH',body:{status:row.status==='resolved'?'open':'resolved'}});loadReports()}catch(err){button.disabled=false;button.textContent=err.message}
+       };item.append(button);host.append(item);
+     }
+     reportLoaded=true;
+   }catch{host.textContent='Private inbox is unavailable until the backend update is enabled.'}
+   finally{reportBusy=false}
+ }
+ document.getElementById('refresh-reports').onclick=loadReports;
+ tabs.forEach(tab=>tab.addEventListener('click',()=>{
+   if(tab.dataset.masterTab==='platform')openInsight('overview');
+   else showPanel(tab.dataset.masterTab);
+   if(tab.dataset.masterTab==='reports'&&!reportLoaded)loadReports();
+
+ }));
+ const labels=[['active','Active now'],['members','Registered members'],['subscribers','Active subscribers'],['new24h','New members · 24h'],['saved','Saved places'],['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+
+
+
+let extendedInsights=false;
+function dailyChart(id,rows,key){
+ const host=document.getElementById(id);if(!host)return;host.replaceChildren();
+ if(!Array.isArray(rows)||!rows.length){host.textContent='No daily records available.';return}
+ const max=Math.max(1,...rows.map(x=>Number(x[key])||0)),chart=el('div','insight-bars');chart.setAttribute('role','img');chart.setAttribute('aria-label','Daily '+key+' counts for the last 30 days');
+ for(const row of rows){const n=Number(row[key])||0,bar=el('i','insight-bar');bar.style.height=(n/max*100)+'%';bar.title=row.date+': '+n;chart.append(bar)}
+ const dates=el('div','insight-dates');dates.append(el('span','',rows[0].date.slice(5)),el('span','',rows.at(-1).date.slice(5)));host.append(chart,dates);
+}
+function renderRecentBleaf(rows){
+ const daily=Array.from({length:30},(_,i)=>({date:new Date(Date.now()+7200000-(29-i)*86400000).toISOString().slice(0,10),bleaf:0}));
+ const buckets=new Map(daily.map(row=>[row.date,row]));
+ for(const row of rows){const time=Date.parse(row.at);if(!Number.isFinite(time)||row.event!=='website')continue;const bucket=buckets.get(new Date(time+7200000).toISOString().slice(0,10));if(bucket)bucket.bleaf++}
+ for(const id of ['bleaf-daily','trend-bleaf']){dailyChart(id,daily,'bleaf');document.getElementById(id).previousElementSibling.textContent='Latest 30 tracked clicks · last 30 days'}
+}
+function renderInsights(data){
+ for(const id of ['bleaf-daily','trend-bleaf'])document.getElementById(id).previousElementSibling.textContent='Daily tracked referral clicks';
+ for(const [id,key] of [['bleaf-daily','bleaf'],['trend-pins','pin_open'],['trend-bleaf','bleaf'],['break-directions','directions'],['break-websites','website']])dailyChart(id,data.daily,key);
+}
+ async function loadInsights(){
+   try{const data=await W6Auth.request('/api/admin/insights');extendedInsights=true;renderInsights(data)}
+   catch{for(const id of ['trend-pins','break-directions','break-websites'])document.getElementById(id).textContent='Available after the backend insights update is enabled.'}
+ }
+ const colors=['#22c55e','#38bdf8','#a78bfa','#f5b942'];
+ function drawMix(counts){
+   const host=document.getElementById('overview-mix');host.replaceChildren();
+   const entries=[['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
+   const total=entries.reduce((s,[k])=>s+(Number(counts[k])||0),0);
+   const ring=el('div','master-ring'),legend=el('div','master-ring-legend');let at=0;
+   const stops=entries.map(([k],j)=>{const from=at;at+=total?(Number(counts[k])||0)/total*100:0;return colors[j]+' '+from+'% '+at+'%'});
+   ring.style.background=total?'conic-gradient('+stops.join(',')+')':'#26352b';
+   const center=el('div','master-ring-center');center.append(el('strong','',total.toLocaleString()),el('small','','Actions'));ring.append(center);
+   entries.forEach(([k,label],j)=>{const row=el('div','master-ring-row'),dot=el('i');dot.style.background=colors[j];row.append(dot,el('span','',label),el('strong','',(Number(counts[k])||0).toLocaleString()));legend.append(row)});
+   host.append(ring,legend);
+ }
+
+
+ function trendLine(id,series,key){
+   const host=document.getElementById(id);if(!host)return;
+   host.replaceChildren();const points=series.slice(-7),ns='http://www.w3.org/2000/svg';
+   if(!points.length){host.textContent='No activity recorded yet.';return}
+   const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 350 140');svg.setAttribute('role','img');svg.setAttribute('aria-label',(key==='registrations'?'New members':'Recorded actions')+' over the last seven days');svg.classList.add('master-line-chart');
+   const make=(tag,attrs)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node};
+   for(let y=15;y<=115;y+=25)svg.append(make('line',{x1:8,x2:342,y1:y,y2:y,stroke:'#29382f','stroke-width':1}));
+   const max=Math.max(1,...points.map(p=>Number(p[key])||0)),coords=points.map((p,j)=>[10+j*330/Math.max(1,points.length-1),115-(Number(p[key])||0)/max*95]);
+   const line=coords.map(([x,y],j)=>(j?'L':'M')+x+','+y).join(' ');
+   svg.append(make('path',{d:line+' L'+coords.at(-1)[0]+',115 L'+coords[0][0]+',115 Z',fill:'#22c55e','fill-opacity':'.13'}));
+   svg.append(make('path',{d:line,fill:'none',stroke:'#4ade80','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+   coords.forEach(([x,y],j)=>{const dot=make('circle',{cx:x,cy:y,r:3,fill:'#4ade80'});const title=make('title',{});title.textContent=points[j].date+': '+(Number(points[j][key])||0);dot.append(title);svg.append(dot)});
+   const dates=el('div','master-line-dates');points.forEach(p=>dates.append(el('span','',String(p.date).slice(5))));host.append(svg,dates);
+ }
+
+
+function metricIcon(key){
+ const ns='http://www.w3.org/2000/svg',wrap=el('span','master-tile-icon'),svg=document.createElementNS(ns,'svg');
+ const paths={
+  active:['M3 12h4l3-7 4 14 3-7h4'],
+  bleaf:['M20 4C10 4 5 8 5 15a5 5 0 0 0 5 5c7 0 10-7 10-16Z','M3 22c3-7 7-11 14-15'],
+  members:['M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2','M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M20 21v-2a4 4 0 0 0-3-3.9','M16 3.1a4 4 0 0 1 0 7.8'],
+  subscribers:['M12 3l8 4v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V7l8-4z','M9 12l2 2 4-4'],
+  new24h:['M4 17l6-6 4 4 6-9','M15 6h5v5'],
+  saved:['M12 21l-8-9a5 5 0 0 1 8-6 5 5 0 0 1 8 6l-8 9z'],
+  visits:['M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z','M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6'],
+  pin_open:['M12 3v4m0 10v4M3 12h4m10 0h4','M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8'],
+  directions:['M4 12l16-8-7 16-2-7-7-1z'],
+  website:['M14 4h6v6','M20 4l-9 9','M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'],
+  phone:['M5 3l4 1 1 5-3 2c2 4 4 6 8 8l2-3 4 1v4C10 22 2 14 3 5l2-2z']
+ };
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+ for(const d of paths[key]||paths.active){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);svg.append(p)}
+ wrap.setAttribute('aria-hidden','true');wrap.append(svg);return wrap;
+}
+function renderRatios(data){
+ const host=document.getElementById('engagement-ratios');host.replaceChildren();
+ const entries=[['Saved places',Number(data.saved)||0],['Site interactions',Object.values(data.counts||{}).reduce((a,b)=>a+Number(b||0),0)]],max=Math.max(1,...entries.map(x=>x[1]));
+ for(const [label,n] of entries){const row=el('div','master-ratio'),head=el('div','master-ratio-head'),track=el('div','master-track'),fill=el('div','master-fill');head.append(el('span','',label),el('strong','',n.toLocaleString()));fill.style.width=n/max*100+'%';track.append(fill);row.append(head,track);host.append(row)}
+}
+function renderBleaf(n,total){
+ const host=document.getElementById('bleaf-analytics');host.replaceChildren();
+ const value=el('strong','bleaf-referral-value',n.toLocaleString()),caption=el('p','',total?'B-Leaf accounts for '+(n/total*100).toFixed(1)+'% of tracked website clicks.':'No website clicks recorded yet.');
+ host.append(value,caption);
+ if(total){const track=el('div','master-track'),fill=el('div','master-fill');fill.style.width=Math.min(100,n/total*100)+'%';track.append(fill);host.append(track)}
+}
  function bars(id,series,key){
    const host=document.getElementById(id);host.replaceChildren();
    const max=Math.max(1,...series.map(d=>Number(d[key])||0)),chart=el('div','master-bars'),dates=el('div','master-dates');
@@ -36,8 +190,8 @@ window.W6MasterDashboard={mount(){
    }
    host.append(chart,dates);
  }
- function breakdown(counts){
-   const host=document.getElementById('breakdown');host.replaceChildren();const entries=[['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
+ function breakdown(counts,hostId='breakdown'){
+   const host=document.getElementById(hostId);host.replaceChildren();const entries=[['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
    const max=Math.max(1,...entries.map(([k])=>Number(counts[k])||0)),box=el('div','master-break');
    for(const [key,label] of entries){const n=Number(counts[key])||0,row=el('div','master-break-row'),track=el('div','master-track'),fill=el('div','master-fill');fill.style.width=n/max*100+'%';track.append(fill);row.append(el('span','',label),track,el('strong','',n.toLocaleString()));box.append(row)}host.append(box);
  }
@@ -46,12 +200,16 @@ window.W6MasterDashboard={mount(){
    if(busy)return;busy=true;
    const status=document.getElementById('master-status'),grid=document.getElementById('master-grid');
    try{
-     const data=await W6Auth.request('/api/admin/site-analytics');grid.replaceChildren();
-     for(const [key,label] of labels){const tile=el('article','master-tile');tile.append(el('span','',label),el('strong','',Number(data[key]??data.counts?.[key]??0).toLocaleString()));grid.append(tile)}
-     if(Array.isArray(data.series)){bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
-     breakdown(data.counts||{});status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
+     const data=await W6Auth.request('/api/admin/site-analytics');grid.replaceChildren();const secondary=document.getElementById('master-secondary');secondary.replaceChildren();
+     for(const [key,label] of labels){const tile=el('article','master-tile'),icon=metricIcon(key);tile.dataset.metric=key;tile.append(icon,el('span','',label),el('strong','',Number(data[key]??data.counts?.[key]??0).toLocaleString()));(grid.children.length<4?grid:secondary).append(tile)}
+     const linkTile=el('article','master-tile');linkTile.dataset.metric='bleaf';linkTile.append(metricIcon('bleaf'),el('span','','B-Leaf link clicks'),el('strong','','—'));secondary.append(linkTile);
+     W6Auth.request('/api/analytics/summary?storeId=999999999').then(result=>{
+       const n=Number(result.counts?.website||0);linkTile.lastElementChild.textContent=n.toLocaleString();renderBleaf(n,Number(data.counts?.website||0));if(!extendedInsights)renderRecentBleaf(result.recent||[]);
+     }).catch(()=>{document.getElementById('bleaf-analytics').textContent='Referral data unavailable.'});
+     if(Array.isArray(data.series)){trendLine('overview-activity',data.series,'actions');trendLine('overview-members',data.series,'registrations');bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
+     drawMix(data.counts||{});breakdown(data.counts||{});breakdown(data.counts||{},'overview-breakdown');renderRatios(data);status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();
    }catch(e){status.textContent=e.status===401?'Session expired. Sign in again.':'Analytics unavailable. Retrying…'}
    finally{busy=false}
  }
- refresh();setInterval(refresh,15000);
+ refresh();loadInsights();setInterval(refresh,15000);setInterval(loadInsights,60000);
 }};

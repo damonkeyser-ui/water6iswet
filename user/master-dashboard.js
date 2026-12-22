@@ -2,7 +2,7 @@ window.W6MasterDashboard={mount(){
  const root=document.body;
  root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand\" href=\"../index.html?w6open=1\"><span>W6</span> water6iswet</a><div><a href=\"../index.html?w6open=1\">Open map</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Dashboard</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"platform\" aria-pressed=\"false\">Analytics studio</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Activity over 7 days</h2><p>Recorded map actions</p><div id=\"overview-activity\"></div></article><article class=\"master-chart\"><h2>Activity mix</h2><p>Recorded action types</p><div class=\"master-mix\" id=\"overview-mix\"></div></article></section><section class=\"master-grid master-secondary\" id=\"master-secondary\" data-master-panel=\"overview\" aria-label=\"More site activity\"></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Member growth</h2><p>New registered members · last 7 days</p><div id=\"overview-members\"></div></article><article class=\"master-chart\"><h2>Interaction breakdown</h2><p>All recorded map actions by type</p><div id=\"overview-breakdown\"></div></article></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Member engagement</h2><p>Recorded collections across accounts</p><div id=\"engagement-ratios\"></div></article><article class=\"master-chart\"><h2>B-Leaf referrals</h2><p>Tracked clicks to B-Leaf online</p><div id=\"bleaf-analytics\">Loading…</div></article></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>B-Leaf clicks · 30 days</h2><p>Daily tracked referral clicks</p><div id=\"bleaf-daily\">Loading…</div></article></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article><article class=\"master-chart\"><h2>Map interactions · 30 days</h2><p>Daily pin opens</p><div id=\"trend-pins\">Loading…</div></article><article class=\"master-chart\"><h2>B-Leaf referrals · 30 days</h2><p>Daily website clicks</p><div id=\"trend-bleaf\">Loading…</div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article><div class=\"master-charts\"><article class=\"master-chart\"><h2>Directions · 30 days</h2><div id=\"break-directions\">Loading…</div></article><article class=\"master-chart\"><h2>Website clicks · 30 days</h2><div id=\"break-websites\">Loading…</div></article></div></section><section data-master-panel=\"platform\" hidden><div id=\"server-overview\"></div></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports inbox</h2><p>Private messages submitted through water6iswet.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh inbox</button></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
  const style=document.createElement('style');style.textContent=`
- .master-shell{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
+ .master-shell{overflow-anchor:none;max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
  .master-header{padding-bottom:18px;border-bottom:1px solid #243028}.master-brand{font-size:18px;font-weight:750}
  .master-brand span{display:inline-grid;place-items:center;background:#22c55e;color:#052e16;width:34px;height:34px;border-radius:9px;font-size:13px}
@@ -29,7 +29,11 @@ window.W6MasterDashboard={mount(){
  .master-tabs{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
  .master-tabs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;justify-content:center;border:1px solid #243028;background:#121a14;color:#8fa894;border-radius:9px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:650;cursor:pointer}
  .master-tabs button[aria-pressed=true]{color:#22c55e;border-color:#365640;background:#14291c}
- .master-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}.master-explore{font-family:inherit;color:#22c55e;background:#173322;border:1px solid #365640;border-radius:10px;padding:10px 14px;cursor:pointer}
+ .master-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+ .master-explore,.master-tabs button{font-family:inherit;color:#66dc91;background:#0b100d;border:1px solid #24442e;border-radius:10px;cursor:pointer}
+ .master-explore{min-height:42px;padding:9px 14px;font-size:14px;font-weight:650}
+ .master-explore:hover,.master-tabs button:hover,.master-explore[aria-pressed=true],.master-tabs button[aria-pressed=true]{color:#4ade80;background:#101b13;border-color:#22c55e;box-shadow:inset 0 -2px 0 #22c55e,0 0 10px #22c55e25}
+ .master-explore:focus-visible,.master-tabs button:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
  .master-tabs button span{display:inline-grid;place-items:center;width:20px;height:22px;line-height:1;font-size:16px}
  @media(max-width:560px){.master-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.master-tabs button{padding:8px;min-width:0}}
  .master-charts{margin-top:0;gap:8px}.master-chart p{margin-bottom:8px}.master-bars{height:120px}
@@ -37,19 +41,33 @@ window.W6MasterDashboard={mount(){
  @media(max-width:760px){.master-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.master-charts{grid-template-columns:1fr}.master-tile{padding:9px}.master-note{margin:8px 0}}
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=11';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=12';document.head.append(platformScript);
  const navIcons={overview:'🏠',trends:'📈',breakdown:'📊',platform:'🧭',reports:'🛠️'};
  const tabs=[...root.querySelectorAll('[data-master-tab]')];
  for(const b of tabs){const icon=document.createElement('span');icon.textContent=navIcons[b.dataset.masterTab]||'•';icon.setAttribute('aria-hidden','true');b.prepend(icon)}
- const shortcuts=document.createElement('div');shortcuts.className='master-shortcuts';shortcuts.dataset.masterPanel='overview';
+ const shortcuts=document.createElement('div');shortcuts.className='master-shortcuts';shortcuts.setAttribute('aria-label','Dashboard shortcuts');
+ const panels=[...root.querySelectorAll('[data-master-panel]')];
+ let insightView='overview',activePanel='overview';
+ function updateShortcuts(){
+   shortcuts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(activePanel==='platform'&&b.dataset.view===insightView)));
+ }
+ function showPanel(name){
+   activePanel=name;
+   tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.masterTab===name)));
+   panels.forEach(panel=>panel.hidden=panel.dataset.masterPanel!==name);
+   updateShortcuts();
+ }
+ function openInsight(view){
+   insightView=view;showPanel('platform');
+   if(window.w6SelectInsight){window.w6SelectInsight(view);delete window.__w6InsightView}
+   else window.__w6InsightView=view;
+ }
  for(const [label,view] of [['🧭 Analytics studio','overview'],['🖥️ Platform health','platform'],['🗂️ Daily data explorer','explorer']]){
    const button=document.createElement('button');button.type='button';button.className='master-explore';button.textContent=label;
-   button.onclick=()=>{window.__w6InsightView=view;tabs.find(b=>b.dataset.masterTab==='platform')?.click();
-     if(window.w6SelectInsight){window.w6SelectInsight(view);delete window.__w6InsightView}};
-   shortcuts.append(button)
+   button.dataset.view=view;button.setAttribute('aria-pressed','false');button.onclick=()=>openInsight(view);shortcuts.append(button);
  }
  root.querySelector('.master-heading').after(shortcuts);
- const panels=[...root.querySelectorAll('[data-master-panel]')];
+ document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateShortcuts()});
  let reportLoaded=false,reportBusy=false;
  async function loadReports(){
    if(reportBusy)return;reportBusy=true;
@@ -70,8 +88,8 @@ window.W6MasterDashboard={mount(){
  }
  document.getElementById('refresh-reports').onclick=loadReports;
  tabs.forEach(tab=>tab.addEventListener('click',()=>{
-   tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));
-   panels.forEach(panel=>panel.hidden=panel.dataset.masterPanel!==tab.dataset.masterTab);
+   if(tab.dataset.masterTab==='platform')openInsight('overview');
+   else showPanel(tab.dataset.masterTab);
    if(tab.dataset.masterTab==='reports'&&!reportLoaded)loadReports();
 
  }));

@@ -66,13 +66,25 @@
   style.textContent+='#insight-studio .is-table-wrap{overflow:auto;max-height:440px}#insight-studio .is-data-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}#insight-studio .is-data-table th,#insight-studio .is-data-table td{padding:9px;border-bottom:1px solid var(--is-line)}#insight-studio .is-data-table th{position:sticky;top:0;background:#121a14;color:var(--is-muted)}';
   style.textContent+="\n  #insight-studio{--is-line:#243028;--is-bg:#0d1612;--is-muted:#8fa894;--is-green:#22c55e;--is-blue:#2563eb;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:#e8f0e9;gap:12px}\n  #insight-studio .is-head{gap:12px;align-items:center}\n  #insight-studio .is-workspace{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:start;gap:16px}\n  #insight-studio .is-nav-menu{position:sticky;top:8px;max-height:calc(100dvh - 16px);overflow:auto;background:#0d1612;border:1px solid #243028;border-radius:12px;padding:10px;scrollbar-color:#365640 #0d1612;min-width:0}\n  #insight-studio .is-nav-menu summary{display:none}\n  #insight-studio .is-nav-search{display:grid;gap:4px;color:#8fa894;font-size:11px;padding:3px 3px 9px}\n  #insight-studio .is-nav-search input,#insight-studio .is-compare-body select,#insight-studio .is-panel>select{width:100%;font:inherit;color:#e8f0e9;background:#121a14;border:1px solid #243028;border-radius:8px;padding:8px;min-width:0}\n  #insight-studio .is-tabs{display:grid;gap:10px;border:0;padding:0}\n  #insight-studio .is-nav-group{display:grid;gap:3px;min-width:0}\n  #insight-studio .is-nav-label{font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#8fa894;padding:7px 6px 3px}\n  #insight-studio .is-nav-button{display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;width:100%;padding:7px 8px;border:1px solid transparent;background:transparent;color:#8fa894;line-height:1.35;font-size:13px;border-radius:8px}\n  #insight-studio .is-nav-button[aria-current=page]{color:#22c55e;background:rgba(34,197,94,.14);border-color:#365640}\n  #insight-studio .is-nav-button:hover{background:#121a14;color:#e8f0e9}\n  #insight-studio .is-nav-icon{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;font-size:16px;line-height:1}\n  #insight-studio .is-main{min-width:0;display:grid;gap:12px;container-type:inline-size}\n  #insight-studio .is-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #243028;padding:0 0 10px}\n  #insight-studio .is-section-head h3{font-size:clamp(19px,2.6vw,25px);line-height:1.25;color:#e8f0e9;outline:none}\n  #insight-studio #is-content,#insight-studio #is-platform{display:grid;gap:12px;min-width:0}\n  #insight-studio [hidden]{display:none!important}\n  #insight-studio .is-layout{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:12px}\n  #insight-studio .is-panel,#insight-studio .is-tile,#insight-studio button.is-tile{background:#0d1612;border:1px solid #243028;border-radius:12px;color:#e8f0e9}\n  #insight-studio .is-panel{padding:14px;display:grid;gap:8px}\n  #insight-studio .is-tile-label,#insight-studio .is-muted,#insight-studio .is-axis{color:#8fa894}\n  #insight-studio .is-value{color:#e8f0e9;line-height:1.2;letter-spacing:-.035em}\n  #insight-studio button:not(.is-nav-button){font-family:inherit}\n  #insight-studio button[aria-pressed=true],#insight-studio button[aria-selected=true]{color:#22c55e;background:rgba(34,197,94,.14);border-color:#365640}\n  #insight-studio button.is-tile[aria-pressed=true]{background:#0d1612}\n  #insight-studio .is-read,#insight-studio .is-tile-hint,#insight-studio .is-kicker{color:#22c55e}\n  #insight-studio .is-track{background:#243028}\n  #insight-studio .is-track i{background:#22c55e}\n  #insight-studio .is-compare-body{display:grid;gap:12px}\n  #insight-studio .is-compare-row{display:grid;gap:4px}\n  #insight-studio .is-explore{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}\n  #insight-studio .is-detail{background:#0d1612;border-color:#365640;color:#e8f0e9}\n  #insight-studio .is-queue-controls input,#insight-studio .is-queue-controls select,#insight-studio .is-data-table th{background:#121a14;color:#e8f0e9;border-color:#243028}\n  @container (max-width:620px){#insight-studio .is-layout{grid-template-columns:1fr}#insight-studio .is-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}\n  @media(max-width:900px){\n    #insight-studio .is-workspace{grid-template-columns:1fr;gap:10px}\n    #insight-studio .is-nav-menu{position:static;max-height:none;padding:8px 10px}\n    #insight-studio .is-nav-menu summary{display:block;cursor:pointer;color:#e8f0e9;font-size:14px;font-weight:650;padding:3px}\n    #insight-studio .is-nav-menu[open] .is-tabs{max-height:48dvh;overflow:auto}\n    #insight-studio .is-nav-menu[open] .is-nav-search{margin-top:8px}\n    #insight-studio .is-layout{grid-template-columns:1fr}\n  }\n  @media(max-width:480px){\n    #insight-studio .is-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}\n    #insight-studio button.is-tile{padding:10px;overflow-wrap:anywhere}\n    #insight-studio .is-panel{padding:11px}\n    #insight-studio .is-section-head button{padding:6px 8px}\n  }";
   document.head.append(style);
+  const navigationStyle=document.createElement('style');
+  navigationStyle.textContent='#insight-studio button{background:#0b100d;color:#66dc91;border-color:#24442e}#insight-studio button:hover,#insight-studio button[aria-pressed=true],#insight-studio button[aria-current=page]{background:#101b13;color:#4ade80;border-color:#22c55e;box-shadow:inset 0 -2px 0 #22c55e,0 0 10px #22c55e25}#insight-studio button:focus-visible{outline:2px solid #4ade80;outline-offset:3px}';
+  document.head.append(navigationStyle);
   const host=document.createElement('section');host.id='insight-studio';
   host.innerHTML='<div class="is-head"><div><div class="is-kicker">ANALYTICS STUDIO</div><h2>Site intelligence</h2><p class="is-muted" id="is-status" role="status">Loading insights...</p></div><div class="is-controls" id="is-period" aria-label="Date range"></div></div>'+
   '<div class="is-panel is-alert" id="is-signals" role="status"></div>'+
   '<div class="is-workspace"><details class="is-nav-menu" id="is-nav-menu" open><summary>🧭 Sections <span id="is-nav-current"></span></summary><label class="is-nav-search"><span>Find a section</span><input id="is-nav-search" type="search" placeholder="Search sections"></label><nav class="is-tabs" id="is-tabs" aria-label="Analytics sections"></nav><p id="is-nav-empty" class="is-muted" hidden>No matching sections.</p></details>'+
   '<div class="is-main"><div class="is-section-head"><h3 id="is-section-title"></h3><button type="button" id="is-pin">☆ Pin section</button></div><div id="is-content"></div><div id="is-platform" hidden></div></div></div>'+
   '<div class="is-row"><p class="is-muted">Aggregate reports contain no account identities.</p><button type="button" id="is-export">Download CSV</button></div>';
-  root.querySelector('.ph-head').after(host);
+  const platformHead=root.querySelector('.ph-head');
+  platformHead.after(host);
+  const refreshButton=platformHead.querySelector('#ph-refresh');
+  if(refreshButton){
+    const controls=document.createElement('div');controls.className='is-controls';
+    host.querySelector('#is-period').before(controls);
+    controls.append(host.querySelector('#is-period'),refreshButton);
+  }
+  platformHead.hidden=true;
+  platformHead.style.display='none';
   const platformDetails=root.querySelector('.ph-details');
   if(platformDetails){platformDetails.open=true;document.getElementById('is-platform').append(platformDetails)}
   const $=id=>document.getElementById('is-'+id),ns='http://www.w3.org/2000/svg';
@@ -105,9 +117,10 @@
   function selectView(id,focus=false){
     tab=id;metric=id==='map'?'actions':id==='security'?'loginRejected':id==='business'?'bleaf':'registrations';
     controls();render();if(compact.matches)$('nav-menu').open=false;
-    if(focus)$('section-title').focus();
+    document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:id}));
+    if(focus)$('section-title').focus({preventScroll:true});
   }
-  window.w6SelectInsight=id=>{if(groups.some(g=>g.views.some(v=>v[0]===id)))selectView(id,true)};
+  window.w6SelectInsight=id=>{if(groups.some(g=>g.views.some(v=>v[0]===id)))selectView(id,false)};
   $('section-title').tabIndex=-1;
   function setMenu(){ $('nav-menu').open=!compact.matches; }
   setMenu();compact.addEventListener('change',setMenu);
@@ -578,5 +591,5 @@
   };
   root.addEventListener('w6-services',()=>{signals();if(tab==='revenue')render()});
   root.addEventListener('w6-platform',()=>{signals();if(['security','operations','reliability'].includes(tab)&&data)render()});
-  controls();load();setInterval(()=>{if(!document.hidden&&root.getClientRects().length&&tab!=='reports')load()},60000);
+  controls();document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:tab}));load();setInterval(()=>{if(!document.hidden&&root.getClientRects().length&&tab!=='reports')load()},60000);
 })();
