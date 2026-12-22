@@ -8628,6 +8628,7 @@ function clearRouteStopsAndNear(keepNear) {
     function openModal(s) {
       if (window.w6Track) window.w6Track(s.id, 'pin_open');
       queueMicrotask(function(){if(window.w6LoadShopFeatures)window.w6LoadShopFeatures(s.id)});
+      document.getElementById('modal-box').classList.remove('w6-public-shop-card');
       const v = isVisited(s.id);
       const web = s.website
         ? '<a class="modal-link" href="' + esc(s.website) + '" target="_blank" rel="noopener">Website</a>'
@@ -8786,16 +8787,36 @@ function clearRouteStopsAndNear(keepNear) {
       }
       try { w6SyncModalActions(Number(s.id)); } catch (eSyncOpen) {}
       queueMicrotask(function(){if(window.w6SyncProfileCard)window.w6SyncProfileCard(s.id)});
-      if (!window.w6CanManageMap) {
-        var card = document.getElementById('modal-box');
-        if (card) {
-          card.classList.add('w6-public-shop-card');
+      var card = document.getElementById('modal-box');
+      if (card) {
+        card.classList.toggle('w6-public-shop-card', !window.w6CanManageMap);
+        var actions = card.querySelector('.modal-actions');
+        if (actions) {
+          var reminder = document.createElement('p');
+          reminder.className = 'w6-google-reminder';
+          reminder.style.cssText = 'margin:.65rem 0 0;color:var(--muted,#8fa894);font-size:.78rem;line-height:1.45';
+          reminder.textContent = '📍 Press Google to verify the address and opening times.';
+          actions.insertAdjacentElement('afterend', reminder);
+        }
+        if (!window.w6CanManageMap) {
           card.querySelectorAll('.edit-section,.visit-note-box,.dup-banner,.closed-badge,.dead-flag').forEach(function(el){el.remove()});
-          card.querySelectorAll('[data-act="unsuccess"],[data-act="hide"],[data-act="closed"],[data-act="deadweb"],[data-act="route"],[data-act="merge-dup"],[data-act="not-dup"]').forEach(function(el){el.remove()});
-          var action=card.querySelector('[data-act="visit"]');
-          if(action){action.dataset.act='profile-visit';action.className='act-visit'+(v?' vis-on':'');action.textContent=v?'✓ Visited':'✓ Mark as visited';}
-          var deals=Array.isArray(s.deals)?s.deals.filter(function(d){return d&&d.title}):[];
-
+          if (actions) {
+            var route = actions.querySelector('[data-act="route"]');
+            var fav = actions.querySelector('[data-act="fav"]');
+            var directions = actions.querySelector('[data-act="directions"]');
+            var visit = document.createElement('button');
+            visit.type = 'button';
+            visit.dataset.act = 'profile-visit';
+            visit.className = 'act-visit';
+            visit.textContent = '📍 Mark as visited';
+            var google = document.createElement('a');
+            google.className = 'modal-link';
+            google.href = 'https://www.google.com/search?q=' + gq;
+            google.target = '_blank';
+            google.rel = 'noopener noreferrer';
+            google.textContent = 'Google';
+            actions.replaceChildren.apply(actions, [route, fav, visit, directions, google].filter(Boolean));
+          }
         }
       }
     }
