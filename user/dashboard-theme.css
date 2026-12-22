@@ -265,6 +265,6 @@ body.user-dashboard-theme :is(.master-shell,.hub-shell,.bottom-nav) :is(button,a
 body.user-dashboard-theme :is(.master-shell,.hub-shell,.bottom-nav) :is(button,a,summary,select,input,textarea):focus-visible{outline:2px solid #4ade80!important;outline-offset:2px}
 body.user-dashboard-theme .profile-form select{width:100%;min-height:44px;background:#101a14;color:#e8f0e9;border:1px solid #345441;border-radius:10px;padding:10px;font:inherit}
 @media(max-width:760px){
- body.user-dashboard-theme :is(.master-shell,.hub-shell) :is(button,select,input,textarea){font-size:16px}
- body.user-dashboard-theme :is(.master-shell,.hub-shell,.bottom-nav) :is(button,summary,select){min-height:44px}
+ body.user-dashboard-theme .hub-shell :is(button,select,input,textarea){font-size:16px}
+ body.user-dashboard-theme :is(.hub-shell,.bottom-nav) :is(button,summary,select){min-height:44px}
 }

@@ -134,6 +134,25 @@ window.W6MasterDashboard={mount(){
  }
 
 
+
+ .master-shell .master-header{padding-bottom:8px;gap:6px}
+ .master-shell .master-header>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap;width:auto;justify-content:flex-start}
+ .master-shell .master-header>div :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:0;padding:5px 9px;font-size:13px;line-height:1.25;white-space:nowrap;border-radius:8px}
+ .master-shell .master-heading{margin:12px 0 4px}
+ .master-shell .master-heading h1{font-size:clamp(26px,4vw,36px)}
+ @media(max-width:760px){
+   .master-shell{padding:10px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+   .master-shell .master-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-bottom:8px}
+   .master-shell .master-brand{font-size:16px}
+   .master-shell .master-header>div{gap:4px}
+   .master-shell .master-header>div :is(a,button){min-height:32px;padding:5px 7px;font-size:12px;overflow-wrap:normal}
+   .master-shell .master-heading{margin:10px 0 3px}
+   .master-shell .master-navigation{padding:5px 0 7px;margin:0 0 8px;gap:5px}
+   .master-shell .master-navigation .master-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;width:auto;scrollbar-width:none}
+   .master-shell .master-navigation .master-tabs button{flex:none;min-height:34px;padding:6px 8px;font-size:12px;gap:4px;white-space:nowrap}
+   .master-shell .master-navigation .master-tabs button span{display:inline-grid;font-size:13px}
+   .master-shell .master-menu-toggle{min-height:34px;padding:6px 8px;font-size:12px}
+ }
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
  const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=18';document.head.append(platformScript);
