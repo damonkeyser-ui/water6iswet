@@ -39,7 +39,7 @@
   '#server-overview .ph-spark{height:23px;width:100%;display:block;margin-top:7px}'+
   '@media(max-width:760px){#server-overview .ph-layout{grid-template-columns:1fr}#server-overview .ph-chart svg{height:155px}#server-overview .ph-card{padding:12px}}';
   document.head.append(style);
-  root.innerHTML='<header class="ph-head"><div><div class="ph-kicker">WATER6ISWET \u00b7 OPERATIONS</div><h2>Platform health</h2><p class="ph-muted" id="ph-updated" role="status">Loading live metrics\u2026</p></div><div class="ph-row"><span class="ph-pill"><i class="ph-dot"></i> Master analytics</span><button type="button" id="ph-refresh">\u21bb Refresh</button></div></header>'+
+  root.innerHTML='<header class="ph-head"><div><div class="ph-kicker">WATER6ISWET \u00b7 MANAGEMENT</div><h2>Analytics workspace</h2><p class="ph-muted" id="ph-updated" role="status">Loading live metrics\u2026</p></div><div class="ph-row"><span class="ph-pill"><i class="ph-dot"></i> Master analytics</span><button type="button" id="ph-refresh">\u21bb Refresh</button></div></header>'+
   '<div class="ph-kpis" id="ph-kpis"></div>'+
   '<div class="ph-layout"><section class="ph-card"><div class="ph-row"><div><h3>API activity</h3><p class="ph-muted">Hourly measurements from this API process</p></div></div>'+
   '<div class="ph-row" style="margin-top:12px"><div class="ph-controls" id="ph-metrics" aria-label="Chart metric"></div><div class="ph-controls" id="ph-period" aria-label="Chart period"></div></div>'+
@@ -48,6 +48,14 @@
   '<section class="ph-card ph-advice"><h3>Capacity guidance</h3><div id="ph-advice" class="ph-muted">Waiting for measurements\u2026</div></section>'+
   '<section class="ph-card"><div class="ph-row"><div><h3>Connected services</h3><p class="ph-muted" id="ph-services-status">Loading provider summaries\u2026</p></div></div><div class="ph-services" id="ph-services"></div></section>'+
   '<p class="ph-muted">Process metrics reset on restart and cover this instance. Provider reporting windows vary. Resource percentages compare process usage with the configured plan.</p>';
+  // Keep the operational detail available without pushing the analytics below it.
+  const platformDetails=document.createElement('details');platformDetails.className='ph-details';
+  const summary=document.createElement('summary');summary.textContent='🖥️ Platform health & connected services';
+  const body=document.createElement('div');body.className='ph-details-body';
+  for(const child of [...root.children])if(!child.classList.contains('ph-head'))body.append(child);
+  platformDetails.append(summary,body);root.append(platformDetails);
+  const extraStyle=document.createElement('style');extraStyle.textContent='#server-overview .ph-details{border:1px solid #293b30;border-radius:14px;background:#101914;min-width:0}#server-overview .ph-details summary{cursor:pointer;padding:13px 16px;color:#c9dbce;font-weight:650}#server-overview .ph-details-body{display:grid;gap:12px;padding:0 12px 12px}#server-overview .ph-details:not([open]) .ph-details-body{display:none}';
+  document.head.append(extraStyle);
   const $=id=>document.getElementById('ph-'+id), ns='http://www.w3.org/2000/svg';
   const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
   const svg=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
@@ -81,7 +89,8 @@
     const label=i=>new Date(rows[i].hour).toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Johannesburg'});
     const describe=i=>label(i)+' \u00b7 '+(vals[i]===null?'No samples':num(vals[i])+(metric==='averageMs'?' ms':' '+metric))+' SAST';
     const marker=svg('circle',{r:4,fill:'#a5f4bd',stroke:'#101914','stroke-width':2,visibility:'hidden'});s.append(marker);
-    s.addEventListener('pointermove',e=>{const box=s.getBoundingClientRect(),i=Math.max(0,Math.min(rows.length-1,Math.round(((e.clientX-box.left)/box.width*w-p)/(w-2*p)*(rows.length-1))));$('readout').textContent=describe(i);if(vals[i]!==null){const [x,y]=xy(i,vals[i]);marker.setAttribute('cx',x);marker.setAttribute('cy',y);marker.setAttribute('visibility','visible')}else marker.setAttribute('visibility','hidden')});
+    const inspect=e=>{const box=s.getBoundingClientRect();if(!box.width)return;const i=Math.max(0,Math.min(rows.length-1,Math.round(((e.clientX-box.left)/box.width*w-p)/(w-2*p)*(rows.length-1))));$('readout').textContent=describe(i);if(vals[i]!==null){const [x,y]=xy(i,vals[i]);marker.setAttribute('cx',x);marker.setAttribute('cy',y);marker.setAttribute('visibility','visible')}else marker.setAttribute('visibility','hidden')};
+    s.addEventListener('pointermove',inspect);s.addEventListener('click',inspect);
     s.addEventListener('pointerleave',()=>marker.setAttribute('visibility','hidden'));
     host.append(s);$('axis').append(node('span','',label(0)),node('span','','Peak '+num(max)+(metric==='averageMs'?' ms':'')),node('span','',label(rows.length-1)));$('readout').textContent='Latest hour \u00b7 '+describe(rows.length-1);
   }
@@ -153,6 +162,6 @@
     try{const svc=await get('/api/ops/services');root.w6ServiceData=svc;services(svc);root.dispatchEvent(new Event('w6-services'))}catch(e){$('services-status').textContent='Provider summaries unavailable.'}
     busy=false;$('refresh').disabled=false;
   }
-  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=3';document.head.append(studio);
+  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=4';document.head.append(studio);
   $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();

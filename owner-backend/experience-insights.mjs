@@ -52,7 +52,7 @@ export function createExperienceInsights(db,save){
       if(!s.phone&&!s.website){quality.missingContact++;issues.push('Contact')}
       const key=(String(s.name||'').trim().toLowerCase()+'|'+String(s.city||'').trim().toLowerCase());
       if(names.get(key)>1){quality.duplicateNames++;issues.push('Possible duplicate')}
-      if(issues.length&&quality.review.length<20)quality.review.push({id:s.id,name:s.name,city:s.city,issues});
+      if(issues.length)quality.review.push({id:s.id,name:s.name,city:s.city,issues});
     }
     return {startedAt:state.startedAt,series,totals,byCategory,support,reportSeries,quality};
   }
