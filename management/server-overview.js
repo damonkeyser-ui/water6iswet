@@ -83,9 +83,16 @@
         const dialog=node('dialog','ph-dialog'),close=node('button','','Close ✕');close.type='button';
         dialog.append(node('h3','',label),node('div','ph-number',value),node('p','ph-muted',detail));
         if(series){const chart=node('div','ph-chart');chart.append(spark(d.hourly,series));dialog.append(chart)}
-        if(series){const inspect=node('button','','Open hourly chart');inspect.type='button';inspect.onclick=()=>{dialog.close();metric=series;drawControls();chart();$('chart').scrollIntoView({behavior:'smooth',block:'center'})};dialog.append(inspect)}
-        dialog.append(close);close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialog.remove();card.focus()},{once:true});
-        root.append(dialog);dialog.showModal();close.focus();
+        if(series){const inspect=node('button','','Open hourly chart');inspect.type='button';inspect.onclick=()=>{
+          const rows=node('div','ph-health-guide');rows.append(node('strong','','Hourly breakdown'));
+          for(const r of d.hourly||[]){
+            const row=node('div','ph-metric'),time=new Date(r.hour).toLocaleString('en-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
+            row.append(node('span','ph-muted',time+' SAST'),node('strong','',r[series]==null?'No sample':num(r[series])));rows.append(row);
+          }
+          inspect.replaceWith(rows);
+        };dialog.append(inspect)}
+        dialog.append(close);close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialog.remove();if(card.isConnected)card.focus({preventScroll:true})},{once:true});
+        root.append(dialog);dialog.showModal();close.focus({preventScroll:true});
       };host.append(card)
     }
   }
@@ -113,9 +120,35 @@
     }
     host.append(node('p','ph-muted','Uptime \u00b7 '+Math.floor(d.uptimeSeconds/3600)+'h '+Math.floor(d.uptimeSeconds%3600/60)+'m'));
     const a=$('advice');a.replaceChildren(node('p','',d.advice));for(const r of d.reasons||[])a.append(node('p','','\u2022 '+r));if(d.nextPlan)a.append(node('p','','Next compute option \u00b7 '+d.nextPlan+' (review pricing before upgrading).'));
+    healthGuide(d,a);
+  }
+  function healthGuide(d,host){
+    const box=node('section','ph-health-guide');box.append(node('strong','','Health benchmarks'),node('p','ph-muted','Suggested targets for this process. Review sustained readings before upgrading.'));
+    for(const [name,value,unit,warn,critical,action] of [
+      ['CPU',d.cpuPercent,'%',70,90,'Check traffic and CPU-heavy requests if sustained.'],
+      ['Memory',d.memoryPercent,'%',70,80,'Review memory growth and the configured instance limit.'],
+      ['Response p95',d.p95Ms,' ms',500,750,'Inspect slow endpoints and database queries.']
+    ]){
+      const valid=typeof value==='number'&&Number.isFinite(value),level=!valid?'unknown':value>=critical?'critical':value>=warn?'warning':'good';
+      const row=node('div','ph-health-row'),head=node('div','ph-row');
+      head.append(node('strong','',name),node('span','ph-health-status '+level,valid?num(value)+unit+' · '+level:'No sample'));
+      row.append(head,node('p','ph-muted','Good < '+warn+unit+' · Watch from '+warn+unit+' · Investigate ≥ '+critical+unit));
+      if(level==='warning'||level==='critical')row.append(node('p','ph-muted',action));box.append(row);
+    }
+    const requests=Number(d.requests60m),errors=Number(d.errors60m);
+    const rate=Number.isFinite(requests)&&requests>0&&Number.isFinite(errors)?100*errors/requests:null;
+    const row=node('div','ph-health-row');row.append(node('strong','','API error rate'),node('p','ph-muted',rate===null?'No request sample available.':rate.toFixed(2)+'% of requests in the last hour.'),node('p','ph-muted','Good < 1% · Watch 1–5% · Investigate ≥ 5%. Low traffic can make percentages unstable.'));box.append(row);host.append(box);
   }
   function services(d){$('services-status').textContent='Provider summaries \u00b7 '+new Date(d.updatedAt).toLocaleTimeString();const host=$('services');host.replaceChildren();
-    for(const service of d.services){const box=node('article','ph-service'),head=node('div','ph-row'),state=node('span','ph-state'+(service.state==='available'?' good':' bad'),service.state);head.append(node('strong','',service.name),state);box.append(head,node('p','ph-muted',service.detail));for(const [k,v] of Object.entries(service.metrics||{})){const row=node('div','ph-metric');row.append(node('span','ph-muted',k),node('strong','',typeof v==='number'?num(v):String(v)));box.append(row)}host.append(box)}
+    for(const service of d.services){
+      const box=node('article','ph-service'),head=node('div','ph-row'),state=node('span','ph-state '+(service.state==='available'?'good':service.state==='on hold'?'hold':'bad'),service.state);
+      const colors={GitHub:'#a78bfa',Cloudflare:'#f6a43a',Stitch:'#4dd8ad',Bird:'#67b8ff',Render:'#b792ff',Resend:'#a8b5c3'};
+      box.style.setProperty('--service-color',colors[service.name]||'#22c55e');
+      head.append(node('strong','',service.name),state);box.append(head,node('p','ph-muted',service.detail));
+      for(const [k,v] of Object.entries(service.metrics||{})){const row=node('div','ph-metric');row.append(node('span','ph-muted',k),node('strong','',typeof v==='number'?num(v):String(v)));box.append(row)}
+      if(service.state!=='available'&&service.state!=='on hold')box.append(node('p','ph-next',service.name==='Cloudflare'?'Next: configure a scoped analytics token and account or zone ID.':'Next: review provider configuration and connection status.'));
+      host.append(box);
+    }
   }
 
   style.textContent += '#server-overview .ph-deep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}'+
@@ -156,7 +189,7 @@
       s.append(svg('path',{d:path,fill:'none',stroke:color,'stroke-width':2,'vector-effect':'non-scaling-stroke','stroke-linecap':'round','stroke-linejoin':'round'}));host.append(s);
       $(lastId).textContent=known.at(-1)+' '+unit+' \u00b7 peak '+max+' '+unit;
     }
-    resource('cores','cpu-chart','cpu-last','cores','#22c55e');resource('rssMb','ram-chart','ram-last','MB','#58b5ed');
+    resource('cores','cpu-chart','cpu-last','cores','#22c55e');resource('rssMb','ram-chart','ram-last','MB','#70dc91');
     const m=$('momentum');m.replaceChildren();const hours=d.hourly||[],last=hours.at(-1),prior=hours.at(-2);
     if(!last||!prior)return;
     const delta=prior.requests?((last.requests-prior.requests)/prior.requests*100):null;
@@ -170,11 +203,24 @@
     if(busy)return;const token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token');if(!token){$('updated').textContent='Master sign-in required.';return}
     busy=true;$('refresh').disabled=true;const api=(window.W6_OWNER_API||location.origin).replace(/\/$/,'');
     const get=async path=>{const r=await fetch(api+path,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error(r.status===403?'Master access required.':'Metrics unavailable.');return r.json()};
-    try{data=await get('/api/ops/overview');root.w6PlatformData=data;root.dispatchEvent(new Event('w6-platform'));kpis(data);chart();gauges(data);deepRender(data);$('updated').textContent='Updated '+new Date(data.measuredAt).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST \u00b7 '+data.scope}
+    try{data=await get('/api/ops/overview');root.w6PlatformData=data;root.dispatchEvent(new Event('w6-platform'));if(!root.querySelector('dialog[open]')&&!$('kpis').contains(document.activeElement))kpis(data);chart();gauges(data);deepRender(data);$('updated').textContent='Updated '+new Date(data.measuredAt).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST \u00b7 '+data.scope}
     catch(e){$('updated').textContent=e.message}
     try{const svc=await get('/api/ops/services');root.w6ServiceData=svc;services(svc);root.dispatchEvent(new Event('w6-services'))}catch(e){$('services-status').textContent='Provider summaries unavailable.'}
     busy=false;$('refresh').disabled=false;
   }
-  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=8';document.head.append(studio);
+  style.textContent+=`
+    #server-overview .ph-service{border-left:3px solid var(--service-color);background:linear-gradient(110deg,color-mix(in srgb,var(--service-color) 8%,#101814),#101814 70%)}
+    #server-overview .ph-service .ph-row strong{color:var(--service-color)}
+    #server-overview .ph-state.hold{background:#26352e;color:#a6c6b0}
+    #server-overview .ph-next{color:#ffc08b;font-size:12px;margin-top:8px}
+    #server-overview .ph-health-guide{display:grid;gap:8px;border-top:1px solid #243028;padding-top:12px;margin-top:10px}
+    #server-overview .ph-health-row{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid #243028}
+    #server-overview .ph-health-status{font-size:11px;padding:4px 8px;border-radius:12px;background:#26352e;color:#b8c7bc}
+    #server-overview .ph-health-status.good{background:#173c24;color:#94e9ab}
+    #server-overview .ph-health-status.warning{background:#48371c;color:#ffd28a}
+    #server-overview .ph-health-status.critical{background:#482822;color:#ffad98}
+    #server-overview :is(button,input):focus-visible{outline:2px solid #22c55e;outline-offset:2px}
+  `;
+  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=9';document.head.append(studio);
   $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();

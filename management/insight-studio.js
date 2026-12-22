@@ -71,7 +71,14 @@
     .master-shell #insight-studio button:not(.is-tile):not(.is-rank-button):not(.is-queue-row):not(.is-action-row){background:#111914;color:#c4d4c8;border:0;box-shadow:none}
     .master-shell #insight-studio button:not(.is-tile):hover{background:#1a2a1e;color:#e8f0e9;box-shadow:none}
     .master-shell #insight-studio button[aria-pressed=true],.master-shell #insight-studio button[aria-current=page],.master-shell #insight-studio button[aria-selected=true]{background:#22c55e;color:#052e16;border:0;box-shadow:none}
-    .master-shell #insight-studio button:focus-visible,.master-shell #insight-studio input:focus-visible{outline:2px solid #e8f0e9;outline-offset:2px}
+    .master-shell #insight-studio button:focus-visible,.master-shell #insight-studio input:focus-visible{outline:2px solid #22c55e;outline-offset:2px}
+  `;
+  navigationStyle.textContent+=`
+    .master-shell #insight-studio #is-section-title:focus,.master-shell #insight-studio #is-content:focus{outline:none!important;box-shadow:none!important}
+    .master-shell #insight-studio input[type=range]{accent-color:#22c55e;appearance:none;background:#244832;height:7px;border:0;border-radius:8px}
+    .master-shell #insight-studio input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border:0;border-radius:50%;background:#22c55e}
+    .master-shell #insight-studio input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#22c55e}
+    .master-shell #insight-studio .is-detail button:focus-visible{outline:2px solid #22c55e;outline-offset:2px}
   `;
   document.head.append(navigationStyle);
   const host=document.createElement('section');host.id='insight-studio';
@@ -123,7 +130,7 @@
     tab=id;metric=id==='map'?'actions':id==='security'?'loginRejected':id==='business'?'bleaf':'registrations';
     controls();render();if(compact.matches)$('nav-menu').open=false;
     document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:id}));
-    if(focus)$('section-title').focus({preventScroll:true});
+    // Keep focus on the navigation control and preserve the scroll position.
   }
   window.w6SelectInsight=id=>{if(groups.some(g=>g.views.some(v=>v[0]===id)))selectView(id,false)};
   $('section-title').tabIndex=-1;
@@ -334,9 +341,17 @@
     if(data&&(data.totals.loginLimited>0))warnings.push('Rate-limited sign-ins recorded in this period.');
     const unavailable=services.filter(s=>s.state==='unavailable');if(unavailable.length)warnings.push('Provider checks unavailable: '+unavailable.map(s=>s.name).join(', '));
     const unconfigured=services.filter(s=>s.state==='not configured');
+    const attention=[...unconfigured,...unavailable];
+    const recommendations={Cloudflare:'Configure a scoped analytics token and account or zone ID.',Bird:'Verify the sender domain and check the email API key.',Render:'Check the service deployment and instance health.'};
     const row=el('div','is-row');row.append(el('strong','',warnings.length?'Attention needed':ops?'No current threshold warnings':'Checking platform signals'),el('span','is-muted',services.length?services.filter(s=>s.state==='available').length+' / '+services.length+' providers available':'Provider checks pending'));h.append(row);
     for(const w of warnings)h.append(el('p','is-warn',w));
     if(unconfigured.length)h.append(el('p','is-muted','Not configured: '+unconfigured.map(s=>s.name).join(', ')));
+    if(attention.length){const tasks=el('div','is-list');tasks.append(el('strong','','Actions to review'));
+      for(const service of attention)tasks.append(el('p','is-muted',service.name+' · '+(recommendations[service.name]||'Review configuration and connection status.')));
+      h.append(tasks);}
+    if(ops?.requests60m>=30&&ops?.p95Ms>750)h.append(el('p','is-warn','Response times are elevated. Review slow endpoints before considering a larger instance.'));
+    if(ops?.memoryPercent>=80)h.append(el('p','is-warn','Memory is approaching the configured limit. Review sustained usage and restart history.'));
+
     h.classList.toggle('warn',warnings.length>0);
   }
   function discovery(content){
@@ -407,7 +422,7 @@
         const b=el('button','is-queue-row');b.type='button';const left=el('span'),tags=el('span','is-tags');
         left.append(el('strong','',r.name||'Unnamed listing'),el('span','is-muted',(r.city||'Unknown city')+' · ID '+r.id));
         for(const issue of r.issues)tags.append(el('span','is-tag',issue));b.append(left,tags);
-        b.onclick=()=>showDetail(r.name||'Listing','ID '+r.id,(r.city||'Unknown city')+' · '+r.issues.join(', '),[]);list.append(b);
+        b.onclick=()=>showDetail(r.name||'Listing',r.city||'Location unknown','Review issues: '+(r.issues||[]).join(', ')+' · Listing ID '+r.id,[]);list.append(b);
       }
       const prev=el('button','','← Previous'),next=el('button','','Next →');prev.type=next.type='button';prev.disabled=qualityPage===0;next.disabled=qualityPage>=pages-1;
       prev.onclick=()=>{qualityPage--;update()};next.onclick=()=>{qualityPage++;update()};
@@ -438,6 +453,19 @@
     const top=el('div','is-detail-head'),heading=el('div'),close=el('button','','Close ✕');close.type='button';
     heading.append(el('div','is-kicker','DATA DETAIL'),el('h3','',label));top.append(heading,close);
     d.append(top,el('div','is-value',value),el('p','is-muted',detail));
+    const descriptions={
+      'New accounts':'Accounts created during the selected period.',
+      'Active accounts':'Distinct signed-in accounts seen during the selected period.',
+      'Map actions':'Recorded interactions with the map during the selected period.',
+      'B-Leaf clicks':'Recorded clicks from Water6iswet to the B-Leaf website.',
+      'Pin opens':'Times a map listing was opened.',
+      'Directions':'Direction requests from listing cards.',
+      'Website clicks':'Website links opened from listing cards.',
+      'Phone taps':'Phone links tapped from listing cards.'
+    };
+    if(descriptions[label])d.append(el('p','is-muted',descriptions[label]));
+    if(rows.length){const sum=rows.reduce((a,r)=>a+(Number(r.value)||0),0);
+      d.append(el('p','is-muted',rows.length+' daily samples · '+fmt(sum)+' combined daily counts'));}
     if(rows.length){
       const chart=el('div','is-chart'),w=600,h=150,p=12,max=Math.max(1,...rows.map(r=>r.value));
       const graph=svg('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':label+' daily values'});
@@ -458,9 +486,9 @@
         const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
         const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='water6-daily-data.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       };d.append(exportBtn);
-    }else d.append(el('p','is-muted','A daily breakdown is unavailable for this metric.'));
-    close.onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();previous?.focus()},{once:true});
-    host.append(d);d.showModal();close.focus();
+    }else d.append(el('p','is-muted','No daily breakdown is available for this item.'));
+    close.onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();previous?.focus({preventScroll:true})},{once:true});
+    host.append(d);d.showModal();close.focus({preventScroll:true});
   }
   function overview(content){
     const t=data.totals,prev=data.previous,tiles=el('div','is-tiles');
@@ -551,6 +579,14 @@
     const q=panel('Placement performance','Tracked clicks by placement');ranking(q,(data.advanced?.placements||[]).map(x=>({name:x.name,clicks:x.clicks})),'clicks','clicks');grid.append(q);content.append(grid);
     const b=el('button','','View revenue');b.type='button';b.onclick=()=>selectView('revenue',true);content.append(b);
   }
+  let pendingRender=false;
+  function flushRender(){
+    if(pendingRender&&!document.querySelector('dialog[open]')&&!$('content').contains(document.activeElement)){
+      pendingRender=false;render();
+    }
+  }
+  $('content').addEventListener('focusout',()=>setTimeout(flushRender,0));
+  host.addEventListener('close',()=>setTimeout(flushRender,0),true);
   function render(){
     signals();
     const content=$('content');content.replaceChildren();
@@ -566,7 +602,7 @@
       const api=(window.W6_OWNER_API||location.origin).replace(/\/$/,'');
       const res=await fetch(api+'/api/ops/insights?days='+period,{headers:{Authorization:'Bearer '+token}});
       if(!res.ok)throw Error(res.status===403?'Master access required.':'Insights unavailable.');
-      const next=await res.json();if(id!==seq)return;data=next;render();$('status').textContent='Updated '+new Date(data.updatedAt).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST - tracking since '+new Date(data.trackingSince).toLocaleDateString('en-ZA',{timeZone:'Africa/Johannesburg'});
+      const next=await res.json();if(id!==seq)return;data=next;pendingRender=true;flushRender();$('status').textContent='Updated '+new Date(data.updatedAt).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST - tracking since '+new Date(data.trackingSince).toLocaleDateString('en-ZA',{timeZone:'Africa/Johannesburg'});
     }catch(e){if(id===seq){$('status').textContent=e.message;if(!data)$('content').replaceChildren()}}
   }
   $('export').onclick=()=>{
@@ -576,6 +612,6 @@
     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='water6-analytics-'+data.period+'d.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   root.addEventListener('w6-services',()=>{signals();if(tab==='revenue')render()});
-  root.addEventListener('w6-platform',()=>{signals();if(['security','operations','reliability'].includes(tab)&&data)render()});
+  root.addEventListener('w6-platform',()=>{signals();if(['security','operations','reliability'].includes(tab)&&data&&!document.querySelector('dialog[open]')&&!$('content').contains(document.activeElement))render()});
   controls();document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:tab}));load();setInterval(()=>{if(!document.hidden&&root.getClientRects().length&&tab!=='reports')load()},60000);
 })();
