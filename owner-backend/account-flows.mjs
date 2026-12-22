@@ -75,6 +75,7 @@ export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,new
    if(db.activitySeen)delete db.activitySeen[u.id];
    if(db.insightMetrics?.memberDays)delete db.insightMetrics.memberDays[u.id];
    if(db.advancedInsights?.members)delete db.advancedInsights.members[u.id];
+   if(db.supportReports)db.supportReports=db.supportReports.filter(r=>r.userId!==u.id);
    save();res.json({ok:true});
  });
 }
