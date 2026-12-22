@@ -44,8 +44,12 @@
   const fmt=n=>Number(n||0).toLocaleString('en-ZA');
   const labels={actions:'Map actions',registrations:'New accounts',active:'Active accounts',pin_open:'Pin opens',directions:'Directions',website:'Website clicks',phone:'Phone taps',bleaf:'B-Leaf clicks',loginRejected:'Rejected logins',loginLimited:'Rate-limited logins',loginSuccess:'Successful logins'};
   const kinds={pin_open:'P',directions:'D',website:'W',phone:'T',login_success:'S',login_rejected:'!',login_limited:'!'};
-  const tabLabels=[['audience','Audience'],['map','Map activity'],['security','Security'],['revenue','Revenue'],['live','Live feed']];
-  let period=30,tab='audience',metric='registrations',data=null,seq=0;
+  const tabLabels=[['audience','Audience'],['funnel','Conversion'],['map','Map activity'],['geography','Heatmap'],['devices','Devices'],['security','Security'],['revenue','Revenue'],['operations','Operations'],['reports','Reports'],['live','Live feed']];
+  let period=30,tab='audience',metric='registrations',data=null,seq=0,heatRegion='South Africa',growth=0,reportData=null,reportError='',reportBusy=false;
+  const dayKey=t=>new Date(t+7200000).toISOString().slice(0,10),today=dayKey(Date.now());
+  let reportStart=dayKey(Date.now()-6*86400000),reportEnd=today;
+  const reportFields=['registrations','actions','pin_open','directions','website','phone','bleaf','loginRejected','loginLimited'];
+  const selectedFields=new Set(['registrations','actions','bleaf']);
   function button(parent,label,selected,fn,attr='aria-pressed'){
     const b=el('button','',label);b.type='button';b.setAttribute(attr,String(selected));b.onclick=fn;parent.append(b);
   }
@@ -92,7 +96,8 @@
     content.append(tiles);const grid=layout(),p=panel('Map engagement','Daily recorded interactions');chart(p,['actions','pin_open','directions','website','phone','bleaf']);grid.append(p);
     const cats=panel('Category activity','Actions on listed places');ranking(cats,data.categories,'actions','actions');grid.append(cats);content.append(grid);
     const top=panel('Most engaged places','Top 10 by recorded actions');ranking(top,data.topStores,'actions','actions');content.append(top);
-    const ad=panel('B-Leaf advertising','Tracked outbound clicks to b-leaf.co.za');const a=el('div','is-value',fmt(t.bleaf));ad.append(a,el('p','is-muted',change(t.bleaf,prev.bleaf)));content.append(ad);
+    const ad=panel('B-Leaf advertising','Tracked outbound clicks by placement');const a=el('div','is-value',fmt(t.bleaf));ad.append(a,el('p','is-muted',change(t.bleaf,prev.bleaf)));
+    ranking(ad,(data.advanced?.placements||[]).map(x=>({name:x.name,clicks:x.clicks})),'clicks','clicks');content.append(ad);
   }
   function security(content){
     const t=data.totals,tiles=el('div','is-tiles');for(const k of ['loginSuccess','loginRejected','loginLimited'])tiles.append(tile(labels[k],fmt(t[k]),change(t[k],data.previous[k])));content.append(tiles);
@@ -106,6 +111,11 @@
   }
   function revenue(content){
     const services=root.w6ServiceData?.services||[],stripe=services.find(s=>s.name==='Stripe'),p=panel('Subscription revenue','Stripe read-only estimates');
+    const b=data.advanced?.billing;
+    if(b){const c=panel('Observed churn','App-recorded Stripe webhook transitions in the selected period');
+      const cards=el('div','is-tiles');cards.append(tile('Activated',fmt(b.activated),'Observed activations'),tile('Canceled',fmt(b.canceled),'Observed cancellations'),tile('Cancellation ratio',b.churnPercent==null?'--':b.churnPercent+'%',b.baseline==null?'No starting sample':fmt(b.baseline)+' active at first daily sample'));
+      c.append(cards,el('p','is-muted','Ratio uses the first sampled active count on the starting day. It can include newly activated subscriptions.'));content.append(c);
+    }
     if(!stripe?.revenue){p.append(el('p','is-muted',stripe?.detail||'Waiting for Stripe service data.'));content.append(p);return}
     const r=stripe.revenue,tiles=el('div','is-tiles');
     for(const [currency,minor] of Object.entries(r.monthlyMinorUnits)){
@@ -115,17 +125,117 @@
       tiles.append(tile(currency+' monthly estimate',amount,r.partial?'Partial estimate':'Active recurring list prices'));
     }
     for(const [label,value] of Object.entries(stripe.metrics||{}))tiles.append(tile(label,value,'Stripe records'));
-    p.append(tiles,el('p','is-muted',r.note+(r.partial?' Some subscriptions or prices were excluded.':'')));content.append(p);
+    p.append(tiles,el('p','is-muted',r.note+(r.partial?' Some subscriptions or prices were excluded.':'')+(r.mode!=='live'?' Stripe mode: '+(r.mode||'unknown')+'.':''),
+    ));content.append(p);
+    const f=panel('Revenue scenarios','Adjust assumed monthly growth to explore projections');
+    const slider=el('input');slider.type='range';slider.min='-30';slider.max='50';slider.step='1';slider.value=String(growth);slider.setAttribute('aria-label','Assumed monthly growth percent');
+    const output=el('div');f.append(slider,output);
+    function forecast(){
+      output.replaceChildren();output.append(el('p','is-read','Assumed monthly change: '+growth+'%'));
+      if(r.mode!=='live'){output.append(el('p','is-muted','Live Stripe data is required for revenue scenarios.'));return}
+      for(const [currency,minor] of Object.entries(r.monthlyMinorUnits)){
+        let digits=2;try{digits=new Intl.NumberFormat('en-ZA',{style:'currency',currency}).resolvedOptions().maximumFractionDigits}catch{}
+        if(['ISK','UGX'].includes(currency))digits=2;
+        const money=n=>{try{return new Intl.NumberFormat('en-ZA',{style:'currency',currency}).format(n)}catch{return currency+' '+n.toFixed(2)}};
+        const row=el('div','is-tiles');for(const months of [1,3,6])row.append(tile(months+' month'+(months===1?'':'s'),money(minor/Math.pow(10,digits)*Math.pow(1+growth/100,months)),currency+(r.partial?' partial scenario':' scenario')));output.append(row);
+      }
+      output.append(el('p','is-muted','Illustrative compound growth scenarios using current estimated recurring list prices. Excludes discounts, tax and refunds.'));
+    }
+    slider.oninput=()=>{growth=Number(slider.value);forecast()};forecast();content.append(f);
   }
   function live(content){
     const p=panel('Live activity','Most recent events observed by this API process');const feed=el('div','is-feed');
     if(!data.liveFeed.length)feed.append(el('p','is-muted','Waiting for new map or sign-in activity.'));
-    for(const item of data.liveFeed){const row=el('div','is-feedrow'),badge=el('span','is-badge',kinds[item.kind]||'·'),body=el('div');body.append(el('strong','',labels[item.kind]||item.kind.replace(/_/g,' ')),el('p','is-muted',(item.place?item.place+' - ':'')+new Date(item.at).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST'));row.append(badge,body);feed.append(row)}p.append(feed);content.append(p);
+    for(const item of data.liveFeed){const row=el('div','is-feedrow'),badge=el('span','is-badge',kinds[item.kind]||'\u00b7'),body=el('div');body.append(el('strong','',labels[item.kind]||item.kind.replace(/_/g,' ')),el('p','is-muted',(item.place?item.place+' - ':'')+new Date(item.at).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST'));row.append(badge,body);feed.append(row)}p.append(feed);content.append(p);
+  }
+  function funnel(content){
+    const f=data.advanced?.funnel;if(!f)return;
+    const p=panel('Signup to map','Observed steps for accounts created in the selected period after tracking began');
+    const list=el('div','is-list'),steps=[['Registered',f.registered],['Verified email',f.verified],['Checkout started',f.checkout],['Paid activation',f.paid],['Map access granted',f.map]];
+    let prev=f.registered;
+    for(const [label,n] of steps){
+      const row=el('div','is-listrow'),head=el('div','is-row'),track=el('div','is-track'),bar=el('i');
+      head.append(el('strong','',label),el('span','is-muted',fmt(n)+(prev? ' - '+(n/prev*100).toFixed(1)+'% of prior step':'')));
+      bar.style.width=(f.registered?n/f.registered*100:0)+'%';track.append(bar);row.append(head,track);list.append(row);prev=n;
+    }
+    p.append(list,el('p','is-muted','Steps are counted in order. Checkout and map access are recorded when observed.'));content.append(p);
+  }
+  function geography(content){
+    const p=panel('Map activity heatmap','Half-degree grid of listing locations with at least 3 actions. No visitor location is collected.');
+    const controls=el('div','is-controls');for(const r of ['South Africa','United Kingdom'])button(controls,r,r===heatRegion,()=>{heatRegion=r;render()});p.append(controls);
+    const cells=(data.advanced?.heatmap||[]).filter(c=>c.region===heatRegion);
+    const bounds=heatRegion==='South Africa'?{lat0:-36,lat1:-21,lng0:16,lng1:33}:{lat0:49,lat1:60,lng0:-9,lng1:2.5};
+    const w=600,h=260,pad=22,scaleX=v=>pad+(v-bounds.lng0)/(bounds.lng1-bounds.lng0)*(w-2*pad),scaleY=v=>h-pad-(v-bounds.lat0)/(bounds.lat1-bounds.lat0)*(h-2*pad);
+    const chart=svg('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':heatRegion+' listing activity grid'}),wrap=el('div','is-chart');wrap.append(chart);p.append(wrap);
+    for(let i=0;i<=5;i++){
+      const x=pad+i*(w-2*pad)/5,y=pad+i*(h-2*pad)/5;
+      chart.append(svg('line',{x1:x,x2:x,y1:pad,y2:h-pad,stroke:'#293b30'}),svg('line',{x1:pad,x2:w-pad,y1:y,y2:y,stroke:'#293b30'}));
+    }
+    const max=Math.max(1,...cells.map(c=>c.actions)),read=el('p','is-read',cells.length?'Select a cell to inspect activity.':'No cells meet the minimum activity threshold.');
+    for(const c of cells){
+      const rect=svg('rect',{x:scaleX(c.lng),y:scaleY(c.lat+.5),width:Math.max(1,scaleX(c.lng+.5)-scaleX(c.lng)-1),height:Math.max(1,scaleY(c.lat)-scaleY(c.lat+.5)-1),rx:2,fill:'#45d884','fill-opacity':.2+.8*c.actions/max,tabindex:0,role:'button'});
+      const label='Grid '+c.lat+', '+c.lng+' - '+fmt(c.actions)+' actions';rect.setAttribute('aria-label',label);
+      const show=()=>read.textContent=label;rect.addEventListener('click',show);rect.addEventListener('focus',show);rect.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')show()});chart.append(rect);
+    }
+    p.append(read,el('p','is-muted','Longitude increases left to right. Latitude increases bottom to top. Brighter cells show more actions.'));content.append(p);
+  }
+  function devices(content){
+    const p=panel('Device mix','Signed-in accounts observed by device family in the selected period');
+    ranking(p,(data.advanced?.devices||[]).map(x=>({name:x.name,accounts:x.accounts})),'accounts','accounts');
+    p.append(el('p','is-muted','An account using multiple device families can appear in each. Only the broad family is stored.'));content.append(p);
+  }
+  function operations(content){
+    const ops=root.w6PlatformData,adv=data.advanced,grid=layout(),p=panel('Slow API endpoints','Last 60 minutes - process-local approximate p95');
+    if(!ops?.endpointStats?.length)p.append(el('p','is-muted','Collecting endpoint samples.'));
+    else{
+      const list=el('div','is-list');
+      for(const r of ops.endpointStats){const row=el('div','is-listrow'),head=el('div','is-row');head.append(el('strong','',r.route),el('span','is-read',fmt(r.p95Ms)+' ms p95'));row.append(head,el('p','is-muted',fmt(r.requests)+' requests - '+fmt(r.errors)+' errors - '+fmt(r.averageMs)+' ms average'));list.append(row)}p.append(list);
+    }
+    grid.append(p);const alerts=panel('Open alerts','Automatically evaluated while the API is running');
+    if(!adv?.alerts.open.length)alerts.append(el('p','is-muted','No open threshold alerts recorded.'));
+    for(const a of adv?.alerts.open||[]){const row=el('div','is-listrow');row.append(el('strong','is-warn',a.key),el('p','is-muted',a.detail));alerts.append(row)}
+    grid.append(alerts);content.append(grid);
+    const timeline=panel('Incident timeline','Threshold changes retained for 30 days');
+    for(const h of adv?.alerts.history||[]){const row=el('div','is-listrow');row.append(el('strong','',h.key+' - '+h.state),el('p','is-muted',new Date(h.at).toLocaleString('en-ZA',{timeZone:'Africa/Johannesburg'})+' SAST - '+h.detail));timeline.append(row)}
+    if(!adv?.alerts.history.length)timeline.append(el('p','is-muted','No recorded incidents yet.'));content.append(timeline);
+  }
+  function reports(content){
+    const p=panel('Custom report builder','Choose up to 90 days within the last 180 days. Compare against the preceding equal-length period.');
+    const form=el('form','is-list'),start=el('input'),end=el('input');
+    for(const [label,input,val] of [['Start date',start,reportStart],['End date',end,reportEnd]]){
+      const l=el('label','is-muted',label);input.type='date';input.required=true;input.max=today;input.value=val;input.oninput=()=>{if(input===start)reportStart=input.value;else reportEnd=input.value};l.append(input);form.append(l);
+    }
+    const fields=el('div','is-controls');
+    for(const k of reportFields){const label=el('label','is-muted'),box=el('input');box.type='checkbox';box.checked=selectedFields.has(k);box.onchange=()=>box.checked?selectedFields.add(k):selectedFields.delete(k);label.append(box,document.createTextNode(' '+(labels[k]||k)));fields.append(label)}
+    const submit=el('button','','Run report');submit.type='submit';form.append(fields,submit);
+    form.onsubmit=async e=>{
+      e.preventDefault();if(reportBusy)return;reportBusy=true;submit.disabled=true;reportError='';
+      try{
+        if(!selectedFields.size)throw Error('Select at least one metric.');
+        const token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token'),api=(window.W6_OWNER_API||location.origin).replace(/\/$/,'');
+        const q=new URLSearchParams({start:reportStart,end:reportEnd}),r=await fetch(api+'/api/ops/insights?'+q,{headers:{Authorization:'Bearer '+token}});
+        const body=await r.json();if(!r.ok)throw Error(body.error||'Report unavailable.');reportData=body;
+      }catch(error){reportError=error.message;reportData=null}finally{reportBusy=false;render()}
+    };
+    p.append(form);content.append(p);
+    if(reportError)content.append(el('p','is-warn',reportError));
+    if(reportData){const result=panel('Comparison',reportData.series[0].date+' to '+reportData.series.at(-1).date+' vs preceding equal-length period'),tiles=el('div','is-tiles');
+      for(const k of selectedFields)tiles.append(tile(labels[k]||k,fmt(reportData.totals[k]),reportData.comparisonComplete?change(reportData.totals[k],reportData.previous[k]):'Prior history incomplete'));
+      result.append(tiles);const b=el('button','','Download report CSV');b.type='button';b.onclick=()=>download(reportData,[...selectedFields]);result.append(b);content.append(result);
+    }
+  }
+  function download(source,fields){
+    if(!source)return;
+    const keys=['period','date',...fields];
+    const encode=(period,row)=>keys.map(k=>{const v=k==='period'?period:row[k];return Number.isFinite(v)?String(v):'"'+String(v??'').replace(/"/g,'""')+'"'}).join(',');
+    const rows=[keys.join(','),...source.series.map(r=>encode('selected',r)),...(source.priorSeries||[]).map(r=>encode('previous',r))];
+    const url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='water6-report-'+source.series[0].date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function signals(){
     const h=$('signals');h.replaceChildren();const ops=root.w6PlatformData,services=root.w6ServiceData?.services||[];
     const warnings=[];
     if(ops?.reasons?.length)warnings.push(...ops.reasons);
+    for(const a of data?.advanced?.alerts.open||[])warnings.push(a.key+': '+a.detail);
     if(data&&(data.totals.loginLimited>0))warnings.push('Rate-limited sign-ins recorded in this period.');
     const unavailable=services.filter(s=>s.state==='unavailable');if(unavailable.length)warnings.push('Provider checks unavailable: '+unavailable.map(s=>s.name).join(', '));
     const unconfigured=services.filter(s=>s.state==='not configured');
@@ -137,7 +247,7 @@
   function render(){
     signals();
     const content=$('content');content.replaceChildren();if(!data)return;
-    ({audience,map,security,revenue,live}[tab])(content);
+    ({audience,funnel,map,geography,devices,security,revenue,operations,reports,live}[tab])(content);
   }
   async function load(){
     const id=++seq;controls();$('status').textContent='Loading insights...';const token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token');
@@ -156,6 +266,6 @@
     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='water6-analytics-'+data.period+'d.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   root.addEventListener('w6-services',()=>{signals();if(tab==='revenue')render()});
-  root.addEventListener('w6-platform',()=>{signals();if(tab==='security'&&data)render()});
-  controls();load();setInterval(()=>{if(!document.hidden&&root.getClientRects().length)load()},60000);
+  root.addEventListener('w6-platform',()=>{signals();if(['security','operations'].includes(tab)&&data)render()});
+  controls();load();setInterval(()=>{if(!document.hidden&&root.getClientRects().length&&tab!=='reports')load()},60000);
 })();
