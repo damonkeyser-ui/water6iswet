@@ -12,7 +12,7 @@ This checklist is an engineering aid. Obtain advice from a South African legal p
 - Monitor Management → Privacy requests. Verify identity before releasing information. Formal PAIA requests may require prescribed forms and separate handling.
 
 ## Infrastructure
-- Configure a managed PostgreSQL database, test durable writes and backups, configure Resend sender/domain and Stripe prices, keys and verified webhook. Test registration, verification, login, checkout, renewal, cancellation, deletion and recovery end to end.
+- Configure a managed PostgreSQL database, test durable writes and backups, configure the email sender and complete the Stitch recurring-payment integration when ready. Test registration, verification, login, checkout, renewal, cancellation, deletion and recovery end to end.
 - IMPORTANT: the static map and data files are publicly downloadable. The client access screen does not protect paid data. Move private data to an authenticated, entitlement-checked API and remove public copies and cached artifacts before selling access. Git history may retain earlier copies.
 - Set NODE_ENV=production and explicitly configure CORS_ORIGINS for any additional trusted frontend origins. Store secrets in the hosting environment, never in Git or browser storage. Rotate any GitHub token previously entered into the map.
 - A legacy public GitHub visit backup was removed from the current branch. Assess exposure, review repository history, forks and caches, and arrange sensitive-data removal with GitHub as appropriate. Check whether notification duties apply.

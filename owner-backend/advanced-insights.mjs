@@ -58,7 +58,7 @@ export function createAdvancedInsights(db,save){
   }
   function sampleBilling(){
     prune();const b=bucket();if(b.activeAtFirstSample!==null)return;
-    const t=Date.now();b.activeAtFirstSample=db.users.filter(u=>u.role!=='master'&&u.stripeSubscription&&u.subscriptionStatus==='active'&&Date.parse(u.subscriptionEndsAt)>t).length;save();
+    const t=Date.now();b.activeAtFirstSample=db.users.filter(u=>u.role!=='master'&&u.subscriptionStatus==='active'&&Date.parse(u.subscriptionEndsAt)>t).length;save();
   }
   function auth(status){
     const minute=Math.floor(Date.now()/60000),b=authMinutes.get(minute)||{rejected:0,limited:0};

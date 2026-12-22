@@ -88,7 +88,7 @@ window.W6MasterDashboard={mount(){
  @media(max-width:400px){.master-menu-groups{grid-template-columns:1fr}.master-shell .master-tabs button span{display:none}}
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=13';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=14';document.head.append(platformScript);
  const navIcons={overview:'🏠',trends:'📈',breakdown:'📊',platform:'🧭',reports:'🛠️'};
  const tabs=[...root.querySelectorAll('[data-master-tab]')];
  for(const b of tabs){const icon=document.createElement('span');icon.textContent=navIcons[b.dataset.masterTab]||'•';icon.setAttribute('aria-hidden','true');b.prepend(icon)}

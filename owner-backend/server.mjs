@@ -6,7 +6,7 @@ import crypto from 'crypto';
 import { openStore } from './storage.mjs';
 import { createListingCache } from './listings.mjs';
 import { registerPromotions } from './promotions.mjs';
-import { registerBilling, entitled, billingReady } from './billing.mjs';
+import { registerBilling, entitled } from './billing.mjs';
 import { registerAccountFlows } from './account-flows.mjs';
 import { registerMasterListings } from './master-listings.mjs';
 import { installSecurity } from './security.mjs';
@@ -29,7 +29,6 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 
 app.set('trust proxy', 1);
 installSecurity(app, cors);
-app.use('/api/billing/webhook', express.raw({type:'application/json',limit:'256kb'}));
 app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 // Record only aggregate login outcomes; never capture credentials or addresses.
@@ -231,7 +230,7 @@ app.get('/api/admin/site-analytics',(req,res)=>{
 });
 registerBilling(app, db, saveDb, requireAuth, advanced);
 app.use('/api/stores', (req,res,next)=>{
-  if(!billingReady()||!['POST','DELETE'].includes(req.method)||!/^\/[^/]+\/(deals|events|promotions)(\/|$)/.test(req.path))return next();
+  if(!['POST','DELETE'].includes(req.method)||!/^\/[^/]+\/(deals|events|promotions)(\/|$)/.test(req.path))return next();
   const user=requireAuth(req,res);if(!user)return;
   if(!entitled(user,'owner'))return res.status(403).json({error:'An active Owner subscription is required.'});
   next();
@@ -277,21 +276,14 @@ app.get('/api/auth/me', (req, res) => {
   res.json({ user: publicUser(u) });
 });
 
-app.post('/api/billing/renew', (req, res) => {
-  const u = requireAuth(req, res); if (!u) return;
-  refreshSubscription(u);
-  if ((u.plan || 'free') === 'free' || u.role === 'master') {
-    u.subscriptionStatus = 'active'; saveDb();
-    return res.json({ ok: true, user: publicUser(u), message: 'No payment required' });
-  }
-  const gateway = process.env.PAYMENT_GATEWAY_URL || '';
-  res.json({ ok: false, status: u.subscriptionStatus, renewUrl: gateway || null, message: gateway ? 'Complete payment to renew' : 'Attach PAYMENT_GATEWAY_URL on Render', user: publicUser(u) });
+app.post('/api/billing/renew',(req,res)=>{
+  const u=requireAuth(req,res);if(!u)return;
+  if(u.role==='master')return res.json({ok:true,user:publicUser(u),message:'Master access is included.'});
+  res.status(503).json({error:'Stitch billing is on hold.'});
 });
-
-app.get('/api/billing/status', (req, res) => {
-  const u = requireAuth(req, res); if (!u) return;
-  refreshSubscription(u); saveDb();
-  res.json({ user: publicUser(u), gateway: process.env.PAYMENT_GATEWAY_URL || null });
+app.get('/api/billing/status',(req,res)=>{
+  const u=requireAuth(req,res);if(!u)return;
+  refreshSubscription(u);saveDb();res.json({user:publicUser(u),gateway:null});
 });
 
 app.get('/api/user/data', (req, res) => {

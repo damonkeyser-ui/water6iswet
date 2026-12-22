@@ -64,11 +64,9 @@ export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,new
    const u=requireAuth(req,res);if(!u)return;
    if(u.role==='master')return res.status(403).json({error:'Master accounts cannot be deleted here.'});
    if(!checkPassword(String(req.body?.password||''),u.passwordHash))return res.status(403).json({error:'Incorrect password.'});
-   if(u.stripeSubscription){
-     if(!process.env.STRIPE_SECRET_KEY)return res.status(503).json({error:'Billing cancellation is unavailable.'});
-     const r=await fetch('https://api.stripe.com/v1/subscriptions/'+encodeURIComponent(u.stripeSubscription),{method:'DELETE',headers:{Authorization:'Bearer '+process.env.STRIPE_SECRET_KEY}}).catch(()=>null);
-     if(!r||(!r.ok&&r.status!==404))return res.status(503).json({error:'Could not cancel subscription. Please try again.'});
-   }
+   // A linked subscription must be canceled before deleting its local account.
+   const linked=Object.entries(u).some(([key,value])=>/subscription(id)?$/i.test(key)&&typeof value==='string'&&value.length>0);
+   if(linked)return res.status(409).json({error:'Cancel your linked subscription with the payment provider before deleting your account.'});
    db.users=db.users.filter(x=>x.id!==u.id);delete db.userData[u.id];
    for(const [t,s] of Object.entries(db.sessions))if(s.userId===u.id)delete db.sessions[t];
    db.claims=db.claims.filter(c=>c.userId!==u.id);

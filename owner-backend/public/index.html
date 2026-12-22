@@ -6786,7 +6786,10 @@ function fillProvinces() {
       try { map.invalidateSize({ animate: false, pan: false }); } catch (eIS1) {}
 
       try {
+      const clusterPane = map.getPane('w6Clusters') || map.createPane('w6Clusters');
+      clusterPane.style.zIndex = '620';
       cluster = L.markerClusterGroup({
+        clusterPane: 'w6Clusters',
         maxClusterRadius: function(z) {
           if (z < 8) return 100;
           if (z < 12) return 70;
@@ -9239,9 +9242,9 @@ function clearRouteStopsAndNear(keepNear) {
     function updateEventMarkers() {
       if (!map) return;
       if (eventLayer) { map.removeLayer(eventLayer); eventLayer = null; }
-      // Keep event diamonds below shop markers and cluster counts at every zoom.
+      // Events may overlap individual pins, while cluster counts stay above events.
       const eventPane = map.getPane('w6Events') || map.createPane('w6Events');
-      eventPane.style.zIndex = '590';
+      eventPane.style.zIndex = '610';
       eventLayer = L.layerGroup();
       liveEvents().forEach(e => {
         if (e.lat == null) return;

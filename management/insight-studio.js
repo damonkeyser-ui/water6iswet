@@ -223,39 +223,20 @@
     const health=root.w6PlatformData;if(health){const h=panel('Performance signals','Current API process');h.append(el('p','',health.advice));for(const reason of health.reasons||[])h.append(el('p','is-warn',reason));content.append(h)}
   }
   function revenue(content){
-    const services=root.w6ServiceData?.services||[],stripe=services.find(s=>s.name==='Stripe'),p=panel('Subscription revenue','Stripe read-only estimates');
     const b=data.advanced?.billing;
-    if(b){const c=panel('Observed churn','App-recorded Stripe webhook transitions in the selected period');
-      const cards=el('div','is-tiles');cards.append(tile('Activated',fmt(b.activated),'Observed activations'),tile('Canceled',fmt(b.canceled),'Observed cancellations'),tile('Cancellation ratio',b.churnPercent==null?'--':b.churnPercent+'%',b.baseline==null?'No starting sample':fmt(b.baseline)+' active at first daily sample'));
-      c.append(cards,el('p','is-muted','Ratio uses the first sampled active count on the starting day. It can include newly activated subscriptions.'));content.append(c);
-    }
-    if(!stripe?.revenue){p.append(el('p','is-muted',stripe?.detail||'Waiting for Stripe service data.'));content.append(p);return}
-    const r=stripe.revenue,tiles=el('div','is-tiles');
-    for(const [currency,minor] of Object.entries(r.monthlyMinorUnits)){
-      let digits=2;try{digits=new Intl.NumberFormat('en-ZA',{style:'currency',currency}).resolvedOptions().maximumFractionDigits}catch{}
-      if(['ISK','UGX'].includes(currency))digits=2;
-      let amount;try{amount=new Intl.NumberFormat('en-ZA',{style:'currency',currency}).format(minor/Math.pow(10,digits))}catch{amount=currency+' '+minor/Math.pow(10,digits)}
-      tiles.append(tile(currency+' monthly estimate',amount,r.partial?'Partial estimate':'Active recurring list prices'));
-    }
-    for(const [label,value] of Object.entries(stripe.metrics||{}))tiles.append(tile(label,value,'Stripe records'));
-    p.append(tiles,el('p','is-muted',r.note+(r.partial?' Some subscriptions or prices were excluded.':'')+(r.mode!=='live'?' Stripe mode: '+(r.mode||'unknown')+'.':''),
-    ));content.append(p);
-    const f=panel('Revenue scenarios','Adjust assumed monthly growth to explore projections');
-    const slider=el('input');slider.type='range';slider.min='-30';slider.max='50';slider.step='1';slider.value=String(growth);slider.setAttribute('aria-label','Assumed monthly growth percent');
-    const output=el('div');f.append(slider,output);
-    function forecast(){
-      output.replaceChildren();output.append(el('p','is-read','Assumed monthly change: '+growth+'%'));
-      if(r.mode!=='live'){output.append(el('p','is-muted','Live Stripe data is required for revenue scenarios.'));return}
-      for(const [currency,minor] of Object.entries(r.monthlyMinorUnits)){
-        let digits=2;try{digits=new Intl.NumberFormat('en-ZA',{style:'currency',currency}).resolvedOptions().maximumFractionDigits}catch{}
-        if(['ISK','UGX'].includes(currency))digits=2;
-        const money=n=>{try{return new Intl.NumberFormat('en-ZA',{style:'currency',currency}).format(n)}catch{return currency+' '+n.toFixed(2)}};
-        const row=el('div','is-tiles');for(const months of [1,3,6])row.append(tile(months+' month'+(months===1?'':'s'),money(minor/Math.pow(10,digits)*Math.pow(1+growth/100,months)),currency+(r.partial?' partial scenario':' scenario')));output.append(row);
-      }
-      output.append(el('p','is-muted','Illustrative compound growth scenarios using current estimated recurring list prices. Excludes discounts, tax and refunds.'));
-    }
-    slider.oninput=()=>{growth=Number(slider.value);forecast()};forecast();content.append(f);
+    const p=panel('Subscription activity','App-recorded subscription transitions');
+    if(b){
+      const cards=el('div','is-tiles');
+      cards.append(tile('Activated',fmt(b.activated),'Observed activations'),tile('Canceled',fmt(b.canceled),'Observed cancellations'),
+        tile('Cancellation ratio',b.churnPercent==null?'--':b.churnPercent+'%',b.baseline==null?'No starting sample':fmt(b.baseline)+' active at first daily sample'));
+      p.append(cards,el('p','is-muted','The ratio uses the first sampled active count on the starting day and can include newly activated subscriptions.'));
+    }else p.append(el('p','is-muted','Subscription activity is unavailable.'));
+    content.append(p);
+    const provider=panel('Revenue reporting','Stitch integration');
+    provider.append(el('p','is-muted','Recurring billing and provider revenue reporting are on hold until Stitch is connected and verified.'));
+    content.append(provider);
   }
+
   function live(content){
     const p=panel('Live activity','Most recent events observed by this API process');const feed=el('div','is-feed');
     if(!data.liveFeed.length)feed.append(el('p','is-muted','Waiting for new map or sign-in activity.'));
