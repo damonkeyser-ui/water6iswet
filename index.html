@@ -3263,6 +3263,19 @@
 #w6-preview-dialog iframe{display:block;border:0;width:100%;flex:1;min-height:0;background:#0b120e}
 @media(max-width:600px){#w6-preview-dialog{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0;border:0}}
 </style>
+<style>
+.near-list-tools{display:flex;align-items:center;gap:9px;margin:.45rem 0;flex-wrap:wrap}
+#near-list-btn,#personal-visited-list button{border:0;border-radius:20px;background:#14291c;color:#86efac;padding:7px 12px;font:600 13px system-ui;cursor:pointer}
+#near-list-btn[aria-pressed=true]{background:#22c55e;color:#052e16}
+#near-list-status,.near-distance{color:#8fa894;font-size:12px}
+.profile-visited-badge{background:#173b28;color:#86efac}
+#personal-visited-content{display:grid;gap:10px;margin-bottom:18px}
+#personal-visited-search{background:#0b120e;color:#e8f0e9;border:1px solid #243028;border-radius:9px;padding:9px 12px;max-width:420px;font:inherit}
+#personal-visited-list{display:grid;gap:9px}
+.personal-visit-row{display:grid;justify-items:start;gap:5px;padding:12px;border:1px solid #243028;background:#101813;border-radius:12px;overflow-wrap:anywhere}
+.personal-visit-row small{color:#8fa894}
+html.w6-limited-map #master-visited-content{display:none!important}
+</style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -3410,6 +3423,7 @@
         <button class="chip" data-f="Facilities" type="button" hidden>🏭 Facilities</button>
       <button class="chip chip-new" data-f="new" type="button">✦ New</button>
       <button class="chip" data-f="fav" type="button">⭐ Favs</button>
+      <button class="chip" data-f="my-visited" type="button">📍 Visited</button>
     </div>
 
     <section id="view-map" class="view-map">
@@ -3422,6 +3436,7 @@
             <input id="search" type="search" placeholder="Search name, city or suburb…" autocomplete="off" autocorrect="off" spellcheck="false" style="font-size:16px" />
             <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" title="Clear search" hidden>✕</button>
           </div>
+          <div class="near-list-tools"><button type="button" id="near-list-btn" aria-pressed="false">📍 Near me</button><span id="near-list-status" role="status"></span></div>
         </div>
         <div class="filters">
           <select id="filter-country" class="full">
@@ -3517,6 +3532,12 @@
 
     <section id="view-visited" class="view-panel hidden">
       <h1>Visited</h1>
+      <div id="personal-visited-content">
+        <p class="sub">Places you marked visited on your profile.</p>
+        <input id="personal-visited-search" type="search" placeholder="Search your visits…" aria-label="Search your visits" oninput="window.w6RenderPersonalVisits&amp;&amp;window.w6RenderPersonalVisits()">
+        <div id="personal-visited-list"></div>
+      </div>
+      <div id="master-visited-content"><h2>Master visit log</h2>
       <p class="sub">Visit log and analytics. Records are stored on this device only — use Full backup to keep a safe copy. Tap any button for a short step-by-step guide before files download or upload.</p>
       <input id="visited-search" type="search" placeholder="Search visits by name, city or region…" style="width:100%;max-width:420px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0.55rem 0.7rem;color:var(--text);font-family:inherit;font-size:0.88rem;margin:0.2rem 0 0.45rem" oninput="renderVisited()" />
       <div class="visited-filters">
@@ -3552,6 +3573,7 @@
         <button class="btn btn-ghost btn-danger" type="button" id="clear-hidden">Clear hidden</button>
       </div>
       <div id="visited-list"></div>
+      </div>
     </section>
 
     <!-- GitHub token setup modal -->
@@ -5198,6 +5220,7 @@
       if (f === 'Private Club') return storeCategory(s) === 'club';
       if (f === 'CBD Shop') return storeCategory(s) === 'cbd';
       if (f === 'Headshop') return storeCategory(s) === 'headshop';
+      if (f === 'my-visited') return !!(window.w6ProfileHas && window.w6ProfileHas('visited',s.id));
       if (f === 'fav') {
         try { return !!(window.w6IsFav && window.w6IsFav(s.id)); } catch (e1) { return false; }
       }
@@ -7930,6 +7953,9 @@ function clearRouteStopsAndNear(keepNear) {
       if (lab) lab.textContent = '';
       nearBtn.title = nearMode ? 'Near on — tap again to turn off' : 'Show nearest shops with distance';
       nearBtn.style.opacity = '1';
+      var listBtn=document.getElementById('near-list-btn'), listStatus=document.getElementById('near-list-status');
+      if(listBtn){listBtn.setAttribute('aria-pressed',String(!!nearMode));listBtn.textContent=nearMode?'📍 Near me · On':'📍 Near me';}
+      if(listStatus)listStatus.textContent=nearMode?'Sorted by distance':'';
     }
     /* Search-bar clear button: visible while there is search text OR Near distances are on */
     function updateSearchClear() {
@@ -7988,6 +8014,22 @@ function clearRouteStopsAndNear(keepNear) {
         alert('Could not get location — check phone settings');
       }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
     }
+    function requestNearbyList(){
+      var button=document.getElementById('near-list-btn'), status=document.getElementById('near-list-status');
+      if(nearMode){setNearModeOff(false);return;}
+      if(!navigator.geolocation){if(status)status.textContent='Location is unavailable in this browser.';return;}
+      if(button)button.disabled=true;
+      if(status)status.textContent='Finding your location…';
+      navigator.geolocation.getCurrentPosition(function(p){
+        userLat=p.coords.latitude;userLng=p.coords.longitude;nearMode=true;
+        if(button)button.disabled=false;
+        updateNearBtn();applyFilters();
+      },function(err){
+        if(button)button.disabled=false;
+        if(status)status.textContent=err.code===1?'Allow location access to sort nearby places.':'Could not get your location. Try again.';
+      },{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
+    }
+    document.getElementById('near-list-btn')?.addEventListener('click',requestNearbyList);
     window.setNearModeOff = setNearModeOff;
     window.requestNear = requestNear;
 
@@ -8169,6 +8211,7 @@ function clearRouteStopsAndNear(keepNear) {
         if (chipFilter === 'Testing Lab' && storeCategory(s) !== 'testing') return false;
         if (chipFilter === 'Farm' && storeCategory(s) !== 'farm') return false;
         if (chipFilter === 'fav' && !(window.w6IsFav && window.w6IsFav(s.id))) return false;
+        if (chipFilter === 'my-visited' && !(window.w6ProfileHas && window.w6ProfileHas('visited',s.id))) return false;
         if (chipFilter === 'new') {
           if (!(!!s.isNew || idSetN.has(Number(s.id))) || dismissedN.has(Number(s.id))) return false;
         }
@@ -8181,7 +8224,7 @@ function clearRouteStopsAndNear(keepNear) {
       });
 
       if (nearMode && userLat != null) {
-        list = list.map(s => Object.assign({}, s, { _km: haversine(userLat, userLng, s.lat, s.lng) }));
+        list = list.map(s => Object.assign({}, s, { _km: s.lat!=null && s.lng!=null && Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng)) ? haversine(userLat, userLng, Number(s.lat), Number(s.lng)) : null }));
         list.sort((a, b) => (a._km ?? 9e9) - (b._km ?? 9e9));
       }
       return list;
@@ -8242,7 +8285,7 @@ function clearRouteStopsAndNear(keepNear) {
         const f = uns.has(s.id);
         var km = s._km;
         if (km == null && showKm && s.lat != null && s.lng != null) km = haversine(userLat, userLng, s.lat, s.lng);
-        const dist = km != null ? '<span>' + (km < 10 ? km.toFixed(1) : Math.round(km)) + ' km</span>' : '';
+        const dist = km != null ? '<span class="near-distance">📍 ' + (km < 10 ? km.toFixed(1) : Math.round(km)) + ' km</span>' : '';
         var picked = bulkMode && bulkSel.has(s.id);
         var bst = bulkStatus(s);
         return '<div class="store-card' + (activeId === s.id ? ' active' : '') + (v ? ' visited' : '') + (bulkMode ? ' bulk-card' : '') + (picked ? ' bulk-on' : '') +
@@ -8252,6 +8295,7 @@ function clearRouteStopsAndNear(keepNear) {
           (f ? ' <span class="badge uns">FAILURE</span>' : (v ? '<span class="badge vis">SUCCESS</span>' : '')) +
           (s.verified ? ' <span class="verified-tick" title="Verified place">✓</span>' : '') +
           (window.w6IsFav && window.w6IsFav(s.id) ? ' <span title="Favourite">⭐</span>' : '') +
+          (window.w6ProfileHas && window.w6ProfileHas('visited',s.id) ? ' <span class="badge profile-visited-badge">📍 Visited</span>' : '') +
           (typeof isDupFlag === 'function' && isDupFlag(s.id) ? ' <span class="badge dup" title="Possible duplicate pin">DUP</span>' : '') +
           ' <span class="badge ' + badgeClass(s.type, s.tags, s.name) + '">' + esc(badgeLabel(s.type, s.tags, s.name)) + '</span></h3>' +
           '<div class="store-meta">' +
@@ -8741,7 +8785,7 @@ function clearRouteStopsAndNear(keepNear) {
         }
       }
     }
-    window.w6RefreshProfileFilters=function(){if(chipFilter==='fav')applyFilters()};
+    window.w6RefreshProfileFilters=function(){if(chipFilter==='fav'||chipFilter==='my-visited')applyFilters(); if(window.__w6view==='visited')renderPersonalMapVisits()};
     function closeModal() {
       document.getElementById('modal').classList.add('hidden');
       try{window.w6RefreshProfileFilters()}catch(e){}
@@ -9186,7 +9230,7 @@ function clearRouteStopsAndNear(keepNear) {
         try { renderEvents(); } catch (e) {}
       }
       if (name === 'visited') {
-        try { renderVisited(); } catch (e) {}
+        try { renderPersonalMapVisits(); if(window.w6CanManageMap)renderVisited(); } catch (e) {}
       }
     }
 
@@ -9320,10 +9364,10 @@ function clearRouteStopsAndNear(keepNear) {
         if (e.lat == null) return;
         const icon = L.divIcon({
           className: '',
-          html: '<div style="width:12px;height:12px;background:#ec4899;border:none;transform:rotate(45deg);box-shadow:0 2px 6px rgba(236,72,153,0.55);border-radius:2px"></div>',
-          iconSize: [12,12], iconAnchor: [6,6], popupAnchor: [0,-8]
+          html: '<div style="box-sizing:border-box;width:16px;height:16px;background:#ec4899;border:2px solid #fce7f3;transform:rotate(45deg);box-shadow:0 2px 7px rgba(157,23,77,0.8);border-radius:3px"></div>',
+          iconSize: [16,16], iconAnchor: [3,8], popupAnchor: [0,-10]
         });
-        const m = L.marker([e.lat, e.lng], { icon: icon, pane: 'w6Events', zIndexOffset: 0 });
+        const m = L.marker([e.lat, e.lng], { icon: icon, pane: 'w6Events', zIndexOffset: 0, title: String(e.title||e.name||'Event') });
         m.bindPopup(eventPopupHtml(e));
         eventLayer.addLayer(m);
       });
@@ -9378,6 +9422,30 @@ function clearRouteStopsAndNear(keepNear) {
       try { renderVisited(); } catch (eR) { console.error('renderVisited', eR); }
     }
     window.setVisitedFilter = setVisitedFilter;
+
+    function renderPersonalMapVisits(){
+      var host=document.getElementById('personal-visited-list');
+      if(!host)return;
+      var visits=window.w6GetProfileVisits?window.w6GetProfileVisits():null;
+      host.replaceChildren();
+      if(!visits){
+        var loading=document.createElement('p');loading.textContent='Loading your visits…';host.append(loading);
+        var retry=document.createElement('button');retry.type='button';retry.textContent='Refresh visits';retry.onclick=function(){window.w6ReloadProfile?.()};host.append(retry);return;
+      }
+      var query=String(document.getElementById('personal-visited-search')?.value||'').toLowerCase().trim();
+      var rows=visits.slice().reverse().filter(function(v){return [v.name,v.city,v.note].join(' ').toLowerCase().includes(query)});
+      if(!rows.length){var empty=document.createElement('p');empty.textContent=query?'No matching visits.':'No visits yet. Mark a shop visited from its map card.';host.append(empty);return;}
+      rows.forEach(function(v){
+        var id=Number(v.storeId||v.id),row=document.createElement('article');row.className='personal-visit-row';
+        var title=document.createElement('strong');title.textContent=v.name||'Place';row.append(title);
+        var meta=document.createElement('small'),date=new Date(v.when||v.date||'');
+        meta.textContent=[v.city,Number.isFinite(date.getTime())?date.toLocaleDateString():null].filter(Boolean).join(' · ');row.append(meta);
+        if(v.note){var note=document.createElement('p');note.textContent=v.note;row.append(note);}
+        if(Number.isSafeInteger(id)&&id>0){var open=document.createElement('button');open.type='button';open.textContent='📍 Open on map';open.onclick=function(){onStoreClick(id)};row.append(open);}
+        host.append(row);
+      });
+    }
+    window.w6RenderPersonalVisits=renderPersonalMapVisits;
 
     function renderVisited() {
       const ids = loadVisited();
@@ -11497,7 +11565,7 @@ function clearRouteStopsAndNear(keepNear) {
   <script src="smooth-map.js?v=6" defer></script>
   <script src="map-events.js" defer></script>
   <script src="map-experience.js?v=6" defer></script>
-  <script src="profile-sync.js?v=8" defer></script>
+  <script src="profile-sync.js?v=9" defer></script>
 <dialog id="w6-preview-dialog" aria-label="Profile dashboard preview"><div class="preview-head"><strong>Profile dashboard preview</strong><button type="button" id="w6-preview-close">Close ✕</button></div><div id="w6-preview-host" style="flex:1;min-height:0;overflow:auto"></div></dialog>
 <script id="w6-profile-preview-script">
 (function(){

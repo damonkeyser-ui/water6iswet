@@ -375,3 +375,10 @@ body .master-shell .master-tile,body .master-shell .master-chart{
  background:#0d1612;border-color:#243028;box-shadow:none
 }
 body .master-shell .master-tile strong{font-variant-numeric:tabular-nums}
+
+.place-note-editor{width:100%;margin:.4rem 0;color:#dce8df;font:inherit}
+.place-note-editor summary{cursor:pointer;color:#86efac;font-size:13px;font-weight:650}
+.place-note-editor label{display:grid;gap:5px;margin:8px 0;font-size:13px}
+.place-note-editor textarea{box-sizing:border-box;width:100%;resize:vertical;background:#0b120e;color:#e8f0e9;border:1px solid #243028;border-radius:9px;padding:9px;font:16px system-ui}
+.place-note-editor button{background:#22c55e;color:#052e16;border:0;border-radius:9px;padding:8px 12px;font:600 13px system-ui;cursor:pointer}
+.place-note-editor [role=status]{font-size:12px;margin-left:8px;color:#9ab09f}

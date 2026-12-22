@@ -32,6 +32,27 @@
  if(user.role==='master'){const b=document.createElement('button');b.textContent='👑 Management';b.onclick=()=>page('manage');document.querySelector('.actions').append(b);const analytics=document.createElement('a');analytics.href='../management/analytics.html';analytics.textContent='Management analytics';document.querySelector('.actions').append(analytics)}
  const profile=$('profile-form');profile.elements.name.value=user.name||'';profile.elements.email.value=user.email||'';
  profile.onsubmit=async e=>{e.preventDefault();try{let r;if(guest){const local=W6Auth.guestData();local.prefs={...local.prefs,name:profile.elements.name.value};W6Auth.saveGuest(local);r={user:{...user,name:local.prefs.name}}}else r=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:profile.elements.name.value}});user=r.user;$('greeting').textContent='Welcome back, '+user.name.split(/\s+/)[0];message('Profile saved.')}catch(err){message(err.message)}};
+ function attachPlaceNote(host,item,kind){
+   const id=String(item.storeId||item.id||'');if(!/^[1-9]\d{0,8}$/.test(id))return;
+   const detail=document.createElement('details');detail.className='place-note-editor';
+   const summary=document.createElement('summary');summary.textContent='📝 Personal note';
+   const label=document.createElement('label');label.textContent='Private note';
+   const input=document.createElement('textarea');input.maxLength=500;input.rows=3;input.value=String(item.note||'');label.append(input);
+   const save=document.createElement('button');save.type='button';save.textContent='Save note';
+   const status=document.createElement('span');status.setAttribute('role','status');
+   save.onclick=async()=>{
+     save.disabled=true;status.textContent='Saving…';
+     try{
+       const note=input.value.trim();
+       if(guest){item.note=note;W6Auth.saveGuest(data)}
+       else{const result=await W6Auth.request('/api/user/places/'+kind+'/'+encodeURIComponent(id)+'/note',{method:'PATCH',body:{note}});item.note=result.item.note}
+       try{localStorage.setItem('w6_profile_updated',String(Date.now()))}catch{}
+       status.textContent='Note saved.';
+     }catch(err){status.textContent=err.message||'Could not save note.'}
+     finally{save.disabled=false}
+   };
+   detail.append(summary,label,save,status);host.append(detail);
+ }
  function places(id,items){
    const box=$(id);box.replaceChildren();
    if(!items.length){const p=document.createElement('p');p.textContent='Nothing here yet. Favourite a place or mark a visit from its map card.';box.append(p);return}
@@ -39,6 +60,7 @@
      const row=document.createElement('article');row.className='place';const copy=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
      title.textContent=item.name||'Place';meta.textContent=item.city||'';copy.append(title,document.createElement('br'),meta);row.append(copy);
      const key=item.storeId||item.id;if(/^\d+$/.test(String(key||''))){const a=document.createElement('a');a.href='../index.html?w6open=1&store='+encodeURIComponent(key);a.textContent='📍 Open on map';row.append(a)}
+     if(id==='saved-list'||id==='visit-list')attachPlaceNote(row,item,id==='saved-list'?'saved':'visited');
      box.append(row);
    });
  }

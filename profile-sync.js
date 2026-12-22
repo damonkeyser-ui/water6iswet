@@ -1,26 +1,37 @@
 /* Keep map favourites and visits linked to the same profile as the dashboard. */
 (function(){
-  let data={saved:[],visited:[],prefs:{}}, ready=false, loading=null, queue=Promise.resolve();
+  let data={saved:[],visited:[],prefs:{}}, ready=false, loading=null, loadingToken=null, loadedToken=null, queue=Promise.resolve();
+  const currentToken=()=>W6Auth.getToken()||'guest';
   const idOf=x=>String(x?.storeId||x?.id||'');
-  const has=(kind,id)=>(data[kind]||[]).some(x=>idOf(x)===String(id));
+  const has=(kind,id)=>ready&&loadedToken===currentToken()&&(data[kind]||[]).some(x=>idOf(x)===String(id));
   window.w6ProfileHas=has;
   window.w6IsFav=id=>has('saved',id);
   async function load(force=false){
-    if(loading)return loading;
+    const token=currentToken();
+    if(loading){
+      if(loadingToken===token)return loading;
+      await loading.catch(()=>{});return load(force);
+    }
+    if(loadedToken!==token){ready=false;data={saved:[],visited:[],prefs:{}};}
     if(ready&&!force)return data;
+    loadingToken=token;
     loading=(async()=>{
-      if(W6Auth.getToken()){
+      let result;
+      if(token!=='guest'){
         const user=await W6Auth.me();
-        if(!user&&W6Auth.getToken())throw Error('Account service unavailable');
-        data=user?await W6Auth.getUserData():W6Auth.guestData();
-      }else data=W6Auth.guestData();
-      data={saved:[],visited:[],prefs:{},...data};ready=true;
-      refreshFilters();
-      return data;
-    })().finally(()=>loading=null);
+        if(!user)throw Error('Account service unavailable');
+        result=await W6Auth.getUserData();
+      }else result=W6Auth.guestData();
+      if(currentToken()!==token)throw Error('Account changed. Please refresh.');
+      data={saved:[],visited:[],prefs:{},...result};loadedToken=token;ready=true;
+      refreshFilters();return data;
+    })().finally(()=>{loading=null;loadingToken=null});
     return loading;
   }
+  window.w6GetProfileVisits=()=>ready&&loadedToken===currentToken()?(data.visited||[]).slice():null;
+  window.w6ReloadProfile=()=>load(true).then(()=>{window.w6RenderPersonalVisits?.()}).catch(()=>notify('Could not load your profile. Please try again.'));
   function refreshFilters(){
+    if(window.__w6view==='visited')window.w6RenderPersonalVisits?.();
     if(!document.getElementById('modal')?.classList.contains('hidden'))return;
     try{window.w6RefreshProfileFilters?.()}catch{}
   }
@@ -34,7 +45,7 @@
     if(!shop)throw Error('Place not found');
     const items=(data[kind]||[]).slice(), index=items.findIndex(x=>idOf(x)===String(id));
     if(index>=0)items.splice(index,1);
-    else items.push({id:String(id),storeId:Number(id),name:String(shop.name||'Place'),city:String(shop.city||''),when:new Date().toISOString()});
+    else items.push({id:String(id),storeId:Number(id),name:String(shop.name||'Place'),city:String(shop.city||''),address:String(shop.address||''),type:String(shop.type||''),when:new Date().toISOString()});
     if(items.length>200)throw Error('Your profile can hold up to 200 places per list.');
     if(W6Auth.getToken()){const result=await W6Auth.putUserData({[kind]:items});data={...data,...result}}
     else{data={...data,[kind]:items};W6Auth.saveGuest(data)}
@@ -71,7 +82,7 @@
     const fav=card.querySelector('[data-act="fav"]');
     if(fav&&!pending.has('saved:'+id))paint(fav,'saved',has('saved',id));
     let visit=card.querySelector('[data-act="profile-visit"]');
-    if(!visit&&window.w6CanManageMap){
+    if(!visit){
       const actions=card.querySelector('.modal-actions');
       if(actions){visit=document.createElement('button');visit.type='button';visit.dataset.act='profile-visit';visit.className='act-visit';actions.append(visit)}
     }

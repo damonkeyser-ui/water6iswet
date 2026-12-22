@@ -1,53 +1,92 @@
 /* Keep map favourites and visits linked to the same profile as the dashboard. */
 (function(){
-  let data={saved:[],visited:[],prefs:{}}, ready=false, loading=null, queue=Promise.resolve();
+  let data={saved:[],visited:[],prefs:{}}, ready=false, loading=null, loadingToken=null, loadedToken=null, queue=Promise.resolve();
+  const currentToken=()=>W6Auth.getToken()||'guest';
   const idOf=x=>String(x?.storeId||x?.id||'');
-  const has=(kind,id)=>(data[kind]||[]).some(x=>idOf(x)===String(id));
+  const has=(kind,id)=>ready&&loadedToken===currentToken()&&(data[kind]||[]).some(x=>idOf(x)===String(id));
   window.w6ProfileHas=has;
   window.w6IsFav=id=>has('saved',id);
-  async function load(){
-    if(loading)return loading;
+  async function load(force=false){
+    const token=currentToken();
+    if(loading){
+      if(loadingToken===token)return loading;
+      await loading.catch(()=>{});return load(force);
+    }
+    if(loadedToken!==token){ready=false;data={saved:[],visited:[],prefs:{}};}
+    if(ready&&!force)return data;
+    loadingToken=token;
     loading=(async()=>{
-      if(W6Auth.getToken()){
+      let result;
+      if(token!=='guest'){
         const user=await W6Auth.me();
-        if(!user&&W6Auth.getToken())throw Error('Account service unavailable');
-        data=user?await W6Auth.getUserData():W6Auth.guestData();
-      }else data=W6Auth.guestData();
-      data={saved:[],visited:[],prefs:{},...data};ready=true;
-      try{if(typeof applyFilters==='function')applyFilters()}catch{}
-      return data;
-    })().finally(()=>loading=null);
+        if(!user)throw Error('Account service unavailable');
+        result=await W6Auth.getUserData();
+      }else result=W6Auth.guestData();
+      if(currentToken()!==token)throw Error('Account changed. Please refresh.');
+      data={saved:[],visited:[],prefs:{},...result};loadedToken=token;ready=true;
+      refreshFilters();return data;
+    })().finally(()=>{loading=null;loadingToken=null});
     return loading;
+  }
+  window.w6GetProfileVisits=()=>ready&&loadedToken===currentToken()?(data.visited||[]).slice():null;
+  window.w6ReloadProfile=()=>load(true).then(()=>{window.w6RenderPersonalVisits?.()}).catch(()=>notify('Could not load your profile. Please try again.'));
+  function refreshFilters(){
+    if(window.__w6view==='visited')window.w6RenderPersonalVisits?.();
+    if(!document.getElementById('modal')?.classList.contains('hidden'))return;
+    try{window.w6RefreshProfileFilters?.()}catch{}
   }
   async function change(kind,id){
     await load();
+    if(W6Auth.getToken()){
+      const latest=await W6Auth.getUserData();
+      data={...data,...latest};
+    }
     const shop=typeof STORES!=='undefined'&&STORES.find(s=>String(s.id)===String(id));
     if(!shop)throw Error('Place not found');
     const items=(data[kind]||[]).slice(), index=items.findIndex(x=>idOf(x)===String(id));
     if(index>=0)items.splice(index,1);
-    else items.push({id:String(id),storeId:Number(id),name:String(shop.name||'Place'),city:String(shop.city||''),when:new Date().toISOString()});
+    else items.push({id:String(id),storeId:Number(id),name:String(shop.name||'Place'),city:String(shop.city||''),address:String(shop.address||''),type:String(shop.type||''),when:new Date().toISOString()});
     if(items.length>200)throw Error('Your profile can hold up to 200 places per list.');
     if(W6Auth.getToken()){const result=await W6Auth.putUserData({[kind]:items});data={...data,...result}}
     else{data={...data,[kind]:items};W6Auth.saveGuest(data)}
+    try{localStorage.setItem('w6_profile_updated',String(Date.now()))}catch{}
     window.dispatchEvent(new Event('w6-profile-changed'));
     syncCard(id);
-    try{if(typeof applyFilters==='function')applyFilters()}catch{}
+    refreshFilters();
+    return index<0;
+  }
+  const pending=new Set();
+  function notify(message){
+    let toast=document.getElementById('w6-card-status');
+    if(!toast){toast=document.createElement('div');toast.id='w6-card-status';toast.setAttribute('role','status');toast.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10000;background:#14291c;color:#e8f0e9;border:1px solid #365640;border-radius:10px;padding:10px 14px;max-width:90vw;font:600 14px system-ui;pointer-events:none';document.body.append(toast)}
+    toast.textContent=message;clearTimeout(toast._timer);toast._timer=setTimeout(()=>toast.remove(),3000);
+  }
+  function paint(button,kind,on){
+    button.setAttribute('aria-pressed',String(on));
+    button.classList.toggle(kind==='saved'?'fav-on':'vis-on',on);
+    button.textContent=kind==='saved'?(on?'⭐ Favourite':'☆ Favourite'):(on?'✓ Visited':'📍 Mark as visited');
   }
   function enqueue(kind,id,button){
-    if(button)button.disabled=true;
-    queue=queue.catch(()=>{}).then(()=>change(kind,id)).catch(error=>alert(error.message||'Could not update your profile.')).finally(()=>{if(button)button.disabled=false});
+    const key=kind+':'+id;if(pending.has(key))return;
+    pending.add(key);
+    if(button){button.setAttribute('aria-busy','true');paint(button,kind,!button.classList.contains(kind==='saved'?'fav-on':'vis-on'))}
+    queue=queue.catch(()=>{}).then(()=>change(kind,id)).then(added=>{
+      if(kind==='visited')notify(added?'Visit added to your profile.':'Visit removed from your profile.');
+    }).catch(error=>notify(error.message||'Could not update your profile.')).finally(()=>{
+      pending.delete(key);button?.removeAttribute('aria-busy');syncCard(id);
+    });
   }
   function syncCard(id){
     const card=document.getElementById('modal-box');
     if(!card||String(card.dataset.storeId)!==String(id))return;
     const fav=card.querySelector('[data-act="fav"]');
-    if(fav){fav.textContent=has('saved',id)?'⭐ Favourite':'☆ Favourite';fav.classList.toggle('fav-on',has('saved',id))}
+    if(fav&&!pending.has('saved:'+id))paint(fav,'saved',has('saved',id));
     let visit=card.querySelector('[data-act="profile-visit"]');
-    if(!visit&&window.w6CanManageMap){
+    if(!visit){
       const actions=card.querySelector('.modal-actions');
       if(actions){visit=document.createElement('button');visit.type='button';visit.dataset.act='profile-visit';visit.className='act-visit';actions.append(visit)}
     }
-    if(visit){visit.textContent=has('visited',id)?'✓ Visited':'📍 Mark as visited';visit.classList.toggle('vis-on',has('visited',id))}
+    if(visit&&!pending.has('visited:'+id))paint(visit,'visited',has('visited',id));
   }
   window.w6SyncProfileCard=id=>{syncCard(id);load().then(()=>syncCard(id)).catch(()=>{})};
   document.addEventListener('click',event=>{
@@ -110,5 +149,13 @@
   window.addEventListener('w6-role-ready',importMasterFavourites);
   window.addEventListener('w6-stores-ready',importMasterFavourites);
   document.addEventListener('DOMContentLoaded',()=>{load().catch(()=>{});restoreMaster();importMasterFavourites()});
-  window.addEventListener('w6-role-ready',()=>load().catch(()=>{}));
+  window.addEventListener('w6-role-ready',()=>load(true).catch(()=>{}));
 })();
+window.addEventListener('pageshow',event=>{
+  if(event.persisted&&window.W6Auth?.getToken()){
+    // Reconcile cards and favourites after returning from the dashboard.
+    window.dispatchEvent(new Event('w6-role-ready'));
+    const card=document.getElementById('modal-box'),id=card?.dataset.storeId;
+    if(id)window.w6SyncProfileCard?.(id);
+  }
+});
