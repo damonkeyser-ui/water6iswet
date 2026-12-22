@@ -45,11 +45,67 @@
     return sitePath('?w6open=1');
   }
 
+  // The server decides whether Turnstile is required. Older servers may lack
+  // the configuration endpoint; enforcement always happens on the server.
+  var turnstileSettings, turnstileScript;
+  var challengeActions = {
+    '/api/auth/login': 'login', '/api/auth/register': 'register',
+    '/api/account/forgot': 'forgot', '/api/account/resend': 'resend'
+  };
+  function getTurnstileSettings() {
+    if (!turnstileSettings) turnstileSettings = fetch(apiBase() + '/api/security/turnstile', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+    return turnstileSettings;
+  }
+  function loadTurnstile() {
+    if (global.turnstile) return Promise.resolve(global.turnstile);
+    if (!turnstileScript) turnstileScript = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.onload = function () { global.turnstile ? resolve(global.turnstile) : reject(Error('Security check unavailable.')); };
+      script.onerror = function () { script.remove(); reject(Error('Security check unavailable.')); };
+      document.head.appendChild(script);
+    }).catch(function (e) { turnstileScript = null; throw e; });
+    return turnstileScript;
+  }
+  async function challengeToken(action) {
+    var settings = await getTurnstileSettings();
+    if (!settings || !settings.enabled) return '';
+    if (!settings.siteKey) throw Error('Security check unavailable.');
+    var api = await loadTurnstile();
+    return new Promise(function (resolve, reject) {
+      var box = document.createElement('div'), widget, timer, finished = false;
+      var form = document.activeElement && document.activeElement.closest('form');
+      if (form) form.appendChild(box); else document.body.appendChild(box);
+      function finish(token) {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        if (widget !== undefined) try { api.remove(widget); } catch (_) {}
+        box.remove();
+        token ? resolve(token) : reject(Error('Security check failed. Please try again.'));
+      }
+      timer = setTimeout(function () { finish(''); }, 120000);
+      try {
+        widget = api.render(box, { sitekey: settings.siteKey, action: action,
+          callback: function (token) { finish(token); },
+          'error-callback': function () { finish(''); },
+          'expired-callback': function () { finish(''); } });
+      } catch (_) { finish(''); }
+    });
+  }
+
   async function request(path, opts) {
     opts = opts || {};
     var headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
     var token = getToken();
     if (token) headers['Authorization'] = 'Bearer ' + token;
+    if (opts.method === 'POST' && challengeActions[path]) {
+      var challenge = await challengeToken(challengeActions[path]);
+      if (challenge) headers['X-Turnstile-Token'] = challenge;
+    }
     var res = await fetch(apiBase() + path, {
       method: opts.method || 'GET',
       headers: headers,
