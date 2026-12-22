@@ -1,9 +1,15 @@
 # Memberships
 
-New Member subscriptions cost R200/month and Owner subscriptions cost R499/month. Master accounts retain access. Existing subscriptions keep their agreed price.
+Member access is R200 per month. Master accounts retain access.
 
-Configure DATABASE_URL, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_MEMBER_V3 and STRIPE_PRICE_OWNER_V2 on Render. The two new Stripe prices must be active monthly ZAR prices of 20000 and 49900 cents. Keep STRIPE_PRICE_MEMBER_V2, STRIPE_PRICE_MEMBER and STRIPE_PRICE_OWNER set for any legacy subscriptions. PUBLIC_SITE_URL is optional.
+## Stitch setup
 
-Configure the Stripe webhook at https://water6-owner.onrender.com/api/billing/webhook for customer.subscription.created, customer.subscription.updated and customer.subscription.deleted. Enable the Stripe billing portal for cancellation and plan management.
+Stitch is the intended payment provider. Recurring checkout is currently unavailable until a Stitch recurring integration is configured and tested. A once-off payment request does not establish a monthly mandate.
 
-Checkout and enforcement activate once durable storage and Stripe settings are present. Test in Stripe test mode before using live keys. The map dataset is currently public on GitHub Pages. Secure paid data access requires moving it to an authenticated backend and removing public copies.
+Confirm which recurring product is enabled on the Stitch merchant account, such as recurring cards or DebiCheck. Configure the corresponding consent flow, server-side payment verification and signed webhooks. Grant access only after a successful verified payment and record the paid-through date. Handle renewals, failures and cancellation before enabling checkout.
+
+Keep merchant credentials and webhook secrets in Render environment variables. Never commit them to the repository. Test the entire lifecycle in the provider's test environment before enabling live payments.
+
+The existing Stripe implementation is retained for legacy installations and is disabled by default. Do not set W6_BILLING_PROVIDER to legacy-stripe for a Stitch deployment.
+
+The map dataset remains public in the repository. Secure paid data access requires moving it to an authenticated backend and removing public copies.

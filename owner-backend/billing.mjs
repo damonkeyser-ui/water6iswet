@@ -1,6 +1,8 @@
 import crypto from 'node:crypto';
 const plans=['member','owner'];
-export function billingReady(){return !!(process.env.DATABASE_URL&&process.env.STRIPE_SECRET_KEY&&process.env.STRIPE_WEBHOOK_SECRET&&process.env.STRIPE_PRICE_MEMBER_V3)}
+// Stitch is the intended provider. Legacy Stripe routes require explicit opt-in.
+const legacyStripeEnabled=()=>process.env.W6_BILLING_PROVIDER==='legacy-stripe';
+export function billingReady(){return !!(legacyStripeEnabled()&&process.env.DATABASE_URL&&process.env.STRIPE_SECRET_KEY&&process.env.STRIPE_WEBHOOK_SECRET&&process.env.STRIPE_PRICE_MEMBER_V3)}
 export function entitled(user,plan='member'){
   if(user?.role==='master')return true;
   if(!user?.emailVerified)return false;
@@ -17,7 +19,7 @@ export function registerBilling(app,db,save,requireAuth,advanced){
     const r=await fetch('https://api.stripe.com/v1/'+path,{method:'POST',headers:{Authorization:'Bearer '+secret,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params)});
     const d=await r.json();if(!r.ok)throw Error('Billing service could not complete the request.');return d;
   }
-  app.get('/api/billing/config',(req,res)=>res.json({enforced:true,checkoutAvailable:billingReady()}));
+  app.get('/api/billing/config',(req,res)=>res.json({enforced:true,provider:legacyStripeEnabled()?'legacy-stripe':'stitch',checkoutAvailable:billingReady()}));
   app.get('/api/billing/access',(req,res)=>{
     const u=requireAuth(req,res);if(!u)return;
     if(req.query.source==='map'&&entitled(u)&&advanced?.milestone(u,'map'))save();
@@ -25,6 +27,7 @@ export function registerBilling(app,db,save,requireAuth,advanced){
   });
   app.post('/api/billing/checkout',async(req,res)=>{
     const u=requireAuth(req,res);if(!u)return;
+    if(!legacyStripeEnabled())return res.status(503).json({error:'Stitch recurring billing is not connected yet.'});
     if(u.role!=='master'&&!u.emailVerified)return res.status(403).json({error:'Confirm your email first.'});
     const plan=req.body?.plan;
     if(plan!=='member')return res.status(400).json({error:'Choose a valid plan'});
@@ -47,12 +50,14 @@ export function registerBilling(app,db,save,requireAuth,advanced){
   });
   app.post('/api/billing/portal',async(req,res)=>{
     const u=requireAuth(req,res);if(!u)return;
+    if(!legacyStripeEnabled())return res.status(503).json({error:'Stitch recurring billing is not connected yet.'});
     if(!u.stripeCustomer)return res.status(404).json({error:'No billing account connected'});
     try{const session=await stripe('billing_portal/sessions',{customer:u.stripeCustomer,return_url:site+'/user/plans.html'});res.json({url:session.url})}
     catch(error){res.status(503).json({error:error.message})}
   });
   app.post('/api/billing/cancel-session',async(req,res)=>{
     const u=requireAuth(req,res);if(!u)return;
+    if(!legacyStripeEnabled())return res.status(503).json({error:'Stitch recurring billing is not connected yet.'});
     if(!u.stripeCustomer||!u.stripeSubscription)return res.status(404).json({error:'No active subscription to cancel.'});
     try{
       const session=await stripe('billing_portal/sessions',{
@@ -64,7 +69,7 @@ export function registerBilling(app,db,save,requireAuth,advanced){
     }catch(error){res.status(503).json({error:error.message})}
   });
   app.post('/api/billing/webhook',(req,res)=>{
-    if(!webhook||!Buffer.isBuffer(req.body))return res.status(503).end();
+    if(!legacyStripeEnabled()||!webhook||!Buffer.isBuffer(req.body))return res.status(503).end();
     const parts=String(req.headers['stripe-signature']||'').split(',').map(x=>x.split('='));
     const timestamp=parts.find(x=>x[0]==='t')?.[1];
     if(!timestamp||Math.abs(Date.now()/1000-Number(timestamp))>300)return res.status(400).end();
