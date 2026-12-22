@@ -39,35 +39,141 @@ window.W6MasterDashboard={mount(){
  .master-charts{margin-top:0;gap:8px}.master-chart p{margin-bottom:8px}.master-bars{height:120px}
  .master-shell [hidden]{display:none!important}
  @media(max-width:760px){.master-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.master-charts{grid-template-columns:1fr}.master-tile{padding:9px}.master-note{margin:8px 0}}
+
+ /* Keep navigation in place while each dashboard section scrolls independently. */
+ .master-shell{box-sizing:border-box;position:fixed;inset:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:clamp(14px,2.5vw,28px);padding-bottom:max(12px,env(safe-area-inset-bottom));background:#0b120e}
+ .master-header,.master-heading,.master-status,.master-navigation{flex:none}
+ .master-heading{margin:20px 0 2px}.master-heading h1{font-size:clamp(30px,4vw,42px)}
+ .master-navigation{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 14px;border-bottom:1px solid #243028;margin-bottom:16px;z-index:5}
+ .master-navigation .master-tabs{display:flex;gap:6px;margin:0;flex-wrap:wrap}
+ .master-shell .master-tabs button,.master-shell .master-menu-toggle,.master-shell .master-menu-link{background:#111914;color:#c4d4c8;border:0;box-shadow:none;min-height:42px;border-radius:11px;padding:9px 14px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer}
+ .master-shell .master-tabs button:hover,.master-shell .master-menu-toggle:hover,.master-shell .master-menu-link:hover{background:#1a2a1e;color:#e8f0e9;box-shadow:none}
+ .master-shell .master-tabs button[aria-pressed=true],.master-shell .master-menu-toggle[aria-expanded=true],.master-shell .master-menu-link[aria-current=page]{background:#22c55e;color:#052e16;border:0;box-shadow:none}
+ .master-shell button:focus-visible{outline:2px solid #e8f0e9;outline-offset:3px}
+ .master-menu-wrap{position:relative;flex:none}
+ .master-shell .master-menu-toggle{display:inline-flex;align-items:center;gap:9px}
+ .master-menu-icon{display:inline-flex;flex-direction:column;gap:4px;width:17px}
+ .master-menu-icon i{height:2px;background:currentColor;border-radius:2px;width:100%}
+ .master-menu-pop{position:absolute;right:0;top:calc(100% + 8px);width:min(580px,calc(100vw - 28px));max-height:min(65dvh,560px);overflow:auto;background:#101813;border:1px solid #2a3a2e;border-radius:16px;padding:16px;box-shadow:0 16px 40px #0009;z-index:10}
+ .master-menu-pop[hidden]{display:none!important}
+ .master-menu-pop h2{font-size:18px;margin:0 0 4px;color:#e8f0e9}
+ .master-menu-pop p{font-size:12px;color:#91a998;margin:0 0 10px}
+ .master-menu-search{display:block;width:100%;box-sizing:border-box;background:#0a100c;color:#e8f0e9;border:1px solid #2a3a2e;border-radius:10px;padding:10px 12px;font:inherit;margin:10px 0 16px}
+ .master-menu-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+ .master-menu-group h3{color:#91a998;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+ .master-menu-links{display:grid;gap:4px}
+ .master-shell .master-menu-link{text-align:left;display:flex;align-items:center;gap:8px;min-height:36px;padding:7px 9px;font-size:13px}
+ .master-menu-group[hidden],.master-menu-link[hidden],.master-menu-empty[hidden]{display:none!important}
+ .master-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-gutter:stable;padding:0 4px 20px 0}
+ .master-shell .master-grid,.master-shell .master-charts{gap:14px}
+ .master-shell .master-tile,.master-shell .master-chart{padding:16px;border-radius:14px}
+ .master-shell .master-status{margin:5px 0 0}
+ .master-shell #insight-studio .is-nav-menu{display:none!important}
+ .master-shell #insight-studio .is-workspace{grid-template-columns:minmax(0,1fr)}
+ @media(max-width:760px){
+   .master-shell{padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+   .master-header{padding-bottom:8px}.master-heading{margin:12px 0 2px}
+   .master-navigation{gap:6px;padding:8px 0 10px;margin-bottom:10px;align-items:flex-start}
+   .master-navigation .master-tabs{gap:4px;flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+   .master-navigation .master-tabs button{flex:none}
+   .master-shell .master-tabs button,.master-shell .master-menu-toggle{min-height:36px;padding:7px 9px;font-size:12px;gap:4px}
+   .master-menu-toggle .master-menu-text{display:none}
+   .master-menu-pop{max-height:60dvh}
+   .master-content{scrollbar-gutter:auto;padding-right:0}
+   .master-shell .master-tile,.master-shell .master-chart{padding:12px}
+ }
+ @media(max-width:400px){.master-menu-groups{grid-template-columns:1fr}.master-shell .master-tabs button span{display:none}}
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=12';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=13';document.head.append(platformScript);
  const navIcons={overview:'🏠',trends:'📈',breakdown:'📊',platform:'🧭',reports:'🛠️'};
  const tabs=[...root.querySelectorAll('[data-master-tab]')];
  for(const b of tabs){const icon=document.createElement('span');icon.textContent=navIcons[b.dataset.masterTab]||'•';icon.setAttribute('aria-hidden','true');b.prepend(icon)}
- const shortcuts=document.createElement('div');shortcuts.className='master-shortcuts';shortcuts.setAttribute('aria-label','Dashboard shortcuts');
  const panels=[...root.querySelectorAll('[data-master-panel]')];
+ const shell=root.querySelector('.master-shell'), nav=root.querySelector('.master-tabs');
+ const navigation=document.createElement('div');navigation.className='master-navigation';
+ nav.before(navigation);navigation.append(nav);
+ const content=document.createElement('div');content.className='master-content';content.setAttribute('role','region');content.setAttribute('aria-label','Dashboard content');content.tabIndex=0;
+ shell.append(content);panels.forEach(p=>content.append(p));const note=shell.querySelector('.master-note');if(note)content.append(note);
  let insightView='overview',activePanel='overview';
- function updateShortcuts(){
-   shortcuts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(activePanel==='platform'&&b.dataset.view===insightView)));
+ const menuWrap=document.createElement('div');menuWrap.className='master-menu-wrap';navigation.append(menuWrap);
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='master-menu-toggle';toggle.setAttribute('aria-label','Dashboard menu');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','master-menu-pop');
+ toggle.innerHTML='<span class="master-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="master-menu-text">Menu</span>';menuWrap.append(toggle);
+ const pop=document.createElement('nav');pop.id='master-menu-pop';pop.className='master-menu-pop';pop.hidden=true;pop.setAttribute('aria-label','Dashboard menu');
+ pop.innerHTML='<h2>Dashboard menu</h2><p>Find a section or jump directly to a tool.</p><input class="master-menu-search" type="search" placeholder="Search sections…" aria-label="Search dashboard sections"><div class="master-menu-groups"></div><p class="master-menu-empty" hidden>No matching sections.</p>';
+ menuWrap.append(pop);
+ const search=pop.querySelector('input'),groupsHost=pop.querySelector('.master-menu-groups'),empty=pop.querySelector('.master-menu-empty');
+ const menuGroups=[
+   ['Dashboard',[['🏠','Overview','overview'],['📈','Trends','trends'],['📊','Breakdown','breakdown'],['🛠️','Site reports','reports']]],
+   ['Analytics studio',[['🧭','Site intelligence','platform','overview'],['📊','Period comparisons','platform','compare'],['🗂️','Daily data explorer','platform','explorer']]],
+   ['People',[['👥','Audience','platform','audience'],['🔄','Conversion','platform','funnel'],['📱','Devices','platform','devices']]],
+   ['Map',[['🗺️','Map activity','platform','map'],['🔎','Discovery','platform','discovery'],['⭐','Engagement','platform','engagement'],['🌍','Heatmap','platform','geography']]],
+   ['Business',[['🌿','B-Leaf','platform','business'],['💳','Revenue','platform','revenue']]],
+   ['Operations',[['🖥️','Platform health','platform','platform'],['⚙️','Operations','platform','operations'],['🛡️','Reliability','platform','reliability'],['🔐','Security','platform','security'],['📡','Live feed','platform','live']]],
+   ['Management',[['💬','Support','platform','support'],['📋','Data quality','platform','quality'],['📑','Analytics reports','platform','reports']]]
+ ];
+ function closeMenu(restore=false){pop.hidden=true;toggle.setAttribute('aria-expanded','false');if(restore)toggle.focus({preventScroll:true})}
+ function filterMenu(){
+   const q=search.value.trim().toLowerCase();let count=0;
+   for(const group of groupsHost.children){let matches=0;
+     for(const link of group.querySelectorAll('.master-menu-link')){const visible=!q||link.dataset.search.includes(q);link.hidden=!visible;if(visible){matches++;count++}}
+     group.hidden=!matches
+   }
+   empty.hidden=count>0
+ }
+ function updateMenu(){
+   tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.masterTab===activePanel)));
+   for(const link of groupsHost.querySelectorAll('.master-menu-link')){
+     const selected=link.dataset.panel===activePanel&&(activePanel!=='platform'||link.dataset.view===insightView);
+     if(selected)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')
+   }
  }
  function showPanel(name){
-   activePanel=name;
-   tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.masterTab===name)));
+   const changed=activePanel!==name;activePanel=name;
    panels.forEach(panel=>panel.hidden=panel.dataset.masterPanel!==name);
-   updateShortcuts();
+   updateMenu();if(changed)content.scrollTop=0
  }
  function openInsight(view){
-   insightView=view;showPanel('platform');
+   const changed=activePanel!=='platform'||insightView!==view;insightView=view;showPanel('platform');
    if(window.w6SelectInsight){window.w6SelectInsight(view);delete window.__w6InsightView}
    else window.__w6InsightView=view;
+   if(changed)content.scrollTop=0;updateMenu()
  }
- for(const [label,view] of [['🧭 Analytics studio','overview'],['🖥️ Platform health','platform'],['🗂️ Daily data explorer','explorer']]){
-   const button=document.createElement('button');button.type='button';button.className='master-explore';button.textContent=label;
-   button.dataset.view=view;button.setAttribute('aria-pressed','false');button.onclick=()=>openInsight(view);shortcuts.append(button);
+ function goTo(panel,view){
+   if(panel==='platform')openInsight(view||'overview');
+   else {showPanel(panel);if(panel==='reports'&&!reportLoaded)loadReports()}
+   closeMenu(true)
  }
- root.querySelector('.master-heading').after(shortcuts);
- document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateShortcuts()});
+ function renderMenuGroups(){
+ groupsHost.replaceChildren();
+ let pins=[];try{pins=JSON.parse(localStorage.getItem('w6_insight_pins')||'[]');if(!Array.isArray(pins))pins=[]}catch{}
+ const allItems=menuGroups.flatMap(([,items])=>items);
+ const pinned=pins.map(id=>allItems.find(item=>item[3]===id)).filter(Boolean);
+ const visibleGroups=pinned.length?[['Pinned',pinned],...menuGroups]:menuGroups;
+ for(const [groupName,items] of visibleGroups){
+   const group=document.createElement('section');group.className='master-menu-group';
+   const heading=document.createElement('h3');heading.textContent=groupName;group.append(heading);
+   const list=document.createElement('div');list.className='master-menu-links';group.append(list);
+   for(const [icon,label,panel,view] of items){
+     const link=document.createElement('button');link.type='button';link.className='master-menu-link';
+     link.dataset.panel=panel;link.dataset.view=view||'';link.dataset.search=(groupName+' '+label).toLowerCase();
+     const mark=document.createElement('span');mark.textContent=icon;mark.setAttribute('aria-hidden','true');link.append(mark,document.createTextNode(label));
+     link.onclick=()=>goTo(panel,view);list.append(link)
+   }
+   groupsHost.append(group)
+ }
+ }
+ toggle.onclick=()=>{if(!pop.hidden){closeMenu();return}search.value='';renderMenuGroups();filterMenu();pop.hidden=false;pop.scrollTop=0;toggle.setAttribute('aria-expanded','true')};
+ search.addEventListener('input',filterMenu);
+ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!menuWrap.contains(e.target))closeMenu()});
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!pop.hidden){e.preventDefault();closeMenu(true)}
+   else if(e.key==='/'&&pop.hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&!document.activeElement?.isContentEditable){
+     e.preventDefault();toggle.click();search.focus({preventScroll:true})
+   }
+ });
+ document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateMenu()});
+ updateMenu();
  let reportLoaded=false,reportBusy=false;
  async function loadReports(){
    if(reportBusy)return;reportBusy=true;
