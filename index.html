@@ -9370,18 +9370,51 @@ function clearRouteStopsAndNear(keepNear) {
     function updateEventMarkers() {
       if (!map) return;
       if (eventLayer) { map.removeLayer(eventLayer); eventLayer = null; }
-      // Events may overlap individual pins, while cluster counts stay above events.
+      // Keep events above numbered store pins. Nearby events share a
+      // counted diamond and can be spiderfied at close zoom, so none disappear.
       const eventPane = map.getPane('w6Events') || map.createPane('w6Events');
-      eventPane.style.zIndex = '610';
-      eventLayer = L.layerGroup();
+      eventPane.style.zIndex = '635';
+      const eventClusterPane = map.getPane('w6EventClusters') || map.createPane('w6EventClusters');
+      eventClusterPane.style.zIndex = '640';
+      if (!document.getElementById('w6-event-marker-style')) {
+        const style = document.createElement('style');
+        style.id = 'w6-event-marker-style';
+        style.textContent = '.w6-event-diamond{width:19px;height:19px;box-sizing:border-box;background:#ec4899;border:2px solid #fff;border-radius:3px;transform:rotate(45deg);box-shadow:0 0 0 1px #831843,0 2px 8px rgba(131,24,67,.85)}.w6-event-cluster-diamond{display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;background:#db2777;border:2px solid #fff;border-radius:5px;transform:rotate(45deg);box-shadow:0 2px 8px rgba(236,72,153,.7)}.w6-event-cluster-diamond b{transform:rotate(-45deg);color:#fff;font:800 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.45)}.w6-event-cluster-wrap{background:transparent!important;border:0!important}';
+        document.head.appendChild(style);
+      }
+      eventLayer = L.markerClusterGroup({
+        clusterPane: 'w6EventClusters',
+        maxClusterRadius: function (zoom) { return zoom < 14 ? 42 : 28; },
+        spiderfyOnMaxZoom: true,
+        showCoverageOnHover: false,
+        zoomToBoundsOnClick: true,
+        spiderfyDistanceMultiplier: 1.7,
+        removeOutsideVisibleBounds: true,
+        chunkedLoading: true,
+        chunkInterval: 100,
+        chunkDelay: 20,
+        animate: false,
+        iconCreateFunction: function (group) {
+          const count = group.getChildCount();
+          return L.divIcon({
+            className: 'w6-event-cluster-wrap',
+            html: '<span class="w6-event-cluster-diamond" aria-label="' + count + ' events"><b>' + count + '</b></span>',
+            iconSize: [34,34],
+            iconAnchor: [17,17],
+            popupAnchor: [0,-18]
+          });
+        }
+      });
       liveEvents().forEach(e => {
-        if (e.lat == null) return;
+        if (e.lat == null || e.lng == null) return;
         const icon = L.divIcon({
           className: '',
-          html: '<div style="width:12px;height:12px;background:#ec4899;border:none;transform:rotate(45deg);box-shadow:0 2px 6px rgba(236,72,153,0.55);border-radius:2px"></div>',
-          iconSize: [12,12], iconAnchor: [6,6], popupAnchor: [0,-8]
+          html: '<div class="w6-event-diamond"></div>',
+          iconSize: [19,19],
+          iconAnchor: [9.5,9.5],
+          popupAnchor: [0,-14]
         });
-        const m = L.marker([e.lat, e.lng], { icon: icon, pane: 'w6Events', zIndexOffset: 0 });
+        const m = L.marker([e.lat, e.lng], { icon: icon, pane: 'w6Events', zIndexOffset: 0, title: e.title || 'Event' });
         m.bindPopup(eventPopupHtml(e));
         eventLayer.addLayer(m);
       });
