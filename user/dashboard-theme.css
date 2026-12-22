@@ -196,3 +196,10 @@ body.user-dashboard-theme:not(.w6-master-view) .danger-submit{min-height:44px;pa
 body.user-dashboard-theme:not(.w6-master-view) .danger-submit:hover{background:#bd3b30}
 body.user-dashboard-theme:not(.w6-master-view) .danger-submit:disabled{opacity:.65;cursor:wait}
 body.user-dashboard-theme:not(.w6-master-view) #delete-account-error{color:#ffb4a9}
+
+/* Keep the cancellation requirement visible before the deletion form. */
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .cancel-first{margin:14px 0 4px;padding:14px 16px;background:#302219;border:1px solid #765235;border-left:4px solid #e9a34d;border-radius:10px}
+body.user-dashboard-theme:not(.w6-master-view) .cancel-first strong{display:block;color:#ffd095;font-size:16px;line-height:1.4}
+body.user-dashboard-theme:not(.w6-master-view) .cancel-first p{color:#e5c7a8;margin:5px 0 9px}
+body.user-dashboard-theme:not(.w6-master-view) .cancel-first button{min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:#493321;color:#ffcf94;font-weight:700;cursor:pointer}
+body.user-dashboard-theme:not(.w6-master-view) .cancel-first button:hover{background:#59402a}
