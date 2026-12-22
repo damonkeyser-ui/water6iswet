@@ -7,7 +7,7 @@
     let url;try{url=new URL(link.href,location.href)}catch{return}
     if(!['b-leaf.co.za','www.b-leaf.co.za'].includes(url.hostname.toLowerCase()))return;
     const base=(window.W6_OWNER_API||'').replace(/\/$/,'');if(!base)return;
-    fetch(base+'/api/analytics/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({storeId:BLEAF_CHANNEL,event:'website'}),keepalive:true}).catch(()=>{});
+    fetch(base+'/api/analytics/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({storeId:BLEAF_CHANNEL,event:'website',placement:location.pathname.includes('/user/')?'dashboard':(/\/(?:index\.html)?$/.test(location.pathname)?'map':'other')}),keepalive:true}).catch(()=>{});
   }
   document.addEventListener('click',track,true);
   document.addEventListener('auxclick',event=>{if(event.button===1)track(event)},true);
