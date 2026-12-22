@@ -3277,6 +3277,25 @@
 .personal-visit-row small{color:#8fa894}
 html.w6-limited-map #master-visited-content{display:none!important}
 </style>
+<style id="w6-header-tab-match">
+#app .header .bleaf-link,#app #w6-profile-btn{
+  font-family:inherit!important;font-size:16px!important;font-weight:650!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  border-radius:10px!important;min-height:40px!important;
+}
+#app #w6-profile-btn .w6-user-icon{color:inherit!important;width:24px!important;height:24px!important}
+#app .header .bleaf-link:hover,#app #w6-profile-btn:hover,
+#app .header .bleaf-link:focus-visible,#app #w6-profile-btn:focus-visible{
+  color:var(--primary,#22c55e)!important;-webkit-text-fill-color:var(--primary,#22c55e)!important;
+  background:var(--card,#142019)!important;
+}
+#app .header .bleaf-link:focus-visible,#app #w6-profile-btn:focus-visible{outline:2px solid var(--primary,#22c55e)!important;outline-offset:2px}
+@media(max-width:600px){
+  #app .header .bleaf-link{font-size:15px!important;padding:6px 8px!important}
+  #app #w6-profile-btn{width:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important}
+}
+</style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -3466,7 +3485,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
         <div class="results-meta">
           <span id="results-count">0 stores</span>
           <button type="button" id="clear-filters">Clear filters</button>
-          <button type="button" id="bulk-toggle" class="bulk-toggle">Select</button>
+          
         </div>
         <div class="route-strip" id="route-strip" hidden>
           <div class="route-strip-h">
