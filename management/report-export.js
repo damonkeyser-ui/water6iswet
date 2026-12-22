@@ -55,7 +55,13 @@ function mount(host){
    try{await navigator.share({title:'water6iswet management report',text:report})}
    catch(e){if(e.name!=='AbortError')status.textContent='Sharing failed. Use Copy for chat or Download Markdown.'}
  });
- tools.append(copy,share,md,csvBtn);
+ const send=button('🔒 Send daily snapshot to private GitHub',async()=>{
+   send.disabled=true;status.textContent='Starting private snapshot…';
+   try{await W6Auth.request('/api/reports/send-private',{method:'POST'});status.textContent='Snapshot requested. Check the private repository Actions tab for completion.'}
+   catch(e){status.textContent=e.message||'Could not start the private snapshot.'}
+   finally{send.disabled=false}
+ });
+ tools.append(copy,share,md,csvBtn,send);
  function enabled(on){for(const b of [copy,share,md,csvBtn])b.disabled=!on}
  enabled(false);
  async function load(){

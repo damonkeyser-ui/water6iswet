@@ -237,7 +237,7 @@ window.W6MasterDashboard={mount(){
  });
  document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateMenu()});
  updateMenu();
- const exportScript=document.createElement('script');exportScript.src='../management/report-export.js?v=1';
+ const exportScript=document.createElement('script');exportScript.src='../management/report-export.js?v=2';
  exportScript.onload=()=>window.W6ReportExport?.mount(exportPanel);
  exportScript.onerror=()=>{exportPanel.textContent='Report export could not be loaded. Refresh to retry.'};document.head.append(exportScript);
  const commandScript=document.createElement('script');commandScript.src='../management/command-center.js?v=1';
