@@ -50,9 +50,9 @@ export function createAnalyticsInsights(db,save){
   }
   prune();if(dirty){save();dirty=false}
   const timer=setInterval(()=>{prune();if(dirty){save();dirty=false}},60000);timer.unref();
-  function snapshot(period,listings){
+  function snapshot(period,listings,range=null){
     const t=Date.now(),n=[1,7,30,90].includes(Number(period))?Number(period):30;
-    prune();const days=dates(t,n),previous=dates(t,2*n).slice(0,n),members=db.users.filter(u=>u.role!=='master');
+    prune();const days=range?.days||dates(t,n),previous=range?.previous||dates(t,2*n).slice(0,n),members=db.users.filter(u=>u.role!=='master');
     function build(keys){
       const result=keys.map(date=>({date,actions:0,pin_open:0,directions:0,website:0,phone:0,bleaf:0,registrations:0,active:0,loginSuccess:0,loginRejected:0,loginLimited:0}));
       const map=new Map(result.map(x=>[x.date,x]));
@@ -96,7 +96,7 @@ export function createAnalyticsInsights(db,save){
     // Hourly operational events remain in the process monitor; this feed contains daily aggregates.
     for(const row of [...series].reverse().slice(0,7))recent.push({date:row.date,actions:row.actions,registrations:row.registrations,loginRejected:row.loginRejected,loginLimited:row.loginLimited});
     const liveFeed=liveEvents.map(e=>({kind:e.kind,at:e.at,place:e.storeId===BLEAF?'B-Leaf':listings.get(e.storeId)?.name||null}));
-    return {liveFeed,updatedAt:new Date(t).toISOString(),trackingSince:state.startedAt,period:n,series,totals:sum(series),previous:sum(prior),
+    return {liveFeed,updatedAt:new Date(t).toISOString(),trackingSince:state.startedAt,period:days.length,comparisonComplete:range?range.comparisonComplete&&previous[0]>=dateKey(Date.parse(state.startedAt)):true,priorSeries:range?prior:undefined,series,totals:sum(series),previous:sum(prior),
       activeAccounts:new Set(members.filter(u=>(state.memberDays[u.id]||[]).some(d=>days.includes(d))).map(u=>u.id)).size,
       retention:{day1,day7},topStores:Object.values(storeCounts).sort((a,b)=>b.actions-a.actions).slice(0,10),
       categories:Object.entries(categoryCounts).sort((a,b)=>b[1]-a[1]).map(([name,actions])=>({name,actions})),
