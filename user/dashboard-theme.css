@@ -176,3 +176,7 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .section-head{border-b
  body.user-dashboard-theme:not(.w6-master-view) .hub-shell .hero{grid-template-columns:minmax(0,1fr)}
  body.user-dashboard-theme:not(.w6-master-view) .hero-map-art{display:none}
 }
+
+/* Stretch the illustration into its allocated grid column. */
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .hero{justify-items:stretch}
+body.user-dashboard-theme:not(.w6-master-view) .hero-map-art{width:100%;min-width:0;justify-self:stretch}
