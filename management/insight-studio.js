@@ -44,7 +44,7 @@
   const fmt=n=>Number(n||0).toLocaleString('en-ZA');
   const labels={actions:'Map actions',registrations:'New accounts',active:'Active accounts',pin_open:'Pin opens',directions:'Directions',website:'Website clicks',phone:'Phone taps',bleaf:'B-Leaf clicks',loginRejected:'Rejected logins',loginLimited:'Rate-limited logins',loginSuccess:'Successful logins'};
   const kinds={pin_open:'P',directions:'D',website:'W',phone:'T',login_success:'S',login_rejected:'!',login_limited:'!'};
-  const tabLabels=[['audience','Audience'],['funnel','Conversion'],['map','Map activity'],['geography','Heatmap'],['devices','Devices'],['security','Security'],['revenue','Revenue'],['operations','Operations'],['reports','Reports'],['live','Live feed']];
+  const tabLabels=[['audience','Audience'],['funnel','Conversion'],['map','Map activity'],['geography','Heatmap'],['devices','Devices'],['security','Security'],['revenue','Revenue'],['operations','Operations'],['reports','Reports'],['live','Live feed'],['discovery','Discovery'],['engagement','Engagement'],['reliability','Reliability'],['support','Support'],['quality','Data quality']];
   let period=30,tab='audience',metric='registrations',data=null,seq=0,heatRegion='South Africa',growth=0,reportData=null,reportError='',reportBusy=false;
   const dayKey=t=>new Date(t+7200000).toISOString().slice(0,10),today=dayKey(Date.now());
   let reportStart=dayKey(Date.now()-6*86400000),reportEnd=today;
@@ -244,10 +244,56 @@
     if(unconfigured.length)h.append(el('p','is-muted','Not configured: '+unconfigured.map(s=>s.name).join(', ')));
     h.classList.toggle('warn',warnings.length>0);
   }
+  function discovery(content){
+    const e=data.experience;if(!e){content.append(el('p','is-muted','Discovery metrics are not available yet.'));return}
+    const t=e.totals,total=t.zero+t.few+t.many,tiles=el('div','is-tiles');
+    tiles.append(tile('Searches',fmt(total),'Completed searches'),tile('No results',fmt(t.zero),total?(100*t.zero/total).toFixed(1)+'% of searches':'No searches recorded'),tile('1–5 results',fmt(t.few),'Limited matches'));
+    content.append(tiles);
+    const grid=layout(),p=panel('Search results over time','Daily completed searches · selected period');
+    const rows=e.series,values=rows.map(r=>r.search.zero+r.search.few+r.search.many),max=Math.max(1,...values),w=600,h=150;
+    const chart=svg('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':'Daily search volume by result count'});
+    rows.forEach((r,i)=>{let x=i*w/rows.length,bw=Math.max(1,w/rows.length-2),y=h;
+      for(const [k,color] of [['many','#45d884'],['few','#58b5ed'],['zero','#f3ad70']]){
+        const height=r.search[k]/max*(h-8);y-=height;
+        const bar=svg('rect',{x,y,width:bw,height,fill:color,rx:1});const title=svg('title',{});title.textContent=r.date+' · '+k+': '+r.search[k];bar.append(title);chart.append(bar);
+      }
+    });const wrap=el('div','is-chart');wrap.append(chart);p.append(wrap,el('p','is-muted','Green: 6+ · Blue: 1–5 · Amber: no results. Search text is never sent.'));
+    const q=panel('Search gaps by category','Categories with the most zero-result searches');
+    ranking(q,Object.entries(e.byCategory).map(([name,c])=>({name,count:c.zero})).filter(x=>x.count).sort((a,b)=>b.count-a.count),'count','no results');
+    grid.append(p,q);content.append(grid);
+  }
+  function engagement(content){
+    const e=data.experience;if(!e)return;const t=e.totals,tiles=el('div','is-tiles');
+    tiles.append(tile('Favourites saved',fmt(t.savedAdded),'Added in period'),tile('Visits marked',fmt(t.visitedAdded),'Added in period'),tile('Current favourites',fmt(t.currentSaved),'Across account profiles'),tile('Current visits',fmt(t.currentVisited),'Across account profiles'));content.append(tiles);
+    const p=panel('Collection changes','Observed changes after tracking started');
+    ranking(p,[{name:'Favourite adds',n:t.savedAdded},{name:'Favourite removals',n:t.savedRemoved},{name:'Visit adds',n:t.visitedAdded},{name:'Visit removals',n:t.visitedRemoved}].sort((a,b)=>b.n-a.n),'n','changes');
+    p.append(el('p','is-muted','Current totals reflect stored profiles. Changes are counted without storing account identities in these aggregates.'));content.append(p);
+  }
+  function reliability(content){
+    const o=root.w6PlatformData;if(!o){content.append(el('p','is-muted','Waiting for platform measurements.'));return}
+    const n=Number(o.requests60m)||0,errors=Number(o.errors60m)||0,tiles=el('div','is-tiles');
+    tiles.append(tile('API success · 60m',n?((n-errors)/n*100).toFixed(2)+'%':'—',fmt(n)+' requests'),tile('Error budget used',n?(errors/(n*.001)*100).toFixed(1)+'%':'—','Against a 99.9% success target'),tile('P95 latency',o.p95Ms==null?'—':fmt(o.p95Ms)+' ms','Approximate, last 60 minutes'),tile('Server errors',fmt(errors),'HTTP 5xx · last 60 minutes'));content.append(tiles);
+    const p=panel('Reliability targets','Current API process only · resets on restart');
+    p.append(el('p','is-muted',n<30?'Low traffic: wait for at least 30 requests before interpreting rates.':errors/(n*.001)>1?'Error budget exceeded. Review slow endpoints and incidents in Operations.':'Within the 99.9% success target for the observed window.'));
+    p.append(el('p','is-muted','This excludes Cloudflare availability and client-side failures.'));content.append(p);
+  }
+  function support(content){
+    const e=data.experience;if(!e)return;const t=e.support,tiles=el('div','is-tiles');
+    tiles.append(tile('Open reports',fmt(t.open),'Current inbox'),tile('Reports received',fmt(t.opened),'Selected period'),tile('Resolved',fmt(t.resolved),'Selected period'));content.append(tiles);
+    const p=panel('Issue categories','Reports received in the selected period');ranking(p,Object.entries(t.categories).map(([name,n])=>({name,n})).sort((a,b)=>b.n-a.n),'n','reports');
+    const b=el('button','','Open report inbox');b.type='button';b.onclick=()=>document.querySelector('[data-master-tab="reports"]')?.click();p.append(b);content.append(p);
+  }
+  function quality(content){
+    const q=data.experience?.quality;if(!q)return;const tiles=el('div','is-tiles');
+    tiles.append(tile('Map listings',fmt(q.total),'Current full map'),tile('Missing address',fmt(q.missingAddress),'Needs review'),tile('Missing coordinates',fmt(q.missingCoordinates),'Needs review'),tile('No contact',fmt(q.missingContact),'No phone or website'),tile('Possible duplicates',fmt(q.duplicateNames),'Same name and city'));content.append(tiles);
+    const p=panel('Review queue','First 20 listings with potential issues · manual review required');
+    if(!q.review.length)p.append(el('p','is-muted','No issues detected by these checks.'));
+    for(const r of q.review){const row=el('div','is-listrow');row.append(el('strong','',r.name+' · '+(r.city||'Unknown city')),el('p','is-muted','ID '+r.id+' · '+r.issues.join(', ')));p.append(row)}content.append(p);
+  }
   function render(){
     signals();
     const content=$('content');content.replaceChildren();if(!data)return;
-    ({audience,funnel,map,geography,devices,security,revenue,operations,reports,live}[tab])(content);
+    ({audience,funnel,map,geography,devices,security,revenue,operations,reports,live,discovery,engagement,reliability,support,quality}[tab])(content);
   }
   async function load(){
     const id=++seq;controls();$('status').textContent='Loading insights...';const token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token');
@@ -266,6 +312,6 @@
     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='water6-analytics-'+data.period+'d.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   root.addEventListener('w6-services',()=>{signals();if(tab==='revenue')render()});
-  root.addEventListener('w6-platform',()=>{signals();if(['security','operations'].includes(tab)&&data)render()});
+  root.addEventListener('w6-platform',()=>{signals();if(['security','operations','reliability'].includes(tab)&&data)render()});
   controls();load();setInterval(()=>{if(!document.hidden&&root.getClientRects().length&&tab!=='reports')load()},60000);
 })();
