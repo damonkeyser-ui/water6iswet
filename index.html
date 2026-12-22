@@ -3286,6 +3286,15 @@ html.w6-limited-map #master-visited-content{display:none!important}
   #app #w6-profile-btn{width:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important}
 }
 </style>
+<style id="w6-readable-hours">
+  #modal-box .w6-hours{margin:.65rem 0 .75rem;padding:.65rem .75rem;border:1px solid #29372e;border-radius:10px;background:#111b15;color:#e1ebe3;min-width:0}
+  #modal-box .w6-hours-title{font-weight:750;font-size:.83rem;color:#b9d9c2;margin-bottom:.35rem}
+  #modal-box .w6-hours-row{display:flex;justify-content:space-between;align-items:baseline;gap:.65rem;padding:.27rem 0;font-size:.78rem;line-height:1.4}
+  #modal-box .w6-hours-row span{color:#a8bcae;min-width:0}
+  #modal-box .w6-hours-row strong{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  #modal-box .w6-hours-extra,#modal-box .w6-hours-note{font-size:.78rem;line-height:1.45;overflow-wrap:anywhere;color:#a8bcae}
+  #modal-box .w6-hours-note{margin-top:.4rem;color:#d9bf86}
+</style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -8625,6 +8634,41 @@ function clearRouteStopsAndNear(keepNear) {
       };
     }
 
+    // Format only recorded hours. Missing days are never inferred.
+    function renderShopHours(s) {
+      var raw=String(s.hours||'').trim(), incomplete=/(?:\.{3,}|…)/.test(raw);
+      raw=raw.replace(/(?:\.{3,}|…)/g,'').trim();
+      var days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+      var dp='(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)';
+      var rule=new RegExp('^('+dp+'(?:\\s*[–—-]\\s*'+dp+')?|Daily|Every day)\\s*:?\\s+(.+)$','i');
+      var values=new Array(7).fill(null), extra=[];
+      function pretty(v){
+        return v.replace(/\b(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\b/gi,function(all,h,m,ap){
+          var n=Number(h), min=Number(m||0);
+          if(n<1||n>12||min>59)return all;
+          return String(n%12+(ap.toUpperCase()==='PM'?12:0)).padStart(2,'0')+':'+String(min).padStart(2,'0');
+        }).replace(/\b(\d):(\d{2})\b/g,'0$1:$2').replace(/\s*[–—-]\s*/g,' – ');
+      }
+      raw.split(/[;|\n]+/).map(function(x){return x.trim()}).filter(Boolean).forEach(function(chunk){
+        var m=chunk.match(rule);
+        if(!m){extra.push(pretty(chunk));return;}
+        var label=m[1], value=pretty(m[2].replace(/^:\s*/,'').trim());
+        var indices=/^(daily|every day)$/i.test(label)?[0,1,2,3,4,5,6]:expandDayToken(label).map(function(n){return (n+6)%7});
+        if(!indices.length||indices.some(function(n){return values[n]!==null&&values[n]!==value})){extra.push(label+': '+value);return;}
+        indices.forEach(function(n){values[n]=value});
+      });
+      var html='<section class="w6-hours" aria-label="Opening hours"><div class="w6-hours-title">🕒 Opening hours</div>';
+      for(var i=0;i<7;i++){
+        if(values[i]===null)continue;
+        var j=i;while(j<6&&values[j+1]===values[i])j++;
+        var label=i===0&&j===6?'Every day':i===j?days[i]:days[i]+' – '+days[j];
+        html+='<div class="w6-hours-row"><span>'+esc(label)+'</span><strong>'+esc(values[i])+'</strong></div>';i=j;
+      }
+      extra.forEach(function(v){html+='<div class="w6-hours-extra">'+esc(v)+'</div>'});
+      if(!raw)html+='<div class="w6-hours-extra">Hours not listed</div>';
+      if(incomplete)html+='<div class="w6-hours-note">Schedule may be incomplete. Check Google for remaining hours.</div>';
+      return html+'</section>';
+    }
     function openModal(s) {
       if (window.w6Track) window.w6Track(s.id, 'pin_open');
       queueMicrotask(function(){if(window.w6LoadShopFeatures)window.w6LoadShopFeatures(s.id)});
@@ -8670,7 +8714,7 @@ function clearRouteStopsAndNear(keepNear) {
           (s.phone ? '<div class="row-line"><span class="ico">📞</span><a href="tel:' + esc(String(s.phone).replace(/\s/g,'')) + '">' + esc(s.phone) + '</a></div>' : '') +
           (s.website ? '<div class="row-line"><span class="ico">🌐</span><a href="' + esc(s.website) + '" target="_blank" rel="noopener" title="' + esc(s.website) + '">' + esc(s.website.replace(/^https?:\/\//,'').split('?')[0].replace(/\/$/,'')) + '</a></div>' : '') +
           (s.instagram ? '<div class="row-line"><span class="ico">📸</span><a href="https://instagram.com/' + esc(String(s.instagram).replace('@','')) + '" target="_blank" rel="noopener">@' + esc(String(s.instagram).replace('@','')) + '</a></div>' : '') +
-          (s.hours ? '<div class="row-line"><span class="ico">🕒</span><span>' + esc(s.hours) + '</span></div>' : '') +
+          renderShopHours(s) +
         '</div>' +
         (isOnlineStore(s) ? '<p style="color:#e5e7eb;font-size:0.78rem;margin:0 0 0.65rem;font-weight:600">Online store — may not have a walk-in shopfront</p>' : '') +
         '<div class="status-line">' +
