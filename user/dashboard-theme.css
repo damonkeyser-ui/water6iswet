@@ -268,3 +268,13 @@ body.user-dashboard-theme .profile-form select{width:100%;min-height:44px;backgr
  body.user-dashboard-theme .hub-shell :is(button,select,input,textarea){font-size:16px}
  body.user-dashboard-theme :is(.hub-shell,.bottom-nav) :is(button,summary,select){min-height:44px}
 }
+
+/* Flat surfaces across account and management dashboards. */
+body.user-dashboard-theme :is(.master-shell,.hub-shell) :is(.master-tile,.master-chart,.ph-card,.ph-service,.is-panel,.is-tile,.is-issue,.personal-panel,.surface,.place,.bleaf-card,.stats button){
+ border:0!important;box-shadow:none!important
+}
+body.user-dashboard-theme :is(.master-shell,.hub-shell) :is(.master-tile,.master-chart,.ph-card,.ph-service,.is-panel,.is-tile,.personal-panel,.surface,.place,.bleaf-card){
+ background-color:#111b15;border-radius:12px
+}
+body.user-dashboard-theme .master-shell :is(.ph-advice,.is-alert){border:0!important;box-shadow:none!important}
+body.user-dashboard-theme .master-shell .is-alert.warn{background:#241719}
