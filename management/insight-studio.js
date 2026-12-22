@@ -382,7 +382,7 @@
     const add=(title,detail,kind='critical')=>{const key=title+'|'+detail;if(!seen.has(key)){seen.add(key);issues.push({title,detail,kind})}};
     for(const reason of ops?.reasons||[])add('Platform health',reason+' Review Platform health for measurements.');
     for(const alert of data?.advanced?.alerts?.open||[])add(alert.key,alert.detail);
-    // Historical rate-limit counts remain in Security analytics and do not indicate an open incident.
+    if(data?.totals?.loginLimited>0)add('Sign-in rate limits','Rate-limited sign-ins were recorded in this period. Review security activity.','warning');
     const advice={Cloudflare:'Configure a scoped analytics token and account or zone ID.',Bird:'Verify the sender domain and check the email API key.',Render:'Review deployment and instance health.'};
     for(const service of services){
       if(service.state==='unavailable'||service.state==='not configured')
