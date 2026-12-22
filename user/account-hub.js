@@ -25,7 +25,9 @@
    document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===name));
    $('page-title').textContent=names[name];message('');
    if(push){const url=new URL(location.href);url.searchParams.set('view',name);history.pushState({},'',url)}
-   window.scrollTo({top:0,behavior:'auto'});
+   window.scrollTo({top:0,left:0,behavior:'instant'});
+   const heading=document.querySelector('[data-panel="'+name+'"] h1');
+   if(push&&heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}
    if(name==='studio')loadStudio();if(name==='manage')loadReview();
  }
  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
