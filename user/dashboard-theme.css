@@ -111,3 +111,7 @@ body.user-dashboard-theme:not(.w6-master-view) .preview-note a{color:var(--w6-br
 }
 
 body.user-dashboard-theme:not(.w6-master-view) [hidden]{display:none!important}
+
+/* Show the compact brand only on small screens. */
+body.user-dashboard-theme:not(.w6-master-view) .hub-top .mobile-brand{display:none}
+@media(max-width:760px){body.user-dashboard-theme:not(.w6-master-view) .hub-top .mobile-brand{display:grid}}
