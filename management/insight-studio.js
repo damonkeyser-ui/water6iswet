@@ -82,31 +82,25 @@
   `;
   navigationStyle.textContent+=`
     .master-shell :is(section,article,div,h1,h2,h3,h4,p,svg):focus{outline:none!important;box-shadow:none!important}
-    .master-shell #insight-studio .is-alert.warn{border:1px solid #f05252;border-left:4px solid #ff4545;background:linear-gradient(110deg,#3a171b,#191416);color:#ffe4e4}
-    .master-shell #insight-studio .is-attention-title{font-size:18px;color:#ff7777}
-    .master-shell #insight-studio .is-alert:not(.warn) .is-attention-title{color:#48e785}
+    .master-shell #insight-studio .is-alert{border:1px solid #2a3c31;background:#111b15;border-radius:14px}
+    .master-shell #insight-studio .is-alert.warn{border-color:#613036;background:#201517}
+    .master-shell #insight-studio .is-alert.warn .is-attention-title{color:#ff7777}
+    .master-shell #insight-studio .is-alert:not(.warn) .is-attention-title{color:#4ade80}
     .master-shell #insight-studio .is-attention-list{display:grid;gap:9px}
-    .master-shell #insight-studio .is-issue{display:grid;gap:3px;padding:12px;border-radius:10px;background:#351c20;border-left:3px solid #ff5252;color:#ffd8d8;overflow-wrap:anywhere}
-    .master-shell #insight-studio .is-issue.warning{background:#382a16;border-color:#ffb547;color:#ffe2a6}
+    .master-shell #insight-studio .is-issue,.master-shell #insight-studio .is-issue.warning{display:grid;gap:3px;padding:12px;border:1px solid #643438;border-radius:10px;background:#301b1e;color:#ffd4d4;overflow-wrap:anywhere}
+    .master-shell #insight-studio .is-issue strong{color:#ff8585}
     .master-shell #insight-studio .is-issue p{font-size:13px;line-height:1.5}
     .master-shell #insight-studio button{touch-action:manipulation;cursor:pointer;min-height:42px}
     .master-shell #insight-studio button:focus-visible,.master-shell #insight-studio input:focus-visible{outline:2px solid #4ade80!important;outline-offset:2px}
     .master-shell #insight-studio svg [tabindex]:focus{outline:none;stroke:#4ade80;stroke-width:2}
-    .master-shell #insight-studio .is-tiles>.is-tile{border-top:3px solid var(--tile-accent,#22c55e);background:linear-gradient(145deg,#16251d,#101813)}
-    .master-shell #insight-studio .is-tiles>.is-tile:nth-child(4n+2){--tile-accent:#49bfff}
-    .master-shell #insight-studio .is-tiles>.is-tile:nth-child(4n+3){--tile-accent:#b58aff}
-    .master-shell #insight-studio .is-tiles>.is-tile:nth-child(4n+4){--tile-accent:#ffb84d}
-    .master-shell #insight-studio .is-tiles>.is-tile .is-tile-hint{color:var(--tile-accent,#4ade80)}
+    .master-shell #insight-studio .is-tiles>.is-tile{border:1px solid #2a3c31;background:linear-gradient(145deg,#16211a,#101813)}
+    .master-shell #insight-studio .is-tiles>.is-tile .is-tile-hint{color:#4ade80}
     .master-shell #insight-studio .is-rank-button{display:grid;gap:7px;width:100%;text-align:left}
     .master-shell #insight-studio .is-attention-link{justify-self:start}
-    .master-shell #insight-studio .is-mobile-nav{display:none}
-    .master-shell #insight-studio .is-alert:not(.warn) .is-attention-title{color:#4ade80}
-    .master-shell #insight-studio .is-mobile-nav select{width:100%;min-height:46px;border:1px solid #315641;background:#14251c;color:#e8f0e9;border-radius:10px;font:inherit;padding:8px 12px}
-    @media(max-width:760px){.master-shell #insight-studio .is-mobile-nav{display:grid;gap:6px;color:#8fe5ac;font-weight:650}}
     .master-shell #insight-studio :is(button,select,summary){touch-action:manipulation}
     .master-shell #insight-studio :is(select,summary):focus-visible{outline:2px solid #4ade80;outline-offset:2px}
     .master-shell #insight-studio :is(section,article,div,h1,h2,h3,p,svg):focus-visible{outline:none!important}
-    .master-shell #insight-studio .is-tiles>.is-tile:hover{background:#1b3023}
+    .master-shell #insight-studio .is-tiles>.is-tile:hover{background:#1b2b20}
   `;
   document.head.append(navigationStyle);
   const host=document.createElement('section');host.id='insight-studio';
@@ -149,22 +143,13 @@
     {id:'ops',icon:'🛡️',name:'Operations',views:[['platform','Platform health'],['operations','Operations'],['reliability','Reliability'],['security','Security'],['live','Live feed']]},
     {id:'support',icon:'🛠️',name:'Manage',views:[['support','Support'],['quality','Data quality'],['reports','Reports']]}
   ];
-  const mobileNav=el('label','is-mobile-nav','📊 Dashboard section'),mobileSelect=el('select');
-  mobileSelect.setAttribute('aria-label','Dashboard section');
-  for(const g of groups){
-    const group=el('optgroup');group.label=g.name;
-    for(const [id,name] of g.views){const option=el('option','',name);option.value=id;group.append(option)}
-    mobileSelect.append(group);
-  }
-  mobileSelect.value=tab;mobileNav.append(mobileSelect);host.querySelector('.is-head').after(mobileNav);
-  mobileSelect.onchange=()=>selectView(mobileSelect.value);
   function groupFor(id){return groups.find(g=>g.views.some(v=>v[0]===id))||groups[0]}
   if(window.__w6InsightView&&groups.some(g=>g.views.some(v=>v[0]===window.__w6InsightView))){tab=window.__w6InsightView;delete window.__w6InsightView}
   const viewIcons={overview:'🏠',compare:'📊',explorer:'🗂️',audience:'👥',funnel:'🔄',devices:'📱',map:'🗺️',discovery:'🔎',engagement:'⭐',geography:'🌍',business:'🌿',revenue:'💳',platform:'🖥️',operations:'⚙️',reliability:'🛡️',security:'🔐',live:'📡',support:'💬',quality:'📋',reports:'📑'};
   let pins=[];try{pins=JSON.parse(localStorage.getItem('w6_insight_pins')||'[]');if(!Array.isArray(pins))pins=[]}catch{}
   const compact=window.matchMedia('(max-width: 760px)');
   function selectView(id,focus=false){
-    tab=id;mobileSelect.value=id;metric=id==='map'?'actions':id==='security'?'loginRejected':id==='business'?'bleaf':'registrations';
+    tab=id;metric=id==='map'?'actions':id==='security'?'loginRejected':id==='business'?'bleaf':'registrations';
     controls();render();if(compact.matches)$('nav-menu').open=false;
     document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:id}));
     // Keep focus on the navigation control and preserve the scroll position.
@@ -397,7 +382,7 @@
     const add=(title,detail,kind='critical')=>{const key=title+'|'+detail;if(!seen.has(key)){seen.add(key);issues.push({title,detail,kind})}};
     for(const reason of ops?.reasons||[])add('Platform health',reason+' Review Platform health for measurements.');
     for(const alert of data?.advanced?.alerts?.open||[])add(alert.key,alert.detail);
-    if(data?.totals?.loginLimited>0)add('Sign-in rate limits', 'Rate-limited sign-ins were recorded in this period. Review security activity.','warning');
+    // Historical rate-limit counts remain in Security analytics and do not indicate an open incident.
     const advice={Cloudflare:'Configure a scoped analytics token and account or zone ID.',Bird:'Verify the sender domain and check the email API key.',Render:'Review deployment and instance health.'};
     for(const service of services){
       if(service.state==='unavailable'||service.state==='not configured')

@@ -142,8 +142,7 @@
   function services(d){$('services-status').textContent='Provider summaries \u00b7 '+new Date(d.updatedAt).toLocaleTimeString();const host=$('services');host.replaceChildren();
     for(const service of d.services){
       const box=node('article','ph-service'),head=node('div','ph-row'),state=node('span','ph-state '+(service.state==='available'?'good':service.state==='on hold'?'hold':'bad'),service.state);
-      const colors={GitHub:'#a78bfa',Cloudflare:'#f6a43a',Stitch:'#4dd8ad',Bird:'#67b8ff',Render:'#b792ff',Resend:'#a8b5c3'};
-      box.style.setProperty('--service-color',colors[service.name]||'#22c55e');
+      box.style.setProperty('--service-color','#4ade80');
       head.append(node('strong','',service.name),state);box.append(head,node('p','ph-muted',service.detail));
       for(const [k,v] of Object.entries(service.metrics||{})){const row=node('div','ph-metric');row.append(node('span','ph-muted',k),node('strong','',typeof v==='number'?num(v):String(v)));box.append(row)}
       if(service.state!=='available'&&service.state!=='on hold')box.append(node('p','ph-next',service.name==='Cloudflare'?'Next: configure a scoped analytics token and account or zone ID.':'Next: review provider configuration and connection status.'));
@@ -209,13 +208,12 @@
     busy=false;$('refresh').disabled=false;
   }
   style.textContent+=`
-    #server-overview .ph-service{border-left:3px solid var(--service-color);background:linear-gradient(110deg,color-mix(in srgb,var(--service-color) 18%,#101814),#101814 70%)}
+    #server-overview .ph-service{border:1px solid #2a3c31;background:#142019;border-radius:11px}
     #server-overview .ph-service .ph-row strong{color:var(--service-color)}
-    #server-overview .ph-service{border-left-width:4px}
     #server-overview .ph-state.good{background:#125333;color:#a7ffca}
     #server-overview .ph-state.bad{background:#572425;color:#ffb4ae}
     #server-overview .ph-state.hold{background:#26352e;color:#a6c6b0}
-    #server-overview .ph-next{color:#ffc08b;font-size:12px;margin-top:8px}
+    #server-overview .ph-next{color:#a3c3ac;font-size:12px;margin-top:8px}
     #server-overview .ph-health-guide{display:grid;gap:8px;border-top:1px solid #243028;padding-top:12px;margin-top:10px}
     #server-overview .ph-health-row{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid #243028}
     #server-overview .ph-health-status{font-size:11px;padding:4px 8px;border-radius:12px;background:#26352e;color:#b8c7bc}
@@ -224,6 +222,6 @@
     #server-overview .ph-health-status.critical{background:#482822;color:#ffad98}
     #server-overview :is(button,input):focus-visible{outline:2px solid #22c55e;outline-offset:2px}
   `;
-  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=10';document.head.append(studio);
+  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=11';document.head.append(studio);
   $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();
