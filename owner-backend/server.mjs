@@ -102,7 +102,7 @@ setTimeout(checkProviders,30000).unref();
 setInterval(checkProviders,600000).unref();
 const getListings = createListingCache(__dirname);
 registerReportExport(app,{insights,getListings,serverMonitor,db,storage});
-registerSupportMail(app);
+registerSupportMail(app,{db,storage,saveDb});
 const getAllListings = createListingCache(__dirname,true);
 registerMasterListings(app, db, saveDb, requireAuth, getAllListings);
 if (!db.analyticsCounts) {

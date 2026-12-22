@@ -1,9 +1,9 @@
 // Private support delivery. Recipient and provider credentials stay on the server.
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 const categories=new Set(['Sign-in','Map','Dashboard','Membership','Other']);
 const validEmail=s=>typeof s==='string' && s.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
-export function registerSupportMail(app) {
+export function registerSupportMail(app,{db,storage,saveDb}) {
   const clients=new Map();
   let globalWindow=Date.now(), globalCount=0;
   const windowMs=15*60*1000;
@@ -22,6 +22,9 @@ export function registerSupportMail(app) {
     if(now-globalWindow>=60*60*1000){globalWindow=now;globalCount=0}
     const entry=clients.get(key)||{start:now,count:0};
     if(entry.count>=3||globalCount>=40||(!clients.has(key)&&clients.size>=10000)) return res.status(429).json({error:'Too many reports. Please try again later.'});
+    if(storage.kind!=='postgres') return res.status(503).json({error:'Private reporting is not available yet. Your report has not been sent.'});
+    db.supportReports ||= [];
+    if(db.supportReports.length>=5000) return res.status(503).json({error:'Support is temporarily unavailable.'});
     const apiKey=process.env.RESEND_API_KEY, from=process.env.AUTH_EMAIL_FROM, to=process.env.SUPPORT_EMAIL_TO;
     if(!apiKey||!from||!validEmail(to)) return res.status(503).json({error:'Email support is not available yet. Please try again later.'});
     entry.count++; clients.set(key,entry); globalCount++;
@@ -32,6 +35,9 @@ export function registerSupportMail(app) {
         signal:AbortSignal.timeout(10000)
       });
       if(!response.ok) return res.status(502).json({error:'Email delivery is temporarily unavailable. Please try again later.'});
+      const report={id:randomUUID(),category,title:cleanTitle,details:cleanDetails,status:'open',createdAt:new Date().toISOString()};
+      db.supportReports.push(report);
+      try{saveDb();await storage.flush()}catch{return res.status(503).json({error:'Email may have been sent, but the private report could not be saved.'})}
       return res.status(202).json({ok:true});
     } catch {return res.status(502).json({error:'Email delivery is temporarily unavailable. Please try again later.'})}
   });

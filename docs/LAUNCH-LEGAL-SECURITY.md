@@ -40,11 +40,12 @@ This checklist is an engineering aid. Obtain advice from a South African legal p
 
 ## Private reporting · 2026-12-22
 - [x] Created private repository `damonkeyser-ui/water6iswet-private-reports` with a daily report workflow.
-- [x] Prepared the aggregate-only, read-only report endpoint in backend source. It requires PostgreSQL and a dedicated report token.
+- [x] Prepared the read-only report endpoint for aggregate analytics and redacted support reports. It requires PostgreSQL and a dedicated report token.
 - [ ] Configure durable PostgreSQL and securely migrate existing Render data before deploying the backend.
 - [ ] Set the same strong random `W6_REPORT_TOKEN` in Render and the private repository's Actions secrets. Keep it out of Git and chat.
-- [ ] Deploy the backend, run the workflow manually and confirm the private report appears. The workflow is scheduled for 09:00 SAST daily.
-- [x] Prepared private server-side support email delivery and removed the GitHub issue form from the site source.
-- [ ] Configure `SUPPORT_EMAIL_TO` privately in Render, plus `RESEND_API_KEY` and a verified `AUTH_EMAIL_FROM` if using Resend. No recipient address belongs in public source.
+- [ ] Deploy the backend, run the workflow manually and confirm the private report appears. The workflow is scheduled for 09:00 SAST daily and archives redacted support reports privately. Use the manual lookback input for backfills.
+- [x] Prepared private server-side support email delivery and removed the GitHub issue form from the site source. Reports are stored privately in PostgreSQL and exported to the private repository. Redaction is best effort, so warn users to exclude secrets.
+- [x] The support recipient is set privately in Render.
+- [ ] Configure `RESEND_API_KEY` and a verified `AUTH_EMAIL_FROM` for the prepared email integration. No recipient address belongs in public source.
 - [ ] Deploy the backend after durable storage is ready, then test delivery from both signed-out and signed-in forms.
 - [ ] Configure durable rate limiting and Turnstile for public support submissions before high traffic.

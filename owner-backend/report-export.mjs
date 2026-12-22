@@ -1,6 +1,6 @@
 import {createHash,timingSafeEqual} from 'node:crypto';
 
-// Read-only, aggregate-only endpoint for the private report workflow.
+// Read-only endpoint for the private report workflow.
 export function registerReportExport(app,{insights,getListings,serverMonitor,db,storage}){
   const hash=value=>createHash('sha256').update(value).digest();
   app.get('/api/reports/daily',async(req,res,next)=>{
@@ -15,8 +15,21 @@ export function registerReportExport(app,{insights,getListings,serverMonitor,db,
       const data=insights.snapshot(7,await getListings());
       const today=data.series.at(-1);
       const ops=serverMonitor.snapshot(db,storage.kind);
+      const redact=value=>String(value||'')
+        .replace(/https?:\/\/\S+/gi,'[link removed]')
+        .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[email removed]')
+        .replace(/\b(?:bearer\s+\S+|(?:sk|pk|ghp|github_pat)[_-][A-Za-z0-9_-]{12,})/gi,'[secret removed]')
+        .replace(/\b\d[\d ()+-]{7,}\d\b/g,'[number removed]')
+        .replace(/\b(?:password|passwd|token|api[_ -]?key|secret)\s*[:=]\s*\S+/gi,'[credential removed]')
+        .replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g,'[token removed]')
+        .slice(0,1200);
+      const supportDays=Math.max(1,Math.min(90,Number(req.query?.supportDays)||7));
+      const supportReports=(db.supportReports||[])
+        .filter(r=>Number.isFinite(Date.parse(r.createdAt)) && Date.now()-Date.parse(r.createdAt)<supportDays*24*3600000 && Date.parse(r.createdAt)<=Date.now())
+        .sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)).slice(0,5000)
+        .map(r=>({id:String(r.id).slice(0,80),category:String(r.category).slice(0,40),title:redact(r.title),details:redact(r.details),createdAt:r.createdAt,status:r.status}));
       res.json({
-        version:1,date:today.date,generatedAt:new Date().toISOString(),trackingSince:data.trackingSince,
+        version:1,supportReports,date:today.date,generatedAt:new Date().toISOString(),trackingSince:data.trackingSince,
         today,activeAccounts:insights.snapshot(1, new Map()).activeAccounts,
         series:data.series,
         topPlaces:data.topStores.map(({name,city,actions})=>({name,city,actions})),
