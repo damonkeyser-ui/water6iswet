@@ -1,5 +1,6 @@
 // Private support delivery. Recipient and provider credentials stay on the server.
 import { createHash, randomUUID } from 'node:crypto';
+import {emailConfigured,sendTransactionalEmail} from './email-delivery.mjs';
 
 const categories=new Set(['Sign-in','Map','Dashboard','Membership','Other']);
 const validEmail=s=>typeof s==='string' && s.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
@@ -25,16 +26,11 @@ export function registerSupportMail(app,{db,storage,saveDb}) {
     if(storage.kind!=='postgres') return res.status(503).json({error:'Private reporting is not available yet. Your report has not been sent.'});
     db.supportReports ||= [];
     if(db.supportReports.length>=5000) return res.status(503).json({error:'Support is temporarily unavailable.'});
-    const apiKey=process.env.RESEND_API_KEY, from=process.env.AUTH_EMAIL_FROM, to=process.env.SUPPORT_EMAIL_TO;
-    if(!apiKey||!from||!validEmail(to)) return res.status(503).json({error:'Email support is not available yet. Please try again later.'});
+    const to=process.env.SUPPORT_EMAIL_TO;
+    if(!emailConfigured()||!validEmail(to)) return res.status(503).json({error:'Email support is not available yet. Please try again later.'});
     entry.count++; clients.set(key,entry); globalCount++;
     try {
-      const response=await fetch('https://api.resend.com/emails',{
-        method:'POST',headers:{Authorization:'Bearer '+apiKey,'Content-Type':'application/json'},
-        body:JSON.stringify({from,to:[to],subject:'water6iswet site issue',text:'Category: '+category+'\nTitle: '+cleanTitle+'\n\n'+cleanDetails+'\n\nReply email: '+(reply||'Not provided')}),
-        signal:AbortSignal.timeout(10000)
-      });
-      if(!response.ok) return res.status(502).json({error:'Email delivery is temporarily unavailable. Please try again later.'});
+      await sendTransactionalEmail({to,subject:'water6iswet site issue',text:'Category: '+category+'\nTitle: '+cleanTitle+'\n\n'+cleanDetails+'\n\nReply email: '+(reply||'Not provided')});
       const report={id:randomUUID(),category,title:cleanTitle,details:cleanDetails,status:'open',createdAt:new Date().toISOString()};
       db.supportReports.push(report);
       try{saveDb();await storage.flush()}catch{return res.status(503).json({error:'Email may have been sent, but the private report could not be saved.'})}

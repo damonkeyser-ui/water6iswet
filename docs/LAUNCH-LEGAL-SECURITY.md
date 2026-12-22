@@ -46,6 +46,13 @@ This checklist is an engineering aid. Obtain advice from a South African legal p
 - [ ] Deploy the backend, run the workflow manually and confirm the private report appears. The workflow is scheduled for 09:00 SAST daily and archives redacted support reports privately. Use the manual lookback input for backfills.
 - [x] Prepared private server-side support email delivery and removed the GitHub issue form from the site source. Reports are stored privately in PostgreSQL and exported to the private repository. Redaction is best effort, so warn users to exclude secrets.
 - [x] The support recipient is set privately in Render.
-- [ ] Configure `RESEND_API_KEY` and a verified `AUTH_EMAIL_FROM` for the prepared email integration. No recipient address belongs in public source.
+- [x] Prepared Bird transactional email integration for account confirmation, password resets and private support reports.
+- [ ] Set `BIRD_API_KEY` and a Bird-verified `AUTH_EMAIL_FROM` privately in Render. The key must match the Bird workspace region. No recipient address belongs in public source.
 - [ ] Deploy the backend after durable storage is ready, then test delivery from both signed-out and signed-in forms.
 - [ ] Configure durable rate limiting and Turnstile for public support submissions before high traffic.
+
+## Bird email setup
+1. In the Bird platform, verify a sending domain and create an API key with email sending permission.
+2. Set `BIRD_API_KEY` and `AUTH_EMAIL_FROM` in Render's secret environment settings. The sender must be on the verified domain. Never commit or paste the key into chat.
+3. Back up and migrate the current file store to PostgreSQL before deploying the backend. Keep `SUPPORT_EMAIL_TO` private in Render.
+4. Test confirmation, password reset and support delivery with a controlled account. Bird acceptance is asynchronous, so check its delivery status.

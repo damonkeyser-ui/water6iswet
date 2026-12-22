@@ -1,13 +1,13 @@
 import crypto from 'node:crypto';
+import {emailConfigured,sendTransactionalEmail} from './email-delivery.mjs';
 const digest=t=>crypto.createHash('sha256').update(t).digest('hex');
 export function registerAccountFlows(app,db,save,{hashPassword,checkPassword,newToken,publicUser,requireAuth}){
  const site=(process.env.PUBLIC_SITE_URL||'https://water6iswet.pages.dev').replace(/\/$/,'');
  const enabled=()=>true;
- const emailReady=()=>!!(process.env.RESEND_API_KEY&&process.env.AUTH_EMAIL_FROM&&process.env.DATABASE_URL);
+ const emailReady=()=>!!(emailConfigured()&&process.env.DATABASE_URL);
  async function mail(to,subject,html){
    if(!emailReady())throw Error('Account email is not configured.');
-   const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.AUTH_EMAIL_FROM,to:[to],subject,html})});
-   if(!r.ok)throw Error('Email delivery is temporarily unavailable.');
+   await sendTransactionalEmail({to,subject,html});
  }
  async function sendLink(u,kind){
    const token=crypto.randomBytes(32).toString('hex');
