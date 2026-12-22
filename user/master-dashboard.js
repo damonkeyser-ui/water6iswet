@@ -34,7 +34,7 @@ window.W6MasterDashboard={mount(){
  @media(max-width:760px){.master-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.master-charts{grid-template-columns:1fr}.master-tile{padding:9px}.master-note{margin:8px 0}}
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=5';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=6';document.head.append(platformScript);
  const tabs=[...root.querySelectorAll('[data-master-tab]')],panels=[...root.querySelectorAll('[data-master-panel]')];
  let reportLoaded=false,reportBusy=false;
  async function loadReports(){
