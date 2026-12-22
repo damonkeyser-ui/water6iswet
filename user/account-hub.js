@@ -39,8 +39,24 @@
  $('greeting').textContent='Welcome back, '+(user.name||'friend').split(/\s+/)[0];
  document.querySelectorAll('[data-page="studio"]').forEach(el=>el.hidden=true);
  $('manage-nav').hidden=user.role!=='master';
- const deletion=$('delete-account');deletion.hidden=guest||user.role==='master';
- deletion.onsubmit=async e=>{e.preventDefault();if(!confirm('Permanently delete your account and cancel your subscription?'))return;try{await W6Auth.request('/api/account/delete',{method:'POST',body:{password:deletion.elements.password.value}});W6Auth.setSession(null,null);location.replace('index.html')}catch(err){message(err.message)}};
+ const deletion=$('delete-account'),deletionPanel=$('account-deletion'),deleteError=$('delete-account-error');
+ deletionPanel.hidden=guest||user.role==='master';
+ const deletionDetails=deletionPanel.querySelector('details');
+ $('cancel-delete').onclick=()=>{deletion.reset();deleteError.hidden=true;deleteError.textContent='';deletionDetails.open=false;deletionDetails.querySelector('summary').focus()};
+ deletionDetails.addEventListener('toggle',()=>{if(!deletionDetails.open){deletion.reset();deleteError.hidden=true;deleteError.textContent=''}});
+ deletion.onsubmit=async e=>{
+   e.preventDefault();if(!deletion.reportValidity())return;
+   const button=deletion.querySelector('[type="submit"]');if(button.disabled)return;
+   button.disabled=true;deleteError.hidden=true;deleteError.textContent='';
+   try{
+     const result=await W6Auth.request('/api/account/delete',{method:'POST',body:{password:deletion.elements.password.value}});
+     if(!result?.ok)throw Error('Deletion was not confirmed. Please try again.');
+     deletion.reset();W6Auth.setSession(null,null);
+     try{localStorage.removeItem('w6_user')}catch(_){}
+     location.replace('index.html?deleted=1');
+   }catch(err){deletion.elements.password.value='';deleteError.textContent=err.message||'Could not delete your account. Please try again.';deleteError.hidden=false}
+   finally{button.disabled=false}
+ };
  if(user.role==='master'){const b=document.createElement('button');b.textContent='👑 Management';b.onclick=()=>page('manage');document.querySelector('.actions').append(b);const analytics=document.createElement('a');analytics.href='../management/analytics.html';analytics.textContent='Management analytics';document.querySelector('.actions').append(analytics)}
  const profile=$('profile-form');profile.elements.name.value=user.name||'';profile.elements.email.value=user.email||'';
  profile.onsubmit=async e=>{e.preventDefault();try{let r;if(guest){const local=W6Auth.guestData();local.prefs={...local.prefs,name:profile.elements.name.value};W6Auth.saveGuest(local);r={user:{...user,name:local.prefs.name}}}else r=await W6Auth.request('/api/user/profile',{method:'PATCH',body:{name:profile.elements.name.value}});user=r.user;$('greeting').textContent='Welcome back, '+user.name.split(/\s+/)[0];message('Profile saved.')}catch(err){message(err.message)}};
