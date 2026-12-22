@@ -89,7 +89,9 @@ window.W6MasterDashboard={mount(){
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
  const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=14';document.head.append(platformScript);
- const navIcons={overview:'🏠',trends:'📈',breakdown:'📊',platform:'🧭',reports:'🛠️'};
+ const commandTab=document.createElement('button');commandTab.type='button';commandTab.dataset.masterTab='command';commandTab.setAttribute('aria-pressed','false');commandTab.textContent='Command center';root.querySelector('.master-tabs').append(commandTab);
+ const commandPanel=document.createElement('section');commandPanel.dataset.masterPanel='command';commandPanel.hidden=true;commandPanel.id='w6-command-panel';root.querySelector('.master-shell').append(commandPanel);
+ const navIcons={command:'🧭',overview:'🏠',trends:'📈',breakdown:'📊',platform:'🧭',reports:'🛠️'};
  const tabs=[...root.querySelectorAll('[data-master-tab]')];
  for(const b of tabs){const icon=document.createElement('span');icon.textContent=navIcons[b.dataset.masterTab]||'•';icon.setAttribute('aria-hidden','true');b.prepend(icon)}
  const panels=[...root.querySelectorAll('[data-master-panel]')];
@@ -98,6 +100,7 @@ window.W6MasterDashboard={mount(){
  nav.before(navigation);navigation.append(nav);
  const content=document.createElement('div');content.className='master-content';content.setAttribute('role','region');content.setAttribute('aria-label','Dashboard content');content.tabIndex=0;
  const briefing=document.createElement('section');briefing.dataset.masterPanel='overview';briefing.textContent='Loading daily briefing…';panels.unshift(briefing);
+ const shortcuts=document.createElement('section');shortcuts.dataset.masterPanel='overview';shortcuts.id='w6-command-shortcuts';panels.unshift(shortcuts);
  shell.append(content);panels.forEach(p=>content.append(p));const note=shell.querySelector('.master-note');if(note)content.append(note);
  let insightView='overview',activePanel='overview';
  const heading=root.querySelector('.master-heading'),titleBlock=document.createElement('div');
@@ -110,7 +113,7 @@ window.W6MasterDashboard={mount(){
  menuWrap.append(pop);
  const search=pop.querySelector('input'),groupsHost=pop.querySelector('.master-menu-groups'),empty=pop.querySelector('.master-menu-empty');
  const menuGroups=[
-   ['Dashboard',[['🏠','Overview','overview'],['📈','Trends','trends'],['📊','Breakdown','breakdown'],['🛠️','Site reports','reports']]],
+   ['Dashboard',[['🧭','Command center','command'],['🏠','Overview','overview'],['📈','Trends','trends'],['📊','Breakdown','breakdown'],['🛠️','Site reports','reports']]],
    ['Analytics studio',[['🧭','Site intelligence','platform','overview'],['📊','Period comparisons','platform','compare'],['🗂️','Daily data explorer','platform','explorer']]],
    ['People',[['👥','Audience','platform','audience'],['🔄','Conversion','platform','funnel'],['📱','Devices','platform','devices']]],
    ['Map',[['🗺️','Map activity','platform','map'],['🔎','Discovery','platform','discovery'],['⭐','Engagement','platform','engagement'],['🌍','Heatmap','platform','geography']]],
@@ -137,7 +140,7 @@ window.W6MasterDashboard={mount(){
  function showPanel(name){
    const changed=activePanel!==name;activePanel=name;
    panels.forEach(panel=>panel.hidden=panel.dataset.masterPanel!==name);
-   updateMenu();if(changed)content.scrollTop=0
+   updateMenu();if(changed){content.scrollTop=0;window.dispatchEvent(new CustomEvent('w6-command-view',{detail:name}))}
  }
  function openInsight(view){
    const changed=activePanel!=='platform'||insightView!==view;insightView=view;showPanel('platform');
@@ -148,7 +151,7 @@ window.W6MasterDashboard={mount(){
  function goTo(panel,view){
    if(panel==='platform')openInsight(view||'overview');
    else {showPanel(panel);if(panel==='reports'&&!reportLoaded)loadReports()}
-   closeMenu(true)
+   if(!pop.hidden)closeMenu(true)
  }
  function renderMenuGroups(){
  groupsHost.replaceChildren();
@@ -180,6 +183,9 @@ window.W6MasterDashboard={mount(){
  });
  document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateMenu()});
  updateMenu();
+ const commandScript=document.createElement('script');commandScript.src='../management/command-center.js?v=1';
+ commandScript.onload=()=>window.W6CommandCenter?.mount({host:commandPanel,quick:shortcuts,navigate:goTo});
+ commandScript.onerror=()=>{commandPanel.textContent='Command center could not be loaded. Refresh to retry.'};document.head.append(commandScript);
  const briefingScript=document.createElement('script');briefingScript.src='../management/daily-briefing.js?v=1';
  briefingScript.onload=()=>window.W6DailyBriefing?.mount(briefing,view=>openInsight(view));
  briefingScript.onerror=()=>{briefing.textContent='Daily briefing could not be loaded. Refresh the dashboard to retry.'};
