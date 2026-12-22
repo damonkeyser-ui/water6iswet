@@ -142,3 +142,29 @@
  window.addEventListener('w6-activity-open',()=>{if(window.W6Auth?.getToken())W6Auth.request('/api/activity/heartbeat',{method:'POST'}).catch(()=>{})});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe);else observe();
 })();
+
+// Search summaries contain only a category and result-count bucket.
+(function(){
+  const input=document.getElementById('search');if(!input)return;
+  const allowed=['Dispensary','Private Club','Grow Shop','CBD Shop','Headshop'];
+  let timer,last='';
+  function queue(){
+    clearTimeout(timer);timer=setTimeout(async()=>{
+      const query=input.value.trim();
+      if(query.length<2){last='';return}
+      if(!window.__w6AccessResult?.allowed||!window.W6Auth?.getToken()||typeof getFiltered!=='function')return;
+      const chip=document.querySelector('#chips .chip.on')?.dataset.f;
+      const selected=document.getElementById('filter-type')?.value;
+      const category=allowed.includes(chip)?chip:allowed.includes(selected)?selected:
+        chip==='Facilities'||/Facility|Lab|Farm/.test(selected||'')?'Facilities':'All';
+      let count;try{count=getFiltered().length}catch{return}
+      const bucket=count===0?'zero':count<=5?'few':'many',signature=query+'|'+category+'|'+bucket;
+      if(signature===last)return;last=signature;
+      try{await W6Auth.request('/api/analytics/search',{method:'POST',body:{category,bucket}})}
+      catch{last=''}
+    },1200);
+  }
+  input.addEventListener('input',queue);
+  document.getElementById('filter-type')?.addEventListener('change',queue);
+  document.getElementById('chips')?.addEventListener('click',queue);
+})();

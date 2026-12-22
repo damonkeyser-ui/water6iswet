@@ -14,6 +14,8 @@ import { createServerMonitor } from './server-monitor.mjs';
 import { createServiceInsights } from './service-insights.mjs';
 import { registerPrivacy } from './privacy.mjs';
 import { createAnalyticsInsights } from './analytics-insights.mjs';
+import { createExperienceInsights } from './experience-insights.mjs';
+import { registerSupportReports } from './support-reports.mjs';
 import { createAdvancedInsights, deviceClass, resolveReportRange } from './advanced-insights.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -81,6 +83,7 @@ const db = storage.db;
 const saveDb = storage.save;
 const insights=createAnalyticsInsights(db,saveDb);
 const advanced=createAdvancedInsights(db,saveDb);
+const experience=createExperienceInsights(db,saveDb);
 const serviceInsights=createServiceInsights();
 const serverMonitor = createServerMonitor({ getUserId: req => authUser(req)?.id });
 app.use(serverMonitor.middleware);
@@ -97,7 +100,8 @@ async function checkProviders(){
 setTimeout(checkProviders,30000).unref();
 setInterval(checkProviders,600000).unref();
 const getListings = createListingCache(__dirname);
-registerMasterListings(app, db, saveDb, requireAuth, createListingCache(__dirname, true));
+const getAllListings = createListingCache(__dirname,true);
+registerMasterListings(app, db, saveDb, requireAuth, getAllListings);
 if (!db.analyticsCounts) {
   db.analyticsCounts = {};
   for (const row of db.analytics) {
@@ -122,6 +126,7 @@ app.use((req, res, next) => {
   };
   next();
 });
+registerSupportReports(app,db,saveDb,requireAuth);
 function ensureMasterSeed() {
   const pass = process.env.MASTER_PASSWORD;
   let changed = false;
@@ -177,7 +182,7 @@ app.get('/api/ops/insights',async(req,res,next)=>{
   let range=null;
   if(req.query.start||req.query.end){try{range=resolveReportRange(req.query.start,req.query.end)}catch(error){return res.status(400).json({error:error.message})}}
   try{const listings=await getListings(),base=insights.snapshot(req.query.days,listings,range);
-    return res.json({...base,advanced:advanced.snapshot(base.series.map(d=>d.date),listings)});
+    return res.json({...base,advanced:advanced.snapshot(base.series.map(d=>d.date),listings),experience:experience.snapshot(base.series.map(d=>d.date),await getAllListings())});
   }catch(error){return next(error);}
 });
 app.get('/api/ops/overview', (req,res) => {
@@ -294,13 +299,25 @@ app.get('/api/user/data', (req, res) => {
   res.json(db.userData[u.id] || { visited: [], saved: [], prefs: {} });
 });
 
+const searchLimits=new Map();
+app.post('/api/analytics/search',(req,res)=>{
+  const u=requireAuth(req,res);if(!u)return;
+  if(u.role==='master')return res.json({ok:true});
+  const now=Date.now(),l=searchLimits.get(u.id);
+  if(l&&now-l.start<60000&&l.count>=60)return res.status(429).json({error:'Too many requests.'});
+  if(!l||now-l.start>=60000){if(searchLimits.size>10000)searchLimits.clear();searchLimits.set(u.id,{start:now,count:1})}else l.count++;
+  if(!experience.search(req.body?.category,req.body?.bucket))return res.status(400).json({error:'Invalid search summary.'});
+  res.json({ok:true});
+});
 app.put('/api/user/data', (req, res) => {
   const u = requireAuth(req, res); if (!u) return;
   const body = req.body || {};
   const cur = db.userData[u.id] || { visited: [], saved: [], prefs: {} };
+  const previous={visited:cur.visited,saved:cur.saved};
   if (Array.isArray(body.visited)) cur.visited = body.visited.slice(0, 200);
   if (Array.isArray(body.saved)) cur.saved = body.saved.slice(0, 200);
   if (body.prefs && typeof body.prefs === 'object') cur.prefs = { ...cur.prefs, ...body.prefs };
+  if(u.role!=='master')experience.collection(previous,cur);
   db.userData[u.id] = cur;
   if (body.prefs?.name) u.name = String(body.prefs.name).slice(0, 80);
   saveDb();

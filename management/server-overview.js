@@ -153,6 +153,6 @@
     try{const svc=await get('/api/ops/services');root.w6ServiceData=svc;services(svc);root.dispatchEvent(new Event('w6-services'))}catch(e){$('services-status').textContent='Provider summaries unavailable.'}
     busy=false;$('refresh').disabled=false;
   }
-  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=2';document.head.append(studio);
+  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=3';document.head.append(studio);
   $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();
