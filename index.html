@@ -3252,17 +3252,7 @@
 }
 </style>
 <style>#save-gh-backup-btn,#clear-gh-backup-btn,#gh-token-btn,#import-visited-gh,#gh-token-modal{display:none!important}.w6-legal-link{color:#a5b7a9;font:600 13px/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}</style>
-<style id="w6-profile-preview-style">
-#w6-preview-launch{border:1px solid #35523c;background:#15231a;color:#bde8c7;border-radius:999px;padding:7px 11px;font:600 12px system-ui;cursor:pointer;white-space:nowrap}
-#w6-preview-dialog{box-sizing:border-box;width:min(1120px,96vw);height:min(850px,92dvh);max-width:96vw;max-height:92dvh;padding:0;border:1px solid #324238;border-radius:18px;background:#0b120e;color:#e8f0e9;overflow:hidden;font-family:system-ui,sans-serif}
-#w6-preview-dialog[open]{display:flex;flex-direction:column}
-#w6-preview-dialog::backdrop{background:rgba(0,0,0,.72)}
-#w6-preview-dialog .preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid #29382e;flex:none}
-#w6-preview-dialog .preview-head strong{font-size:15px}
-#w6-preview-dialog .preview-head button{background:#17251c;color:#e8f0e9;border:1px solid #35523c;border-radius:9px;padding:8px 12px;font:600 13px system-ui;cursor:pointer}
-#w6-preview-dialog iframe{display:block;border:0;width:100%;flex:1;min-height:0;background:#0b120e}
-@media(max-width:600px){#w6-preview-dialog{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0;border:0}}
-</style>
+
 <style>
 #chips #near-chip.near-active{background:#22c55e!important;color:#052e16!important}
 .near-list-tools{display:flex;align-items:center;gap:9px;margin:.45rem 0;flex-wrap:wrap}
@@ -3406,7 +3396,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
         <button class="btn btn-ghost" type="button" id="exit-btn">Exit</button>
         <button class="btn btn-primary" type="button" id="enter-btn" onclick="window.__w6RequestEntry()">I am 18+</button>
       </div>
-      <p><button type="button" class="btn btn-ghost" data-w6-profile-preview style="margin-top:12px">Preview profile dashboard</button></p>
+      
       <p><a class="w6-legal-link" href="legal.html">Terms &amp; privacy</a></p>
       <div class="w6-gate-notice" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #243028;text-align:left;font-family:system-ui,sans-serif;font-size:0.78rem;line-height:1.45;color:#8fa8a0">
         <p style="margin:0 0 0.4rem;font-weight:600;color:#e8f0e9">&copy; 2026 Tristan Keyser</p>
@@ -3423,7 +3413,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
         <button type="button" data-view="events" onclick="window.showView&&window.showView('events')">Events</button>
         <button type="button" data-view="visited" onclick="window.showView&&window.showView('visited')">Visited</button>
       </nav>
-      <div class="header-right"><a class="bleaf-link" href="https://b-leaf.co.za/" target="_blank" rel="noopener noreferrer" aria-label="Visit B-Leaf, opens in a new tab">B-Leaf ↗</a><div id="w6-auth-bar"><button type="button" id="w6-preview-launch" data-w6-profile-preview>Preview</button><a id="w6-profile-btn" href="user/dashboard.html?view=home" title="Profile" aria-label="Open profile"><svg class="w6-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/></svg></a></div></div>
+      <div class="header-right"><a class="bleaf-link" href="https://b-leaf.co.za/" target="_blank" rel="noopener noreferrer" aria-label="Visit B-Leaf, opens in a new tab">B-Leaf ↗</a><div id="w6-auth-bar"><a id="w6-profile-btn" href="user/dashboard.html?view=home" title="Profile" aria-label="Open profile"><svg class="w6-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/></svg></a></div></div>
     </header>
 
     <div class="chips country-chips" id="country-chips">
@@ -11590,21 +11580,7 @@ function clearRouteStopsAndNear(keepNear) {
   <script src="map-events.js" defer></script>
   <script src="map-experience.js?v=6" defer></script>
   <script src="profile-sync.js?v=10" defer></script>
-<script id="w6-profile-preview-script">
-(function(){
- document.addEventListener('click',function(e){
-  const trigger=e.target.closest('[data-w6-profile-preview]');if(!trigger)return;
-  e.preventDefault();
-  location.assign(new URL('user/dashboard-preview.html',location.href).href);
- });
- function addGateButton(){
-  const actions=document.querySelector('#w6-access-screen .access-actions');
-  if(!actions||actions.querySelector('[data-w6-profile-preview]'))return;
-  const b=document.createElement('button');b.type='button';b.dataset.w6ProfilePreview='';b.textContent='Preview profile dashboard';actions.append(b);
- }
- addGateButton();new MutationObserver(addGateButton).observe(document.body,{childList:true,subtree:true});
-})();
-</script>
+
 <style id="w6-map-layout-fix">
 /* Map typography and control alignment */
 #app .header{box-sizing:border-box}
@@ -11636,9 +11612,6 @@ function clearRouteStopsAndNear(keepNear) {
  #modal .modal-box :is(input,textarea,select){font-size:16px!important}
 }
 </style>
-<style id="w6-preview-viewport-fix">
-#w6-preview-dialog[open]{position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important}
-#w6-preview-host{background:#0b0f0c;overscroll-behavior:contain;overflow-anchor:none}
-</style>
+
 </body>
 </html>
