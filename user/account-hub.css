@@ -327,3 +327,16 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
  .hub-shell .personal-mix{grid-template-columns:1fr}
  .hub-shell .personal-ring{width:92px}
 }
+
+/* Keep short account sections within the viewport and avoid scroll anchoring on navigation. */
+.hub-shell{min-height:100vh;min-height:100dvh;overflow-anchor:none;background:var(--bg)}
+.hub-shell main{min-width:0;align-self:start}
+.hub-shell [data-panel][hidden]{display:none!important}
+.hub-shell .hub-content{min-height:0}
+.hub-shell .place-list:empty{display:none}
+@media(max-width:760px){
+ .hub-shell{min-height:100vh;min-height:100dvh}
+ .hub-shell main{width:100%}
+ .hub-shell .hub-content{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .bottom-nav{padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+}
