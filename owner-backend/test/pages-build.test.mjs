@@ -9,7 +9,7 @@ test('Pages build excludes backend and private files', async () => {
   const root=await fs.mkdtemp(path.join(os.tmpdir(),'w6-pages-test-'));
   try {
     // Supply the public root files used by the build.
-    for(const name of ['_headers','index.html','auth-client.js','legal.css','legal.html','legal.js','map-access.js','map-events.js','map-experience.js','master-access.html','owner-config.js','paia.html','profile-sync.js','shop-card-live.js','shop-feature.css','shop-feature.js','shop-preview.html','site-tools.js','site.webmanifest','smooth-map.js','sw.js','stores.json'])
+    for(const name of ['_headers','404.html','index.html','auth-client.js','legal.css','legal.html','legal.js','map-access.js','map-events.js','map-experience.js','master-access.html','owner-config.js','paia.html','profile-sync.js','shop-card-live.js','shop-feature.css','shop-feature.js','shop-preview.html','site-tools.js','site.webmanifest','smooth-map.js','sw.js','stores.json'])
       await fs.writeFile(path.join(root,name),'public');
     for(const dir of ['user','management','owner','shared','owner-backend','docs']){
       await fs.mkdir(path.join(root,dir));
