@@ -16,7 +16,7 @@ export function installSecurity(app, cors) {
     next();
   });
   app.use(cors({origin:(origin,cb)=>cb(null,!origin||origins.has(origin)), credentials:false,
-    methods:['GET','POST','PUT','PATCH','DELETE','OPTIONS'],allowedHeaders:['Content-Type','Authorization','X-Session-Token']}));
+    methods:['GET','POST','PUT','PATCH','DELETE','OPTIONS'],allowedHeaders:['Content-Type','Authorization','X-Session-Token','X-Turnstile-Token']}));
   const limits = new Map();
   const cleanup=()=>{const now=Date.now();for(const [key,v] of limits)if(v.until<=now)limits.delete(key);};
   setInterval(cleanup,60000).unref();
