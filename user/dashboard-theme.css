@@ -301,15 +301,29 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.surface,.place,.p
  }
 }
 
+
+body.user-dashboard-theme:not(.w6-master-view) .hub-content{padding:18px clamp(14px,2vw,26px)}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .hero{padding:18px 20px;gap:7px;border-radius:14px}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .hero h1{font-size:clamp(24px,4vw,32px)}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .stats{gap:8px;margin:12px 0}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .stats button{padding:10px;gap:6px;border-radius:12px}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.personal-panel,.surface,.place,.bleaf-card){padding:12px;border-radius:12px}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.stat-symbol,.personal-icon,.bleaf-symbol){width:30px;height:30px;border-radius:8px}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .section-title{font-size:clamp(23px,3vw,30px)}
 @media(max-width:760px){
+ body.user-dashboard-theme:not(.w6-master-view) .hub-content{padding:10px 12px calc(52px + env(safe-area-inset-bottom,0px))}
+ body.user-dashboard-theme:not(.w6-master-view) .hub-top{height:48px;min-height:48px;padding:6px 12px}
  body.user-dashboard-theme:not(.w6-master-view) .bottom-nav{
-  position:fixed!important;bottom:0!important;left:0;right:0;margin:0!important;
-  padding:0 4px!important;gap:3px;transform:none!important;
+  position:fixed!important;inset:auto 0 0!important;margin:0!important;transform:none!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px!important;
+  height:calc(48px + env(safe-area-inset-bottom,0px));padding:0 3px!important;
   background:#0e1611;box-sizing:border-box
  }
  body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button{
-  margin:0;min-height:calc(48px + env(safe-area-inset-bottom,0px));
-  padding:5px 2px calc(5px + env(safe-area-inset-bottom,0px))!important;
-  border-radius:10px 10px 0 0;align-content:center
+  height:100%;min-height:0!important;min-width:0!important;margin:0;
+  padding:2px 1px env(safe-area-inset-bottom,0px)!important;gap:1px!important;
+  border-radius:8px 8px 0 0;align-content:center
  }
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav .hub-emoji{font-size:17px!important}
+ body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button span:not(.hub-emoji){font-size:10px}
 }
