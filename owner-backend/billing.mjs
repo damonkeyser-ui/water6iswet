@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 const plans=['member','owner'];
-export function billingReady(){return !!(process.env.DATABASE_URL&&process.env.STRIPE_SECRET_KEY&&process.env.STRIPE_WEBHOOK_SECRET&&process.env.STRIPE_PRICE_MEMBER_V2)}
+export function billingReady(){return !!(process.env.DATABASE_URL&&process.env.STRIPE_SECRET_KEY&&process.env.STRIPE_WEBHOOK_SECRET&&process.env.STRIPE_PRICE_MEMBER_V3)}
 export function entitled(user,plan='member'){
   if(user?.role==='master')return true;
   if(!user?.emailVerified)return false;
@@ -10,7 +10,7 @@ export function entitled(user,plan='member'){
 }
 export function registerBilling(app,db,save,requireAuth,advanced){
   const secret=process.env.STRIPE_SECRET_KEY,webhook=process.env.STRIPE_WEBHOOK_SECRET;
-  const prices={member:process.env.STRIPE_PRICE_MEMBER_V2,owner:process.env.STRIPE_PRICE_OWNER_V2};
+  const prices={member:process.env.STRIPE_PRICE_MEMBER_V3,owner:process.env.STRIPE_PRICE_OWNER_V2};
   const site=(process.env.PUBLIC_SITE_URL||'https://water6iswet.pages.dev').replace(/\/$/,'');
   async function stripe(path,params){
     if(!secret)throw Error('Billing is not configured yet.');
@@ -35,7 +35,7 @@ export function registerBilling(app,db,save,requireAuth,advanced){
     try{
       const priceResponse=await fetch('https://api.stripe.com/v1/prices/'+encodeURIComponent(prices[plan]),{headers:{Authorization:'Bearer '+secret}});
       const price=await priceResponse.json();
-      if(!priceResponse.ok||!price.active||price.currency!=='zar'||price.unit_amount!==(plan==='member'?14900:49900)||price.recurring?.interval!=='month'||price.recurring?.interval_count!==1)throw Error('The subscription price is not configured correctly.');
+      if(!priceResponse.ok||!price.active||price.currency!=='zar'||price.unit_amount!==(plan==='member'?20000:49900)||price.recurring?.interval!=='month'||price.recurring?.interval_count!==1)throw Error('The subscription price is not configured correctly.');
       const params={mode:'subscription','line_items[0][price]':prices[plan],'line_items[0][quantity]':'1',
         success_url:site+'/user/plans.html?checkout=success',cancel_url:site+'/user/plans.html?checkout=cancelled',
         'metadata[userId]':u.id,'metadata[plan]':plan,'subscription_data[metadata][userId]':u.id,'subscription_data[metadata][plan]':plan};
@@ -78,7 +78,7 @@ export function registerBilling(app,db,save,requireAuth,advanced){
         const wasActive=!!u.stripeSubscription&&u.subscriptionStatus==='active';
         const hadSubscription=!!u.stripeSubscription;
         const price=sub.items?.data?.[0]?.price?.id;
-        const plan=Object.keys(prices).find(k=>prices[k]&&prices[k]===price) || (price&&price===process.env.STRIPE_PRICE_MEMBER?'member':price&&price===process.env.STRIPE_PRICE_OWNER?'owner':null);
+        const plan=Object.keys(prices).find(k=>prices[k]&&prices[k]===price) || (price&&price===process.env.STRIPE_PRICE_MEMBER_V2?'member':price&&price===process.env.STRIPE_PRICE_MEMBER?'member':price&&price===process.env.STRIPE_PRICE_OWNER?'owner':null);
         const end=sub.current_period_end||sub.items?.data?.[0]?.current_period_end;
         u.billingEventAt=event.created;u.stripeCustomer=typeof sub.customer==='string'?sub.customer:sub.customer?.id;
         u.stripeSubscription=event.type==='customer.subscription.deleted'?null:sub.id;

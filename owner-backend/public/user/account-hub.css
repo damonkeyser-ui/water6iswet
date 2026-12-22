@@ -27,3 +27,38 @@ button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-vi
 @media(max-width:760px){.bottom-nav{background:var(--bg);border-color:var(--line)}.stats button,.stat{min-width:0}.hero{border-radius:14px}}
 
 .cancel-subscription{border-color:#684439!important;color:#f4b9a7!important;background:#211712!important}
+
+/* Map typography and colours for account and management dashboards */
+.hub-shell,.bottom-nav,.master-shell{
+ --bg:#0b0f0c;--surface:#0d1612;--elev:#121a14;--line:#243028;
+ --text:#e8f0e9;--muted:#8fa894;--accent:#22c55e;--ink:#052e16;
+ --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ font-family:var(--font);color:var(--text)
+}
+body .hub-shell{background:#0b0f0c}
+.hub-shell .hub-sidebar,.hub-shell .hub-top,.bottom-nav{background:#0b0f0c;border-color:#243028}
+.hub-shell .hub-brand,.hub-shell .mobile-brand,.master-shell .master-brand{font-weight:800;letter-spacing:-.025em}
+.hub-shell .hub-nav button,.bottom-nav button{font-family:inherit;font-weight:650;color:#b9cbbd;border:0}
+.hub-shell .hub-nav button.on,.bottom-nav button.on{background:#14291c;color:#22c55e}
+.hub-shell .hub-top strong,.hub-shell h1,.hub-shell h2,.master-shell h1,.master-shell h2{color:#e8f0e9;font-family:inherit}
+.hub-shell h1,.master-shell .master-heading h1{font-weight:750;letter-spacing:-.035em;line-height:1.13}
+.hub-shell .eyebrow,.hub-shell .side-label,.master-shell .master-heading span{color:#22c55e;font-weight:700}
+.hub-shell .hero,.hub-shell .surface,.hub-shell .place,.hub-shell .stats button,.hub-shell .personal-panel{
+ border-color:#243028;background:#0d1612;box-shadow:none
+}
+.hub-shell .hero{background:linear-gradient(120deg,#14291c,#0d1612)}
+.hub-shell .primary,.hub-shell .primary:hover{background:#22c55e;color:#0b0f0c!important;font-weight:700}
+.hub-shell .primary .map-emoji{display:inline-grid;place-items:center;font:20px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.hub-shell .hub-top .avatar{background:#0c130f;border:0;color:#22c55e}
+body .master-shell .master-header{border-color:#243028}
+body .master-shell .master-header button,body .master-shell .master-header>div a{
+ background:#0c130f;border:0;color:#b9e6c2;font-family:inherit;font-weight:700
+}
+body .master-shell .master-tabs button{
+ background:#121a14;border:0;color:#b9cbbd;font-family:inherit;font-weight:650
+}
+body .master-shell .master-tabs button[aria-pressed=true]{background:#14291c;color:#22c55e}
+body .master-shell .master-tile,body .master-shell .master-chart{
+ background:#0d1612;border-color:#243028;box-shadow:none
+}
+body .master-shell .master-tile strong{font-variant-numeric:tabular-nums}
