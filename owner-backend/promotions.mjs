@@ -9,11 +9,6 @@ export function registerPromotions(app,db,save,requireAuth,canManageStore,getLis
     const p=db.promotions.find(x=>x.storeId===req.params.storeId&&active(x));
     res.json({promotion:p?{title:p.title,detail:p.detail,endsOn:p.endsOn}:null});
   });
-  app.get('/api/owner/promotions',(req,res)=>{
-    const u=requireAuth(req,res);if(!u)return;
-    if(!['owner','master'].includes(u.role))return res.status(403).json({error:'Owner access required'});
-    res.json({promotions:db.promotions.filter(p=>canManageStore(u,p.storeId))});
-  });
   app.post('/api/stores/:storeId/promotions',async(req,res)=>{
     const u=requireAuth(req,res);if(!u)return;
     const storeId=String(req.params.storeId);
@@ -26,8 +21,8 @@ export function registerPromotions(app,db,save,requireAuth,canManageStore,getLis
     const p={id:crypto.randomUUID(),storeId,title,detail,endsOn,status:'pending',createdAt:new Date().toISOString()};
     db.promotions.unshift(p);save();res.status(201).json({promotion:p});
   });
-  app.delete('/api/owner/promotions/:id',(req,res)=>{
-    const u=requireAuth(req,res);if(!u)return;
+  app.delete('/api/admin/promotions/:id',(req,res)=>{
+    const u=master(req,res);if(!u)return;
     const p=db.promotions.find(x=>x.id===req.params.id);
     if(!p||!canManageStore(u,p.storeId))return res.status(404).json({error:'Promotion not found'});
     db.promotions=db.promotions.filter(x=>x.id!==p.id);save();res.json({ok:true});

@@ -39,7 +39,7 @@ app.use('/api/auth/login',(req,res,next)=>{
   next();
 });
 const authAttempts = new Map();
-app.use(['/api/auth/login', '/api/auth/register', '/api/auth/register-owner'], (req, res, next) => {
+app.use(['/api/auth/login', '/api/auth/register'], (req, res, next) => {
   if (req.method !== 'POST') return next();
   const key = req.ip, now = Date.now(), entry = authAttempts.get(key);
   if (!entry || now - entry.since > 600000) authAttempts.set(key, { since: now, count: 1 });
@@ -194,11 +194,6 @@ app.get('/api/ops/overview', (req,res) => {
   res.json(serverMonitor.snapshot(db,storage.kind));
 });
 
-app.use(['/api/owner'],(req,res,next)=>{
-  const u=requireAuth(req,res);if(!u)return;
-  if(u.role!=='master')return res.status(403).json({error:'Management access required.'});
-  next();
-});
 // Aggregate management metrics. No member identities are returned.
 db.activitySeen ||= {};
 app.post('/api/activity/heartbeat',(req,res)=>{
@@ -236,7 +231,7 @@ registerBilling(app, db, saveDb, requireAuth, advanced);
 app.use('/api/stores', (req,res,next)=>{
   if(!['POST','DELETE'].includes(req.method)||!/^\/[^/]+\/(deals|events|promotions)(\/|$)/.test(req.path))return next();
   const user=requireAuth(req,res);if(!user)return;
-  if(!entitled(user,'owner'))return res.status(403).json({error:'An active Owner subscription is required.'});
+  if(user.role!=='master')return res.status(403).json({error:'Master access required.'});
   next();
 });
 registerPromotions(app, db, saveDb, requireAuth, canManageStore, getListings);
@@ -245,7 +240,6 @@ app.get('/api/health', (req, res) => res.json({ ok: true, auth: true, storage: s
 
 registerAccountFlows(app, db, saveDb, {hashPassword,checkPassword,newToken,publicUser,requireAuth});
 registerPrivacy(app, db, saveDb, requireAuth, storage);
-app.post('/api/auth/register-owner',(req,res)=>res.status(410).json({error:'Owner registration is closed.'}));
 app.post('/api/auth/login', (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
@@ -266,12 +260,6 @@ app.post('/api/auth/logout', (req, res) => {
   if (token) delete db.sessions[token];
   saveDb();
   res.json({ ok: true });
-});
-
-app.post('/api/auth/owner-access', (req, res) => {
-  const user = requireAuth(req, res); if (!user) return;
-  if (user.role !== 'master') return res.status(410).json({error:'Owner studio is closed.'});
-  res.json({ user: publicUser(user) });
 });
 
 app.get('/api/auth/me', (req, res) => {
@@ -327,68 +315,10 @@ app.patch('/api/user/profile', (req, res) => {
   res.json({ user: publicUser(u) });
 });
 
-app.use(['/api/claim','/api/auth/owner-access'], (req,res,next)=>{
-  if(req.method==='POST')return res.status(410).json({error:'Owner registration is closed.'});
-  next();
-});
-app.post('/api/claim', async (req, res) => {
-  const u = requireAuth(req, res); if (!u) return;
-  const storeId = String(req.body?.storeId || '').trim();
-  if (!/^[1-9]\d{0,8}$/.test(storeId)) return res.status(400).json({ error: 'Enter a valid listing ID' });
-  const listing = (await getListings()).get(storeId);
-  if (!listing) return res.status(404).json({ error: 'Shop listing not found' });
-  if (db.stores[storeId]) return res.status(409).json({ error: 'Listing already claimed' });
-  if (db.claims.some(c => c.storeId === storeId && c.userId === u.id && c.status === 'pending')) return res.status(409).json({ error: 'Your claim is already pending' });
-  const claim = { id: crypto.randomUUID(), storeId, listingName: listing.name, listingAddress: listing.address, name: u.name, email: u.email, phone: String(req.body?.phone || '').slice(0, 40), userId: u.id, status: 'pending', createdAt: new Date().toISOString() };
-  db.claims.push(claim); saveDb();
-  res.status(201).json({ success: true, claim });
-});
-
-app.get('/api/owner/claims', (req, res) => {
-  const u = requireAuth(req, res); if (!u) return;
-  res.json({ claims: db.claims.filter(c => c.userId === u.id) });
-});
-
-app.get('/api/owner/listings', async (req, res) => {
-  const user = requireAuth(req, res); if (!user) return;
-  if (!['owner', 'master'].includes(user.role)) return res.status(403).json({ error: 'Owner access required' });
-  const listings = await getListings();
-  res.json({ listings: user.role === 'master' ? [...listings.values()] : (user.storeIds || []).map(id => listings.get(String(id))).filter(Boolean) });
-});
-
-function isAdmin(req) {
-  const user = authUser(req);
-  if (user?.role === 'master') return true;
-  const key = req.headers['x-admin-key'];
-  if (!ADMIN_KEY || typeof key !== 'string') return false;
-  const supplied = Buffer.from(key), expected = Buffer.from(ADMIN_KEY);
-  return supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
-}
-app.get('/api/admin/claims', (req, res) => {
-  if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
-  res.json(db.claims.filter((c) => c.status === 'pending'));
-});
-
-app.post('/api/admin/approve', (req, res) => {
-  if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
-  const claim = db.claims.find((c) => c.id === req.body?.claimId);
-  if (!claim || claim.status !== 'pending') return res.status(404).json({ error: 'Pending claim not found' });
-  if (db.stores[claim.storeId]) return res.status(409).json({ error: 'Listing already claimed' });
-  const owner = db.users.find(x => x.id === claim.userId);
-  if (!owner) return res.status(400).json({ error: 'Claim has no authenticated account. Ask the owner to resubmit.' });
-  claim.status = 'approved'; db.stores[claim.storeId] = claim;
-  if (owner.role === 'user') owner.role = 'owner';
-  owner.storeIds ||= [];
-  if (!owner.storeIds.map(String).includes(claim.storeId)) owner.storeIds.push(claim.storeId);
-  saveDb();
-  res.json({ success: true });
-});
-
-app.post('/api/admin/reject', (req, res) => {
-  if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
-  const claim = db.claims.find(c => c.id === req.body?.claimId && c.status === 'pending');
-  if (!claim) return res.status(404).json({ error: 'Pending claim not found' });
-  claim.status = 'rejected'; saveDb(); res.json({ success: true });
+app.get('/api/master/listings/all',async(req,res,next)=>{
+  const user=requireAuth(req,res);if(!user)return;
+  if(user.role!=='master')return res.status(403).json({error:'Master access required.'});
+  try{res.json({listings:[...(await getListings()).values()]})}catch(error){next(error)}
 });
 
 app.get('/api/store/:storeId', (req, res) => {
@@ -439,11 +369,6 @@ function validWebUrl(value) {
 }
 app.get('/api/events', (req, res) => {
   res.json({ events: allEvents().filter(e => e.date >= todayInSouthAfrica()) });
-});
-app.get('/api/owner/events', (req, res) => {
-  const user = requireAuth(req, res); if (!user) return;
-  if (!['owner', 'master'].includes(user.role)) return res.status(403).json({ error: 'Owner access required' });
-  res.json({ events: allEvents().filter(e => e.date >= todayInSouthAfrica() && canManageStore(user, String(e.storeId))) });
 });
 app.post('/api/stores/:storeId/events', (req, res) => {
   const user = requireAuth(req, res); if (!user) return;
@@ -504,10 +429,7 @@ app.get('/api/analytics/summary', (req, res) => {
   const u = requireAuth(req, res); if (!u) return;
   let rows = db.analytics;
   let ids = Object.keys(db.analyticsCounts);
-  if (u.role === 'owner') {
-    ids = (u.storeIds || []).map(String);
-    rows = rows.filter((r) => ids.includes(String(r.storeId)));
-  } else if (u.role !== 'master') return res.status(403).json({ error: 'Forbidden' });
+  if (u.role !== 'master') return res.status(403).json({ error: 'Forbidden' });
   if (req.query.storeId) {
     ids = ids.filter(id => id === String(req.query.storeId));
     rows = rows.filter((r) => String(r.storeId) === String(req.query.storeId));

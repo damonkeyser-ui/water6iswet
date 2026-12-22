@@ -13,7 +13,7 @@ export function registerBilling(app,db,save,requireAuth,advanced){
   app.get('/api/billing/access',(req,res)=>{
     const u=requireAuth(req,res);if(!u)return;
     if(req.query.source==='map'&&entitled(u)&&advanced?.milestone(u,'map'))save();
-    res.json({access:entitled(u),ownerAccess:entitled(u,'owner'),plan:u.plan||'free',status:u.subscriptionStatus,endsAt:u.subscriptionEndsAt||null,checkoutAvailable:billingReady()});
+    res.json({access:entitled(u),plan:u.plan||'free',status:u.subscriptionStatus,endsAt:u.subscriptionEndsAt||null,checkoutAvailable:billingReady()});
   });
   for(const route of ['checkout','portal','cancel-session']){
     app.post('/api/billing/'+route,(req,res)=>{
