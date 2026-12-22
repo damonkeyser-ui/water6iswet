@@ -49,7 +49,7 @@
    details.querySelector('p').textContent='Your master account is protected from self-deletion. Regular members can confirm their password to delete their account.';
    details.querySelectorAll('input,[type="submit"]').forEach(el=>el.disabled=true);
    deletionPanel.querySelector('.cancel-first p').textContent='Members must cancel any linked subscription before deleting their account. Your master account does not require a subscription.';
-   const switchLink=$('master-switch');if(switchLink)switchLink.hidden=false;
+   document.querySelectorAll('[data-master-switch]').forEach(el=>el.hidden=false);
  }
  const deletionDetails=deletionPanel.querySelector('details');
  $('cancel-delete').onclick=()=>{deletion.reset();deleteError.hidden=true;deleteError.textContent='';deletionDetails.open=false;deletionDetails.querySelector('summary').focus()};
