@@ -165,7 +165,7 @@
   deep.innerHTML='<section class="ph-card"><h3>Member growth</h3><p class="ph-muted">Registrations by day \u00b7 14 days \u00b7 SAST</p><div id="ph-member-bars" class="ph-bars" role="img" aria-label="Daily registrations"></div><div class="ph-axis" id="ph-member-axis"></div><div class="ph-legend"><i></i> Email verified <i style="background:#286444"></i> Awaiting verification</div></section>'+
   '<section class="ph-card"><h3>Request outcomes</h3><p class="ph-muted">Observed API responses \u00b7 up to 24 hours</p><div class="ph-traffic" id="ph-outcomes"></div></section>'+
   '<section class="ph-card"><h3>Resource history</h3><p class="ph-muted">Five-minute averages \u00b7 last hour \u00b7 current process</p><div class="ph-resource-row"><div class="ph-row"><strong>CPU</strong><span class="ph-muted" id="ph-cpu-last"></span></div><div id="ph-cpu-chart"></div></div><div class="ph-resource-row"><div class="ph-row"><strong>Memory</strong><span class="ph-muted" id="ph-ram-last"></span></div><div id="ph-ram-chart"></div></div><div class="ph-axis"><span>60 min ago</span><span>Now</span></div></section>'+
-  '<section class="ph-card"><h3>Traffic momentum</h3><p class="ph-muted">Latest hourly bucket compared with the previous bucket</p><div id="ph-momentum"></div></section>';
+  '<section class="ph-card"><h3>Traffic momentum</h3><p class="ph-muted">Completed hourly request volumes · current hour shown separately</p><div id="ph-momentum"></div></section>';
   root.querySelector('.ph-advice').before(deep);
   function deepRender(d){
     const days=d.memberDaily||[],bars=$('member-bars'),axis=$('member-axis');bars.replaceChildren();axis.replaceChildren();
@@ -189,13 +189,19 @@
       $(lastId).textContent=known.at(-1)+' '+unit+' \u00b7 peak '+max+' '+unit;
     }
     resource('cores','cpu-chart','cpu-last','cores','#22c55e');resource('rssMb','ram-chart','ram-last','MB','#70dc91');
-    const m=$('momentum');m.replaceChildren();const hours=d.hourly||[],last=hours.at(-1),prior=hours.at(-2);
-    if(!last||!prior)return;
-    const delta=prior.requests?((last.requests-prior.requests)/prior.requests*100):null;
-    m.append(node('div','ph-number',num(last.requests)),node('p','ph-muted','Requests in current partial hour'));
-    m.append(node('p','ph-readout',delta===null?'Previous hour had no requests':(delta>=0?'+':'')+delta.toFixed(1)+'% vs previous full hour'));
-    m.append(node('p','ph-muted','Current hour is still in progress. Previous hour: '+num(prior.requests)+' requests.'));
-    const mini=node('div','ph-bars');mini.style.height='65px';for(const hour of hours.slice(-12)){const col=node('div','ph-barcol'),bar=node('i');bar.style.height=(hour.requests/Math.max(1,...hours.slice(-12).map(x=>x.requests))*100)+'%';col.title=new Date(hour.hour).toLocaleString()+': '+hour.requests;col.append(bar);mini.append(col)}m.append(mini);
+    const m=$('momentum');m.replaceChildren();
+    const hours=(d.hourly||[]).slice().sort((a,b)=>a.hour-b.hour),last=hours.at(-1),complete=hours.slice(0,-1),latest=complete.at(-1),prior=complete.at(-2);
+    if(!latest){m.append(node('p','ph-muted','Waiting for completed hourly samples.'));return}
+    const delta=prior?.requests?100*(latest.requests-prior.requests)/prior.requests:null;
+    m.append(node('div','ph-number',num(latest.requests)),node('p','ph-muted','Requests · last completed hour'),node('p','ph-readout',delta===null?'No prior traffic baseline':(delta>=0?'+':'')+delta.toFixed(1)+'% vs previous completed hour'));
+    const samples=complete.slice(-12),w=360,h=120,p=8,maxTraffic=Math.max(1,...samples.map(x=>x.requests));
+    const time=x=>new Date(x.hour).toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'});
+    const graph=svg('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':samples.map(x=>time(x)+': '+x.requests+' requests').join('; '),style:'width:100%;height:120px;display:block'});
+    for(let i=0;i<4;i++){const y=p+i*(h-2*p)/3;graph.append(svg('line',{x1:p,x2:w-p,y1:y,y2:y,stroke:'#29392e'}))}
+    const step=(w-2*p)/Math.max(1,samples.length);
+    samples.forEach((x,i)=>{const height=(h-2*p)*x.requests/maxTraffic;graph.append(svg('rect',{x:p+i*step+2,y:h-p-height,width:Math.max(1,step-4),height,rx:3,fill:i===samples.length-1?'#4ade80':'#267c46'}))});
+    m.append(graph);const trafficAxis=node('div','ph-axis');trafficAxis.append(node('span','',time(samples[0])+' SAST'),node('span','','Peak '+num(maxTraffic)),node('span','',time(latest)));m.append(trafficAxis);
+    if(last)m.append(node('p','ph-muted','Current partial hour · '+num(last.requests)+' requests.'));
   }
 
   async function refresh(){

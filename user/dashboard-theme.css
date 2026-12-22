@@ -269,12 +269,13 @@ body.user-dashboard-theme .profile-form select{width:100%;min-height:44px;backgr
  body.user-dashboard-theme :is(.hub-shell,.bottom-nav) :is(button,summary,select){min-height:44px}
 }
 
-/* Flat surfaces across account and management dashboards. */
+/* Standard card surfaces */
 body.user-dashboard-theme :is(.master-shell,.hub-shell) :is(.master-tile,.master-chart,.ph-card,.ph-service,.is-panel,.is-tile,.is-issue,.personal-panel,.surface,.place,.bleaf-card,.stats button){
- border:0!important;box-shadow:none!important
+ border:1px solid #29382f!important;box-shadow:none!important;border-radius:12px
 }
-body.user-dashboard-theme :is(.master-shell,.hub-shell) :is(.master-tile,.master-chart,.ph-card,.ph-service,.is-panel,.is-tile,.personal-panel,.surface,.place,.bleaf-card){
- background-color:#111b15;border-radius:12px
+body.user-dashboard-theme .master-shell :is(.ph-advice,.is-alert){border:1px solid #29382f!important;box-shadow:none!important}
+body.user-dashboard-theme .master-shell .is-alert.warn,
+body.user-dashboard-theme .master-shell .is-issue{
+ border:1px solid #67383a!important;background:#27191b;color:#ffb4b4
 }
-body.user-dashboard-theme .master-shell :is(.ph-advice,.is-alert){border:0!important;box-shadow:none!important}
-body.user-dashboard-theme .master-shell .is-alert.warn{background:#241719}
+body.user-dashboard-theme .master-shell :is(.is-alert.warn,.is-issue) :is(strong,p){color:#ff9b9b}
