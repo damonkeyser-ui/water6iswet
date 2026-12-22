@@ -28,3 +28,12 @@ This checklist is an engineering aid. Obtain advice from a South African legal p
 - Cannabis policy context https://www.gov.za/news/media-statements/justice-and-constitutional-development-draft-regulations-under-cannabis
 - Cloudflare headers https://developers.cloudflare.com/pages/configuration/headers/
 - Cloudflare WAF https://developers.cloudflare.com/waf/get-started/
+
+## Map and profile follow-up · 2026-12-22
+- [x] Publish Visited and Near me map filters and clearer event diamonds on Cloudflare Pages.
+- [x] Confirm the live HTML contains the updated controls and marker styling.
+- [ ] Test marking a visit and saving favourites using a signed-in test account on mobile and desktop.
+- [ ] Back up the current Render file store securely before any backend redeploy. Live health reports file storage.
+- [ ] Configure PostgreSQL and migrate existing account data. Test persistence across a restart and a second device.
+- [ ] Review the private-note changes in PR #52 and deploy them after durable storage is ready.
+- [ ] Stitch payments remain on hold until the owner is ready.
