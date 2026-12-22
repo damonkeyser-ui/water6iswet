@@ -6,7 +6,7 @@ window.W6MasterDashboard={mount(){
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
  .master-header{padding-bottom:18px;border-bottom:1px solid #243028}.master-brand{font-size:18px;font-weight:750}
  .master-brand span{display:inline-grid;place-items:center;background:#22c55e;color:#052e16;width:34px;height:34px;border-radius:9px;font-size:13px}
- .master-header button,.master-header>div a{padding:9px 14px;border:1px solid #243028;background:#121a14;color:#e8f0e9;border-radius:10px;font:600 14px system-ui}
+ .master-header button,.master-header>div a{padding:9px 14px;border:1px solid #243028;background:#121a14;color:#e8f0e9;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600}
  .master-heading{margin:30px 0 16px}.master-heading span{font-size:11px;letter-spacing:.12em;color:#22c55e;font-weight:700}
  .master-heading h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:6px 0}
  .master-heading p,.master-status,.master-note,.master-tile span,.master-chart p{color:#8fa894}
@@ -29,7 +29,7 @@ window.W6MasterDashboard={mount(){
  .master-tabs{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
  .master-tabs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;justify-content:center;border:1px solid #243028;background:#121a14;color:#8fa894;border-radius:9px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:650;cursor:pointer}
  .master-tabs button[aria-pressed=true]{color:#22c55e;border-color:#365640;background:#14291c}
- .master-explore{font-family:inherit;color:#a4f2bd;background:#173322;border:1px solid #365640;border-radius:10px;padding:10px 14px;cursor:pointer}
+ .master-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}.master-explore{font-family:inherit;color:#22c55e;background:#173322;border:1px solid #365640;border-radius:10px;padding:10px 14px;cursor:pointer}
  .master-tabs button span{display:inline-grid;place-items:center;width:20px;height:22px;line-height:1;font-size:16px}
  @media(max-width:560px){.master-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.master-tabs button{padding:8px;min-width:0}}
  .master-charts{margin-top:0;gap:8px}.master-chart p{margin-bottom:8px}.master-bars{height:120px}
@@ -37,12 +37,18 @@ window.W6MasterDashboard={mount(){
  @media(max-width:760px){.master-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.master-charts{grid-template-columns:1fr}.master-tile{padding:9px}.master-note{margin:8px 0}}
  `;document.head.append(style);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=10';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=11';document.head.append(platformScript);
  const navIcons={overview:'🏠',trends:'📈',breakdown:'📊',platform:'🧭',reports:'🛠️'};
  const tabs=[...root.querySelectorAll('[data-master-tab]')];
  for(const b of tabs){const icon=document.createElement('span');icon.textContent=navIcons[b.dataset.masterTab]||'•';icon.setAttribute('aria-hidden','true');b.prepend(icon)}
- const explore=document.createElement('button');explore.type='button';explore.className='master-explore';explore.dataset.masterPanel='overview';explore.textContent='🧭 Explore analytics studio →';
- explore.onclick=()=>tabs.find(b=>b.dataset.masterTab==='platform')?.click();root.querySelector('.master-heading').after(explore);
+ const shortcuts=document.createElement('div');shortcuts.className='master-shortcuts';shortcuts.dataset.masterPanel='overview';
+ for(const [label,view] of [['🧭 Analytics studio','overview'],['🖥️ Platform health','platform'],['🗂️ Daily data explorer','explorer']]){
+   const button=document.createElement('button');button.type='button';button.className='master-explore';button.textContent=label;
+   button.onclick=()=>{window.__w6InsightView=view;tabs.find(b=>b.dataset.masterTab==='platform')?.click();
+     if(window.w6SelectInsight){window.w6SelectInsight(view);delete window.__w6InsightView}};
+   shortcuts.append(button)
+ }
+ root.querySelector('.master-heading').after(shortcuts);
  const panels=[...root.querySelectorAll('[data-master-panel]')];
  let reportLoaded=false,reportBusy=false;
  async function loadReports(){
