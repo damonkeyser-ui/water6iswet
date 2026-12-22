@@ -83,3 +83,11 @@ support about recovery options. Do not assume an old local copy is current.
 - Public static map data can be downloaded from the site. Paid access to
   private data requires moving that data behind authenticated server endpoints.
 - Stitch payments remain on hold until configured and tested.
+
+## Static Pages deployment
+
+Cloudflare Pages should build with `node tools/build-pages.mjs` and publish
+`dist`. The build copies approved browser assets only and rejects recognizable
+credentials. Verify the deployed map and profile, and confirm backend source
+URLs return 404. Historical deployment URLs and public Git history require
+separate review. Changing repository visibility can affect GitHub Pages.
