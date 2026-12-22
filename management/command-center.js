@@ -19,7 +19,7 @@ function mount({host,quick,navigate}){
  '.w6-command-list-scroll{max-height:300px;overflow:auto}.w6-command-wide{grid-column:1/-1}.w6-command-bar{height:7px;background:#243028;border-radius:10px;overflow:hidden}.w6-command-bar i{display:block;height:100%;background:#22c55e;border-radius:10px}';
  document.head.append(style);
  const btn=(text,fn)=>{const b=el('button','',text);b.type='button';b.onclick=fn;return b};
- const links=[['🧭 Command center','command'],['📈 Trends','trends'],['🌿 B-Leaf','platform','business'],['🖥️ Platform health','platform','platform'],['🛠️ Site reports','reports']];
+ const links=[['🧭 Command center','command'],['📈 Trends','trends'],['🌿 B-Leaf','platform','business'],['🖥️ Platform health','platform','platform'],['🛠️ Site reports','reports'],['📥 Reports & export','exports']];
  quick.append(el('h2','','Quick navigation'));const quickLinks=el('div','w6-quick-links');
  for(const [name,p,v] of links)quickLinks.append(btn(name,()=>navigate(p,v)));quick.append(quickLinks);quick.classList.add('w6-quick');
  host.classList.add('w6-command');const head=el('div','w6-command-head'),title=el('div');title.append(el('h2','','🧭 Command center'),el('p','w6-command-muted','Management insights from recorded activity.'));
