@@ -5489,6 +5489,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
       var clearBtn = hasItems ? '<button type="button" onclick="dismissAllNewStores()">Clear all</button>' : '';
       return '<div class="new-stores-box" style="margin:0 0 0.55rem">' +
         '<h3><span>🆕 New stores</span>' + clearBtn + '</h3>' +
+        ((window.w6IsMasterSearch && window.w6IsMasterSearch()) ? '<button type="button" onclick="window.w6OpenStoreSearch()">🔎 Find new stores</button>' : '') +
         '<div style="padding:0.25rem 0 0.1rem;font-size:0.85rem;line-height:1.45">' +
           '<p style="color:var(--muted);margin:0 0 0.55rem">Shops added in the weekly Monday update appear here first so you can spot them quickly.</p>' +
           '<p style="color:var(--muted);margin:0 0 0.55rem">When you\'re done, tap <strong style="color:var(--text)">✕</strong> or <strong style="color:var(--text)">Clear all</strong> — that only removes them from this list. Pins stay on the map.</p>' +
@@ -11757,5 +11758,6 @@ function clearRouteStopsAndNear(keepNear) {
 }
 </style>
 
+<script src="master-store-search.js?v=1"></script>
 </body>
 </html>
