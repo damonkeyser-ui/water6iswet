@@ -370,3 +370,47 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.bleaf-socials a,.
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-affiliate{background:#1a3523;color:#a9edbc;border-color:#335840}
 @media(max-width:520px){body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{width:100%}body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions a{flex:1 1 auto;width:auto;white-space:normal;text-align:center}}
+
+/* Keep the B-Leaf card and its actions aligned at every card width. */
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-card{
+  display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;
+  align-items:center!important;gap:12px!important;container-type:inline-size;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-symbol{
+  width:40px!important;height:40px!important;align-self:center;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-copy{
+  min-width:0;margin:0;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{
+  grid-column:1/-1;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;align-items:stretch;width:100%;margin:0;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-cta{
+  display:flex!important;align-items:center;justify-content:center;gap:7px;
+  grid-column:auto!important;margin:0!important;min-width:0;width:100%!important;min-height:42px;padding:8px 10px!important;
+  box-sizing:border-box;border-radius:10px;white-space:normal!important;
+  text-align:center;font-size:14px;line-height:1.25;font-weight:650;
+  background:#15251b;color:#c5e2cd;border:1px solid #2b4132;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-affiliate{
+  background:#1c3825;color:#a9edbc;border-color:#335840;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-cta:hover{
+  background:#233d2a;color:#e8f0e9;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-cta span:first-child{
+  flex:none;line-height:1;font-size:17px;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-cta span:last-child{
+  min-width:0;overflow-wrap:anywhere;
+}
+@container (max-width:640px){
+ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:340px){
+ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{grid-template-columns:minmax(0,1fr)}
+}
