@@ -1,3 +1,4 @@
+import { registerStoreSearch } from './store-search.mjs';
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
@@ -106,6 +107,7 @@ registerReportExport(app,{insights,getListings,serverMonitor,db,storage,requireA
 registerSupportMail(app,{db,storage,saveDb});
 const getAllListings = createListingCache(__dirname,true);
 registerMasterListings(app, db, saveDb, requireAuth, getAllListings);
+registerStoreSearch(app, requireAuth);
 if (!db.analyticsCounts) {
   db.analyticsCounts = {};
   for (const row of db.analytics) {
