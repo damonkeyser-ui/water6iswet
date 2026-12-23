@@ -1,0 +1,28 @@
+name: Backend dependency audit
+on:
+  pull_request:
+    paths:
+      - 'owner-backend/package.json'
+      - 'owner-backend/package-lock.json'
+      - '.github/workflows/backend-dependency-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: owner-backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve dependencies without running package scripts
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Check production dependencies
+        run: npm audit --omit=dev --audit-level=high
