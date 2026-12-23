@@ -1,3 +1,4 @@
+import { resolveSessionUser } from './session-security.mjs';
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
@@ -161,15 +162,7 @@ function ensureMasterSeed() {
 }
 ensureMasterSeed();
 function resolveRole() { return 'user'; }
-function authUser(req) {
-  const h = req.headers.authorization || '';
-  const token = h.startsWith('Bearer ') ? h.slice(7) : req.headers['x-session-token'];
-  if (!token) return null;
-  const sess = db.sessions[token];
-  if (!sess) return null;
-  if (sess.expiresAt && Date.now() > sess.expiresAt) { delete db.sessions[token]; return null; }
-  return db.users.find((u) => u.id === sess.userId) || null;
-}
+function authUser(req) { return resolveSessionUser(req,db); }
 function requireAuth(req, res) {
   const u = authUser(req);
   if (!u) { res.status(401).json({ error: 'Login required' }); return null; }
