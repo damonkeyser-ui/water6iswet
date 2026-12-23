@@ -1,9 +1,11 @@
+import { resolveSessionUser } from './session-security.mjs';
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import { openStore } from './storage.mjs';
+import { installTurnstile } from './turnstile.mjs';
 import { createListingCache } from './listings.mjs';
 import { registerPromotions } from './promotions.mjs';
 import { registerBilling, entitled } from './billing.mjs';
@@ -33,6 +35,7 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 app.set('trust proxy', 1);
 installSecurity(app, cors);
 app.use(express.json({ limit: '256kb' }));
+installTurnstile(app);
 app.use(express.static(path.join(__dirname, 'public')));
 // Record only aggregate login outcomes; never capture credentials or addresses.
 app.use('/api/auth/login',(req,res,next)=>{
@@ -160,15 +163,7 @@ function ensureMasterSeed() {
 }
 ensureMasterSeed();
 function resolveRole() { return 'user'; }
-function authUser(req) {
-  const h = req.headers.authorization || '';
-  const token = h.startsWith('Bearer ') ? h.slice(7) : req.headers['x-session-token'];
-  if (!token) return null;
-  const sess = db.sessions[token];
-  if (!sess) return null;
-  if (sess.expiresAt && Date.now() > sess.expiresAt) { delete db.sessions[token]; return null; }
-  return db.users.find((u) => u.id === sess.userId) || null;
-}
+function authUser(req) { return resolveSessionUser(req,db); }
 function requireAuth(req, res) {
   const u = authUser(req);
   if (!u) { res.status(401).json({ error: 'Login required' }); return null; }
