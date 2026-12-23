@@ -2,6 +2,19 @@
 
 Last reviewed 2026-12-22. This checklist tracks Water6iswet only. Keep credentials and user records out of GitHub.
 
+## Follow-up review · 2026-12-23
+
+- [ ] Bird email: configure the verified sender as `AUTH_EMAIL_FROM`. Render lists `BIRD_API_KEY` and `SUPPORT_EMAIL_TO`; actual delivery remains untested.
+- [ ] Durable storage: configure `DATABASE_URL` after recovering and verifying existing data. Render's service-level variable list does not include it.
+- [ ] Turnstile: finish the draft integration after backup, configure keys privately, and test server-side verification.
+- [ ] Cloudflare firewall: verify protections on the intended domain and identify coverage gaps for the separate Render API.
+- [ ] Verify secure session expiry, revocation, authorization and login rate limits.
+- [ ] Enable and verify dependency scanning, security alerts and secret rotation procedures.
+- [ ] Review master MFA when ready. Provider MFA remains an optional account-owner action.
+- [ ] Verify encrypted backups and restoration before any Render restart or deployment.
+
+Render auto-deploys commits to main. Keep production changes on hold until the live file-store recovery is verified. Never store credentials or account records in GitHub.
+
 ## Critical before accepting members
 
 - [ ] Recover a consistent private copy of the live Render file store. The running service reports file storage and the free instance has no shell access. Ask Render support about recovery without a restart. No full live backup has been verified yet.
