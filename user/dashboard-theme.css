@@ -1,7 +1,7 @@
 /* Water6iswet account experience. Scoped to the member dashboard and its preview. */
 body.user-dashboard-theme:not(.w6-master-view){
  --w6-bg:#0b0f0c;--w6-panel:#101913;--w6-raised:#152119;--w6-line:#26352a;
- --w6-text:#e8f0e9;--w6-muted:#a1b3a4;--w6-green:#22c55e;--w6-bright:#4ade80;
+ --w6-text:#e8f0e9;--w6-muted:#a1b3a4;--w6-green:#22c55e;--w6-bright:#22c55e;
  background:var(--w6-bg);color:var(--w6-text);
  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
  -webkit-text-size-adjust:100%;text-size-adjust:100%;
@@ -120,7 +120,7 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-top .mobile-brand{display:no
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell{grid-template-columns:244px minmax(0,1fr)}
 body.user-dashboard-theme:not(.w6-master-view) .hub-sidebar{background:#0e1510;border-right:1px solid #233127}
 body.user-dashboard-theme:not(.w6-master-view) .hub-nav button{position:relative;min-height:48px;border-radius:10px}
-body.user-dashboard-theme:not(.w6-master-view) .hub-nav button.on{background:#183722;color:#56e487}
+body.user-dashboard-theme:not(.w6-master-view) .hub-nav button.on{background:#183722;color:#22c55e}
 body.user-dashboard-theme:not(.w6-master-view) .hub-nav button.on::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:#22c55e;border-radius:4px}
 body.user-dashboard-theme:not(.w6-master-view) .hub-content{max-width:1320px}
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,30%);align-items:center;gap:0;padding:0;min-height:200px;background:linear-gradient(110deg,#14281a,#101b13 70%);border:1px solid #2a4330;border-radius:18px;overflow:hidden}
@@ -149,7 +149,7 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .personal-panel-head h
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .personal-icon{background:#203a27;width:36px;height:36px}
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .personal-icon.blue{background:#19382c}
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-card{background:linear-gradient(105deg,#182d1c,#101a13);border:1px solid #304a35;padding:18px 20px}
-body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-cta{background:#1d3824;color:#65e58a;border:0}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-cta{background:#1d3824;color:#22c55e;border:0}
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .section-head{border-bottom:1px solid #26352a;padding-bottom:8px;margin:25px 0 12px}
 @media(max-width:1000px){
  body.user-dashboard-theme:not(.w6-master-view) .hub-shell{grid-template-columns:210px minmax(0,1fr)}
@@ -262,7 +262,7 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .primary{background:#2
 /* Dashboard controls and non-interactive surfaces */
 body.user-dashboard-theme .master-shell :is(section,article,div,h1,h2,h3,p,svg):focus{outline:none!important;box-shadow:none!important}
 body.user-dashboard-theme :is(.master-shell,.hub-shell,.bottom-nav) :is(button,a,summary,select){touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:rgba(74,222,128,.18)}
-body.user-dashboard-theme :is(.master-shell,.hub-shell,.bottom-nav) :is(button,a,summary,select,input,textarea):focus-visible{outline:2px solid #4ade80!important;outline-offset:2px}
+body.user-dashboard-theme :is(.master-shell,.hub-shell,.bottom-nav) :is(button,a,summary,select,input,textarea):focus-visible{outline:2px solid #22c55e!important;outline-offset:2px}
 body.user-dashboard-theme .profile-form select{width:100%;min-height:44px;background:#101a14;color:#e8f0e9;border:1px solid #345441;border-radius:10px;padding:10px;font:inherit}
 @media(max-width:760px){
  body.user-dashboard-theme .hub-shell :is(button,select,input,textarea){font-size:16px}
@@ -282,7 +282,7 @@ body.user-dashboard-theme .master-shell :is(.is-alert.warn,.is-issue) :is(strong
 
 /* Capacity and alert cards */
 body.user-dashboard-theme .master-shell #server-overview .ph-card.ph-advice{
- border:1px solid #35b968!important;border-left-width:1px!important
+ border:1px solid #22c55e!important;border-left-width:1px!important
 }
 body.user-dashboard-theme .master-shell :is(.is-alert.warn,.is-issue){
  border:1px solid #29382f!important;background:#171c18;color:#ff9b9b
@@ -368,7 +368,7 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.bleaf-socials a,.
 
 /* B-Leaf links */
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-affiliate{background:#1a3523;color:#a9edbc;border-color:#335840}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-affiliate{background:#1a3523;color:#22c55e;border-color:#335840}
 @media(max-width:520px){body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{width:100%}body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions a{flex:1 1 auto;width:auto;white-space:normal;text-align:center}}
 
 /* Keep the B-Leaf card and its actions aligned at every card width. */
@@ -394,7 +394,7 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-
   background:#15251b;color:#c5e2cd;border:1px solid #2b4132;
 }
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-affiliate{
-  background:#1c3825;color:#a9edbc;border-color:#335840;
+  background:#1c3825;color:#22c55e;border-color:#335840;
 }
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-cta:hover{
   background:#233d2a;color:#e8f0e9;
@@ -423,7 +423,7 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-
   display:flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;
   width:100%;min-width:0;min-height:48px;padding:8px 10px;text-align:center;white-space:normal;
   font:700 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:#1d3824;color:#86efac;border:0;border-radius:10px;cursor:pointer;text-decoration:none;
+  background:#1d3824;color:#22c55e;border:0;border-radius:10px;cursor:pointer;text-decoration:none;
 }
 body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-cta:hover{background:#264a30}
 #bleaf-browser-dialog{box-sizing:border-box;width:min(360px,calc(100% - 28px));padding:18px;border:1px solid #365640;border-radius:14px;background:#101a14;color:#e8f0e9;color-scheme:dark;font:14px/1.45 system-ui}
@@ -431,7 +431,7 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-
 #bleaf-browser-dialog h2{margin:0;font-size:19px;color:#e8f0e9}
 #bleaf-browser-dialog p{color:#a7bbaa;margin:8px 0 14px}
 #bleaf-browser-dialog .bleaf-browser-actions{display:flex;gap:8px;flex-wrap:wrap}
-#bleaf-browser-dialog .bleaf-browser-actions>*{border:0;border-radius:9px;padding:9px 12px;font:700 13px/1.3 system-ui;text-decoration:none;background:#203426;color:#b6efbf;cursor:pointer}
+#bleaf-browser-dialog .bleaf-browser-actions>*{border:0;border-radius:9px;padding:9px 12px;font:700 13px/1.3 system-ui;text-decoration:none;background:#203426;color:#22c55e;cursor:pointer}
 #bleaf-browser-dialog .bleaf-browser-actions a{background:#22c55e;color:#052e16}
 @media(max-width:520px){
  body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{grid-template-columns:minmax(0,1fr)}
@@ -446,3 +446,20 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-
 
 /* Used to prevent unstyled account screens during navigation. */
 :root{--w6-theme-css-ready:1}
+
+/* Match the map's selected All countries green across both dashboards. */
+body.user-dashboard-theme{--w6-dashboard-green:#22c55e;--w6-on-green:#0b0f0c}
+body.user-dashboard-theme .hub-shell :is(.hub-nav button.on,.primary),
+body.user-dashboard-theme .bottom-nav button.on,
+body.user-dashboard-theme .master-shell :is(.master-tabs button[aria-pressed=true],.master-menu-toggle[aria-expanded=true],.master-menu-link[aria-current=page],.master-explore[aria-pressed=true]),
+body.user-dashboard-theme :is(#insight-studio,#server-overview,.w6-command,.w6-brief,.w6-export) button[aria-pressed=true]:not(.danger){
+ background:var(--w6-dashboard-green)!important;color:var(--w6-on-green)!important;
+ -webkit-text-fill-color:currentColor!important;border-color:var(--w6-dashboard-green)!important;
+}
+body.user-dashboard-theme .master-shell :is(.master-heading span,.master-brand .map-brand-six),
+body.user-dashboard-theme .hub-shell :is(.eyebrow,.side-label,.map-brand-six){
+ color:var(--w6-dashboard-green)!important;
+}
+body.user-dashboard-theme :is(.hub-shell,.master-shell,#insight-studio,#server-overview) :is(button,a,input,select,textarea):focus-visible{
+ outline-color:var(--w6-dashboard-green)!important;
+}
