@@ -10,7 +10,9 @@
   function getToken() {
     try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
   }
+  var verified = null, checking = null;
   function setSession(token, user) {
+    if (getToken() !== (token || '')) { verified = null; checking = null; }
     try {
       if (token) localStorage.setItem(TOKEN_KEY, token);
       else localStorage.removeItem(TOKEN_KEY);
@@ -98,6 +100,7 @@
   async function login(email, password) {
     var data = await request('/api/auth/login', { method: 'POST', body: { email: email, password: password } });
     setSession(data.token, data.user);
+    if (data.token && data.user) verified = {token:data.token,user:data.user,at:Date.now()};
     try { await mergeGuest(); } catch (_) {}
     return data.user;
   }
@@ -105,15 +108,27 @@
     try { await request('/api/auth/logout', { method: 'POST' }); } catch (_) {}
     setSession(null, null);
   }
-  async function me(strict) {
-    if (!getToken()) return null;
-    try {
-      var data = await request('/api/auth/me');
-      setSession(getToken(), data.user);
-      try { await mergeGuest(); } catch (_) {}
-      return data.user;
-    } catch (e) {
-      if (e.status === 401) { setSession(null, null); return null; }
+  async function me(strict, reuse) {
+    var token = getToken();
+    if (!token) return null;
+    // Only reuse a recently server-verified identity for rendering account screens.
+    // Every protected API request still carries the token for server authorization.
+    if (reuse && verified && verified.token === token && Date.now() - verified.at < 60000) return verified.user;
+    if (!checking || checking.token !== token) {
+      var promise = (async function () {
+        var data = await request('/api/auth/me');
+        if (getToken() !== token) return null;
+        setSession(token, data.user);
+        if (data.user) verified = {token:token,user:data.user,at:Date.now()};
+        try { await mergeGuest(); } catch (_) {}
+        return data.user;
+      })();
+      checking = {token:token,promise:promise};
+      promise.finally(function () { if (checking && checking.promise === promise) checking = null; }).catch(function () {});
+    }
+    try { return await checking.promise; }
+    catch (e) {
+      if (e.status === 401) { if (getToken() === token) setSession(null, null); return null; }
       if (strict) throw e;
       return null;
     }
