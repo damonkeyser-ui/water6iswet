@@ -63,7 +63,7 @@
   function render(host,label,detail,section){
     if(!document.getElementById('w6-detail-guide-style')){
       const style=document.createElement('style');style.id='w6-detail-guide-style';
-      style.textContent='.w6-detail-guide{display:grid;gap:8px;margin:14px 0;padding:12px;border:1px solid #304237;border-radius:12px;background:#142019;color:#e8f0e9}.w6-detail-guide div{display:grid;gap:3px}.w6-detail-guide strong{font:700 13px/1.4 system-ui;color:#a8edbc}.w6-detail-guide p{margin:0!important;font:13px/1.5 system-ui;color:#c0d0c4}.w6-detail-guide div:nth-child(3) strong{color:#ffb59d}';
+      style.textContent='.w6-detail-guide{display:grid;gap:8px;margin:14px 0;padding:12px;border:1px solid #304237;border-radius:12px;background:#102016;color:#e8f0e9}.w6-detail-guide div{display:grid;gap:3px}.w6-detail-guide strong{font:700 13px/1.4 system-ui;color:#abcab3}.w6-detail-guide p{margin:0!important;font:13px/1.5 system-ui;color:#c0d0c4}.w6-detail-guide div:nth-child(3) strong{color:#ffb59d}';
       document.head.append(style);
     }
     const [definition,interpretation,caution,action]=get(label,detail,section);

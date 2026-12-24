@@ -1,0 +1,72 @@
+/* Forest-green styling for the master workspace and its dialogs. */
+.master-shell,#insight-studio,#server-overview,.w6-command,.w6-brief,.w6-export,
+dialog.w6-insight-dialog,dialog.ph-dialog,dialog.w6-listing-editor{
+  --master-bg:#0b140e;
+  --master-panel:#101e15;
+  --master-raised:#16291c;
+  --master-selected:#19482a;
+  --master-line:#2b4232;
+  --master-accent:#338653;
+  --master-text:#e1eae3;
+  --master-muted:#a1b5a6;
+  color:var(--master-text);
+  color-scheme:dark;
+}
+.master-shell{background:var(--master-bg)!important}
+.master-shell .master-header,.master-shell .master-bars{border-color:var(--master-line)!important}
+.master-shell :is(.master-tile,.master-chart),#insight-studio :is(.is-panel,.is-tile),
+#server-overview .ph-card,.w6-command-card,.w6-brief,.w6-export-card{
+  background:var(--master-panel,#101e15)!important;
+  border-color:var(--master-line,#2b4232)!important;
+}
+.master-shell :is(.master-heading span,.master-brand .map-brand-six),
+#insight-studio :is(.is-kicker,.is-tile-hint,.is-read,.is-badge,.is-tag),
+#server-overview :is(.ph-kpi-hint,.ph-readout,.ph-icon,.ph-pill),
+.w6-brief-kicker,.w6-command .w6-command-muted{
+  color:#abcab3!important;
+}
+#insight-studio{--is-green:#338653!important;--is-bg:#0b140e!important;--is-line:#2b4232!important}
+#server-overview{--p-green:#338653!important;--p-bg:#0b140e!important;--p-line:#2b4232!important}
+.master-shell :is(.master-bar,.master-fill),#insight-studio .is-track i,
+.w6-command-bar i{background:#338653!important}
+.master-shell :is(.master-track,.master-bars),#insight-studio .is-track{border-color:#2b4232!important}
+.master-shell :is(.master-tabs button,.master-menu-toggle,.master-menu-link,.master-explore,.master-header>div a,.master-header button),
+#insight-studio button:not(.is-tile),#server-overview button,
+.w6-command button,.w6-brief button,.w6-export button,
+dialog.w6-insight-dialog button,dialog.ph-dialog button,dialog.w6-listing-editor button:not(.danger){
+  background:#14251a!important;color:#dce8df!important;-webkit-text-fill-color:currentColor!important;
+  border-color:#304938!important;box-shadow:none!important;
+}
+.master-shell :is(.master-tabs button,.master-menu-toggle,.master-menu-link,.master-explore,.master-header>div a,.master-header button):hover,
+#insight-studio button:hover,#server-overview button:hover,.w6-command button:hover,.w6-brief button:hover,
+.w6-export button:hover,dialog.w6-insight-dialog button:hover,dialog.ph-dialog button:hover,
+dialog.w6-listing-editor button:not(.danger):hover{
+  background:#1c3623!important;color:#e4eee6!important;
+}
+.master-shell :is(.master-tabs button[aria-pressed=true],.master-menu-toggle[aria-expanded=true],.master-menu-link[aria-current=page],.master-explore[aria-pressed=true]),
+#insight-studio button:is([aria-pressed=true],[aria-selected=true],[aria-current=page]):not(.is-tile),
+#server-overview button[aria-pressed=true],.w6-command button[aria-pressed=true],
+dialog.w6-listing-editor button.primary,dialog.w6-listing-editor a.google-link{
+  background:#19482a!important;color:#e1eee4!important;-webkit-text-fill-color:currentColor!important;
+  border-color:#2d6a40!important;box-shadow:none!important;
+}
+#insight-studio button.is-tile{background:#101e15!important;border-color:#2b4232!important}
+#insight-studio button.is-tile:hover{background:#182b1e!important;border-color:#376143!important}
+dialog.w6-insight-dialog,dialog.ph-dialog,dialog.w6-listing-editor{
+  background:#0b140e!important;color:#e1eae3!important;border-color:#304938!important;
+}
+.w6-detail-guide{
+  background:#102016!important;border-color:#2b4232!important;color:#e1eae3!important;
+}
+.w6-detail-guide strong{color:#abcab3!important}
+.w6-detail-guide p{color:#b8c9bd!important}
+.w6-detail-guide div:nth-child(3) strong{color:#ffb59d!important}
+dialog.w6-listing-editor button.danger{background:#9c2025!important;color:#fff!important}
+dialog.w6-insight-dialog :is(.is-kicker,.is-read,.is-tag),
+dialog.ph-dialog .ph-muted{color:#abcab3!important}
+.master-shell :is(button,a,input,select,textarea):focus-visible,
+dialog.w6-insight-dialog :is(button,input):focus-visible,dialog.ph-dialog button:focus-visible,
+dialog.w6-listing-editor :is(button,input,select,textarea,a):focus-visible{
+  outline:2px solid #8eb99a!important;outline-offset:2px!important;
+}
+.master-shell .is-alert.warn,#insight-studio .is-alert.warn{border-color:#a52830!important}

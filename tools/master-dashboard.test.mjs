@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('master dashboard scripts parse',()=>{
-  for(const p of ['management/detail-guide.js','management/store-discovery.js','management/insight-studio.js','management/server-overview.js']){
+  for(const p of ['management/detail-guide.js','management/insight-studio.js','management/server-overview.js']){
     assert.doesNotThrow(()=>new vm.Script(read(p),{filename:p}));
   }
 });
@@ -22,10 +22,19 @@ test('master dashboard loads guidance before the dashboard',()=>{
   assert.ok(read('management/insight-studio.js').includes('W6DetailGuide'));
   assert.ok(read('management/server-overview.js').includes('W6DetailGuide'));
 });
-test('new store notice keeps clear action and master-only search',()=>{
+test('new store notice retains clear action without search controls',()=>{
   const html=read('index.html'),start=html.indexOf('function newStoresHelpHtml'),part=html.slice(start,start+1800);
   assert.ok(part.includes('New stores are updated daily and will show here.'));
   assert.ok(part.includes('<strong style="color:var(--text)">Clear all</strong>'));
   assert.ok(!part.includes('<strong style="color:var(--text)">✕</strong>'));
-  assert.ok(part.includes('window.w6CanManageMap?'));
+  for(const path of ['index.html','user/dashboard.html','management/insight-studio.js']){
+    assert.doesNotMatch(read(path),/store-discovery|W6StoreDiscovery|data-w6-discovery|Search new stores/);
+  }
+});
+test('master and details load the forest green theme',()=>{
+  assert.match(read('user/dashboard.html'),/master-dark\.css/);
+  assert.match(read('management/analytics.html'),/master-dark\.css/);
+  const css=read('management/master-dark.css');
+  assert.match(css,/dialog\.w6-insight-dialog/);
+  assert.match(css,/--master-selected:#19482a/);
 });
