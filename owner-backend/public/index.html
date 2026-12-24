@@ -1629,7 +1629,6 @@
         border-radius: 0;
         box-shadow: none;
         overflow: hidden;
-        transition: max-height 0.28s ease;
         background: var(--elev);
         pointer-events: none;
       }
@@ -3694,9 +3693,6 @@
     /* ---- Mobile sheet: square corners, bigger drag zones ---- */
     @media (max-width: 800px) and (orientation: portrait) {
       /* Closed = completely gone: no strip under the map, nothing covering the List button */
-      .sidebar {
-        transition: max-height 0.28s ease, min-height 0.28s ease, visibility 0s linear 0.28s !important;
-      }
       .sidebar:not(.open):not(.half-open) {
         min-height: 0 !important; max-height: 0 !important;
         visibility: hidden !important; pointer-events: none !important;
@@ -3705,7 +3701,6 @@
         padding-bottom: env(safe-area-inset-bottom, 0px) !important;
         visibility: visible;
         border-top: none !important;
-        transition: max-height 0.28s ease, visibility 0s !important;
       }
       /* Fully open: ALWAYS fill the whole map area, even when the result
          list is short — the sheet must never shrink and leave a map gap. */
