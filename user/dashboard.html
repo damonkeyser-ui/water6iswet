@@ -13,7 +13,7 @@ addEventListener('pageshow',async function(e){
  }catch(err){location.reload()}
 });
 </script>
-<link rel="stylesheet" href="account-hub.css?v=16"><link rel="stylesheet" href="../shop-feature.css?v=2"><script src="../owner-config.js?v=3"></script><script src="../auth-client.js?v=6"></script><script src="../shop-feature.js" defer></script><script src="../management/listing-editor.js?v=3" defer></script><script src="visit-regions.js?v=1"></script><script src="master-dashboard.js?v=41" defer></script><script src="provinces.js" defer></script><script src="account-hub.js?v=29" defer></script><script src="../site-tools.js?v=3" defer></script><link rel="stylesheet" href="dashboard-theme.css?v=21"><link rel="stylesheet" href="visit-regions.css?v=1"><style id="map-wordmark-style">
+<link rel="stylesheet" href="account-hub.css?v=16"><link rel="stylesheet" href="../shop-feature.css?v=2"><script src="../owner-config.js?v=3"></script><script src="../auth-client.js?v=6"></script><script src="../shop-feature.js" defer></script><script src="../management/listing-editor.js?v=3" defer></script><script src="visit-regions.js?v=2"></script><script src="master-dashboard.js?v=41" defer></script><script src="provinces.js" defer></script><script src="account-hub.js?v=30" defer></script><script src="../site-tools.js?v=3" defer></script><link rel="stylesheet" href="dashboard-theme.css?v=22"><link rel="stylesheet" href="visit-regions.css?v=2"><style id="map-wordmark-style">
 .map-wordmark{display:inline-flex!important;align-items:center;gap:0!important;text-decoration:none!important;color:#fff!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.2;white-space:nowrap}
 .hub-brand.map-wordmark{background:transparent!important;border-radius:0!important;padding:0!important;font-size:18px!important}
 .hub-brand.map-wordmark .map-brand-six,.mobile-brand.map-wordmark .map-brand-six{display:inline!important;background:transparent!important;color:#22c55e!important;border-radius:0!important;padding:0!important;font-size:inherit!important}
@@ -51,11 +51,14 @@ addEventListener('pageshow',async function(e){
 </aside>
 <dialog id="bleaf-browser-dialog" aria-labelledby="bleaf-browser-title">
   <h2 id="bleaf-browser-title">Open my link in your browser</h2>
-  <p>Continue to the B-Leaf website in your browser.</p>
+  <p>Open the B-Leaf link in your browser. If it stays inside the app, copy the link and paste it into Safari or Chrome.</p>
   <div class="bleaf-browser-actions">
+    <a href="https://b-leaf.co.za/" target="_blank" rel="external noopener noreferrer" data-bleaf-confirm>Open B-Leaf ↗</a>
+    <button type="button" id="bleaf-browser-copy">Copy link</button>
     <button type="button" id="bleaf-browser-cancel">Cancel</button>
-    <a href="https://b-leaf.co.za/" target="_blank" rel="noopener noreferrer" data-bleaf-confirm>Open in browser ↗</a>
   </div>
+  <p id="bleaf-copy-status" role="status" hidden></p>
+  <input id="bleaf-copy-url" aria-label="B-Leaf link" value="https://b-leaf.co.za/" readonly hidden>
 </dialog>
 <div class="section-head"><h2>Quick actions</h2></div><div class="actions"><button data-page="profile"><span class="hub-emoji" aria-hidden="true">👤</span><span>Edit profile</span></button><button data-page="report"><span class="hub-emoji" aria-hidden="true">🛠️</span><span>Report an issue</span></button></div>
 <div class="section-head"><h2>Recent places</h2><button data-page="saved">View favourites →</button></div><div id="recent" class="place-list"></div><div class="section-head"><h2>Recent visits</h2><button data-page="visits">View visits →</button></div><div id="recent-visits" class="place-list"></div></section>

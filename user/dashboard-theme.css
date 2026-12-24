@@ -436,3 +436,12 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-
 @media(max-width:520px){
  body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Keep the browser confirmation actions aligned on small screens. */
+#bleaf-browser-dialog .bleaf-browser-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#bleaf-browser-dialog .bleaf-browser-actions>*{display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;box-sizing:border-box;text-align:center}
+#bleaf-browser-dialog .bleaf-browser-actions a{grid-column:1/-1}
+#bleaf-browser-dialog #bleaf-copy-url{box-sizing:border-box;width:100%;margin-top:6px;padding:8px;border:1px solid #365640;border-radius:8px;background:#101a14;color:#e8f0e9}
+#bleaf-browser-dialog [hidden]{display:none!important}
+html,body,.hub-shell,.hub-shell [data-panel],.master-shell{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+@view-transition{navigation:none}
