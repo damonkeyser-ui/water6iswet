@@ -10,6 +10,8 @@
     if(document.getElementById('w6-bleaf-dialog'))return;
     const dialog=document.createElement('dialog');
     dialog.id='w6-bleaf-dialog';
+    dialog.tabIndex=-1;
+    dialog.setAttribute('autofocus','');
     dialog.setAttribute('aria-labelledby','w6-bleaf-title');
     dialog.setAttribute('aria-describedby','w6-bleaf-description');
     dialog.innerHTML='<h2 id="w6-bleaf-title">Open link in your browser</h2>'+
@@ -38,5 +40,6 @@
     },{once:true});
     document.body.append(dialog);
     dialog.showModal();
+    dialog.focus({preventScroll:true});
   });
 })();
