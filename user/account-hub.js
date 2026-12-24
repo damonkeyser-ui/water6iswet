@@ -20,28 +20,6 @@ window.W6MountAccountHub = async function(){
  window.addEventListener('w6-dashboard-dispose',()=>lifecycle.abort(),{once:true,signal:lifecycle.signal});
  const $=id=>document.getElementById(id), panels=[...document.querySelectorAll('[data-panel]')];
  const message=(text)=>{const el=$('hub-message');el.textContent=text;el.hidden=!text};
- const browserDialog=$('bleaf-browser-dialog'),browserButton=document.querySelector('[data-bleaf-browser]');
- if(browserDialog&&browserButton){
-   browserButton.onclick=()=>{
-     $('bleaf-copy-status').hidden=true;$('bleaf-copy-url').hidden=true;
-     browserDialog.showModal();
-   };
-   $('bleaf-browser-copy').onclick=async()=>{
-     const input=$('bleaf-copy-url'),status=$('bleaf-copy-status');
-     try{
-       if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
-       await navigator.clipboard.writeText(input.value);
-       status.textContent='Link copied. Paste it into your browser.';input.hidden=true;
-     }catch{
-       input.hidden=false;input.focus();input.select();
-       status.textContent='Select and copy this link into your browser.';
-     }
-     status.hidden=false;
-   };
-   $('bleaf-browser-cancel').onclick=()=>browserDialog.close();
-   browserDialog.querySelector('[data-bleaf-confirm]').addEventListener('click',()=>browserDialog.close());
-   browserDialog.addEventListener('close',()=>browserButton.focus({preventScroll:true}));
- }
  const guest=new URLSearchParams(location.search).get('guest')==='1';
  let user;
  try{user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',province:W6Auth.guestData().prefs?.province||'',email:'',role:'guest'}:await W6Auth.me(true,true)}

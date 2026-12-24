@@ -3,7 +3,7 @@
   // Reserved analytics channel. It is outside the map's store ID range.
   const BLEAF_CHANNEL=999999999;
   function track(event){
-    const link=event.target.closest?.('a[href]');if(!link)return;
+    const link=event.target.closest?.('a[href]');if(!link||link.hasAttribute('data-bleaf-browser'))return;
     let url;try{url=new URL(link.href,location.href)}catch{return}
     if(!['b-leaf.co.za','www.b-leaf.co.za'].includes(url.hostname.toLowerCase()))return;
     const base=(window.W6_OWNER_API||'').replace(/\/$/,'');if(!base)return;

@@ -98,7 +98,7 @@
     });
     if (existing) return Promise.resolve();
     var promise = new Promise(function (resolve, reject) {
-      var s = document.createElement('script'); s.src = src;
+      var s = document.createElement('script'); s.async = false; s.src = src;
       s.dataset.w6DeferredMount = '1';
       s.onload = resolve;
       s.onerror = function () { s.remove(); rt.scripts.delete(k); reject(Error('Script unavailable')); };
@@ -123,8 +123,34 @@
     if (mount) { mount.remove(); mount = null; }
     document.body.classList.remove('user-dashboard-theme', 'w6-master-view');
   }
+  function prepareDashboard() {
+    if (mode !== 'map') return Promise.resolve();
+    if (rt.preparation) return rt.preparation;
+    var url = new URL('user/dashboard.html', base).href;
+    rt.preparation = html(url).then(function (source) {
+      var doc = new DOMParser().parseFromString(source, 'text/html');
+      var styles = Array.from(doc.querySelectorAll('head link[rel="stylesheet"],head style'));
+      var scripts = Array.from(doc.querySelectorAll('head script[src]')).map(function (s) {
+        return new URL(s.getAttribute('src'), url).href;
+      });
+      // Fetch account assets without executing scripts or changing the map view.
+      var downloads = scripts.filter(function (src) {
+        var u = new URL(src);
+        return u.origin === location.origin && !Array.from(document.scripts).some(function (s) {
+          return s.src && new URL(s.src).pathname === u.pathname;
+        });
+      }).map(function (src) {
+        return fetch(src, {credentials:'same-origin', cache:'force-cache', priority:'low'})
+          .then(function (r) { if (!r.ok) throw Error('Asset unavailable'); return r.arrayBuffer(); });
+      });
+      return Promise.all(styles.map(function (s) { return loadStyle(s, url); }).concat(downloads));
+    }).catch(function () { rt.preparation = null; });
+    return rt.preparation;
+  }
   async function dashboard(url, options, ticket) {
-    var source = await html(url);
+    var identity = window.W6Auth?.getToken() && new URL(url).searchParams.get('guest') !== '1'
+      ? W6Auth.me(true, true) : Promise.resolve(null);
+    var source = (await Promise.all([html(url), identity]))[0];
     if (ticket !== rt.serial) return;
     var doc = new DOMParser().parseFromString(source, 'text/html');
     if (!doc.querySelector('.hub-shell')) throw Error('Dashboard unavailable');
@@ -133,16 +159,9 @@
       return new URL(s.getAttribute('src'), url).href;
     });
     resolveAttributes(doc.body, url);
-    // Prepare assets while the current screen remains visible.
-    await Promise.all(styles.map(function (s) { return loadStyle(s, url); }));
-    for (var i = 0; i < scripts.length; i++) {
-      if (ticket !== rt.serial) return;
-      await loadScript(scripts[i]);
-    }
-    if (ticket !== rt.serial) return;
-    // Verify identity and applied styles before replacing the current screen.
-    if (window.W6Auth?.getToken() && new URL(url).searchParams.get('guest') !== '1')
-      await W6Auth.me(true, true);
+    // Download scripts and styles together. Ordered script execution preserves dependencies.
+    await Promise.all(styles.map(function (s) { return loadStyle(s, url); })
+      .concat(scripts.map(loadScript)));
     if (ticket !== rt.serial) return;
     setDashboardStyles(true);
     try { await stylesReady(ticket); }
@@ -206,6 +225,21 @@
     // A standalone account or sign-in page has no map instance to resume.
     // Load the real map document instead of replacing the current document in place.
     location.replace(url);
+  }
+  if (mode === 'map') {
+    function warmAccount() { prepareDashboard().catch(function () {}); }
+    function scheduleAccount() {
+      if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || '')) return;
+      if (window.requestIdleCallback) requestIdleCallback(warmAccount, {timeout:3000});
+      else setTimeout(warmAccount, 1200);
+    }
+    if (document.readyState === 'complete') scheduleAccount();
+    else window.addEventListener('load', scheduleAccount, {once:true});
+    ['pointerenter','pointerdown','focusin','touchstart'].forEach(function (type) {
+      document.addEventListener(type, function (event) {
+        if (event.target?.closest?.('#w6-profile-btn')) warmAccount();
+      }, {capture:true, passive:true});
+    });
   }
   history.replaceState(Object.assign({}, history.state || {}, {w6Soft:true}), '', location.href);
   window.W6SoftNav = {go:go, stylesReady:stylesReady, isMounted:function () { return !!mount; },

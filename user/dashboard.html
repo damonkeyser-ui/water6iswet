@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" class="account-pending"><head>
-<script src="./soft-navigation.js?v=5" data-w6-navigation="dashboard"></script>
+<script src="./soft-navigation.js?v=6" data-w6-navigation="dashboard"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0f0c"><title>My space · water6iswet</title>
 <style>
 html{background:#0b120e}
@@ -21,7 +21,7 @@ addEventListener('pageshow',async function(e){
  }catch(err){W6SoftNav.go(location.href,{replace:true})}
 });
 </script>
-<link rel="stylesheet" href="account-hub.css?v=18"><link rel="stylesheet" href="../shop-feature.css?v=2"><script src="../owner-config.js?v=3"></script><script src="../auth-client.js?v=7"></script><script src="../shop-feature.js" defer></script><script src="../management/listing-editor.js?v=3" defer></script><script src="visit-regions.js?v=2"></script><script src="../management/detail-guide.js?v=2" defer></script><script src="master-dashboard.js?v=45" defer></script><script src="provinces.js" defer></script><script src="account-hub.js?v=35" defer></script><script src="../site-tools.js?v=3" defer></script><link rel="stylesheet" href="dashboard-theme.css?v=26"><link rel="stylesheet" href="../management/master-dark.css?v=4"><link rel="stylesheet" href="visit-regions.css?v=2"><style id="map-wordmark-style">
+<link rel="stylesheet" href="account-hub.css?v=18"><link rel="stylesheet" href="../shop-feature.css?v=2"><script src="../owner-config.js?v=3"></script><script src="../auth-client.js?v=7"></script><script src="../shop-feature.js" defer></script><script src="../management/listing-editor.js?v=3" defer></script><script src="visit-regions.js?v=2"></script><script src="../management/detail-guide.js?v=2" defer></script><script src="master-dashboard.js?v=45" defer></script><script src="provinces.js" defer></script><script src="account-hub.js?v=36" defer></script><script src="../site-tools.js?v=4" defer></script><link rel="stylesheet" href="dashboard-theme.css?v=27"><link rel="stylesheet" href="../management/master-dark.css?v=4"><link rel="stylesheet" href="visit-regions.css?v=2"><style id="map-wordmark-style">
 .map-wordmark{display:inline-flex!important;align-items:center;gap:0!important;text-decoration:none!important;color:#fff!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.2;white-space:nowrap}
 .hub-brand.map-wordmark{background:transparent!important;border-radius:0!important;padding:0!important;font-size:18px!important}
 .hub-brand.map-wordmark .map-brand-six,.mobile-brand.map-wordmark .map-brand-six{display:inline!important;background:transparent!important;color:#22c55e!important;border-radius:0!important;padding:0!important;font-size:inherit!important}
@@ -35,7 +35,8 @@ addEventListener('pageshow',async function(e){
 .visit-history .visit-record-copy small{color:#9fb5a5}
 .visit-history .visit-badge{background:#19462a;color:#22c55e;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700}
 .visit-history .visit-map-label{color:#22c55e;font-size:12px;font-weight:700}
-</style></head>
+</style><link rel="stylesheet" href="./bleaf-browser.css?v=1"><script src="./bleaf-browser.js?v=1" defer></script>
+</head>
 <body class="user-dashboard-theme"><div class="hub-shell">
 <aside class="hub-sidebar"><a class="hub-brand map-wordmark" href="../index.html">water<span class="map-brand-six">6</span>iswet</a><p class="side-label">YOUR SPACE</p>
 <nav class="hub-nav" aria-label="Account navigation">
@@ -48,26 +49,16 @@ addEventListener('pageshow',async function(e){
 <div class="overview-heading"><h2>📊 Your activity</h2><span>Personal overview</span></div>
 <section id="personal-activity" class="personal-activity" aria-label="Your activity"><article class="personal-panel"><div class="personal-panel-head"><span class="personal-icon"><span class="hub-emoji" aria-hidden="true">📊</span></span><div><h2>Your collection</h2><p>Saved and visited entries</p></div></div><div class="personal-mix"><div class="personal-ring" id="personal-ring"><div><strong id="personal-total">—</strong><small>Entries</small></div></div><div class="personal-legend"><div><i></i>Favourites <strong id="personal-saved">—</strong></div><div><i></i>Visits <strong id="personal-visits">—</strong></div></div></div></article><article class="personal-panel"><div class="personal-panel-head"><span class="personal-icon blue"><span class="hub-emoji" aria-hidden="true">📈</span></span><div><h2>Visit activity</h2><p>Last 7 days · your recorded visits</p></div></div><div class="personal-bars" id="personal-bars" aria-label="Visits by day"></div></article></section>
 
-<aside class="bleaf-card" aria-label="B-Leaf online dispensary">
+<aside class="bleaf-card" aria-label="B-Leaf SA">
   <div class="bleaf-symbol" aria-hidden="true">🌿</div>
-  <div class="bleaf-copy"><span class="eyebrow">B-LEAF ONLINE</span><h2>Discover B-Leaf</h2><p>Online dispensary · Nationwide delivery</p></div>
+  <div class="bleaf-copy"><span class="eyebrow">B-LEAF SA</span><h2>Discover B-Leaf SA</h2><p>Online dispensary · Nationwide delivery</p></div>
   <div class="bleaf-actions">
     <button class="bleaf-cta" type="button" data-bleaf-browser><span aria-hidden="true">🌐</span><span>Learn more &amp; apply to be an affiliate</span></button>
     <a class="bleaf-cta" href="https://www.facebook.com/share/18qd2ow2Vw/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📘</span><span>Facebook</span></a>
     <a class="bleaf-cta" href="https://www.instagram.com/b_leafhealthcare.sa/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📸</span><span>Instagram</span></a>
   </div>
 </aside>
-<dialog id="bleaf-browser-dialog" aria-labelledby="bleaf-browser-title">
-  <h2 id="bleaf-browser-title">Open my link in your browser</h2>
-  <p>Open the B-Leaf link in your browser. If it stays inside the app, copy the link and paste it into Safari or Chrome.</p>
-  <div class="bleaf-browser-actions">
-    <a href="https://b-leaf.co.za/" target="_blank" rel="external noopener noreferrer" data-bleaf-confirm>Open B-Leaf ↗</a>
-    <button type="button" id="bleaf-browser-copy">Copy link</button>
-    <button type="button" id="bleaf-browser-cancel">Cancel</button>
-  </div>
-  <p id="bleaf-copy-status" role="status" hidden></p>
-  <input id="bleaf-copy-url" aria-label="B-Leaf link" value="https://b-leaf.co.za/" readonly hidden>
-</dialog>
+
 <div class="section-head"><h2>Quick actions</h2></div><div class="actions"><button data-page="profile"><span class="hub-emoji" aria-hidden="true">👤</span><span>Edit profile</span></button><button data-page="report"><span class="hub-emoji" aria-hidden="true">🛠️</span><span>Report an issue</span></button></div>
 <div class="section-head"><h2>Recent places</h2><button data-page="saved">View favourites →</button></div><div id="recent" class="place-list"></div><div class="section-head"><h2>Recent visits</h2><button data-page="visits">View visits →</button></div><div id="recent-visits" class="place-list"></div></section>
 <section data-panel="saved" hidden><div class="section-head"><h1 class="section-title"><svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg><span>Favourites</span></h1></div><div id="saved-list" class="place-list"></div></section>
