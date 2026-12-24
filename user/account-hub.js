@@ -140,11 +140,16 @@
   const group=document.createElement('details');group.className='visit-group';group.open=true;
   const summary=document.createElement('summary');summary.textContent=city+' · '+rows.length;group.append(summary);
   for(const item of rows){
-   const row=document.createElement('article');row.className='visit-record';const title=document.createElement('strong');title.textContent=item.name||'Place';
-   const badge=document.createElement('span');badge.className='visit-badge';badge.textContent='Visited';
-   row.append(title,badge);
-   const date=new Date(item.when||item.date||'');if(Number.isFinite(date.getTime())){const meta=document.createElement('small');meta.textContent=date.toLocaleDateString();row.append(meta)}
-   const id=item.storeId||item.id;if(/^\d+$/.test(String(id||''))){const link=document.createElement('a');link.href='../index.html?w6open=1&mode=member&store='+encodeURIComponent(id);link.textContent='Open on map ↗';row.append(link)}
+   const id=item.storeId||item.id,canOpen=/^\d+$/.test(String(id||''));
+   const row=document.createElement(canOpen?'a':'article');row.className='visit-record';
+   if(canOpen){row.href='../index.html?w6open=1&mode=member&store='+encodeURIComponent(id);row.setAttribute('aria-label','Open '+(item.name||'place')+' on map')}
+   const copy=document.createElement('span');copy.className='visit-record-copy';
+   const title=document.createElement('strong');title.textContent=item.name||'Place';copy.append(title);
+   const date=new Date(item.when||item.date||'');const meta=document.createElement('small');
+   meta.textContent=[item.city,Number.isFinite(date.getTime())?date.toLocaleDateString():''].filter(Boolean).join(' · ');if(meta.textContent)copy.append(meta);
+   const badge=document.createElement('span');badge.className='visit-badge';badge.textContent='📍 Visited';
+   row.append(copy,badge);
+   if(canOpen){const label=document.createElement('span');label.className='visit-map-label';label.textContent='Open on map ↗';row.append(label)}
    group.append(row);
   }
   box.append(group);

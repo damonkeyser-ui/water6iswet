@@ -3336,7 +3336,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
 #app .header .bleaf-link:hover{background:#1b3423!important}
 @media(max-width:420px){#app .header .bleaf-link{height:36px!important;min-height:36px!important;min-width:36px!important;padding:0 5px!important}#app .header .bleaf-link span{font-size:15px}}
 </style>
-<script src="user/map-transition.js?v=1"></script></head>
+<script src="user/map-transition.js?v=2"></script></head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
   /* Early boot: age-gate works before the 700KB store data finishes parsing */
@@ -8725,7 +8725,7 @@ function clearRouteStopsAndNear(keepNear) {
         ? '<a class="modal-link" href="' + esc(s.website) + '" target="_blank" rel="noopener">Website</a>'
         : '';
       const gq = encodeURIComponent([s.name, s.address || s.city || '', s.country || ''].filter(Boolean).join(' '));
-      const gg = '<a class="modal-link" href="https://www.google.com/search?q=' + gq + '" target="_blank" rel="noopener">Google</a>';
+      const gg = '<a class="modal-link" href="https://www.google.com/search?q=' + gq + '" target="_blank" rel="noopener noreferrer">🔎 Google</a>';
       const ig = s.instagram
         ? '<a href="https://instagram.com/' + esc(String(s.instagram).replace('@','')) + '" target="_blank" rel="noopener">Instagram</a>'
         : '';
@@ -8764,12 +8764,7 @@ function clearRouteStopsAndNear(keepNear) {
           renderShopHours(s) +
         '</div>' +
         (isOnlineStore(s) ? '<p style="color:#e5e7eb;font-size:0.78rem;margin:0 0 0.65rem;font-weight:600">Online store — may not have a walk-in shopfront</p>' : '') +
-        '<div class="status-line">' +
-          '<span class="' + (function(){ var o = isStoreOpenNow(s); return o === true ? 'open' : 'closed'; })() + '" style="font-weight:600">' +
-          (function(){ var o = isStoreOpenNow(s); return o === true ? '● Open now' : (o === false ? '● Closed' : '● Hours unknown'); })() + '</span>' +
-          '<span>· ★ ' + (s.rating != null ? s.rating : '—') + '</span>' +
-          '<span>· ' + esc(s.country || '') + '</span>' +
-        '</div>' +
+        (s.rating != null ? '<div class="status-line"><span>★ ' + esc(String(s.rating)) + '</span></div>' : '') +
         (s.description ? '<p style="font-size:0.84rem;color:var(--muted);margin:0 0 0.75rem;line-height:1.4">' + esc(s.description) + '</p>' : '') +
         (isDeadWeb(s.id) ? '<p class="dead-flag">⚠ Website marked down</p>' : '') +
         '<div class="edit-section addr-edit-box" data-store-id="' + s.id + '">' +
@@ -8824,7 +8819,7 @@ function clearRouteStopsAndNear(keepNear) {
         })() +
         '</div>' +
         '<div class="modal-actions" data-store-id="' + s.id + '">' +
-        '<button type="button" data-act="directions" class="modal-link">Directions</button>' + phone + web + ig + gg +
+        '<button type="button" data-act="directions" class="modal-link">🧭 Directions</button>' + phone + web + ig + gg +
         '<button type="button" class="act-visit' + (v ? ' vis-on' : '') + '" data-act="visit">' +
         '💰 Success' + '</button>' +
         '<button type="button" class="act-unsuccess' + (isUnsuccess(s.id) ? ' uns-on' : '') + '" data-act="unsuccess">' +
@@ -8895,6 +8890,7 @@ function clearRouteStopsAndNear(keepNear) {
             var route = actions.querySelector('[data-act="route"]');
             var fav = actions.querySelector('[data-act="fav"]');
             var directions = actions.querySelector('[data-act="directions"]');
+            if(directions)directions.textContent='🧭 Directions';
             var visit = document.createElement('button');
             visit.type = 'button';
             visit.dataset.act = 'profile-visit';
@@ -8905,15 +8901,23 @@ function clearRouteStopsAndNear(keepNear) {
             google.href = 'https://www.google.com/search?q=' + gq;
             google.target = '_blank';
             google.rel = 'noopener noreferrer';
-            google.textContent = 'Google';
+            google.textContent = '🔎 Google';
             var call = null;
             if(s.phone && String(s.phone).replace(/[^\d]/g,'').length >= 6){
               call=document.createElement('a');call.className='modal-link';call.textContent='📞 Call';
               call.href='tel:'+String(s.phone).replace(/[^\d+]/g,'');
             }
             var closed=window.w6PersonalShopButton?.('closed',s.id);
-            var hide=window.w6PersonalShopButton?.('hidden',s.id);
-            actions.replaceChildren.apply(actions, [route, fav, visit, directions, call, google, closed, hide].filter(Boolean));
+            var instagram=document.createElement('a');
+            instagram.className='modal-link';
+            var handle=String(s.instagram||'').trim().replace(/^@/,'');
+            instagram.href=/^[a-zA-Z0-9._]{1,30}$/.test(handle)
+              ? 'https://www.instagram.com/'+encodeURIComponent(handle)+'/'
+              : 'https://www.google.com/search?q='+encodeURIComponent('site:instagram.com '+[s.name,s.city||s.address].filter(Boolean).join(' '));
+            instagram.target='_blank';instagram.rel='noopener noreferrer';
+            instagram.textContent='📷 Instagram';
+            instagram.title=handle?'Open Instagram':'Search for this shop on Instagram';
+            actions.replaceChildren.apply(actions, [fav, visit, directions, call, google, closed, instagram].filter(Boolean));
           }
         }
       }
@@ -8984,6 +8988,7 @@ function clearRouteStopsAndNear(keepNear) {
       if (act === 'visit') markVisitedCool(id, btn);
       else if (act === 'unsuccess') markUnsuccessCool(id, btn);
       else if (act === 'route') {
+        if(!window.w6CanManageMap)return;
         addToRoute(id);
         try { w6SyncModalActions(id); } catch (eR) {
           var onR = routeStopIds.some(function(x){ return Number(x) === Number(id); });

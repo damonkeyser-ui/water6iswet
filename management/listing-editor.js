@@ -15,7 +15,7 @@
       .w6-listing-editor .editor-body{margin-top:14px}.w6-listing-editor label{font-weight:600;gap:4px;min-width:0}
       .w6-listing-editor input,.w6-listing-editor select,.w6-listing-editor textarea{width:100%;min-width:0;background:#101b15;color:#e8f0e9;border:1px solid #30483a;border-radius:8px;padding:10px;font:inherit}
       .w6-listing-editor button,.w6-editor-launch{background:#193324;color:#b6f7c9;border:1px solid #30483a;border-radius:9px;padding:9px 13px;font:600 14px system-ui;cursor:pointer}
-      .w6-listing-editor a.google-link{display:inline-flex;align-items:center;gap:6px;color:#b9f9ce;background:#193324;border:1px solid #30483a;border-radius:9px;padding:9px 13px;text-decoration:none;font:600 14px system-ui}.w6-listing-editor button.primary{background:#22c55e;color:#052e16}.w6-listing-editor button.danger{background:#422121;color:#ffb4ab}
+      .w6-listing-editor a.google-link{display:inline-flex;align-items:center;gap:6px;color:#b9f9ce;background:#193324;border:1px solid #30483a;border-radius:9px;padding:9px 13px;text-decoration:none;font:600 14px system-ui}.w6-listing-editor button.primary{background:#22c55e;color:#052e16}.w6-listing-editor button.danger{background:#b91c1c;color:#fff;border-color:#ef4444}.w6-listing-editor button.danger:hover{background:#dc2626}.w6-listing-editor .actions{justify-content:flex-start;align-items:stretch;gap:8px}.w6-listing-editor .actions>button,.w6-listing-editor .actions>a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:38px;line-height:1.25;text-align:center;border-radius:9px;padding:9px 13px;font:600 14px/1.25 system-ui}.w6-listing-editor .actions>*{margin:0}
       .w6-listing-editor .entry{display:grid;gap:5px;text-align:left;padding:12px}.w6-listing-editor small{color:#a0b8a7}
       .w6-listing-editor .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.w6-listing-editor .wide{grid-column:1/-1}
       .w6-listing-editor [role=status]{color:#a9dfb8;overflow-wrap:anywhere}
@@ -65,8 +65,8 @@
     summary.append(node('strong',s.name),node('span',[s.type,s.address,s.city,s.country].filter(Boolean).join(' · ')),
       node('small','Phone: '+(s.phone||'Missing')+' · Hours: '+(s.hours||'Missing')));
     const links=node('div');links.className='actions';
-    const google=node('a','↗ Compare on Google Maps');google.className='google-link';
-    google.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.name,s.address,s.city,s.country].filter(Boolean).join(' '));
+    const google=node('a','🔎 Google');google.className='google-link';
+    google.href='https://www.google.com/search?q='+encodeURIComponent([s.name,s.address||s.city||'',s.country].filter(Boolean).join(' '));
     google.target='_blank';google.rel='noopener noreferrer';
     links.append(google,button('Leave unchanged',()=>dialog.close()));summary.append(links);body.append(summary);
     const form=node('form'),fields=node('div');fields.className='fields';
