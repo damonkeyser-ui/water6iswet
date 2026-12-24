@@ -9,13 +9,13 @@
     previous=document.activeElement;
     dialog=node('dialog');dialog.className='w6-listing-editor';dialog.setAttribute('aria-label',title);
     const style=node('style');style.textContent=`
-      .w6-listing-editor{background:#0d1612;color:#e8f0e9;border:1px solid #30483a;border-radius:16px;width:min(650px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:18px;font:15px/1.45 system-ui;overflow:auto;overscroll-behavior:contain}
+      .w6-listing-editor{position:fixed;inset:0;margin:auto;box-sizing:border-box;background:#0d1612;color:#e8f0e9;border:1px solid #30483a;border-radius:16px;width:min(650px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:18px;font:15px/1.45 system-ui;overflow:auto;overscroll-behavior:contain}
       .w6-listing-editor::backdrop{background:#050a08bb}.w6-listing-editor header,.w6-listing-editor .actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
       .w6-listing-editor h2{font-size:21px;margin:0}.w6-listing-editor .editor-body,.w6-listing-editor form,.w6-listing-editor label{display:grid;gap:9px}
       .w6-listing-editor .editor-body{margin-top:14px}.w6-listing-editor label{font-weight:600;gap:4px;min-width:0}
       .w6-listing-editor input,.w6-listing-editor select,.w6-listing-editor textarea{width:100%;min-width:0;background:#101b15;color:#e8f0e9;border:1px solid #30483a;border-radius:8px;padding:10px;font:inherit}
       .w6-listing-editor button,.w6-editor-launch{background:#193324;color:#b6f7c9;border:1px solid #30483a;border-radius:9px;padding:9px 13px;font:600 14px system-ui;cursor:pointer}
-      .w6-listing-editor button.primary{background:#22c55e;color:#052e16}.w6-listing-editor button.danger{background:#422121;color:#ffb4ab}
+      .w6-listing-editor a.google-link{display:inline-flex;align-items:center;gap:6px;color:#b9f9ce;background:#193324;border:1px solid #30483a;border-radius:9px;padding:9px 13px;text-decoration:none;font:600 14px system-ui}.w6-listing-editor button.primary{background:#22c55e;color:#052e16}.w6-listing-editor button.danger{background:#422121;color:#ffb4ab}
       .w6-listing-editor .entry{display:grid;gap:5px;text-align:left;padding:12px}.w6-listing-editor small{color:#a0b8a7}
       .w6-listing-editor .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.w6-listing-editor .wide{grid-column:1/-1}
       .w6-listing-editor [role=status]{color:#a9dfb8;overflow-wrap:anywhere}
@@ -61,6 +61,14 @@
   function edit(s){
     body.replaceChildren();status.textContent='';
     body.append(node('small','Listing ID '+s.id+(s.removed?' · Removed from map':'')));
+    const summary=node('section');summary.className='editor-body';
+    summary.append(node('strong',s.name),node('span',[s.type,s.address,s.city,s.country].filter(Boolean).join(' · ')),
+      node('small','Phone: '+(s.phone||'Missing')+' · Hours: '+(s.hours||'Missing')));
+    const links=node('div');links.className='actions';
+    const google=node('a','↗ Compare on Google Maps');google.className='google-link';
+    google.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.name,s.address,s.city,s.country].filter(Boolean).join(' '));
+    google.target='_blank';google.rel='noopener noreferrer';
+    links.append(google,button('Leave unchanged',()=>dialog.close()));summary.append(links);body.append(summary);
     const form=node('form'),fields=node('div');fields.className='fields';
     const definitions=[['name','Name'],['type','Category'],['address','Street address'],['city','City'],['country','Country'],['phone','Phone'],['website','Website'],['hours','Opening hours'],['lat','Latitude'],['lng','Longitude'],['description','Description']];
     for(const [key,label] of definitions){

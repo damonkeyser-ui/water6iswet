@@ -90,10 +90,15 @@ window.W6MasterDashboard={mount(){
  /* Use the page's natural scroll and let cards expand on smaller screens. */
  html:has(body.w6-master-view){height:auto!important;overflow:auto!important}
  body.w6-master-view{height:auto!important;min-height:100dvh;overflow:auto!important}
- .master-shell{position:relative;inset:auto;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;max-width:1240px;padding:clamp(16px,3vw,36px)}
+ .master-shell{position:fixed;inset:0;height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px)}
  html:has(body.w6-master-view),body.w6-master-view{overflow:hidden!important;overscroll-behavior:none}
  .master-shell > :not(.master-content){flex-shrink:0}
- .master-shell .master-content{flex:1;min-height:0}
+ .master-shell .master-content{flex:1;min-height:0;overflow-anchor:none}
+ .master-shell .master-tabs button,.master-shell .master-menu-toggle,.master-shell .master-menu-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.25;vertical-align:middle;text-align:center}
+ .master-shell .master-menu-link{justify-content:flex-start;text-align:left}
+ .master-shell .master-tabs button span{display:inline-flex;align-items:center;line-height:1;flex:none}
+ .master-shell #insight-studio .is-issue.critical,.master-shell #insight-studio .is-issue.warning{border-color:#b91c1c!important;background:#291315!important;color:#ffb4b4!important}
+ .master-shell #insight-studio .is-issue strong,.master-shell #insight-studio .is-warn{color:#ff5555!important}
  .master-shell .master-heading{margin-top:12px}
  @media(max-width:760px){.master-shell .master-header{padding:0}.master-shell .master-heading{margin:10px 0 4px}.master-shell .master-navigation{margin-bottom:8px;padding:6px 0}.master-shell .master-status{margin:4px 0}.master-shell .master-tabs button{min-height:36px;padding:6px 9px}}
  .master-header,.master-heading,.master-status,.master-navigation,.master-content{min-width:0}
@@ -158,10 +163,18 @@ window.W6MasterDashboard={mount(){
    .master-shell .master-navigation .master-tabs button span{display:inline-grid;font-size:13px}
    .master-shell .master-menu-toggle{min-height:34px;padding:6px 8px;font-size:12px}
  }
+ .master-shell .master-header>div,.master-shell .master-header>nav{align-items:center}
+ .master-shell .master-heading,.master-shell .master-status{line-height:1.25}
+ .master-shell .master-tabs button{align-items:center;justify-content:center;white-space:nowrap}
+ @media(max-width:760px){
+   .master-shell .master-navigation .master-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+   .master-shell .master-navigation .master-tabs button{flex:none;white-space:nowrap}
+   .master-shell .master-content{overscroll-behavior:contain}
+ }
  `;document.head.append(style);
- const editorScript=document.createElement('script');editorScript.src='../management/listing-editor.js?v=1';document.head.append(editorScript);
+ 
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=21';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=22';document.head.append(platformScript);
  const commandTab=document.createElement('button');commandTab.type='button';commandTab.dataset.masterTab='command';commandTab.setAttribute('aria-pressed','false');commandTab.textContent='Command center';root.querySelector('.master-tabs').append(commandTab);
  const commandPanel=document.createElement('section');commandPanel.dataset.masterPanel='command';commandPanel.hidden=true;commandPanel.id='w6-command-panel';root.querySelector('.master-shell').append(commandPanel);
  const exportTab=document.createElement('button');exportTab.type='button';exportTab.dataset.masterTab='exports';exportTab.setAttribute('aria-pressed','false');exportTab.textContent='Reports & export';root.querySelector('.master-tabs').append(exportTab);
