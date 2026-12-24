@@ -91,6 +91,17 @@ test('map and account navigation stays in one document in mobile '+engine, async
       },null,{timeout:20000});
     }
     await assertMapVisible(page);
+    await page.locator('.bleaf-link').tap();
+    const browserPrompt=page.locator('#w6-bleaf-dialog');
+    await browserPrompt.waitFor({state:'visible'});
+    assert.equal(await browserPrompt.getByRole('link',{name:/Open B-Leaf SA/}).getAttribute('href'),'https://b-leaf.co.za/');
+    const box=await browserPrompt.boundingBox(),viewport=page.viewportSize();
+    assert.ok(Math.abs(box.x+box.width/2-viewport.width/2)<3 && Math.abs(box.y+box.height/2-viewport.height/2)<3,'browser prompt is centered');
+    assert.equal(await browserPrompt.locator('.w6-bleaf-open').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+    await browserPrompt.getByRole('button',{name:'Copy link'}).tap();
+    await browserPrompt.getByRole('status').waitFor({state:'visible'});
+    await browserPrompt.getByRole('button',{name:'Cancel'}).tap();
+    await browserPrompt.waitFor({state:'detached'});
     const zoom=await page.evaluate(()=>({zoom:window.map.getZoom(),animated:window.map.options.zoomAnimation,threshold:window.map.options.zoomAnimationThreshold}));
     assert.equal(zoom.animated,true,'map zoom animation is enabled');
     assert.equal(zoom.threshold,6);
@@ -153,6 +164,10 @@ test('map and account navigation stays in one document in mobile '+engine, async
     }),{saOnly:true,noFacilities:true,saEvents:true,admin:false,actions:true,google:true},'user map has only public features');
     await page.locator('#w6-profile-btn').tap();
     await page.locator('.hub-shell').waitFor({state:'visible'});
+    await page.locator('.hub-shell [data-bleaf-browser]').tap();
+    await browserPrompt.waitFor({state:'visible'});
+    await browserPrompt.getByRole('button',{name:'Cancel'}).tap();
+    await browserPrompt.waitFor({state:'detached'});
     const checksBefore=authChecks;
     await page.locator('[data-page="visits"]:visible').first().tap();
     await page.locator('[data-page="profile"]:visible').first().tap();
