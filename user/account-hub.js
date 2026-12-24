@@ -65,7 +65,7 @@
    panels.forEach(p=>p.hidden=p.dataset.panel!==name);
    document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===name));
    $('page-title').textContent=names[name];message('');
-   if(push){const url=new URL(location.href);url.searchParams.set('view',name);if(user.role==='master')url.searchParams.set('mode','member');history.pushState({w6Soft:true},'',url)}
+   if(push){const url=new URL(location.href);url.searchParams.set('view',name);if(user.role==='master')url.searchParams.set('mode','member');history.replaceState({w6Soft:true},'',url)}
    if(push)(document.getElementById('w6-dashboard-mount')||window).scrollTo({top:0,left:0,behavior:'instant'});
    const heading=document.querySelector('[data-panel="'+name+'"] h1');
    if(push&&heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}
