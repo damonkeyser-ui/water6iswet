@@ -3336,7 +3336,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
 #app .header .bleaf-link:hover{background:#1b3423!important}
 @media(max-width:420px){#app .header .bleaf-link{height:36px!important;min-height:36px!important;min-width:36px!important;padding:0 5px!important}#app .header .bleaf-link span{font-size:15px}}
 </style>
-</head>
+<script src="user/map-transition.js?v=1"></script></head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
   /* Early boot: age-gate works before the 700KB store data finishes parsing */
@@ -8246,6 +8246,7 @@ function clearRouteStopsAndNear(keepNear) {
       const dismissedN = chipFilter === 'new' ? loadNewDismissed() : null;
       const idSetN = chipFilter === 'new' ? new Set((NEW_STORE_IDS || []).map(Number)) : null;
       let list = STORES.filter(s => {
+        if(window.w6PersonalVisible && !window.w6PersonalVisible(s.id)) return false;
         // Hidden stores stay on map with 🫣 pin; still listed with badge
         // if (hidSet.has(Number(s.id))) return false;
         if (country && (s.country || '') !== country) return false;
@@ -8885,7 +8886,7 @@ function clearRouteStopsAndNear(keepNear) {
           var reminder = document.createElement('p');
           reminder.className = 'w6-google-reminder';
           reminder.style.cssText = 'margin:.65rem 0 0;color:var(--muted,#8fa894);font-size:.78rem;line-height:1.45';
-          reminder.textContent = '📍 Press Google to verify the address and opening times.';
+          reminder.textContent = '🔎 Press Google to verify the address and opening times.';
           actions.insertAdjacentElement('afterend', reminder);
         }
         if (!window.w6CanManageMap) {
@@ -8905,7 +8906,14 @@ function clearRouteStopsAndNear(keepNear) {
             google.target = '_blank';
             google.rel = 'noopener noreferrer';
             google.textContent = 'Google';
-            actions.replaceChildren.apply(actions, [route, fav, visit, directions, google].filter(Boolean));
+            var call = null;
+            if(s.phone && String(s.phone).replace(/[^\d]/g,'').length >= 6){
+              call=document.createElement('a');call.className='modal-link';call.textContent='📞 Call';
+              call.href='tel:'+String(s.phone).replace(/[^\d+]/g,'');
+            }
+            var closed=window.w6PersonalShopButton?.('closed',s.id);
+            var hide=window.w6PersonalShopButton?.('hidden',s.id);
+            actions.replaceChildren.apply(actions, [route, fav, visit, directions, call, google, closed, hide].filter(Boolean));
           }
         }
       }
@@ -11723,7 +11731,7 @@ function clearRouteStopsAndNear(keepNear) {
   <script src="smooth-map.js?v=6" defer></script>
   <script src="map-events.js" defer></script>
   <script src="map-experience.js?v=6" defer></script>
-  <script src="profile-sync.js?v=11" defer></script>
+  <script src="profile-sync.js?v=12" defer></script>
 
 <style id="w6-map-layout-fix">
 /* Map typography and control alignment */

@@ -198,3 +198,45 @@ window.addEventListener('pageshow',event=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 })();
+
+/* Personal map preferences stay on this device and never edit the shared listing. */
+(function(){
+  let reveal=false;
+  function key(){return 'w6_personal_places_'+String(window.W6Auth?.getUser()?.id||'guest')}
+  let cachedKey='',cached=null;
+  function read(){const k=key();if(k===cachedKey&&cached)return cached;try{const d=JSON.parse(localStorage.getItem(k)||'{}');cached={closed:Array.isArray(d.closed)?d.closed:[],hidden:Array.isArray(d.hidden)?d.hidden:[]}}catch{cached={closed:[],hidden:[]}}cachedKey=k;return cached}
+  function write(d){cached=d;try{localStorage.setItem(key(),JSON.stringify(d))}catch{}}
+  window.w6PersonalVisible=id=>window.w6CanManageMap||reveal||!read().hidden.includes(String(id));
+  function label(b,on){
+    b.textContent=b.dataset.personal==='closed'?(on?'🚪 Reopen on my map':'🚪 Closed down'):(on?'👁 Show on my map':'🫣 Hide');
+    b.setAttribute('aria-pressed',String(on));
+  }
+  window.w6PersonalShopButton=(kind,id)=>{
+    const b=document.createElement('button');b.type='button';b.dataset.personal=kind;b.dataset.id=String(id);
+    b.title='Personal preference on this device';label(b,read()[kind].includes(String(id)));
+    b.onclick=e=>{
+      e.preventDefault();e.stopPropagation();const d=read(),list=d[kind],on=list.includes(String(id));
+      d[kind]=on?list.filter(x=>x!==String(id)):[...list,String(id)];write(d);label(b,!on);refreshToggle();
+      if(kind==='hidden'){try{closeModal();applyFilters()}catch{}}
+      const msg=document.createElement('div');msg.setAttribute('role','status');
+      msg.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:10000;background:#14291c;color:#e8f0e9;border:1px solid #365640;border-radius:10px;padding:10px 14px;font:600 14px system-ui';
+      msg.textContent=kind==='closed'?(on?'Closed mark removed.':'Marked closed on your map.'):(on?'Place shown on your map.':'Place hidden on your map.');
+      document.body.append(msg);setTimeout(()=>msg.remove(),3000);
+    };return b;
+  };
+  let toggle;
+  function refreshToggle(){
+    if(!toggle)return;
+    toggle.hidden=!!window.w6CanManageMap||!read().hidden.length;
+    toggle.textContent=reveal?'Hide hidden places':'Show hidden places';
+    toggle.setAttribute('aria-pressed',String(reveal));
+  }
+  function mount(){
+    const count=document.getElementById('results-count');if(!count||toggle)return;
+    toggle=document.createElement('button');toggle.type='button';toggle.className='modal-link';
+    toggle.onclick=()=>{reveal=!reveal;refreshToggle();try{applyFilters()}catch{}};
+    count.after(toggle);refreshToggle();try{if(typeof applyFilters==='function')applyFilters()}catch{}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+  window.addEventListener('w6-role-ready',refreshToggle);
+})();

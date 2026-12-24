@@ -19,7 +19,7 @@
   '#insight-studio .is-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:9px}'+
   '#insight-studio .is-tile{border:1px solid var(--is-line);background:linear-gradient(145deg,#121a14,#0d1612);border-radius:12px;padding:12px;min-width:0}'+
   '#insight-studio .is-value{font-size:clamp(23px,4vw,32px);font-weight:750;letter-spacing:-.045em;overflow-wrap:anywhere}'+
-  '#insight-studio .is-change{font-size:12px;color:#83e8a7}#insight-studio .is-warn{color:#ffb88c}'+
+  '#insight-studio .is-change{font-size:12px;color:#83e8a7}#insight-studio .is-warn{color:#ff5656}'+
   '#insight-studio .is-chart{margin-top:14px;position:relative}#insight-studio .is-chart svg{width:100%;height:190px;display:block;overflow:visible}'+
   '#insight-studio .is-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--is-muted)}'+
   '#insight-studio input[type=range]{width:100%;accent-color:var(--is-green);margin:7px 0}'+
@@ -28,7 +28,7 @@
   '#insight-studio .is-track{height:7px;background:#243028;border-radius:8px;overflow:hidden;margin-top:5px}#insight-studio .is-track i{display:block;height:100%;background:var(--is-green);border-radius:8px}'+
   '#insight-studio .is-feed{max-height:330px;overflow:auto;display:grid;gap:0}#insight-studio .is-feedrow{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--is-line);padding:9px 0}'+
   '#insight-studio .is-badge{display:grid;place-items:center;background:#14291c;color:#22c55e;border-radius:9px;width:29px;height:29px;flex:none;font-size:13px;font-weight:700}'+
-  '#insight-studio .is-alert{border-left:3px solid var(--is-green)}#insight-studio .is-alert.warn{border-left-color:#f18a65}'+
+  '#insight-studio .is-alert{border-left:3px solid var(--is-green)}#insight-studio .is-alert.warn{border-left-color:#ef4444}'+
   '#insight-studio [hidden]{display:none!important}'+
   '@media(max-width:760px){#insight-studio .is-layout{grid-template-columns:1fr}#insight-studio .is-panel{padding:12px}#insight-studio .is-chart svg{height:150px}}';
 
@@ -83,12 +83,12 @@
   navigationStyle.textContent+=`
     .master-shell :is(section,article,div,h1,h2,h3,h4,p,svg):focus{outline:none!important;box-shadow:none!important}
     .master-shell #insight-studio .is-alert{border:1px solid #2a3c31;background:#111b15;border-radius:14px}
-    .master-shell #insight-studio .is-alert.warn{border-color:#613036;background:#201517}
-    .master-shell #insight-studio .is-alert.warn .is-attention-title{color:#ff7777}
+    .master-shell #insight-studio .is-alert.warn{border-color:#a52830;background:#281216}
+    .master-shell #insight-studio .is-alert.warn .is-attention-title{color:#ff4545}
     .master-shell #insight-studio .is-alert:not(.warn) .is-attention-title{color:#4ade80}
     .master-shell #insight-studio .is-attention-list{display:grid;gap:9px}
     .master-shell #insight-studio .is-issue,.master-shell #insight-studio .is-issue.warning{display:grid;gap:3px;padding:12px;border:1px solid #643438;border-radius:10px;background:#301b1e;color:#ffd4d4;overflow-wrap:anywhere}
-    .master-shell #insight-studio .is-issue strong{color:#ff8585}
+    .master-shell #insight-studio .is-issue strong{color:#ff5050}
     .master-shell #insight-studio .is-issue p{font-size:13px;line-height:1.5}
     .master-shell #insight-studio button{touch-action:manipulation;cursor:pointer;min-height:42px}
     .master-shell #insight-studio button:focus-visible,.master-shell #insight-studio input:focus-visible{outline:2px solid #4ade80!important;outline-offset:2px}
@@ -103,6 +103,21 @@
     .master-shell #insight-studio .is-tiles>.is-tile:hover{background:#1b2b20}
   `;
   document.head.append(navigationStyle);
+  const detailStyle=document.createElement('style');detailStyle.textContent=`
+    .w6-insight-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:#0d1612;color:#e8f0e9;border:1px solid #365640;border-radius:16px;padding:18px;font:14px/1.45 system-ui;box-shadow:0 18px 70px #0008}
+    .w6-insight-dialog::backdrop{background:#060d09bb}
+    .w6-insight-dialog .is-detail-head,.w6-insight-dialog .is-detail-controls,.w6-insight-dialog .is-queue-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .w6-insight-dialog h3{font-size:19px;margin:0}.w6-insight-dialog p{margin:8px 0}.w6-insight-dialog .is-muted{color:#9bb0a0;font-size:13px}
+    .w6-insight-dialog .is-kicker,.w6-insight-dialog .is-read{color:#4ade80}.w6-insight-dialog .is-kicker{font-size:10px;letter-spacing:.12em;font-weight:700}
+    .w6-insight-dialog .is-value{font-size:28px;font-weight:750;margin:8px 0}
+    .w6-insight-dialog button,.w6-insight-dialog input{font:inherit;color:inherit;background:#142119;border:1px solid #304237;border-radius:8px;padding:8px 10px}
+    .w6-insight-dialog button{cursor:pointer}.w6-insight-dialog button:disabled{opacity:.45;cursor:default}
+    .w6-insight-dialog .is-chart svg{width:100%;height:150px}.w6-insight-dialog input[type=range]{flex:1;min-width:0;accent-color:#22c55e}
+    .w6-insight-dialog input[type=search]{width:100%;box-sizing:border-box;margin:8px 0}
+    .w6-insight-dialog .is-quality-detail-list{display:grid;gap:6px;margin:8px 0}
+    .w6-insight-dialog .is-queue-row{text-align:left;width:100%;flex-wrap:wrap}.w6-insight-dialog .is-queue-row span{display:block}
+    .w6-insight-dialog .is-tag{font-size:11px;color:#86efac}
+  `;document.head.append(detailStyle);
   const host=document.createElement('section');host.id='insight-studio';
   host.innerHTML='<div class="is-head"><div><div class="is-kicker">ANALYTICS STUDIO</div><h2>Site intelligence</h2><p class="is-muted" id="is-status" role="status">Loading insights...</p></div><div class="is-controls" id="is-period" aria-label="Date range"></div></div>'+
   '<div class="is-panel is-alert" id="is-signals" role="region" aria-label="Platform alerts"></div>'+
@@ -195,7 +210,7 @@
     t.append(el('span','is-tile-label',label),el('span','is-value',value),el('span','is-muted',detail),el('span','is-tile-hint','View details ↗'));
     t.onclick=()=>{
       const filters={'Map listings':'All','Missing address':'Address','Missing coordinates':'Coordinates','No contact':'Contact','Possible duplicates':'Possible duplicate'};
-      if(label in filters){qualityIssue=filters[label];qualityPage=0;qualityQuery='';selectView('quality');return}
+      if(label in filters){showQualityDetail(label,value,filters[label]);return}
       showDetail(label,value,detail)
     };return t;
   }
@@ -445,7 +460,9 @@
   }
   let qualityQuery='',qualityIssue='All',qualityPage=0,qualitySort='name';
   function quality(content){
-    const q=data.experience?.quality;if(!q)return;const tiles=el('div','is-tiles');
+    const q=data.experience?.quality;if(!q){const p=panel('Data quality unavailable','The server did not return listing quality data.');
+      const retry=el('button','','Retry');retry.type='button';retry.onclick=load;p.append(retry);content.append(p);return}
+    const tiles=el('div','is-tiles');
     tiles.append(tile('Map listings',fmt(q.total),'Current full map'),tile('Missing address',fmt(q.missingAddress),'Needs review'),tile('Missing coordinates',fmt(q.missingCoordinates),'Needs review'),tile('No contact',fmt(q.missingContact),'No phone or website'),tile('Possible duplicates',fmt(q.duplicateNames),'Same name and city'));content.append(tiles);
     const p=panel('Listing review queue','Search, compare and edit listings. Removed listings can be restored.');
     const manage=el('button','','Manage all listings');manage.type='button';manage.onclick=()=>window.W6ListingEditor?.search();p.append(manage);
@@ -483,6 +500,35 @@
     filter.onchange=()=>{qualityIssue=filter.value;qualityPage=0;update()};
     sort.onchange=()=>{qualitySort=sort.value;qualityPage=0;update()};update();
   }
+  function showQualityDetail(label,value,issue){
+    const previous=document.activeElement,d=el('dialog','is-detail w6-insight-dialog');d.setAttribute('aria-label',label+' details');
+    const head=el('div','is-detail-head'),title=el('div'),close=el('button','','Close ✕');close.type='button';
+    title.append(el('div','is-kicker','DATA QUALITY'),el('h3','',label));head.append(title,close);
+    d.append(head,el('div','is-value',value));
+    const input=el('input');input.type='search';input.placeholder='Search name, city or ID';input.setAttribute('aria-label','Search matching listings');
+    const list=el('div','is-quality-detail-list'),pager=el('div','is-detail-controls');
+    let page=0;const rows=(data?.experience?.quality?.review||[]).filter(r=>issue==='All'||r.issues.includes(issue));
+    const note=el('p','is-muted',issue==='All'?'Review flagged listings below. Use Manage all listings for the complete map.':'Select a listing to compare its details with Google and edit or remove it.');
+    function renderRows(){
+      const query=input.value.trim().toLowerCase(),matches=rows.filter(r=>!query||[r.name,r.city,r.id].join(' ').toLowerCase().includes(query));
+      const pages=Math.max(1,Math.ceil(matches.length/10));page=Math.min(page,pages-1);
+      list.replaceChildren();pager.replaceChildren();
+      if(!matches.length)list.append(el('p','is-muted','No matching review records.'));
+      for(const r of matches.slice(page*10,page*10+10)){
+        const b=el('button','is-queue-row');b.type='button';
+        const left=el('span');left.append(el('strong','',r.name||'Unnamed listing'),el('span','is-muted',[r.city,'ID '+r.id].filter(Boolean).join(' · ')));
+        b.append(left,el('span','is-tag',r.issues.join(', ')+' ↗'));
+        b.onclick=()=>{d.close();window.W6ListingEditor.open(r.id)};list.append(b);
+      }
+      const prev=el('button','','←'),next=el('button','','→');prev.type=next.type='button';
+      prev.disabled=page===0;next.disabled=page>=pages-1;prev.onclick=()=>{page--;renderRows()};next.onclick=()=>{page++;renderRows()};
+      pager.append(prev,el('span','is-muted',(page+1)+' / '+pages+' · '+fmt(matches.length)+' records'),next);
+    }
+    input.oninput=()=>{page=0;renderRows()};d.append(note,input,list,pager);
+    const all=el('button','','Manage all listings');all.type='button';all.onclick=()=>{d.close();window.W6ListingEditor.search()};d.append(all);
+    close.onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();previous?.focus({preventScroll:true})},{once:true});
+    d.classList.add('w6-insight-dialog');document.body.append(d);d.showModal();close.focus({preventScroll:true});renderRows();
+  }
   function dailyFor(label){
     const direct={'New accounts':'registrations','Active accounts':'active','Map actions':'actions',
       'Pin opens':'pin_open','Directions':'directions','Website clicks':'website','Phone taps':'phone','B-Leaf clicks':'bleaf',
@@ -493,6 +539,7 @@
     if(label==='Searches')return ex.map(r=>({date:r.date,value:r.search.zero+r.search.few+r.search.many}));
     if(label==='No results')return ex.map(r=>({date:r.date,value:r.search.zero}));
     if(label==='1–5 results')return ex.map(r=>({date:r.date,value:r.search.few}));
+    if(label==='Favourites saved')return ex.map(r=>({date:r.date,value:r.savedAdded}));
     if(label==='Favourites saved')return ex.map(r=>({date:r.date,value:r.savedAdded}));
     if(label==='Visits marked')return ex.map(r=>({date:r.date,value:r.visitedAdded}));
     if(label==='Reports received'||label==='Resolved')return (data?.experience?.reportSeries||[]).map(r=>({date:r.date,value:label==='Resolved'?r.resolved:r.opened}));
@@ -515,6 +562,14 @@
       'Phone taps':'Phone links tapped from listing cards.'
     };
     if(descriptions[label])d.append(el('p','is-muted',descriptions[label]));
+    const related={'Open reports':'support','Current favourites':'engagement','Current visits':'engagement',
+      'Day 1 return':'audience','Day 7 return':'audience','Activated':'revenue','Canceled':'revenue',
+      'Cancellation ratio':'revenue','API success · 60m':'reliability','Error budget used':'reliability',
+      'P95 latency':'reliability','Server errors':'reliability'};
+    if(related[label]&&related[label]!==tab){
+      const link=el('button','','Open related section ↗');link.type='button';
+      link.onclick=()=>{d.close();selectView(related[label])};d.append(link);
+    }
     if(rows.length){const sum=rows.reduce((a,r)=>a+(Number(r.value)||0),0);
       d.append(el('p','is-muted',rows.length+' daily samples · '+fmt(sum)+' combined daily counts'));}
     if(rows.length){
@@ -539,7 +594,7 @@
       };d.append(exportBtn);
     }else d.append(el('p','is-muted','This is a current snapshot. Use the related workspace section for individual records.'));
     close.onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();previous?.focus({preventScroll:true})},{once:true});
-    host.append(d);d.showModal();close.focus({preventScroll:true});
+    document.body.append(d);d.showModal();close.focus({preventScroll:true});
   }
   function overview(content){
     const t=data.totals,prev=data.previous,tiles=el('div','is-tiles');
@@ -664,5 +719,6 @@
   };
   root.addEventListener('w6-services',()=>{signals();if(tab==='revenue')render()});
   root.addEventListener('w6-platform',()=>{signals();if(['security','operations','reliability'].includes(tab)&&data&&!document.querySelector('dialog[open]')&&!$('content').contains(document.activeElement))render()});
+  window.addEventListener('w6-listings-changed',load);
   controls();document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:tab}));load();setInterval(()=>{if(!document.hidden&&root.getClientRects().length&&tab!=='reports')load()},60000);
 })();

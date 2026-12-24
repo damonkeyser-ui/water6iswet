@@ -57,6 +57,13 @@
   const extraStyle=document.createElement('style');extraStyle.textContent='#server-overview .ph-details{border:1px solid #243028;border-radius:14px;background:#0d1612;min-width:0}#server-overview .ph-details summary{cursor:pointer;padding:13px 16px;color:#e8f0e9;font-weight:650}#server-overview .ph-details-body{display:grid;gap:12px;padding:0 12px 12px}#server-overview .ph-details:not([open]) .ph-details-body{display:none}';
   document.head.append(extraStyle);
   const kpiStyle=document.createElement('style');kpiStyle.textContent='#server-overview button.ph-kpi{display:grid;align-content:start;justify-items:start;gap:4px;text-align:left;color:#e8f0e9;min-width:0;padding:14px}#server-overview .ph-kpi-hint{font-size:11px;color:#22c55e}#server-overview .ph-dialog{background:#0d1612;color:#e8f0e9;border:1px solid #365640;border-radius:14px;padding:18px;width:min(420px,calc(100% - 24px));font-family:inherit}#server-overview .ph-dialog::backdrop{background:#0009}#server-overview .ph-dialog button{margin:8px 6px 0 0}';document.head.append(kpiStyle);
+  const dialogStyle=document.createElement('style');dialogStyle.textContent=`
+    dialog.ph-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:#0d1612;color:#e8f0e9;border:1px solid #365640;border-radius:14px;padding:18px;width:min(460px,calc(100% - 24px));font:14px/1.45 system-ui}
+    dialog.ph-dialog::backdrop{background:#060d09bb}
+    dialog.ph-dialog button{font:600 13px system-ui;padding:8px 10px;margin:8px 5px 0 0;border:1px solid #304237;border-radius:8px;background:#142119;color:#e8f0e9;cursor:pointer}
+    dialog.ph-dialog .ph-metric{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #243028}
+    dialog.ph-dialog .ph-chart svg{width:100%;height:130px}
+  `;document.head.append(dialogStyle);
   const $=id=>document.getElementById('ph-'+id), ns='http://www.w3.org/2000/svg';
   const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
   const svg=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
@@ -73,7 +80,7 @@
     ['active','Active accounts',num(d.activeUsers24h),'Seen in 24h \u00b7 process',null],
     ['new','New accounts',num(d.registrations7d),'Last 7 days',null],
     ['traffic','API requests',num(d.requests24h),'Last 24h \u00b7 process','requests'],
-    ['latency','Response p95',d.p95Ms==null?'\u2014':num(d.p95Ms)+' ms','Last 60 minutes',null],
+    ['latency','Response p95',d.p95Ms==null?'\u2014':num(d.p95Ms)+' ms','Last 60 minutes · chart shows hourly average','averageMs'],
     ['error','Server errors',num(d.errors60m),'Last 60 minutes','errors']];
     for(const [key,label,value,detail,series] of items){
       const card=node('button','ph-card ph-kpi');card.type='button';card.setAttribute('aria-label','Inspect '+label);
@@ -84,7 +91,7 @@
         dialog.append(node('h3','',label),node('div','ph-number',value),node('p','ph-muted',detail));
         if(series){const chart=node('div','ph-chart');chart.append(spark(d.hourly,series));dialog.append(chart)}
         if(series){const inspect=node('button','','Open hourly chart');inspect.type='button';inspect.onclick=()=>{
-          const rows=node('div','ph-health-guide');rows.append(node('strong','','Hourly breakdown'));
+          const rows=node('div','ph-health-guide');rows.append(node('strong','',series==='averageMs'?'Hourly average response time (ms)':'Hourly breakdown'));
           for(const r of d.hourly||[]){
             const row=node('div','ph-metric'),time=new Date(r.hour).toLocaleString('en-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
             row.append(node('span','ph-muted',time+' SAST'),node('strong','',r[series]==null?'No sample':num(r[series])));rows.append(row);
@@ -92,7 +99,7 @@
           inspect.replaceWith(rows);
         };dialog.append(inspect)}
         dialog.append(close);close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialog.remove();if(card.isConnected)card.focus({preventScroll:true})},{once:true});
-        root.append(dialog);dialog.showModal();close.focus({preventScroll:true});
+        document.body.append(dialog);dialog.showModal();close.focus({preventScroll:true});
       };host.append(card)
     }
   }
@@ -228,6 +235,6 @@
     #server-overview .ph-health-status.critical{background:#482822;color:#ffad98}
     #server-overview :is(button,input):focus-visible{outline:2px solid #22c55e;outline-offset:2px}
   `;
-  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=13';document.head.append(studio);
+  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=14';document.head.append(studio);
   $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();
