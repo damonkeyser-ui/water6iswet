@@ -17,3 +17,9 @@ a.w6-visit-place:hover,button.w6-visit-place:hover{background:#203426;border-col
 #view-visited .w6-visit-place,#view-visited .w6-visit-region{box-sizing:border-box}
 #view-visited .w6-visit-place{font:inherit;white-space:normal}
 #view-visited .w6-visit-region-head{min-width:0}
+
+/* Shop-type markers use the same colours as the map legend. */
+.w6-visit-type-list{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 2px}
+.w6-visit-type{display:inline-flex;align-items:center;gap:6px;justify-self:start;max-width:100%;padding:3px 7px;border:1px solid #35473b;border-radius:999px;background:#1b2a20;color:#d7e7db;font:600 11px/1.35 system-ui;white-space:normal}
+.w6-visit-type-dot{display:inline-block;flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:var(--w6-type-color);border:1px solid #94a69a66}
+.w6-visit-place-copy .w6-visit-type{margin:3px 0}

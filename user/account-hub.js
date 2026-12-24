@@ -3,7 +3,22 @@
  const message=(text)=>{const el=$('hub-message');el.textContent=text;el.hidden=!text};
  const browserDialog=$('bleaf-browser-dialog'),browserButton=document.querySelector('[data-bleaf-browser]');
  if(browserDialog&&browserButton){
-   browserButton.onclick=()=>browserDialog.showModal();
+   browserButton.onclick=()=>{
+     $('bleaf-copy-status').hidden=true;$('bleaf-copy-url').hidden=true;
+     browserDialog.showModal();
+   };
+   $('bleaf-browser-copy').onclick=async()=>{
+     const input=$('bleaf-copy-url'),status=$('bleaf-copy-status');
+     try{
+       if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+       await navigator.clipboard.writeText(input.value);
+       status.textContent='Link copied. Paste it into your browser.';input.hidden=true;
+     }catch{
+       input.hidden=false;input.focus();input.select();
+       status.textContent='Select and copy this link into your browser.';
+     }
+     status.hidden=false;
+   };
    $('bleaf-browser-cancel').onclick=()=>browserDialog.close();
    browserDialog.querySelector('[data-bleaf-confirm]').addEventListener('click',()=>browserDialog.close());
    browserDialog.addEventListener('close',()=>browserButton.focus({preventScroll:true}));

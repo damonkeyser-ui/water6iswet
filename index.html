@@ -79,9 +79,9 @@
         var country=document.getElementById('filter-country'),eventSelect=document.getElementById('event-country-sel');
         var countryRow=document.getElementById('country-chips');
         if(!allowed||memberCountryApplied){
-          var selected=allowed?'':'South Africa';
+          var selected='';
           if(country){
-            Array.from(country.options).forEach(function(o){o.hidden=!allowed&&o.value!=='South Africa';o.disabled=!allowed&&o.value!=='South Africa'});
+            Array.from(country.options).forEach(function(o){o.hidden=!allowed&&o.value!==''&&o.value!=='South Africa';o.disabled=o.hidden});
             country.value=selected;
           }
           if(countryRow)countryRow.querySelectorAll('[data-country]').forEach(function(b){
@@ -89,9 +89,9 @@
             b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));
           });
           if(eventSelect){
-            Array.from(eventSelect.options).forEach(function(o){o.hidden=!allowed&&o.value!=='South Africa';o.disabled=!allowed&&o.value!=='South Africa'});
-            eventSelect.value=allowed?'all':'South Africa';
-            try{eventCountry=allowed?'all':'South Africa';}catch(e){}
+            Array.from(eventSelect.options).forEach(function(o){o.hidden=!allowed&&o.value!=='all'&&o.value!=='South Africa';o.disabled=o.hidden});
+            eventSelect.value='all';
+            try{eventCountry='all';}catch(e){}
           }
           memberCountryApplied=!allowed;
         }
@@ -160,7 +160,7 @@
     /* Page chrome dark; age-gate shows water6iswet immediately */
     /* w6-boot-glitch-fix: no white flash on open (light or dark system) */
     html, body { background: #0b0f0c !important; color: #e8f0e9 !important; }
-    html.w6-limited-map #country-chips [data-country]:not([data-country="South Africa"]),html.w6-limited-map #route-stops-btn,html.w6-limited-map #route-strip,html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map #chips [data-f="Facilities"]{display:none!important}
+    html.w6-limited-map #country-chips [data-country]:not([data-country="South Africa"]):not([data-country=""]),html.w6-limited-map #route-stops-btn,html.w6-limited-map #route-strip,html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map #chips [data-f="Facilities"]{display:none!important}
     html.w6-limited-map .edit-section,html.w6-limited-map .visit-note-box,html.w6-limited-map .dup-banner{display:none!important}
     html.w6-limited-map .badge.vis,html.w6-limited-map .badge.uns,html.w6-limited-map .closed-badge{display:none!important}
     #age-gate:not(.hidden) { display: flex !important; background: #0b0f0c !important; }
@@ -3362,7 +3362,10 @@ html.w6-limited-map #master-visited-content{display:none!important}
 #app .header .bleaf-link:hover{background:#1b3423!important}
 @media(max-width:420px){#app .header .bleaf-link{height:36px!important;min-height:36px!important;min-width:36px!important;padding:0 5px!important}#app .header .bleaf-link span{font-size:15px}}
 </style>
-<script src="user/visit-regions.js?v=1"></script><link rel="stylesheet" href="user/visit-regions.css?v=1"></head>
+<script src="user/visit-regions.js?v=2"></script><link rel="stylesheet" href="user/visit-regions.css?v=2"><style id="page-navigation-static">
+html,body,#app,.view-map,.view-panel{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+@view-transition{navigation:none}
+</style></head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
   /* Early boot: age-gate works before the 700KB store data finishes parsing */
@@ -6479,7 +6482,7 @@ function exportVisitedCsv() {
     
     var w6CountryFrame=0;
     function setCountryFilter(val) {
-      val=window.w6CanManageMap?(val||''):'South Africa';
+      val=window.w6CanManageMap?(val||''):(val==='South Africa'?'South Africa':'');
       var sel=document.getElementById('filter-country');
       if(sel)sel.value=val;
       var row=document.getElementById('country-chips');
@@ -6492,7 +6495,7 @@ function exportVisitedCsv() {
         if(typeof fillProvinces==='function')fillProvinces();
         try{
           if(map){
-            var pts=STORES.filter(function(s){return (!val||s.country===val)&&Number.isFinite(Number(s.lat))&&Number.isFinite(Number(s.lng))&&s.lat!=null&&s.lng!=null});
+            var pts=STORES.filter(function(s){return (window.w6CanManageMap||W6VisitRegions.isSouthAfrica(s))&&(!val||s.country===val||val==='South Africa'&&W6VisitRegions.isSouthAfrica(s))&&Number.isFinite(Number(s.lat))&&Number.isFinite(Number(s.lng))&&s.lat!=null&&s.lng!=null});
             if(pts.length)map.fitBounds(L.latLngBounds(pts.map(function(s){return [Number(s.lat),Number(s.lng)]})).pad(0.12),{animate:false,maxZoom:10});
           }
         }catch(e){}
@@ -7388,7 +7391,7 @@ function fillProvinces() {
       });
       document.getElementById('clear-filters').onclick = function() {
         document.getElementById('search').value = '';
-        document.getElementById('filter-country').value = window.w6CanManageMap?'':'South Africa';
+        document.getElementById('filter-country').value = '';
         fillProvinces();
         document.getElementById('filter-province').value = '';
         document.getElementById('filter-type').value = '';
@@ -7401,7 +7404,7 @@ function fillProvinces() {
         try {
           var row = document.getElementById('country-chips');
           if (row) row.querySelectorAll('[data-country]').forEach(function(b) {
-            b.classList.toggle('on', (b.getAttribute('data-country') || '') === (window.w6CanManageMap?'':'South Africa'));
+            b.classList.toggle('on', (b.getAttribute('data-country') || '') === (''));
           });
         } catch (eC) {}
         applyFilters();
@@ -7521,7 +7524,7 @@ window.zoomVisitedProvince = function(country, province) {
           var searchEl = document.getElementById('search');
           if (searchEl) searchEl.value = '';
           var fCountry = document.getElementById('filter-country');
-          if (fCountry) fCountry.value = window.w6CanManageMap?'':'South Africa';
+          if (fCountry) fCountry.value = '';
           if (typeof fillProvinces === 'function') fillProvinces();
           var fProv = document.getElementById('filter-province');
           if (fProv) fProv.value = '';
@@ -8279,6 +8282,7 @@ function clearRouteStopsAndNear(keepNear) {
       const idSetN = chipFilter === 'new' ? new Set((NEW_STORE_IDS || []).map(Number)) : null;
       let list = STORES.filter(s => {
         if(!window.w6CanManageMap&&!W6VisitRegions.isSouthAfrica(s))return false;
+        if(!window.w6CanManageMap&&['facility','processing','testing','farm'].includes(storeCategory(s)))return false;
         if(window.w6PersonalVisible && !window.w6PersonalVisible(s.id)) return false;
         // Hidden stores stay on map with 🫣 pin; still listed with badge
         // if (hidSet.has(Number(s.id))) return false;
