@@ -47,6 +47,7 @@ export function createExperienceInsights(db,save){
     for(const s of all.values()){const key=(String(s.name||'').trim().toLowerCase()+'|'+String(s.city||'').trim().toLowerCase());names.set(key,(names.get(key)||0)+1)}
     for(const s of all.values()){
       const issues=[];
+      if(s.reviewed)continue;
       if(!String(s.address||'').trim()){quality.missingAddress++;issues.push('Address')}
       if(s.lat==null||s.lng==null||!Number.isFinite(Number(s.lat))||!Number.isFinite(Number(s.lng))||Math.abs(Number(s.lat))>90||Math.abs(Number(s.lng))>180){quality.missingCoordinates++;issues.push('Coordinates')}
       if(!s.phone&&!s.website){quality.missingContact++;issues.push('Contact')}
