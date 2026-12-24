@@ -344,10 +344,7 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.bleaf-socials a,.
  }
  body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button{
   position:relative;isolation:isolate;height:44px!important;min-height:0!important;
-  padding:2px 1px!important;border-radius:0!important;background:transparent!important
- }
- body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button.on::before{
-  content:"";position:absolute;inset:2px 3px;z-index:-1;background:#193322;border-radius:8px
+  padding:2px 1px!important;border-radius:9px!important;background:transparent!important
  }
 }
 
@@ -360,9 +357,6 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell :is(.bleaf-socials a,.
  body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button{
   height:42px!important;border-radius:9px!important;gap:2px!important;
   padding:2px!important;align-content:center
- }
- body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button.on::before{
-  inset:1px 3px;border-radius:8px
  }
 }
 
@@ -436,7 +430,6 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-
 /* Match the map's selected All countries green across both dashboards. */
 body.user-dashboard-theme{--w6-dashboard-green:#22c55e;--w6-on-green:#0b0f0c}
 body.user-dashboard-theme .hub-shell :is(.hub-nav button.on,.primary),
-body.user-dashboard-theme .bottom-nav button.on,
 body.user-dashboard-theme .master-shell :is(.master-tabs button[aria-pressed=true],.master-menu-toggle[aria-expanded=true],.master-menu-link[aria-current=page],.master-explore[aria-pressed=true]),
 body.user-dashboard-theme :is(#insight-studio,#server-overview,.w6-command,.w6-brief,.w6-export) button[aria-pressed=true]:not(.danger){
  background:var(--w6-dashboard-green)!important;color:var(--w6-on-green)!important;
@@ -448,4 +441,53 @@ body.user-dashboard-theme .hub-shell :is(.eyebrow,.side-label,.map-brand-six){
 }
 body.user-dashboard-theme :is(.hub-shell,.master-shell,#insight-studio,#server-overview) :is(button,a,input,select,textarea):focus-visible{
  outline-color:var(--w6-dashboard-green)!important;
+}
+
+/* Bottom navigation uses a single filled surface. */
+body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button{
+  border:0!important;box-shadow:none!important;outline:none;
+  background:transparent!important;color:#b9cbbd!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button::before{
+  content:none!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button:hover{
+  background:#1b2c21!important;color:#e8f0e9!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button.on{
+  background:#193322!important;color:#22c55e!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button.on:hover{
+  background:#203d2a!important;color:#70e896!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button :is(span,svg){
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .bottom-nav button:focus-visible{
+  outline:2px solid #22c55e!important;outline-offset:-2px;
+}
+/* One red border marks the permanent account deletion section. */
+body.user-dashboard-theme:not(.w6-master-view) .account-danger{
+  border:1px solid #ef4444!important;border-radius:14px;
+  background:#1a1414!important;box-shadow:none!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger h2,
+body.user-dashboard-theme:not(.w6-master-view) .account-danger summary{
+  color:#ff5353!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .danger-heading>span{
+  background:#3b1d1d;
+}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .cancel-first{
+  border:0!important;background:transparent!important;padding:4px 0!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .cancel-first strong{color:#ff7777}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .cancel-first p{color:#d2bcbc}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .form{border-top:0}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .danger-submit{
+  background:#dc2626!important;color:#fff!important;border:0!important;box-shadow:none!important;
+}
+body.user-dashboard-theme:not(.w6-master-view) .account-danger .danger-submit:hover{
+  background:#b91c1c!important;color:#fff!important;
 }
