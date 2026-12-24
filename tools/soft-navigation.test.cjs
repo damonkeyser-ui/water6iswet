@@ -98,7 +98,7 @@ test('map and account navigation stays in one document in mobile '+engine, async
       window.map.on('zoomstart zoomend',e=>window.__zoomTrace.push([e.type,window.map.getZoom(),Date.now()]));
     });
     await page.locator('#zoom-in').tap();
-    await page.waitForFunction(z=>window.map.getZoom()>z && !window.map.getContainer().classList.contains('leaflet-zoom-anim'),zoom.zoom);
+    await page.waitForFunction(z=>window.map.getZoom()>z && !window.map.getContainer().querySelector('.leaflet-zoom-anim') && !window.map._animatingZoom,zoom.zoom);
     await page.locator('#zoom-out').tap();
     try {
       await page.waitForFunction(z=>window.map.getZoom()===z && !window.map.getContainer().classList.contains('leaflet-zoom-anim'),zoom.zoom,{timeout:5000});

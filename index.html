@@ -3301,12 +3301,12 @@ html.w6-limited-map #master-visited-content{display:none!important}
 <script src="user/visit-regions.js?v=2"></script><link rel="stylesheet" href="user/visit-regions.css?v=2">
 <style id="w6-map-zoom">
 /* Restore the map's zoom transforms without animating page navigation. */
-#map.leaflet-zoom-anim .leaflet-zoom-animated, #map .leaflet-proxy {
+#map .leaflet-zoom-anim .leaflet-zoom-animated, #map .leaflet-proxy {
   -webkit-transition:transform .55s cubic-bezier(.25,.1,.25,1)!important;
   transition:transform .55s cubic-bezier(.25,.1,.25,1)!important;
 }
 @media (prefers-reduced-motion: reduce) {
-  #map.leaflet-zoom-anim .leaflet-zoom-animated, #map .leaflet-proxy {
+  #map .leaflet-zoom-anim .leaflet-zoom-animated, #map .leaflet-proxy {
     -webkit-transition:none!important;transition:none!important;
   }
 }
@@ -7010,24 +7010,32 @@ function fillProvinces() {
       // filter-open is handled by bindOpenAndChips() (setOpenNowFilter) - no second handler here
       document.getElementById('search').oninput = function(){ applyFiltersDebounced(150); };
       (function(){
-        var zBusy = false;
+        var zBusy = false, pendingZoom = 0, zoomFallback;
+        function flushZoom() {
+          if (zBusy || !pendingZoom) return;
+          var dir = pendingZoom > 0 ? 1 : -1;
+          pendingZoom -= dir;
+          doBtnZoom(dir);
+        }
+        function finishZoom() {
+          clearTimeout(zoomFallback);
+          zBusy = false;
+          setTimeout(flushZoom, 0);
+        }
+        map.on('zoomstart', function () { zBusy = true; });
+        map.on('zoomend', finishZoom);
         function doBtnZoom(dir, e) {
           if (e) { try { e.preventDefault(); e.stopPropagation(); } catch (err) {} }
-          if (!map || zBusy) return;
-          var next = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + dir));
-          if (next === map.getZoom()) return;
-          zBusy = true;
-          var finished = false, fallback;
-          function finishZoom() {
-            if (finished) return;
-            finished = true; zBusy = false;
-            map.off('zoomend', finishZoom); clearTimeout(fallback);
+          if (!map) return;
+          if (zBusy) {
+            pendingZoom = Math.max(-4, Math.min(4, pendingZoom + dir)); return;
           }
-          map.once('zoomend', finishZoom);
-          try {
-            map.setZoom(next, { animate: true });
-            if (!finished) fallback = setTimeout(finishZoom, 800);
-          } catch (err) { finishZoom(); }
+          var next = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + dir));
+          if (next === map.getZoom()) { setTimeout(flushZoom, 0); return; }
+          zBusy = true;
+          zoomFallback = setTimeout(finishZoom, 900);
+          try { map.setZoom(next, { animate: true }); }
+          catch (err) { finishZoom(); }
         }
         var zi = document.getElementById('zoom-in');
         var zo = document.getElementById('zoom-out');
