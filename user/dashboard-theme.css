@@ -443,3 +443,6 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-
 #bleaf-browser-dialog .bleaf-browser-actions a{grid-column:1/-1}
 #bleaf-browser-dialog #bleaf-copy-url{box-sizing:border-box;width:100%;margin-top:6px;padding:8px;border:1px solid #365640;border-radius:8px;background:#101a14;color:#e8f0e9}
 #bleaf-browser-dialog [hidden]{display:none!important}
+
+/* Used to prevent unstyled account screens during navigation. */
+:root{--w6-theme-css-ready:1}

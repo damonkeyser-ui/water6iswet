@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" style="background:#0b0f0c!important;color-scheme:only dark;color:#e8f0e9">
 <head>
-<script src="./user/soft-navigation.js?v=3" data-w6-navigation="map"></script>
+<script src="./user/soft-navigation.js?v=4" data-w6-navigation="map"></script>
   <script>
   (function(){
     var root=document.documentElement;
@@ -3299,9 +3299,17 @@ html.w6-limited-map #master-visited-content{display:none!important}
 @media(max-width:420px){#app .header .bleaf-link{height:36px!important;min-height:36px!important;min-width:36px!important;padding:0 5px!important}#app .header .bleaf-link span{font-size:15px}}
 </style>
 <script src="user/visit-regions.js?v=2"></script><link rel="stylesheet" href="user/visit-regions.css?v=2">
-<style id="w6-map-instant">
-/* Leaflet's external stylesheet includes motion rules. Keep positioning intact. */
-#map, #map *, #map *::before, #map *::after { -webkit-transition: none !important; transition: none !important; -webkit-animation: none !important; animation: none !important; }
+<style id="w6-map-zoom">
+/* Restore the map's zoom transforms without animating page navigation. */
+#map .leaflet-zoom-anim .leaflet-zoom-animated, #map .leaflet-proxy {
+  -webkit-transition:transform .55s cubic-bezier(.25,.1,.25,1)!important;
+  transition:transform .55s cubic-bezier(.25,.1,.25,1)!important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #map .leaflet-zoom-anim .leaflet-zoom-animated, #map .leaflet-proxy {
+    -webkit-transition:none!important;transition:none!important;
+  }
+}
 </style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
@@ -5216,7 +5224,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
         var r = _covRows[t.getAttribute('data-key')];
         if (r && map && r.minLat <= r.maxLat) {
           try {
-            map.fitBounds(L.latLngBounds([[r.minLat, r.minLng], [r.maxLat, r.maxLng]]).pad(0.12), { animate: false, maxZoom: 12 });
+            map.fitBounds(L.latLngBounds([[r.minLat, r.minLng], [r.maxLat, r.maxLng]]).pad(0.12), { animate: true, maxZoom: 12, duration: 0.6 });
           } catch (eF) {}
         }
       });
@@ -5897,7 +5905,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
             var z = map.getZoom ? map.getZoom() : 6;
             if (z < 14) z = 15;
             else if (z < 15) z = 15;
-            map.setView([hit.store.lat, hit.store.lng], z, { animate: false });
+            map.setView([hit.store.lat, hit.store.lng], z, { animate: true });
           } catch (eP) {
             try { map.panTo([hit.store.lat, hit.store.lng], { animate: false }); } catch (e2) {}
           }
@@ -6839,9 +6847,10 @@ function fillProvinces() {
         zoomControl: false,
         attributionControl: true,
         worldCopyJump: true,
-        zoomAnimation: false,
+        zoomAnimation: !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches),
+        zoomAnimationThreshold: 6,
         markerZoomAnimation: false,
-        fadeAnimation: false,
+        fadeAnimation: !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches),
         doubleClickZoom: true,
         scrollWheelZoom: true,
         touchZoom: true,
@@ -7001,18 +7010,32 @@ function fillProvinces() {
       // filter-open is handled by bindOpenAndChips() (setOpenNowFilter) - no second handler here
       document.getElementById('search').oninput = function(){ applyFiltersDebounced(150); };
       (function(){
-        var zBusy = false;
+        var zBusy = false, pendingZoom = 0, zoomFallback;
+        function flushZoom() {
+          if (zBusy || !pendingZoom) return;
+          var dir = pendingZoom > 0 ? 1 : -1;
+          pendingZoom -= dir;
+          doBtnZoom(dir);
+        }
+        function finishZoom() {
+          clearTimeout(zoomFallback);
+          zBusy = false;
+          setTimeout(flushZoom, 0);
+        }
+        map.on('zoomstart', function () { zBusy = true; });
+        map.on('zoomend', finishZoom);
         function doBtnZoom(dir, e) {
           if (e) { try { e.preventDefault(); e.stopPropagation(); } catch (err) {} }
-          if (!map || zBusy) return;
+          if (!map) return;
+          if (zBusy) {
+            pendingZoom = Math.max(-4, Math.min(4, pendingZoom + dir)); return;
+          }
+          var next = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + dir));
+          if (next === map.getZoom()) { setTimeout(flushZoom, 0); return; }
           zBusy = true;
-          try {
-            var next = map.getZoom() + dir;
-            if (next < map.getMinZoom()) next = map.getMinZoom();
-            if (next > map.getMaxZoom()) next = map.getMaxZoom();
-            map.setZoom(next, { animate: false });
-          } catch (err) {}
-          setTimeout(function(){ zBusy = false; }, 420);
+          zoomFallback = setTimeout(finishZoom, 900);
+          try { map.setZoom(next, { animate: true }); }
+          catch (err) { finishZoom(); }
         }
         var zi = document.getElementById('zoom-in');
         var zo = document.getElementById('zoom-out');
@@ -7494,7 +7517,7 @@ window.zoomVisitedProvince = function(country, province) {
               else if (typeof openModal === 'function') openModal(pins[0]);
             } else {
               var b = L.latLngBounds(pins.map(function(s){ return [s.lat, s.lng]; }));
-              map.fitBounds(b.pad(0.25), { animate: false, maxZoom: 12 });
+              map.fitBounds(b.pad(0.25), { animate: true, maxZoom: 12, duration: 0.55 });
             }
           } catch (e2) { console.warn(e2); }
         }
@@ -8297,7 +8320,7 @@ function clearRouteStopsAndNear(keepNear) {
             var b = L.latLngBounds(pts.map(function(s){ return [s.lat, s.lng]; }));
             // Only frame if current zoom is very far out — never zoom in past 12
             if (b.isValid() && map.getZoom() < 10) {
-              try { map.fitBounds(b.pad(0.25), { animate: false, maxZoom: 11 }); } catch (eP2) {}
+              try { map.fitBounds(b.pad(0.25), { animate: true, maxZoom: 11, duration: 0.55 }); } catch (eP2) {}
             } else if (b.isValid()) {
               try { map.panTo(b.getCenter(), { animate: false }); } catch (eP3) {}
             }
@@ -8566,7 +8589,7 @@ function clearRouteStopsAndNear(keepNear) {
           // Target street-level zoom; don't zoom out if already closer
           var targetZ = Math.max(z, 16);
           if (targetZ > 18) targetZ = 18;
-          map.setView([s.lat, s.lng], targetZ, { animate: false });
+          map.setView([s.lat, s.lng], targetZ, { animate: true });
           // Open the map pin popup if the marker is already on the map
           try {
             var rec = (typeof _mkCache !== 'undefined' && _mkCache) ? _mkCache[Number(s.id)] : null;
@@ -11331,7 +11354,7 @@ function clearRouteStopsAndNear(keepNear) {
       }
       try {
         if (lat != null && lng != null && mp.setView) {
-          mp.setView([lat, lng], Math.max(mp.getZoom() || 14, 16), { animate: false });
+          mp.setView([lat, lng], Math.max(mp.getZoom() || 14, 16), { animate: true });
         }
       } catch (e5) {}
 

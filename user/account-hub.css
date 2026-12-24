@@ -375,3 +375,6 @@ body .master-shell .master-tile,body .master-shell .master-chart{
  background:#0d1612;border-color:#243028;box-shadow:none
 }
 body .master-shell .master-tile strong{font-variant-numeric:tabular-nums}
+
+/* Used to prevent unstyled account screens during navigation. */
+:root{--w6-hub-css-ready:1}
