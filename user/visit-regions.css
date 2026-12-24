@@ -1,0 +1,19 @@
+/* Personal visits grouped by the province of each shop. */
+.w6-visits-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin:12px 0;color:#a9c8b1;font:600 13px/1.4 system-ui}
+.w6-visits-summary strong{color:#86efac;font-size:15px}
+.w6-visit-region{margin:10px 0;padding:10px 12px;border:1px solid #304337;background:#111d15;border-radius:12px;color:#e8f0e9}
+.w6-visit-region-head{cursor:pointer;list-style:none;display:grid;gap:8px;padding:3px 0}
+.w6-visit-region-head::-webkit-details-marker{display:none}
+.w6-visit-region-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.w6-visit-region-title strong{font-size:15px}.w6-visit-region-title small,.w6-visit-place-copy small{color:#a1b7a7;font-size:12px}
+.w6-visit-region-track{height:5px;border-radius:6px;background:#26382c;overflow:hidden}
+.w6-visit-region-track i{display:block;height:100%;border-radius:6px;background:#22c55e}
+.w6-visit-place{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;margin:8px 0 0;padding:10px 11px;border:1px solid #2b3e31;border-radius:9px;background:#17251b;color:#e8f0e9;text-align:left;text-decoration:none;font:inherit}
+a.w6-visit-place:hover,button.w6-visit-place:hover{background:#203426;border-color:#427750}
+.w6-visit-place-copy{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.w6-visit-open{flex:none;color:#86efac;font:700 12px/1.3 system-ui}
+.w6-visits-empty{color:#a1b7a7;font:14px/1.5 system-ui}
+
+#view-visited .w6-visit-place,#view-visited .w6-visit-region{box-sizing:border-box}
+#view-visited .w6-visit-place{font:inherit;white-space:normal}
+#view-visited .w6-visit-region-head{min-width:0}

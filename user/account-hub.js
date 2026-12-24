@@ -1,6 +1,13 @@
 (async function(){
  const $=id=>document.getElementById(id), panels=[...document.querySelectorAll('[data-panel]')];
  const message=(text)=>{const el=$('hub-message');el.textContent=text;el.hidden=!text};
+ const browserDialog=$('bleaf-browser-dialog'),browserButton=document.querySelector('[data-bleaf-browser]');
+ if(browserDialog&&browserButton){
+   browserButton.onclick=()=>browserDialog.showModal();
+   $('bleaf-browser-cancel').onclick=()=>browserDialog.close();
+   browserDialog.querySelector('[data-bleaf-confirm]').addEventListener('click',()=>browserDialog.close());
+   browserDialog.addEventListener('close',()=>browserButton.focus({preventScroll:true}));
+ }
  const guest=new URLSearchParams(location.search).get('guest')==='1';
  let user;
  try{user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',province:W6Auth.guestData().prefs?.province||'',email:'',role:'guest'}:await W6Auth.me(true)}
@@ -130,31 +137,17 @@
    const label=document.createElement('span');label.textContent=d.toLocaleDateString(undefined,{weekday:'short'});col.append(n,bar,label);chart.append(col);
  }
 }
+ let visitLookupRequested=false;
  function renderVisitHistory(){
- const box=$('visit-list'),search=$('visit-search');if(!box||!search)return;
- const query=search.value.trim().toLowerCase(),items=(data.visited||[]).slice().reverse().filter(x=>[x.name,x.city].join(' ').toLowerCase().includes(query));
- box.replaceChildren();
- if(!items.length){const p=document.createElement('p');p.className='visit-empty';p.textContent=query?'No visits match your search.':'No visits recorded yet. Mark a place visited on the map to start your history.';box.append(p);return}
- const groups=new Map();for(const item of items){const city=item.city||'Other places';if(!groups.has(city))groups.set(city,[]);groups.get(city).push(item)}
- for(const [city,rows] of groups){
-  const group=document.createElement('details');group.className='visit-group';group.open=true;
-  const summary=document.createElement('summary');summary.textContent=city+' · '+rows.length;group.append(summary);
-  for(const item of rows){
-   const id=item.storeId||item.id,canOpen=/^\d+$/.test(String(id||''));
-   const row=document.createElement(canOpen?'a':'article');row.className='visit-record';
-   if(canOpen){row.href='../index.html?w6open=1&mode=member&store='+encodeURIComponent(id);row.setAttribute('aria-label','Open '+(item.name||'place')+' on map')}
-   const copy=document.createElement('span');copy.className='visit-record-copy';
-   const title=document.createElement('strong');title.textContent=item.name||'Place';copy.append(title);
-   const date=new Date(item.when||item.date||'');const meta=document.createElement('small');
-   meta.textContent=[item.city,Number.isFinite(date.getTime())?date.toLocaleDateString():''].filter(Boolean).join(' · ');if(meta.textContent)copy.append(meta);
-   const badge=document.createElement('span');badge.className='visit-badge';badge.textContent='📍 Visited';
-   row.append(copy,badge);
-   if(canOpen){const label=document.createElement('span');label.className='visit-map-label';label.textContent='Open on map ↗';row.append(label)}
-   group.append(row);
-  }
-  box.append(group);
+   const box=$('visit-list'),search=$('visit-search');if(!box||!search)return;
+   const visits=(data.visited||[]).slice().reverse();
+   W6VisitRegions.render(box,visits,{query:search.value,
+     hrefFor:id=>'../index.html?w6open=1&mode=member&store='+encodeURIComponent(id)});
+   if(visits.length&&!visitLookupRequested){
+     visitLookupRequested=true;
+     W6VisitRegions.load().then(()=>renderVisitHistory()).catch(()=>{visitLookupRequested=false});
+   }
  }
-}
  $('visit-search')?.addEventListener('input',renderVisitHistory);
  function renderPlaces(){
    renderPersonalActivity();

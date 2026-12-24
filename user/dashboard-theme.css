@@ -414,3 +414,25 @@ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-
 @media(max-width:340px){
  body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Equal-sized B-Leaf actions and the external-link confirmation. */
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:8px;width:100%;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-cta{
+  display:flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;
+  width:100%;min-width:0;min-height:48px;padding:8px 10px;text-align:center;white-space:normal;
+  font:700 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:#1d3824;color:#86efac;border:0;border-radius:10px;cursor:pointer;text-decoration:none;
+}
+body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions .bleaf-cta:hover{background:#264a30}
+#bleaf-browser-dialog{box-sizing:border-box;width:min(360px,calc(100% - 28px));padding:18px;border:1px solid #365640;border-radius:14px;background:#101a14;color:#e8f0e9;color-scheme:dark;font:14px/1.45 system-ui}
+#bleaf-browser-dialog::backdrop{background:#060d09bb}
+#bleaf-browser-dialog h2{margin:0;font-size:19px;color:#e8f0e9}
+#bleaf-browser-dialog p{color:#a7bbaa;margin:8px 0 14px}
+#bleaf-browser-dialog .bleaf-browser-actions{display:flex;gap:8px;flex-wrap:wrap}
+#bleaf-browser-dialog .bleaf-browser-actions>*{border:0;border-radius:9px;padding:9px 12px;font:700 13px/1.3 system-ui;text-decoration:none;background:#203426;color:#b6efbf;cursor:pointer}
+#bleaf-browser-dialog .bleaf-browser-actions a{background:#22c55e;color:#052e16}
+@media(max-width:520px){
+ body.user-dashboard-theme:not(.w6-master-view) .hub-shell .bleaf-actions{grid-template-columns:minmax(0,1fr)}
+}

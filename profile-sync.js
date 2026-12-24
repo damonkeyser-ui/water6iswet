@@ -45,7 +45,7 @@
     if(!shop)throw Error('Place not found');
     const items=(data[kind]||[]).slice(), index=items.findIndex(x=>idOf(x)===String(id));
     if(index>=0)items.splice(index,1);
-    else items.push({id:String(id),storeId:Number(id),name:String(shop.name||'Place'),city:String(shop.city||''),address:String(shop.address||''),type:String(shop.type||''),when:new Date().toISOString()});
+    else items.push({id:String(id),storeId:Number(id),name:String(shop.name||'Place'),city:String(shop.city||''),province:String(shop.province||''),country:String(shop.country||''),address:String(shop.address||''),type:String(shop.type||''),when:new Date().toISOString()});
     if(items.length>200)throw Error('Your profile can hold up to 200 places per list.');
     if(W6Auth.getToken()){const result=await W6Auth.putUserData({[kind]:items});data={...data,...result}}
     else{data={...data,[kind]:items};W6Auth.saveGuest(data)}
