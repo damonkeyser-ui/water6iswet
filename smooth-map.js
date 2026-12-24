@@ -2,8 +2,6 @@
 (function () {
   var css = document.createElement('style');
   css.textContent = [
-    '.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .55s cubic-bezier(.25,.1,.25,1)!important}',
-    '.leaflet-pan-anim .leaflet-map-pane{transition:transform .45s cubic-bezier(.25,.1,.25,1)!important}',
     '#w6-auth-bar{display:inline-flex!important;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto;flex-shrink:0;position:relative!important;z-index:3002!important}',
     '#w6-profile-btn,#w6-owner-link,#w6-master-pill{display:inline-flex!important;align-items:center;justify-content:center;height:40px;border-radius:999px;border:1px solid #243028;background:var(--card,#0d1612);color:#22c55e;cursor:pointer;text-decoration:none;flex-shrink:0;font:700 .76rem/1 system-ui,sans-serif;padding:0 .75rem}',
     '#w6-profile-btn{width:40px;min-width:40px;padding:0}',
