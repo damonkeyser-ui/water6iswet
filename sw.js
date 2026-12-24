@@ -1,12 +1,12 @@
 /* water6iswet service worker — real offline cache (not a blob URL) */
-const CACHE = 'w6iw-v32';
+const CACHE = 'w6iw-v33';
 const PRECACHE = [
   './',
   './index.html',
   './site.webmanifest',
   './user/soft-navigation.js?v=6',
   './user/bleaf-browser.css?v=2',
-  './user/bleaf-browser.js?v=2',
+  './user/bleaf-browser.js?v=3',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css',

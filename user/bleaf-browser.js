@@ -19,6 +19,13 @@
       '<div class="w6-bleaf-actions"><a class="w6-bleaf-open" href="'+url+'" target="_blank" rel="external noopener noreferrer">Open B-Leaf SA ↗</a>'+
       '<button type="button" class="w6-bleaf-copy">Copy link</button><button type="button" class="w6-bleaf-close">Cancel</button></div>'+
       '<p class="w6-bleaf-status" role="status" hidden></p><input class="w6-bleaf-url" aria-label="B-Leaf SA link" readonly hidden>';
+    if(trigger.matches('.bleaf-cta')){
+      const guidance=document.createElement('p');
+      guidance.id='w6-bleaf-affiliate-tip';
+      guidance.textContent='To apply to be an affiliate, scroll down on the B-Leaf SA website after it opens.';
+      dialog.querySelector('.w6-bleaf-actions').before(guidance);
+      dialog.setAttribute('aria-describedby','w6-bleaf-description w6-bleaf-affiliate-tip');
+    }
     const copy=dialog.querySelector('.w6-bleaf-copy'),status=dialog.querySelector('.w6-bleaf-status'),input=dialog.querySelector('.w6-bleaf-url');
     input.value=url;
     copy.onclick=async()=>{

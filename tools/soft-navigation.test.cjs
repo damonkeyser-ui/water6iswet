@@ -168,6 +168,7 @@ test('map and account navigation stays in one document in mobile '+engine, async
     await page.locator('.hub-shell').waitFor({state:'visible'});
     await page.locator('.hub-shell [data-bleaf-browser]').tap();
     await browserPrompt.waitFor({state:'visible'});
+    assert.match(await browserPrompt.locator('#w6-bleaf-affiliate-tip').textContent(),/scroll down.*affiliate|affiliate.*scroll down/i);
     await browserPrompt.getByRole('button',{name:'Cancel'}).tap();
     await browserPrompt.waitFor({state:'detached'});
     const checksBefore=authChecks;
