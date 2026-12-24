@@ -92,10 +92,20 @@ test('map and account navigation stays in one document in mobile '+engine, async
     const zoom=await page.evaluate(()=>({zoom:window.map.getZoom(),animated:window.map.options.zoomAnimation,threshold:window.map.options.zoomAnimationThreshold}));
     assert.equal(zoom.animated,true,'map zoom animation is enabled');
     assert.equal(zoom.threshold,6);
+    await page.evaluate(()=>{
+      window.__zoomTrace=[];
+      for(const id of ['zoom-in','zoom-out'])document.getElementById(id).addEventListener('click',()=>window.__zoomTrace.push([id,window.map.getZoom(),Date.now()]),true);
+      window.map.on('zoomstart zoomend',e=>window.__zoomTrace.push([e.type,window.map.getZoom(),Date.now()]));
+    });
     await page.locator('#zoom-in').tap();
     await page.waitForFunction(z=>window.map.getZoom()>z && !window.map.getContainer().classList.contains('leaflet-zoom-anim'),zoom.zoom);
     await page.locator('#zoom-out').tap();
-    await page.waitForFunction(z=>window.map.getZoom()===z && !window.map.getContainer().classList.contains('leaflet-zoom-anim'),zoom.zoom);
+    try {
+      await page.waitForFunction(z=>window.map.getZoom()===z && !window.map.getContainer().classList.contains('leaflet-zoom-anim'),zoom.zoom,{timeout:5000});
+    } catch(error) {
+      console.log('ZOOM TRACE',JSON.stringify(await page.evaluate(()=>({trace:window.__zoomTrace,zoom:window.map.getZoom(),classes:window.map.getContainer().className,animating:window.map._animatingZoom}))));
+      throw error;
+    }
     await page.evaluate(() => {window.__navigationTestMarker = 'same-document';});
     const historyLength = await page.evaluate(() => history.length);
     const documentRequests = [];
