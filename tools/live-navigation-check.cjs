@@ -13,6 +13,16 @@ test('deployed map and account navigation on mobile WebKit', {timeout:180000}, a
         if(location.origin!==origin)return;
         localStorage.setItem('w6_auth_token','test-token');
         localStorage.setItem('w6_auth_user',JSON.stringify(user));
+        const original=window.fetch.bind(window);
+        window.fetch=(input,options)=>{
+          const u=new URL(typeof input==='string'?input:input.url||String(input),location.href);
+          if(!u.pathname.startsWith('/api/'))return original(input,options);
+          const path=u.pathname;
+          const data=path==='/api/auth/me'?{user}:path==='/api/user/data'?{saved:[],visited:[]}:
+            path==='/api/billing/access'?{access:true,plan:'free',status:'Test'}:
+            {counts:{},series:[],recent:[],services:{},alerts:[],updatedAt:new Date().toISOString()};
+          return Promise.resolve(new Response(JSON.stringify(data),{status:200,headers:{'content-type':'application/json'}}));
+        };
       },{origin,user});
       await context.route(/\/api\//,async route => {
         const u=new URL(route.request().url()), path=u.pathname; api.push(u.origin+path);
