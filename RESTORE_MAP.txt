@@ -1,3 +1,0 @@
-index.html was replaced with PLACEHOLDER_TOO_LARGE by daily update.
-Restore from commit c73b5033ef84fa8c8dfcc0c8c9a3a21a5a33bb81
-Blob SHA of good file: 4788e44561d71c671ff1425e78d351d52b0a5898

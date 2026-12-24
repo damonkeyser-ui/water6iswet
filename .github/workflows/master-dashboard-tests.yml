@@ -6,6 +6,7 @@ on:
       - 'user/dashboard.html'
       - 'index.html'
       - 'tools/master-dashboard.test.mjs'
+      - 'tools/build-pages.mjs'
       - '.github/workflows/master-dashboard-tests.yml'
   push:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - 'user/dashboard.html'
       - 'index.html'
       - 'tools/master-dashboard.test.mjs'
+      - 'tools/build-pages.mjs'
       - '.github/workflows/master-dashboard-tests.yml'
 permissions:
   contents: read
@@ -28,3 +30,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tools/master-dashboard.test.mjs
+      - run: node --test owner-backend/test/pages-build.test.mjs
