@@ -33,6 +33,7 @@ test('deployed map and account navigation on mobile WebKit', {timeout:180000}, a
         await page.goto(origin+start,{waitUntil:'domcontentloaded',timeout:45000});
         if(start.startsWith('/?'))await page.locator('#w6-profile-btn').waitFor({state:'visible',timeout:30000});
         else await page.locator('.hub-shell').waitFor({state:'visible',timeout:30000});
+        console.log('AUTH BEFORE',await page.evaluate(async()=>{try{return {token:!!window.W6Auth?.getToken(),role:(await window.W6Auth?.me(true))?.role}}catch(e){return {token:!!window.W6Auth?.getToken(),error:e.message,status:e.status}}}));
         docs.length=0;
         await page.evaluate(()=>{window.__w6DiagnosticMarker='present'});
         if(start.startsWith('/?')){
@@ -52,7 +53,7 @@ test('deployed map and account navigation on mobile WebKit', {timeout:180000}, a
         assert.deepEqual(docs,[],'document navigation occurred');
         console.log('PASS',start,'document requests',docs);
       } catch(e) {
-        console.log('FAIL',start,'url',page.url(),'document requests',docs,'page errors',errors,'API requests',api.slice(-15));
+        console.log('FAIL',start,'url',page.url(),'document requests',docs,'token after',await page.evaluate(()=>!!window.W6Auth?.getToken()),'page errors',errors,'API requests',api.slice(-15));
         throw e;
       } finally {await context.close()}
     }
