@@ -64,6 +64,23 @@ test('map and account navigation stays in one document in mobile WebKit', async 
     const page = await context.newPage();
     await page.goto(base+'/?w6open=1');
     await page.locator('#w6-profile-btn').waitFor({state:'visible'});
+    await page.waitForFunction(() => window.map && window.map._loaded);
+    const motion = await page.evaluate(() => {
+      const m = window.map;
+      m.panBy([20,0], {animate:true});
+      const panRunning = Boolean(m._panAnim && m._panAnim._inProgress);
+      const zoom = m.getZoom();
+      m.setZoom(Math.min(19,zoom+1), {animate:true});
+      return {
+        panRunning, zoomRunning:Boolean(m._animatingZoom),
+        zoomChanged:m.getZoom() === Math.min(19,zoom+1),
+        inertia:m.options.inertia, zoomAnimation:m.options.zoomAnimation,
+        fadeAnimation:m.options.fadeAnimation,
+        paneTransition:getComputedStyle(m.getPane('mapPane')).transitionDuration
+      };
+    });
+    assert.deepEqual(motion,{panRunning:false,zoomRunning:false,zoomChanged:true,
+      inertia:false,zoomAnimation:false,fadeAnimation:false,paneTransition:'0s'});
     await page.evaluate(() => {window.__navigationTestMarker = 'same-document';});
     const documentRequests = [];
     page.on('request', req => {if(req.isNavigationRequest() && req.resourceType()==='document')documentRequests.push(req.url());});
@@ -105,4 +122,19 @@ test('map and account navigation stays in one document in mobile WebKit', async 
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));
   }
+});
+
+
+test('map source contains no authored motion effects', async () => {
+  const html = await fs.readFile(path.join(root,'index.html'),'utf8');
+  for (const match of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+    assert.doesNotMatch(match[1],/@(?:-webkit-)?keyframes\b/i);
+    for (const rule of match[1].matchAll(/(?:^|[;{])\s*(?:-webkit-)?(?:animation|transition)(?:-[\w-]+)?\s*:\s*([^;{}]+)/gim))
+      assert.match(rule[1],/^none\s*!important\s*$/i);
+  }
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(m => !/\bsrc=|application\/(?:json|ld\+json)/i.test(m[1])).map(m => m[2]).join('\n');
+  assert.doesNotMatch(scripts,/\banimate\s*:\s*true\b|\bzoomAnimation\s*:\s*true\b|\binertia\s*:\s*true\b/);
+  const controls = await fs.readFile(path.join(root,'smooth-map.js'),'utf8');
+  assert.doesNotMatch(controls,/transition\s*:\s*transform|@keyframes/i);
 });

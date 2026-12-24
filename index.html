@@ -138,7 +138,7 @@
             function checkSavedMode(){
               try{
                 var saved=localStorage.getItem(key)||'master';
-                if((saved==='member'||saved==='master')&&saved!==mode)location.reload();
+                if((saved==='member'||saved==='master')&&saved!==mode){mode=saved;applyMode(mode);}
               }catch(e){}
             }
             window.addEventListener('storage',function(e){if(e.key===key)checkSavedMode();});
@@ -366,20 +366,7 @@
     }
     .w6-pop-link:hover { background: rgba(236,72,153,0.3); color: #fce7f3; }
 
-  /* Apple Maps–style zoom / pan transforms */
-    .leaflet-zoom-anim .leaflet-zoom-animated {
-      transition: transform 0.55s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
-    }
-    .leaflet-pan-anim .leaflet-map-pane {
-      transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
-    }
-    .leaflet-proxy {
-      transition: transform 0.55s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
-    }
-    .leaflet-container {
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-    }
+  
     </style>
   <title>water6iswet</title>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -539,7 +526,7 @@
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
-      transition: color 0.2s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+      
     }
     .chip:active { transform: scale(0.96); }
     .chip.on { background: var(--primary); color: #0b0f0c; border-color: var(--primary); }
@@ -1075,7 +1062,7 @@
       border-radius: 50%; border: 1px solid #2f3d33; background: #1b261e; color: #cfd9d1;
       cursor: pointer; padding: 0; margin: 0; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.35); -webkit-tap-highlight-color: transparent;
-      transition: background 0.15s ease, color 0.15s ease;
+      
     }
     .legend-hide:hover, .legend-hide:focus-visible { background: #243028; color: #ffffff; outline: none; }
     .legend-hide svg { width: 10px; height: 10px; display: block; }
@@ -1259,7 +1246,7 @@
       display: block !important;
       height: 100%;
       border-radius: 0;
-      transition: width 0.35s ease;
+      
       min-width: 0;
     }
     .progress-bar > i:first-child { border-radius: 99px 0 0 99px; }
@@ -1477,7 +1464,7 @@
     }
     /* Pins swap instantly - no fade/slide transitions that read as blinking */
     .leaflet-cluster-anim .leaflet-marker-icon,
-    .leaflet-cluster-anim .leaflet-marker-shadow { -webkit-transition: none !important; transition: none !important; }
+    .leaflet-cluster-anim .leaflet-marker-shadow {   }
     .store-dot-core {
       width: 16px; height: 16px; border-radius: 50%;
       box-shadow: 0 1px 4px rgba(0,0,0,0.55);
@@ -1612,7 +1599,7 @@
     .modal-actions button.vis-on,
     .modal-actions button.act-on-green {
       background: #22c55e !important; color: #0b0f0c !important; border-color: #22c55e !important;
-      animation: none !important;
+      
     }
     .modal-actions button.uns-on,
     .modal-actions button.act-on-red {
@@ -1624,7 +1611,7 @@
       border-color: #22c55e !important;
     }
     /* no pulse / flash animations on success */
-    .modal-flash-ok, .modal-flash-fail { outline: none !important; animation: none !important; }
+    .modal-flash-ok, .modal-flash-fail { outline: none !important;  }
 
     .view-panel {
       flex: 1; overflow-y: auto; overflow-x: hidden; padding: 1.75rem 1.15rem;
@@ -1712,7 +1699,7 @@
         height: auto !important;
         min-height: 100% !important;
         max-height: 100% !important;
-        transition: none !important;
+        
         z-index: 600 !important;
         overflow: hidden !important;
         pointer-events: auto !important;
@@ -2137,7 +2124,7 @@
         overflow: hidden !important;
         background: #0b0f0c !important;
         position: relative !important;
-        transition: none !important;
+        
       }
 
       .sidebar {
@@ -2160,7 +2147,7 @@
         pointer-events: auto !important;
         padding-left: 0 !important;
         box-sizing: border-box !important;
-        transition: none !important;
+        
         opacity: 1 !important;
       }
       /* Never float over the map/legend in landscape */
@@ -2653,7 +2640,7 @@
       content: '▸';
       color: var(--muted);
       font-size: 0.75rem;
-      transition: transform 0.15s ease;
+      
     }
     .hidden-fold[open] > summary::before { transform: rotate(90deg); }
     .hidden-fold > summary .hf-count {
@@ -2729,12 +2716,7 @@
     
 
     /* Visited cool effects */
-    @keyframes visited-pop {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.35); }
-      70% { transform: scale(0.92); }
-      100% { transform: scale(1); }
-    }
+    
 
 
     .visited-marker {
@@ -2757,13 +2739,8 @@
       border: none;
       box-shadow: none;
     }
-    @keyframes toast-in {
-      from { opacity: 0; transform: translateY(16px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes toast-out {
-      to { opacity: 0; transform: translateY(-8px); }
-    }
+    
+    
     .visited-toast {
       position: fixed; bottom: 5.5rem; left: 50%; transform: translateX(-50%);
       z-index: 9999;
@@ -2778,7 +2755,7 @@
       box-shadow: 0 10px 36px rgba(0,0,0,0.45);
       line-height: 1.35;
       writing-mode: horizontal-tb;
-      animation: toast-in 0.28s ease-out;
+      
     }
     .visited-toast.fail {
       border-color: #ef4444;
@@ -2813,17 +2790,14 @@
     }
     .visited-toast.out {
       opacity: 0; transform: translateX(-50%) translateY(12px);
-      transition: opacity 0.28s, transform 0.28s;
-    }
-    @keyframes toast-in {
-      from { opacity: 0; transform: translateX(-50%) translateY(16px); }
-      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+      
     }
     
-    .modal-actions button.vis-on { background: rgba(239,68,68,0.22) !important; color: #f87171 !important; border-color: #ef4444 !important; animation: none !important; box-shadow: none !important; }
+    
+    .modal-actions button.vis-on { background: rgba(239,68,68,0.22) !important; color: #f87171 !important; border-color: #ef4444 !important;  box-shadow: none !important; }
 .unsuccess-marker { background: transparent !important; border: none !important; overflow: visible !important; }
     .leaflet-marker-icon.unsuccess-marker { overflow: visible !important; }
-    .unsuccess-wrap { background: transparent !important; border: none !important; box-shadow: none !important; animation: none !important; }
+    .unsuccess-wrap { background: transparent !important; border: none !important; box-shadow: none !important;  }
     .unsuccess-badge {
       font-size: 26px; line-height: 1;
       filter: none;
@@ -2880,10 +2854,7 @@
       filter: drop-shadow(0 1px 3px rgba(0,0,0,0.55));
     }
     .closed-badge { color: #94a3b8; font-size: 0.72rem; font-weight: 700; }
-    @keyframes unsuccess-pulse-off {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
+    
     .badge.uns { background: rgba(239,68,68,0.2); color: #f87171; }
     .modal-actions button.uns-on {
       background: rgba(239,68,68,0.25); color: #f87171; border-color: #ef4444;
@@ -2956,51 +2927,16 @@
       box-shadow: none !important;
       font-weight: 650;
       letter-spacing: 0.02em;
-      transition: color 0.2s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease, filter 0.25s ease;
+      
     }
     #chips .chip:active { transform: scale(0.96); }
 
-    /* shared shine sweep */
-    #chips .chip::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.22) 50%, transparent 62%);
-      transform: translateX(-130%);
-      pointer-events: none;
-    }
-    #chips .chip:hover::after {
-      animation: w6-chip-shine 0.85s ease;
-    }
-    @keyframes w6-chip-shine {
-      0% { transform: translateX(-130%); }
-      100% { transform: translateX(130%); }
-    }
-    @keyframes w6-chip-soft-pulse {
-      0%, 100% { box-shadow: 0 2px 10px var(--chip-glow, transparent); filter: brightness(1); }
-      50% { box-shadow: 0 4px 16px var(--chip-glow, transparent); filter: brightness(1.05); }
-    }
-    @keyframes w6-open-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.35), 0 2px 10px rgba(16,185,129,0.25); }
-      50% { box-shadow: 0 0 0 6px rgba(16,185,129,0), 0 4px 14px rgba(16,185,129,0.35); }
-    }
-    @keyframes w6-new-flow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
-    @keyframes w6-fav-glow {
-      0%, 100% { box-shadow: 0 2px 10px rgba(250,204,21,0.28); }
-      50% { box-shadow: 0 4px 18px rgba(250,204,21,0.45); }
-    }
-    @keyframes w6-club-sheen {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.08); }
-    }
-    @keyframes w6-grow-drift {
-      0%, 100% { background-position: 0% 40%; }
-      50% { background-position: 100% 60%; }
-    }
+    
+    
+    
+    
+    
+    
 
     /* All */
     #chips .chip[data-f="all"] {
@@ -3017,7 +2953,7 @@
       color: #0b0f0c !important;
       background: linear-gradient(135deg, #eef2ef, #c5d0c8) !important;
       box-shadow: 0 2px 12px rgba(232,240,233,0.2) !important;
-      animation: w6-chip-soft-pulse 2.4s ease-in-out infinite;
+      
     }
 
     /* Open Now — emerald live pulse */
@@ -3033,7 +2969,7 @@
     #chips .chip[data-f="open"].on {
       color: #0b0f0c !important;
       background: linear-gradient(135deg, #34d399, #10b981) !important;
-      animation: w6-open-pulse 1.8s ease-out infinite;
+      
     }
 
     /* Dispensaries — legend #22c55e */
@@ -3050,7 +2986,7 @@
       --chip-glow: rgba(34,197,94,0.35);
       color: #0b0f0c !important;
       background: linear-gradient(135deg, #4ade80, #22c55e) !important;
-      animation: w6-chip-soft-pulse 2.2s ease-in-out infinite;
+      
     }
 
     /* Clubs — legend #2563eb */
@@ -3067,7 +3003,7 @@
       color: #fff !important;
       background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
       box-shadow: 0 2px 14px rgba(37,99,235,0.35) !important;
-      animation: w6-club-sheen 2.2s ease-in-out infinite;
+      
     }
 
     
@@ -3104,7 +3040,7 @@
       background: linear-gradient(135deg, #a855f7, #9333ea, #7e22ce) !important;
       background-size: 180% 180% !important;
       box-shadow: 0 2px 14px rgba(147,51,234,0.38) !important;
-      animation: w6-grow-drift 3.2s ease-in-out infinite;
+      
     }
 
     /* CBD — legend #f59e0b */
@@ -3121,7 +3057,7 @@
       --chip-glow: rgba(245,158,11,0.35);
       color: #0b0f0c !important;
       background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
-      animation: w6-chip-soft-pulse 2.2s ease-in-out infinite;
+      
     }
 
     /* Headshops — legend #dc2626 */
@@ -3138,7 +3074,7 @@
       --chip-glow: rgba(220,38,38,0.35);
       color: #fff !important;
       background: linear-gradient(135deg, #f87171, #dc2626) !important;
-      animation: w6-chip-soft-pulse 2.2s ease-in-out infinite;
+      
     }
 
     /* New — prism flow (same family as before) */
@@ -3151,7 +3087,7 @@
       color: #e8f0e9;
       background: linear-gradient(125deg, rgba(34,197,94,0.2), rgba(56,189,248,0.14), rgba(167,139,250,0.18));
       background-size: 200% 200%;
-      animation: w6-new-flow 5s ease infinite;
+      
     }
     #chips .chip[data-f="new"]:hover {
       color: #fff;
@@ -3164,7 +3100,7 @@
       background: linear-gradient(125deg, #4ade80, #22d3ee, #a78bfa) !important;
       background-size: 200% 200% !important;
       box-shadow: 0 4px 16px rgba(56,189,248,0.28) !important;
-      animation: w6-new-flow 3.5s ease infinite;
+      
     }
 
     /* Favs — gold */
@@ -3180,7 +3116,7 @@
     #chips .chip[data-f="fav"].on {
       color: #0b0f0c !important;
       background: linear-gradient(135deg, #fde047, #eab308) !important;
-      animation: w6-fav-glow 2s ease-in-out infinite;
+      
     }
 
     .visited-toast.mode-on {
@@ -3363,6 +3299,10 @@ html.w6-limited-map #master-visited-content{display:none!important}
 @media(max-width:420px){#app .header .bleaf-link{height:36px!important;min-height:36px!important;min-width:36px!important;padding:0 5px!important}#app .header .bleaf-link span{font-size:15px}}
 </style>
 <script src="user/visit-regions.js?v=2"></script><link rel="stylesheet" href="user/visit-regions.css?v=2">
+<style id="w6-map-instant">
+/* Leaflet's external stylesheet includes motion rules. Keep positioning intact. */
+#map, #map *, #map *::before, #map *::after { -webkit-transition: none !important; transition: none !important; -webkit-animation: none !important; animation: none !important; }
+</style>
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -3996,7 +3936,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
       background: var(--card, #0d1f1a) !important;
       color: var(--text, #e8f0e9) !important;
       border: 1px solid var(--border, #243028) !important;
-      animation: none !important;
+      
       box-shadow: none !important;
       outline: none !important;
     }
@@ -4021,7 +3961,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
       background: #22c55e !important;
       color: #0b0f0c !important;
       border-color: #22c55e !important;
-      animation: none !important;
+      
       box-shadow: none !important;
     }
     /* Favourite idle: same dark as others (no yellow border) */
@@ -4031,7 +3971,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
       border: 1px solid var(--border, #243028) !important;
     }
     .modal-flash-ok, .modal-flash-fail {
-      animation: none !important; outline: none !important; box-shadow: none !important;
+       outline: none !important; box-shadow: none !important;
     }
 
     #add-store-modal.modal:not(.hidden),
@@ -4192,7 +4132,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
       color: var(--text) !important;
       font-size: 16px !important;
       font-family: inherit !important;
-      transition: border-color 0.15s, box-shadow 0.15s !important;
+      
       -webkit-appearance: none !important;
       appearance: none !important;
     }
@@ -4292,7 +4232,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
       font-family: inherit !important;
       cursor: pointer !important;
       touch-action: manipulation !important;
-      transition: background 0.15s, border-color 0.15s !important;
+      
     }
     #add-store-modal .as-map-btn:hover {
       background: rgba(34,197,94,0.18) !important;
@@ -5276,7 +5216,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
         var r = _covRows[t.getAttribute('data-key')];
         if (r && map && r.minLat <= r.maxLat) {
           try {
-            map.fitBounds(L.latLngBounds([[r.minLat, r.minLng], [r.maxLat, r.maxLng]]).pad(0.12), { animate: true, maxZoom: 12, duration: 0.6 });
+            map.fitBounds(L.latLngBounds([[r.minLat, r.minLng], [r.maxLat, r.maxLng]]).pad(0.12), { animate: false, maxZoom: 12 });
           } catch (eF) {}
         }
       });
@@ -5790,7 +5730,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
         }
       } catch (e1) {}
       try {
-        if (map && map.panTo) map.panTo([lat, lng], { animate: true });
+        if (map && map.panTo) map.panTo([lat, lng], { animate: false });
       } catch (e2) {}
     }
     function normalizeWebsite(raw) {
@@ -5957,9 +5897,9 @@ html.w6-limited-map #master-visited-content{display:none!important}
             var z = map.getZoom ? map.getZoom() : 6;
             if (z < 14) z = 15;
             else if (z < 15) z = 15;
-            map.setView([hit.store.lat, hit.store.lng], z, { animate: true });
+            map.setView([hit.store.lat, hit.store.lng], z, { animate: false });
           } catch (eP) {
-            try { map.panTo([hit.store.lat, hit.store.lng], { animate: true }); } catch (e2) {}
+            try { map.panTo([hit.store.lat, hit.store.lng], { animate: false }); } catch (e2) {}
           }
         }
         openModal(hit.store);
@@ -6889,8 +6829,7 @@ function fillProvinces() {
       var startLat = savedPos ? savedPos.lat : -28.5;
       var startLng = savedPos ? savedPos.lng : 24.5;
       var startZoom = savedPos ? savedPos.zoom : 6;
-      // Apple Maps–style feel: fluid momentum pan + smooth zoom animation.
-      // Markers stay frozen during zoom (no glitch with 1000+ pins).
+      // Map navigation updates immediately; dragging and pinch zoom follow the gesture.
       var _mobPan = !!(L.Browser && L.Browser.mobile);
       map = L.map('map', {
         center: [startLat, startLng],
@@ -6900,10 +6839,9 @@ function fillProvinces() {
         zoomControl: false,
         attributionControl: true,
         worldCopyJump: true,
-        zoomAnimation: true,
-        zoomAnimationThreshold: 6,
+        zoomAnimation: false,
         markerZoomAnimation: false,
-        fadeAnimation: true,
+        fadeAnimation: false,
         doubleClickZoom: true,
         scrollWheelZoom: true,
         touchZoom: true,
@@ -6913,13 +6851,15 @@ function fillProvinces() {
         wheelPxPerZoomLevel: 120,
         wheelDebounceTime: 20,
         preferCanvas: false,
-        inertia: true,
-        inertiaDeceleration: _mobPan ? 1400 : 1600,
-        inertiaMaxSpeed: _mobPan ? 4500 : 3800,
-        easeLinearity: 0.08,
+        inertia: false,
         updateInterval: _mobPan ? 32 : 80,
-        bounceAtZoomLimits: true
+        bounceAtZoomLimits: false
       });
+      // Keep every programmatic pan, including keyboard and cluster navigation, immediate.
+      var originalPanBy = map.panBy;
+      map.panBy = function(offset, options) {
+        return originalPanBy.call(this, offset, Object.assign({}, options || {}, { animate: false }));
+      };
       try { window.map = map; window.cluster = cluster; window.baseLayer = baseLayer; } catch (eWm) {}
       try {
         var mc = document.getElementById('map');
@@ -6960,7 +6900,7 @@ function fillProvinces() {
 
       map.on('dragend', saveMapPos);
 
-      // Native Leaflet pinch zoom is used (touchZoom: true) for smooth, natural zoom.
+      // Pinch zoom follows the gesture without an animated settle.
       // Custom stepped pinch removed — it forced animate:false and felt clunky.
 
       setTheme(false);
@@ -7070,7 +7010,7 @@ function fillProvinces() {
             var next = map.getZoom() + dir;
             if (next < map.getMinZoom()) next = map.getMinZoom();
             if (next > map.getMaxZoom()) next = map.getMaxZoom();
-            map.setZoom(next, { animate: true });
+            map.setZoom(next, { animate: false });
           } catch (err) {}
           setTimeout(function(){ zBusy = false; }, 420);
         }
@@ -7554,7 +7494,7 @@ window.zoomVisitedProvince = function(country, province) {
               else if (typeof openModal === 'function') openModal(pins[0]);
             } else {
               var b = L.latLngBounds(pins.map(function(s){ return [s.lat, s.lng]; }));
-              map.fitBounds(b.pad(0.25), { animate: true, maxZoom: 12, duration: 0.55 });
+              map.fitBounds(b.pad(0.25), { animate: false, maxZoom: 12 });
             }
           } catch (e2) { console.warn(e2); }
         }
@@ -8357,7 +8297,7 @@ function clearRouteStopsAndNear(keepNear) {
             var b = L.latLngBounds(pts.map(function(s){ return [s.lat, s.lng]; }));
             // Only frame if current zoom is very far out — never zoom in past 12
             if (b.isValid() && map.getZoom() < 10) {
-              try { map.fitBounds(b.pad(0.25), { animate: true, maxZoom: 11, duration: 0.55 }); } catch (eP2) {}
+              try { map.fitBounds(b.pad(0.25), { animate: false, maxZoom: 11 }); } catch (eP2) {}
             } else if (b.isValid()) {
               try { map.panTo(b.getCenter(), { animate: false }); } catch (eP3) {}
             }
@@ -8626,7 +8566,7 @@ function clearRouteStopsAndNear(keepNear) {
           // Target street-level zoom; don't zoom out if already closer
           var targetZ = Math.max(z, 16);
           if (targetZ > 18) targetZ = 18;
-          map.setView([s.lat, s.lng], targetZ, { animate: true });
+          map.setView([s.lat, s.lng], targetZ, { animate: false });
           // Open the map pin popup if the marker is already on the map
           try {
             var rec = (typeof _mkCache !== 'undefined' && _mkCache) ? _mkCache[Number(s.id)] : null;
@@ -11755,7 +11695,7 @@ function clearRouteStopsAndNear(keepNear) {
     </div>
   </div>
 </div>
-  <script src="smooth-map.js?v=6" defer></script>
+  <script src="smooth-map.js?v=7" defer></script>
   <script src="map-events.js" defer></script>
   <script src="map-experience.js?v=6" defer></script>
   <script src="profile-sync.js?v=13" defer></script>

@@ -32,7 +32,7 @@
  catch(err){
    const box=document.createElement('div');box.style.cssText='padding:24px;color:#e8f0e9;font:16px system-ui';
    const text=document.createElement('p');text.textContent='Your session could not be checked. Please retry.';
-   const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(text,retry);
+   const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=()=>{if(window.W6SoftNav)W6SoftNav.go(location.href,{replace:true});else box.textContent='Please reopen your dashboard to retry.'};box.append(text,retry);
    document.querySelector('.hub-shell')?.remove();document.querySelector('.bottom-nav')?.remove();
    (document.getElementById('w6-dashboard-mount')||document.body).append(box);document.documentElement.classList.remove('account-pending');window.dispatchEvent(new Event('w6-dashboard-ready'));return;
  }

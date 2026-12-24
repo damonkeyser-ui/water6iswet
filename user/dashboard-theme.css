@@ -107,7 +107,7 @@ body.user-dashboard-theme:not(.w6-master-view) .preview-note a{color:var(--w6-br
  body.user-dashboard-theme:not(.w6-master-view) .hub-shell .personal-ring{width:85px}
 }
 @media(prefers-reduced-motion:reduce){
- body.user-dashboard-theme:not(.w6-master-view) .hub-shell *,body.user-dashboard-theme:not(.w6-master-view) .bottom-nav *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+ 
 }
 
 body.user-dashboard-theme:not(.w6-master-view) [hidden]{display:none!important}
