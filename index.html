@@ -73,8 +73,28 @@
       window.w6MapViewMode='member';
       document.documentElement.classList.add('w6-limited-map');
       function isMasterOnlyLabel(value){return /facilit(?:y|ies)|processing|testing lab|laboratory|\bfarm\b/i.test(value||'');}
+      var memberCountryApplied=false;
       function syncMapAccess(){
         var allowed=window.w6CanManageMap===true;
+        var country=document.getElementById('filter-country'),eventSelect=document.getElementById('event-country-sel');
+        var countryRow=document.getElementById('country-chips');
+        if(!allowed||memberCountryApplied){
+          var selected=allowed?'':'South Africa';
+          if(country){
+            Array.from(country.options).forEach(function(o){o.hidden=!allowed&&o.value!=='South Africa';o.disabled=!allowed&&o.value!=='South Africa'});
+            country.value=selected;
+          }
+          if(countryRow)countryRow.querySelectorAll('[data-country]').forEach(function(b){
+            var active=b.getAttribute('data-country')===selected;
+            b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));
+          });
+          if(eventSelect){
+            Array.from(eventSelect.options).forEach(function(o){o.hidden=!allowed&&o.value!=='South Africa';o.disabled=!allowed&&o.value!=='South Africa'});
+            eventSelect.value=allowed?'all':'South Africa';
+            try{eventCountry=allowed?'all':'South Africa';}catch(e){}
+          }
+          memberCountryApplied=!allowed;
+        }
         document.querySelectorAll('#filter-type option').forEach(function(option){
           if(isMasterOnlyLabel(option.textContent||'')){option.hidden=!allowed;option.disabled=!allowed;}
         });
@@ -92,6 +112,7 @@
         document.documentElement.classList.toggle('w6-limited-map',!window.w6CanManageMap);
         syncMapAccess();
         window.dispatchEvent(new Event('w6-role-ready'));
+        try{if(typeof renderEvents==='function')renderEvents();if(typeof updateEventMarkers==='function')updateEventMarkers();}catch(e){}
       }
       document.addEventListener('DOMContentLoaded',syncMapAccess);
       window.addEventListener('w6-role-ready',syncMapAccess);
@@ -139,7 +160,7 @@
     /* Page chrome dark; age-gate shows water6iswet immediately */
     /* w6-boot-glitch-fix: no white flash on open (light or dark system) */
     html, body { background: #0b0f0c !important; color: #e8f0e9 !important; }
-    html.w6-limited-map #route-stops-btn,html.w6-limited-map #route-strip,html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map #chips [data-f="Facilities"]{display:none!important}
+    html.w6-limited-map #country-chips [data-country]:not([data-country="South Africa"]),html.w6-limited-map #route-stops-btn,html.w6-limited-map #route-strip,html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map #chips [data-f="Facilities"]{display:none!important}
     html.w6-limited-map .edit-section,html.w6-limited-map .visit-note-box,html.w6-limited-map .dup-banner{display:none!important}
     html.w6-limited-map .badge.vis,html.w6-limited-map .badge.uns,html.w6-limited-map .closed-badge{display:none!important}
     #age-gate:not(.hidden) { display: flex !important; background: #0b0f0c !important; }
@@ -3341,7 +3362,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
 #app .header .bleaf-link:hover{background:#1b3423!important}
 @media(max-width:420px){#app .header .bleaf-link{height:36px!important;min-height:36px!important;min-width:36px!important;padding:0 5px!important}#app .header .bleaf-link span{font-size:15px}}
 </style>
-<script src="user/map-transition.js?v=3"></script></head>
+<script src="user/visit-regions.js?v=1"></script><link rel="stylesheet" href="user/visit-regions.css?v=1"></head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
   /* Early boot: age-gate works before the 700KB store data finishes parsing */
@@ -5911,6 +5932,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
       const hidden = new Set(loadIdList(HIDDEN_KEY).map(Number));
       let best = null, bestD = 1e18;
       STORES.forEach(function(s) {
+        if(!window.w6CanManageMap&&!W6VisitRegions.isSouthAfrica(s))return;
         var sid = Number(s.id);
         if (skipId != null && sid === skipId) return;
         if (isRegisteredShop(sid) || hidden.has(sid)) return;
@@ -6457,7 +6479,7 @@ function exportVisitedCsv() {
     
     var w6CountryFrame=0;
     function setCountryFilter(val) {
-      val=val||'';
+      val=window.w6CanManageMap?(val||''):'South Africa';
       var sel=document.getElementById('filter-country');
       if(sel)sel.value=val;
       var row=document.getElementById('country-chips');
@@ -6492,7 +6514,7 @@ function exportVisitedCsv() {
 
 
 function fillProvinces() {
-      const country = document.getElementById('filter-country').value;
+      const country = window.w6CanManageMap?document.getElementById('filter-country').value:'South Africa';
       const sel = document.getElementById('filter-province');
       const cur = sel.value;
       sel.innerHTML = '<option value="">All regions</option>';
@@ -6500,7 +6522,7 @@ function fillProvinces() {
       var counts = {};
       STORES.forEach(function(s) {
         if (typeof isHidden === 'function' && isHidden(s.id)) return;
-        if (country && (s.country || '') !== country) return;
+        if (country && (s.country || '') !== country && !(country==='South Africa'&&W6VisitRegions.isSouthAfrica(s))) return;
         var p = s.province || '';
         if (!p) return;
         counts[p] = (counts[p] || 0) + 1;
@@ -7366,7 +7388,7 @@ function fillProvinces() {
       });
       document.getElementById('clear-filters').onclick = function() {
         document.getElementById('search').value = '';
-        document.getElementById('filter-country').value = '';
+        document.getElementById('filter-country').value = window.w6CanManageMap?'':'South Africa';
         fillProvinces();
         document.getElementById('filter-province').value = '';
         document.getElementById('filter-type').value = '';
@@ -7379,7 +7401,7 @@ function fillProvinces() {
         try {
           var row = document.getElementById('country-chips');
           if (row) row.querySelectorAll('[data-country]').forEach(function(b) {
-            b.classList.toggle('on', (b.getAttribute('data-country') || '') === '');
+            b.classList.toggle('on', (b.getAttribute('data-country') || '') === (window.w6CanManageMap?'':'South Africa'));
           });
         } catch (eC) {}
         applyFilters();
@@ -7499,7 +7521,7 @@ window.zoomVisitedProvince = function(country, province) {
           var searchEl = document.getElementById('search');
           if (searchEl) searchEl.value = '';
           var fCountry = document.getElementById('filter-country');
-          if (fCountry) fCountry.value = '';
+          if (fCountry) fCountry.value = window.w6CanManageMap?'':'South Africa';
           if (typeof fillProvinces === 'function') fillProvinces();
           var fProv = document.getElementById('filter-province');
           if (fProv) fProv.value = '';
@@ -8256,10 +8278,11 @@ function clearRouteStopsAndNear(keepNear) {
       const dismissedN = chipFilter === 'new' ? loadNewDismissed() : null;
       const idSetN = chipFilter === 'new' ? new Set((NEW_STORE_IDS || []).map(Number)) : null;
       let list = STORES.filter(s => {
+        if(!window.w6CanManageMap&&!W6VisitRegions.isSouthAfrica(s))return false;
         if(window.w6PersonalVisible && !window.w6PersonalVisible(s.id)) return false;
         // Hidden stores stay on map with 🫣 pin; still listed with badge
         // if (hidSet.has(Number(s.id))) return false;
-        if (country && (s.country || '') !== country) return false;
+        if (country && (s.country || '') !== country && !(country==='South Africa'&&W6VisitRegions.isSouthAfrica(s))) return false;
         if (prov && s.province !== prov) return false;
         // Dropdown type filter — same legend categories as map colours
         if (type) {
@@ -8592,8 +8615,8 @@ function clearRouteStopsAndNear(keepNear) {
     }
 
     function onStoreClick(id) {
-      const s = STORES.find(x => x.id === id);
-      if (!s) return;
+      const s = STORES.find(x => Number(x.id) === Number(id));
+      if (!s||(!window.w6CanManageMap&&!W6VisitRegions.isSouthAfrica(s))) return;
       activeId = id;
       highlight(id);
       // Always jump to Map tab so the pin is visible under the card
@@ -9411,7 +9434,7 @@ function clearRouteStopsAndNear(keepNear) {
       return !!dt && dt.getTime() >= today.getTime();
     }
     function liveEvents() {
-      return EVENTS.filter(isUpcomingEvent);
+      return EVENTS.filter(function(e){return isUpcomingEvent(e)&&(window.w6CanManageMap||W6VisitRegions.isSouthAfrica(e))});
     }
     function renderEvents() {
       var sel = document.getElementById('event-country-sel');
@@ -9444,7 +9467,7 @@ function clearRouteStopsAndNear(keepNear) {
       }
       order.forEach(c => {
         if (!by[c] || !by[c].length) return;
-        const flag = c === 'South Africa' ? '🇿🇦' : '🇬🇧';
+        const flag = c === 'South Africa' ? '🇿🇦' : c==='Lesotho'?'🇱🇸':'🇬🇧';
         out += '<div class="visit-country"><div class="visit-country-h">' + flag + ' ' + esc(c) + ' · ' + by[c].length + ' event' + (by[c].length === 1 ? '' : 's') + '</div>';
         by[c].forEach(e => {
           var ticketHtml = '';
@@ -9492,7 +9515,7 @@ function clearRouteStopsAndNear(keepNear) {
     function focusEvent(id) {
 
       const e = EVENTS.find(x => x.id === id);
-      if (!e || e.lat == null) return;
+      if (!e || e.lat == null || (!window.w6CanManageMap&&!W6VisitRegions.isSouthAfrica(e))) return;
       showView('map');
       setTimeout(function() {
         try { map.panTo([e.lat, e.lng], { animate: false }); } catch (eP) {}
@@ -9605,26 +9628,15 @@ function clearRouteStopsAndNear(keepNear) {
     window.setVisitedFilter = setVisitedFilter;
 
     function renderPersonalMapVisits(){
-      var host=document.getElementById('personal-visited-list');
-      if(!host)return;
+      var host=document.getElementById('personal-visited-list');if(!host)return;
       var visits=window.w6GetProfileVisits?window.w6GetProfileVisits():null;
-      host.replaceChildren();
       if(!visits){
-        var loading=document.createElement('p');loading.textContent='Loading your visits…';host.append(loading);
+        host.replaceChildren();var loading=document.createElement('p');loading.textContent='Loading your visits…';host.append(loading);
         var retry=document.createElement('button');retry.type='button';retry.textContent='Refresh visits';retry.onclick=function(){window.w6ReloadProfile?.()};host.append(retry);return;
       }
-      var query=String(document.getElementById('personal-visited-search')?.value||'').toLowerCase().trim();
-      var rows=visits.slice().reverse().filter(function(v){return [v.name,v.city,v.note].join(' ').toLowerCase().includes(query)});
-      if(!rows.length){var empty=document.createElement('p');empty.textContent=query?'No matching visits.':'No visits yet. Mark a shop visited from its map card.';host.append(empty);return;}
-      rows.forEach(function(v){
-        var id=Number(v.storeId||v.id),row=document.createElement('article');row.className='personal-visit-row';
-        var title=document.createElement('strong');title.textContent=v.name||'Place';row.append(title);
-        var meta=document.createElement('small'),date=new Date(v.when||v.date||'');
-        meta.textContent=[v.city,Number.isFinite(date.getTime())?date.toLocaleDateString():null].filter(Boolean).join(' · ');row.append(meta);
-        if(v.note){var note=document.createElement('p');note.textContent=v.note;row.append(note);}
-        if(Number.isSafeInteger(id)&&id>0){var open=document.createElement('button');open.type='button';open.textContent='📍 Open on map';open.onclick=function(){onStoreClick(id)};row.append(open);}
-        host.append(row);
-      });
+      var lookup=new Map(STORES.map(function(s){return [String(s.id),s]}));
+      W6VisitRegions.render(host,visits.slice().reverse(),{source:lookup,
+        query:document.getElementById('personal-visited-search')?.value||'',onOpen:function(id){onStoreClick(id)}});
     }
     window.w6RenderPersonalVisits=renderPersonalMapVisits;
 
@@ -11748,7 +11760,7 @@ function clearRouteStopsAndNear(keepNear) {
   <script src="smooth-map.js?v=6" defer></script>
   <script src="map-events.js" defer></script>
   <script src="map-experience.js?v=6" defer></script>
-  <script src="profile-sync.js?v=12" defer></script>
+  <script src="profile-sync.js?v=13" defer></script>
 
 <style id="w6-map-layout-fix">
 /* Map typography and control alignment */
