@@ -5,6 +5,9 @@ const path = require('node:path');
 const http = require('node:http');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
+const engine = process.env.W6_BROWSER === 'chromium' ? 'chromium' : 'webkit';
+const device = engine === 'chromium' ? 'Pixel 7' : 'iPhone 13';
+
 
 test('map and account inline scripts compile', async () => {
   for (const name of ['index.html','user/dashboard.html','user/index.html','user/auth-actions.html','user/plans.html']) {
@@ -18,8 +21,6 @@ test('map and account inline scripts compile', async () => {
 
 test('map and account navigation stays in one document in mobile '+engine, async () => {
   const {webkit, chromium, devices} = require('playwright');
-const engine = process.env.W6_BROWSER === 'chromium' ? 'chromium' : 'webkit';
-const device = engine === 'chromium' ? 'Pixel 7' : 'iPhone 13';
   const assets = new Map([
     ['leaflet.min.js',require.resolve('leaflet/dist/leaflet.js')],
     ['leaflet.min.css',require.resolve('leaflet/dist/leaflet.css')],
