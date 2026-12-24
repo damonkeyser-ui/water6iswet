@@ -98,6 +98,8 @@ test('map and account navigation stays in one document in mobile '+engine, async
     const box=await browserPrompt.boundingBox(),viewport=page.viewportSize();
     assert.ok(Math.abs(box.x+box.width/2-viewport.width/2)<3 && Math.abs(box.y+box.height/2-viewport.height/2)<3,'browser prompt is centered');
     assert.equal(await browserPrompt.locator('.w6-bleaf-open').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+    assert.equal(await browserPrompt.evaluate(el=>document.activeElement===el),true,'dialog receives initial focus');
+    assert.equal(await browserPrompt.locator('.w6-bleaf-open').evaluate(el=>getComputedStyle(el).outlineStyle),'none','no double focus ring');
     await browserPrompt.getByRole('button',{name:'Copy link'}).tap();
     await browserPrompt.getByRole('status').waitFor({state:'visible'});
     await browserPrompt.getByRole('button',{name:'Cancel'}).tap();

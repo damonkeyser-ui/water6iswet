@@ -17,6 +17,11 @@
 #w6-bleaf-dialog .w6-bleaf-actions .w6-bleaf-open{
   grid-column:1/-1;background:#22c55e;color:#0b0f0c;border:0;box-shadow:none;
 }
-#w6-bleaf-dialog :is(a,button,input):focus-visible{outline:2px solid #e8f0e9;outline-offset:2px}
+/* Avoid the browser's initial focus ring around the primary action. */
+#w6-bleaf-dialog:focus,#w6-bleaf-dialog :is(a,button,input):focus{outline:none!important;box-shadow:none!important}
+#w6-bleaf-dialog :is(a,button):focus-visible{
+  outline:none!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:3px;
+}
+#w6-bleaf-dialog input:focus-visible{outline:1px solid #22c55e!important;outline-offset:0}
 #w6-bleaf-dialog .w6-bleaf-url{box-sizing:border-box;width:100%;margin-top:6px;padding:8px;border:1px solid #365640;border-radius:8px;background:#101a14;color:#e8f0e9}
 #w6-bleaf-dialog [hidden]{display:none!important}
