@@ -1681,7 +1681,6 @@
         border-radius: 0;
         box-shadow: none;
         overflow: hidden;
-        transition: max-height 0.28s ease;
         background: var(--elev);
         pointer-events: none;
       }
@@ -3362,10 +3361,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
 #app .header .bleaf-link:hover{background:#1b3423!important}
 @media(max-width:420px){#app .header .bleaf-link{height:36px!important;min-height:36px!important;min-width:36px!important;padding:0 5px!important}#app .header .bleaf-link span{font-size:15px}}
 </style>
-<script src="user/visit-regions.js?v=2"></script><link rel="stylesheet" href="user/visit-regions.css?v=2"><style id="page-navigation-static">
-html,body,#app,.view-map,.view-panel{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-@view-transition{navigation:none}
-</style>
+<script src="user/visit-regions.js?v=2"></script><link rel="stylesheet" href="user/visit-regions.css?v=2">
 </head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
@@ -3871,9 +3867,6 @@ html,body,#app,.view-map,.view-panel{scroll-behavior:auto!important;animation:no
     /* ---- Mobile sheet: square corners, bigger drag zones ---- */
     @media (max-width: 800px) and (orientation: portrait) {
       /* Closed = completely gone: no strip under the map, nothing covering the List button */
-      .sidebar {
-        transition: max-height 0.28s ease, min-height 0.28s ease, visibility 0s linear 0.28s !important;
-      }
       .sidebar:not(.open):not(.half-open) {
         min-height: 0 !important; max-height: 0 !important;
         visibility: hidden !important; pointer-events: none !important;
@@ -3882,7 +3875,6 @@ html,body,#app,.view-map,.view-panel{scroll-behavior:auto!important;animation:no
         padding-bottom: env(safe-area-inset-bottom, 0px) !important;
         visibility: visible;
         border-top: none !important;
-        transition: max-height 0.28s ease, visibility 0s !important;
       }
       /* Fully open: ALWAYS fill the whole map area, even when the result
          list is short — the sheet must never shrink and leave a map gap. */

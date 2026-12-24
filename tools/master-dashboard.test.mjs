@@ -45,3 +45,11 @@ test('obsolete public assets are excluded from the build',()=>{
   }
   assert.ok(read('tools/build-pages.mjs').includes("const publicDirectories = ['user','management'];"));
 });
+
+test('navigation panels do not slide or use page view transitions',()=>{
+  const map=read('index.html'),theme=read('user/dashboard-theme.css'),auth=read('user/user.css');
+  for(const source of [map,theme])assert.doesNotMatch(source,/@view-transition|startViewTransition|page-navigation-static/);
+  assert.doesNotMatch(auth,/\.dash-sidebar\{[^}]*?(?:translateX|transition:)/);
+  assert.match(auth,/\.dash-sidebar\.open\{display:flex\}/);
+  assert.doesNotMatch(map,/\.sidebar(?:\.open,\s*\.sidebar\.half-open)?\s*\{[^{}]*transition:\s*(?:max-height|min-height)/);
+});
