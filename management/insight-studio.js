@@ -162,12 +162,13 @@
   if(window.__w6InsightView&&groups.some(g=>g.views.some(v=>v[0]===window.__w6InsightView))){tab=window.__w6InsightView;delete window.__w6InsightView}
   const viewIcons={overview:'🏠',compare:'📊',explorer:'🗂️',audience:'👥',funnel:'🔄',devices:'📱',map:'🗺️',discovery:'🔎',engagement:'⭐',geography:'🌍',business:'🌿',revenue:'💳',platform:'🖥️',operations:'⚙️',reliability:'🛡️',security:'🔐',live:'📡',support:'💬',quality:'📋',reports:'📑'};
   let pins=[];try{pins=JSON.parse(localStorage.getItem('w6_insight_pins')||'[]');if(!Array.isArray(pins))pins=[]}catch{}
+  style.textContent+='#insight-studio button.is-tile .is-tile-hint,#insight-studio button.is-tile:active .is-tile-hint,#insight-studio button.is-tile:focus .is-tile-hint{color:#4ade80!important}#insight-studio button.is-tile:active,#insight-studio button.is-tile:focus{background:#14291c;color:#e8f0e9}#insight-studio button.is-tile:focus:not(:focus-visible){outline:none}';
   const compact=window.matchMedia('(max-width: 760px)');
   function selectView(id,focus=false){
     tab=id;metric=id==='map'?'actions':id==='security'?'loginRejected':id==='business'?'bleaf':'registrations';
     controls();render();if(compact.matches)$('nav-menu').open=false;
     document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:id}));
-    // Keep focus on the navigation control and preserve the scroll position.
+    if(focus)document.querySelector('#insight-studio #tabs button[aria-current="page"]')?.focus({preventScroll:true});
   }
   window.w6SelectInsight=id=>{if(groups.some(g=>g.views.some(v=>v[0]===id)))selectView(id,false)};
   $('section-title').tabIndex=-1;
@@ -217,7 +218,7 @@
   function change(current,previous){if(!previous)return current?'No prior activity':'No activity in either period';const pct=(current-previous)/previous*100;return (pct>=0?'+':'')+pct.toFixed(1)+'% vs previous period'}
   function chart(p,keys){
     if(!keys.includes(metric))metric=keys[0];
-    const controls=el('div','is-controls');for(const k of keys)button(controls,labels[k],k===metric,()=>{metric=k;render()});p.append(controls);
+    const controls=el('div','is-controls');for(const k of keys)button(controls,labels[k],k===metric,()=>{const current=document.activeElement;metric=k;render();if(current?.tagName==='BUTTON'){const next=[...$('content').querySelectorAll('.is-controls button')].find(b=>b.textContent===labels[k]);next?.focus({preventScroll:true})}});p.append(controls);
     const rows=data.series,values=rows.map(r=>Number(r[metric])||0),max=Math.max(1,...values),w=600,h=170,pad=12;
     const x=i=>pad+i*(w-2*pad)/Math.max(1,rows.length-1),y=v=>h-pad-v/max*(h-2*pad);
     const wrap=el('div','is-chart'),s=svg('svg',{viewBox:'0 0 '+w+' '+h,preserveAspectRatio:'none',role:'img','aria-label':labels[metric]+' over selected period'});
@@ -694,12 +695,16 @@
   $('content').addEventListener('focusout',()=>setTimeout(flushRender,0));
   host.addEventListener('close',()=>setTimeout(flushRender,0),true);
   function render(){
+    const scroller=document.querySelector('.master-content'),top=scroller?.scrollTop,left=scroller?.scrollLeft;
     signals();
-    const content=$('content');content.replaceChildren();
+    const content=$('content');
     content.hidden=tab==='platform';$('platform').hidden=tab!=='platform';
     if(tab==='platform'){if(platformDetails)platformDetails.open=true;return}
-    if(!data)return;
-    ({overview,compare,explorer,business,audience,funnel,map,geography,devices,security,revenue,operations,reports,live,discovery,engagement,reliability,support,quality}[tab])(content);
+    // Build off screen so the scroll container never collapses while updating.
+    const staging=el('div');
+    if(data)({overview,compare,explorer,business,audience,funnel,map,geography,devices,security,revenue,operations,reports,live,discovery,engagement,reliability,support,quality}[tab])(staging);
+    content.replaceChildren(...staging.childNodes);
+    if(scroller){scroller.scrollTop=top;scroller.scrollLeft=left}
   }
   async function load(){
     const id=++seq;$('status').textContent='Loading insights...';const token=localStorage.getItem('w6_auth_token')||localStorage.getItem('w6_owner_token');

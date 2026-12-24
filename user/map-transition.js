@@ -1,12 +1,16 @@
 /* Slide only between the map and account dashboard. */
 (function(){
   const key='w6_map_account_slide', path=location.pathname;
-  const isAccount=p=>/\/user\/dashboard\.html$/.test(p);
-  const isMap=p=>(p.endsWith('/')||/\/index\.html$/.test(p))&&!/\/(user|management|owner)\/(?:index\.html)?$/.test(p);
+  const scriptUrl=document.currentScript?.src;
+  const mapPath=new URL('../index.html',scriptUrl||location.href).pathname;
+  const rootPath=mapPath.slice(0,-'index.html'.length);
+  const accountPath=new URL('dashboard.html',scriptUrl||location.href).pathname;
+  const isAccount=p=>p===accountPath;
+  const isMap=p=>p===mapPath||p===rootPath;
   function consume(){
     try{
       const marker=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key);
-      if(!marker||Date.now()-marker.at>10000||marker.path!==location.pathname||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      if(!marker||Date.now()-marker.at>10000||marker.path!==location.pathname||!(marker.to==='account'&&isAccount(location.pathname)||marker.to==='map'&&isMap(location.pathname))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
       document.documentElement.classList.add(marker.to==='account'?'w6-slide-account':'w6-slide-map');
       setTimeout(clear,450);
     }catch{}
