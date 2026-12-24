@@ -24,19 +24,26 @@ on:
 permissions:
   contents: read
 jobs:
-  webkit:
+  mobile:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, chromium]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install isolated browser test dependencies
         run: |
           npm install --prefix "$RUNNER_TEMP/w6-browser" --no-save playwright@1.56.1 leaflet@1.9.4 leaflet.markercluster@1.5.3
-          "$RUNNER_TEMP/w6-browser/node_modules/.bin/playwright" install --with-deps webkit
+          "$RUNNER_TEMP/w6-browser/node_modules/.bin/playwright" install --with-deps ${{ matrix.browser }}
       - name: Check mobile navigation
         env:
           NODE_PATH: ${{ runner.temp }}/w6-browser/node_modules
+          W6_BROWSER: ${{ matrix.browser }}
         run: node --test tools/soft-navigation.test.cjs
