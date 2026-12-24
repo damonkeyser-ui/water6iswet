@@ -71,9 +71,15 @@ test('map and account navigation stays in one document in mobile WebKit', async 
     await page.locator('#w6-profile-btn').tap();
     await page.locator('.master-shell').waitFor({state:'visible'});
     await page.locator('.master-shell').getByText('Switch to user').tap();
-    await page.locator('.hub-shell').waitFor({state:'visible'});
-    await page.locator('.bottom-nav [data-page="visits"]').tap();
-    await page.locator('.bottom-nav [data-page="profile"]').tap();
+    await page.locator('#w6-dashboard-mount:not([data-w6-loading]) .hub-shell').waitFor({state:'visible'});
+    console.log('USER NAV STATE',await page.evaluate(()=>({
+      path:location.pathname,view:new URL(location.href).searchParams.get('view'),
+      mode:new URL(location.href).searchParams.get('mode'),
+      bottom:document.querySelectorAll('.bottom-nav').length,
+      pages:[...document.querySelectorAll('[data-page]')].map(x=>x.dataset.page).slice(0,12)
+    })));
+    await page.locator('[data-page="visits"]:visible').first().tap();
+    await page.locator('[data-page="profile"]:visible').first().tap();
     await page.locator('.hub-shell').getByText('Switch to master').filter({visible:true}).first().tap();
     await page.locator('.master-shell').waitFor({state:'visible'});
     await page.locator('.master-shell').getByText('Open map').tap();
