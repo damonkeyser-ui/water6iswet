@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" style="background:#0b0f0c!important;color-scheme:only dark;color:#e8f0e9">
 <head>
-<script src="./user/soft-navigation.js?v=4" data-w6-navigation="map"></script>
+<script src="./user/soft-navigation.js?v=5" data-w6-navigation="map"></script>
   <script>
   (function(){
     var root=document.documentElement;
@@ -107,48 +107,79 @@
           if(select&&isMasterOnlyLabel(select.value)){select.value='';select.dispatchEvent(new Event('change'));}
         }
       }
+      var verifiedMapUser=null, verifiedToken=null, mapModeReady=false, pendingMapMode=null, identitySerial=0;
       function applyMode(mode){
+        var changed=window.w6MapViewMode!==mode;
         window.w6MapViewMode=mode;
         window.w6CanManageMap=mode==='master';
         document.documentElement.classList.toggle('w6-limited-map',!window.w6CanManageMap);
+        if(changed){
+          var modal=document.getElementById('modal');
+          if(modal&&!modal.classList.contains('hidden')&&typeof closeModal==='function')closeModal();
+          if(!window.w6CanManageMap&&typeof chipFilter!=='undefined'&&
+             ['Facilities','Grow Facility','Processing Facility','Testing Lab','Farm'].includes(chipFilter)){
+            chipFilter='all';
+            document.querySelectorAll('#chips [data-f]').forEach(function(b){b.classList.toggle('on',b.dataset.f==='all');});
+          }
+        }
         syncMapAccess();
         window.dispatchEvent(new Event('w6-role-ready'));
         try{if(typeof renderEvents==='function')renderEvents();if(typeof updateEventMarkers==='function')updateEventMarkers();}catch(e){}
       }
+      function setMapMode(requested,persist,fromVerification){
+        if(requested!=='member'&&requested!=='master')requested=null;
+        if(!mapModeReady){if(requested)pendingMapMode=requested;return;}
+        var token=window.W6Auth?W6Auth.getToken():'';
+        if(token!==verifiedToken||(token&&!verifiedMapUser&&!fromVerification)){
+          if(requested)pendingMapMode=requested;
+          mapModeReady=false;verifiedMapUser=null;
+          if(window.w6MapViewMode!=='member')applyMode('member');
+          verifyMapIdentity();return;
+        }
+        var mode='member';
+        if(verifiedMapUser&&verifiedMapUser.role==='master'){
+          var key='w6_dashboard_mode_'+verifiedMapUser.id;
+          try{
+            var saved=localStorage.getItem(key);
+            mode=requested||((saved==='member'||saved==='master')?saved:'master');
+            if(requested&&persist!==false)localStorage.setItem(key,mode);
+          }catch(e){mode=requested||'master';}
+        }
+        if(window.w6MapViewMode!==mode)applyMode(mode);
+      }
+      window.w6SetMapMode=setMapMode;
       document.addEventListener('DOMContentLoaded',syncMapAccess);
       window.addEventListener('w6-role-ready',syncMapAccess);
       var ready=document.readyState==='loading'?new Promise(function(resolve){
         document.addEventListener('DOMContentLoaded',resolve,{once:true});
       }):Promise.resolve();
-      if(window.W6Auth&&window.W6Auth.getToken()){
-        Promise.all([window.W6Auth.me(),ready]).then(function(result){
-          var user=result[0], mode='member';
-          if(user&&user.role==='master'){
-            var key='w6_dashboard_mode_'+user.id, params=new URLSearchParams(location.search);
-            var requested=params.get('mode');
-            mode=requested==='member'||requested==='master'?requested:'master';
-            try{
-              if(requested==='member'||requested==='master')localStorage.setItem(key,requested);
-              else {var saved=localStorage.getItem(key);if(saved==='member'||saved==='master')mode=saved;}
-            }catch(e){}
-            if(requested==='member'||requested==='master'){
-              params.delete('mode');
-              try{history.replaceState(history.state,'',location.pathname+(params.toString()?'?'+params.toString():'')+location.hash);}catch(e){}
-            }
-            function checkSavedMode(){
-              try{
-                var saved=localStorage.getItem(key)||'master';
-                if((saved==='member'||saved==='master')&&saved!==mode){mode=saved;applyMode(mode);}
-              }catch(e){}
-            }
-            window.addEventListener('storage',function(e){if(e.key===key)checkSavedMode();});
-            window.addEventListener('pageshow',function(e){if(e.persisted)checkSavedMode();});
+      function verifyMapIdentity(){
+        var serial=++identitySerial, token=window.W6Auth?W6Auth.getToken():'';
+        var identity=token?W6Auth.me(true,true):Promise.resolve(null);
+        Promise.resolve(identity).then(function(user){
+          if(serial!==identitySerial)return;
+          if(token!==(window.W6Auth?W6Auth.getToken():'')){verifyMapIdentity();return;}
+          verifiedMapUser=user;verifiedToken=token;mapModeReady=true;
+          var params=new URLSearchParams(location.search);
+          var requested=pendingMapMode||params.get('mode');pendingMapMode=null;
+          setMapMode(requested,undefined,true);
+          // Initialize map listeners even when the initial view is already the member view.
+          if(window.w6MapViewMode==='member')applyMode('member');
+          if((requested==='member'||requested==='master')&&
+             (location.pathname.endsWith('/index.html')||location.pathname.endsWith('/'))&&params.get('mode')===requested){
+            params.delete('mode');
+            try{history.replaceState(history.state,'',location.pathname+(params.toString()?'?'+params.toString():'')+location.hash);}catch(e){}
           }
-          applyMode(mode);
-        }).catch(function(){applyMode('member');});
-      }else{
-        ready.then(function(){applyMode('member');});
+        }).catch(function(){
+          if(serial!==identitySerial)return;
+          verifiedMapUser=null;verifiedToken=token;mapModeReady=true;applyMode('member');
+        });
       }
+      ready.then(verifyMapIdentity);
+      window.addEventListener('storage',function(e){
+        if(verifiedMapUser&&e.key==='w6_dashboard_mode_'+verifiedMapUser.id)setMapMode(null,false);
+      });
+      window.addEventListener('pageshow',function(e){if(e.persisted)setMapMode(null,false);});
     })();
   </script>
   <meta charset="UTF-8" />
@@ -8240,7 +8271,6 @@ function clearRouteStopsAndNear(keepNear) {
       let list = STORES.filter(s => {
         if(!window.w6CanManageMap&&!W6VisitRegions.isSouthAfrica(s))return false;
         if(!window.w6CanManageMap&&['facility','processing','testing','farm'].includes(storeCategory(s)))return false;
-        if(window.w6PersonalVisible && !window.w6PersonalVisible(s.id)) return false;
         // Hidden stores stay on map with 🫣 pin; still listed with badge
         // if (hidSet.has(Number(s.id))) return false;
         if (country && (s.country || '') !== country && !(country==='South Africa'&&W6VisitRegions.isSouthAfrica(s))) return false;
@@ -8711,6 +8741,7 @@ function clearRouteStopsAndNear(keepNear) {
       return html+'</section>';
     }
     function openModal(s) {
+      if(!s||(!window.w6CanManageMap&&(!W6VisitRegions.isSouthAfrica(s)||['facility','processing','testing','farm'].includes(storeCategory(s)))))return;
       if (window.w6Track) window.w6Track(s.id, 'pin_open');
       queueMicrotask(function(){if(window.w6LoadShopFeatures)window.w6LoadShopFeatures(s.id)});
       document.getElementById('modal-box').classList.remove('w6-public-shop-card');
@@ -8901,7 +8932,6 @@ function clearRouteStopsAndNear(keepNear) {
               call=document.createElement('a');call.className='modal-link';call.textContent='📞 Call';
               call.href='tel:'+String(s.phone).replace(/[^\d+]/g,'');
             }
-            var closed=window.w6PersonalShopButton?.('closed',s.id);
             var instagram=document.createElement('a');
             instagram.className='modal-link';
             var handle=String(s.instagram||'').trim().replace(/^@/,'');
@@ -8911,7 +8941,7 @@ function clearRouteStopsAndNear(keepNear) {
             instagram.target='_blank';instagram.rel='noopener noreferrer';
             instagram.textContent='📷 Instagram';
             instagram.title=handle?'Open Instagram':'Search for this shop on Instagram';
-            actions.replaceChildren.apply(actions, [fav, visit, directions, call, google, closed, instagram].filter(Boolean));
+            actions.replaceChildren.apply(actions, [fav, visit, directions, call, google, instagram].filter(Boolean));
           }
         }
       }
@@ -11721,7 +11751,7 @@ function clearRouteStopsAndNear(keepNear) {
   <script src="smooth-map.js?v=7" defer></script>
   <script src="map-events.js" defer></script>
   <script src="map-experience.js?v=6" defer></script>
-  <script src="profile-sync.js?v=13" defer></script>
+  <script src="profile-sync.js?v=14" defer></script>
 
 <style id="w6-map-layout-fix">
 /* Map typography and control alignment */

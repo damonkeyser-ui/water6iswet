@@ -43,7 +43,9 @@ test('map and account navigation stays in one document in mobile '+engine, async
         if(url.pathname==='/api/auth/me')authChecks++;
         if(holdAccountData && (url.pathname==='/api/user/data' || (url.pathname==='/api/billing/access'&&!url.searchParams.has('source'))))
           await new Promise(resolve=>waiting.push(resolve));
-        const data = url.pathname === '/api/auth/me' ? {user} :
+        const identity = req.headers.authorization === 'Bearer test-member'
+          ? {id:2,name:'Test Member',email:'member@example.com',role:'member',plan:'free'} : user;
+        const data = url.pathname === '/api/auth/me' ? {user:identity} :
           url.pathname === '/api/user/data' ? {saved:[],visited:[]} :
           url.pathname === '/api/billing/access' ? {access:true,plan:'free',status:'active',endsAt:null} :
           {counts:{},series:[],recent:[],services:{},alerts:[],updatedAt:new Date().toISOString()};
@@ -130,6 +132,27 @@ test('map and account navigation stays in one document in mobile '+engine, async
       pages:[...document.querySelectorAll('[data-page]')].map(x=>x.dataset.page).slice(0,12)
     })));
     assert.ok(holdAccountData,'account API remains deliberately pending');
+    assert.equal(await page.locator('.master-shell').count(),0,'master dashboard is absent in user view');
+    assert.equal(await page.locator('#report-inbox').count(),0,'private admin inbox action is absent from user view');
+    await page.locator('.hero a').tap();
+    await assertMapVisible(page);
+    await page.waitForFunction(()=>window.w6MapViewMode==='member'&&!window.w6CanManageMap);
+    assert.deepEqual(await page.evaluate(()=>{
+      const list=getFiltered(), shop=list.find(s=>s.phone&&s.instagram)||list[0];
+      openModal(shop);
+      const card=document.querySelector('#modal-box');
+      const result={
+        saOnly:list.every(s=>W6VisitRegions.isSouthAfrica(s)),
+        noFacilities:list.every(s=>!['facility','processing','testing','farm'].includes(storeCategory(s))),
+        saEvents:liveEvents().every(s=>W6VisitRegions.isSouthAfrica(s)),
+        admin:!!card.querySelector('.edit-section,[data-act="route"],[data-act="hide"],[data-act="closed"]'),
+        actions:['fav','profile-visit','directions'].every(a=>!!card.querySelector('[data-act="'+a+'"]')),
+        google:!!card.querySelector('a[href*="google.com/search"]')
+      };
+      closeModal();return result;
+    }),{saOnly:true,noFacilities:true,saEvents:true,admin:false,actions:true,google:true},'user map has only public features');
+    await page.locator('#w6-profile-btn').tap();
+    await page.locator('.hub-shell').waitFor({state:'visible'});
     const checksBefore=authChecks;
     await page.locator('[data-page="visits"]:visible').first().tap();
     await page.locator('[data-page="profile"]:visible').first().tap();
@@ -145,6 +168,7 @@ test('map and account navigation stays in one document in mobile '+engine, async
     await page.locator('.master-shell').getByText('Open map').tap();
     await page.locator('#w6-profile-btn').waitFor({state:'visible'});
     await assertMapVisible(page);
+    await page.waitForFunction(()=>window.w6CanManageMap===true);
     assert.equal(await page.evaluate(() => window.__navigationTestMarker),'same-document');
     assert.deepEqual(documentRequests,[]);
     assert.equal(await page.evaluate(() => history.length),historyLength,'internal screens must not add history entries');
@@ -173,6 +197,26 @@ test('map and account navigation stays in one document in mobile '+engine, async
     await assertMapVisible(directPage);
     assert.ok(directRequests.length>=1,'standalone dashboard loads the real map document');
     await direct.close();
+    const member = await browser.newContext({...devices[device],serviceWorkers:'block'});
+    await member.addInitScript(()=>{
+      localStorage.setItem('w6_auth_token','test-member');
+      localStorage.setItem('w6_auth_user',JSON.stringify({id:2,role:'member'}));
+    });
+    await member.route(/^https:\/\//,async route=>{
+      const u=new URL(route.request().url());
+      const file=u.hostname==='cdnjs.cloudflare.com'?assets.get(u.pathname.split('/').pop()):null;
+      if(!file){await route.abort();return}
+      await route.fulfill({path:file,contentType:types[path.extname(file)]||'text/plain'});
+    });
+    const memberPage=await member.newPage();
+    await memberPage.goto(base+'/?w6open=1&mode=master');
+    await assertMapVisible(memberPage);
+    await memberPage.waitForFunction(()=>window.w6MapViewMode==='member');
+    assert.equal(await memberPage.evaluate(()=>window.w6CanManageMap),false,'a member cannot select master mode by URL');
+    await memberPage.locator('#w6-profile-btn').tap();
+    await memberPage.locator('.hub-shell').waitFor({state:'visible'});
+    assert.equal(await memberPage.locator('[data-master-switch]:visible').count(),0,'members cannot switch to master');
+    await member.close();
   } finally {
     releaseStyles(); release();
     if (browser) await browser.close();
