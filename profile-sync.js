@@ -159,3 +159,42 @@ window.addEventListener('pageshow',event=>{
     if(id)window.w6SyncProfileCard?.(id);
   }
 });
+
+/* Apply server-side master edits to the public map on every device. */
+(function(){
+  let overrides=null,loading=null;
+  function apply(){
+    if(!overrides||typeof STORES==='undefined')return;
+    try{
+      const originals=typeof w6LoadStoresFromInline==='function'?w6LoadStoresFromInline():[];
+      const existing=new Set(STORES.map(s=>String(s.id)));
+      for(const s of originals){
+        const o=overrides[s.id];
+        if(o&&!o.removed&&!existing.has(String(s.id))&&
+          (window.w6CanManageMap||!/facility|processing|testing lab|laboratory|\bfarm\b/i.test(String(s.type||'')+' '+String(s.name||''))))STORES.push(s);
+      }
+      for(let i=STORES.length-1;i>=0;i--){
+        const s=STORES[i],o=overrides[s.id];if(!o)continue;
+        if(o.removed){STORES.splice(i,1);continue}
+        Object.assign(s,o);
+      }
+      if(typeof applyFilters==='function')applyFilters();
+    }catch(e){console.warn('Listing sync:',e.message)}
+  }
+  async function load(){
+    if(loading)return loading;
+    loading=(async()=>{
+      try{
+        const api=(window.W6_OWNER_API||location.origin).replace(/\/$/,'');
+        const r=await fetch(api+'/api/map/listing-overrides',{cache:'no-store'});
+        if(!r.ok)return;
+        overrides=(await r.json()).overrides||{};apply();
+      }catch{}finally{loading=null}
+    })();return loading;
+  }
+  window.addEventListener('w6-role-ready',()=>{apply();load()});
+  window.addEventListener('w6-stores-ready',()=>{apply();load()});
+  window.addEventListener('w6-listings-changed',load);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+})();

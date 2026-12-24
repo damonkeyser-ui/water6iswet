@@ -193,7 +193,11 @@
   function tile(label,value,detail){
     const t=el('button','is-tile');t.type='button';t.setAttribute('aria-label','Inspect '+label);
     t.append(el('span','is-tile-label',label),el('span','is-value',value),el('span','is-muted',detail),el('span','is-tile-hint','View details ↗'));
-    t.onclick=()=>showDetail(label,value,detail);return t;
+    t.onclick=()=>{
+      const filters={'Map listings':'All','Missing address':'Address','Missing coordinates':'Coordinates','No contact':'Contact','Possible duplicates':'Possible duplicate'};
+      if(label in filters){qualityIssue=filters[label];qualityPage=0;qualityQuery='';selectView('quality');return}
+      showDetail(label,value,detail)
+    };return t;
   }
   function change(current,previous){if(!previous)return current?'No prior activity':'No activity in either period';const pct=(current-previous)/previous*100;return (pct>=0?'+':'')+pct.toFixed(1)+'% vs previous period'}
   function chart(p,keys){
@@ -443,7 +447,8 @@
   function quality(content){
     const q=data.experience?.quality;if(!q)return;const tiles=el('div','is-tiles');
     tiles.append(tile('Map listings',fmt(q.total),'Current full map'),tile('Missing address',fmt(q.missingAddress),'Needs review'),tile('Missing coordinates',fmt(q.missingCoordinates),'Needs review'),tile('No contact',fmt(q.missingContact),'No phone or website'),tile('Possible duplicates',fmt(q.duplicateNames),'Same name and city'));content.append(tiles);
-    const p=panel('Listing review queue','Search, filter and inspect potential data issues');
+    const p=panel('Listing review queue','Search, compare and edit listings. Removed listings can be restored.');
+    const manage=el('button','','Manage all listings');manage.type='button';manage.onclick=()=>window.W6ListingEditor?.search();p.append(manage);
     const controls=el('div','is-queue-controls'),search=el('input'),filter=el('select'),sort=el('select');
     search.type='search';search.placeholder='Search name, city or ID';search.value=qualityQuery;search.setAttribute('aria-label','Search review queue');
     filter.setAttribute('aria-label','Filter issue');for(const v of ['All','Address','Coordinates','Contact','Possible duplicate']){const o=el('option','',v);o.value=v;filter.append(o)}filter.value=qualityIssue;
@@ -468,7 +473,7 @@
         const b=el('button','is-queue-row');b.type='button';const left=el('span'),tags=el('span','is-tags');
         left.append(el('strong','',r.name||'Unnamed listing'),el('span','is-muted',(r.city||'Unknown city')+' · ID '+r.id));
         for(const issue of r.issues)tags.append(el('span','is-tag',issue));b.append(left,tags);
-        b.onclick=()=>showDetail(r.name||'Listing',r.city||'Location unknown','Review issues: '+(r.issues||[]).join(', ')+' · Listing ID '+r.id,[]);list.append(b);
+        b.onclick=()=>window.W6ListingEditor?.open(r.id);list.append(b);
       }
       const prev=el('button','','← Previous'),next=el('button','','Next →');prev.type=next.type='button';prev.disabled=qualityPage===0;next.disabled=qualityPage>=pages-1;
       prev.onclick=()=>{qualityPage--;update()};next.onclick=()=>{qualityPage++;update()};
@@ -532,7 +537,7 @@
         const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
         const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='water6-daily-data.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       };d.append(exportBtn);
-    }else d.append(el('p','is-muted','No daily breakdown is available for this item.'));
+    }else d.append(el('p','is-muted','This is a current snapshot. Use the related workspace section for individual records.'));
     close.onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();previous?.focus({preventScroll:true})},{once:true});
     host.append(d);d.showModal();close.focus({preventScroll:true});
   }

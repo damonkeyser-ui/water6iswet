@@ -90,13 +90,18 @@ window.W6MasterDashboard={mount(){
  /* Use the page's natural scroll and let cards expand on smaller screens. */
  html:has(body.w6-master-view){height:auto!important;overflow:auto!important}
  body.w6-master-view{height:auto!important;min-height:100dvh;overflow:auto!important}
- .master-shell{position:relative;inset:auto;height:auto;min-height:100dvh;display:block;overflow:visible;max-width:1240px;padding:clamp(16px,3vw,36px)}
+ .master-shell{position:relative;inset:auto;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;max-width:1240px;padding:clamp(16px,3vw,36px)}
+ html:has(body.w6-master-view),body.w6-master-view{overflow:hidden!important;overscroll-behavior:none}
+ .master-shell > :not(.master-content){flex-shrink:0}
+ .master-shell .master-content{flex:1;min-height:0}
+ .master-shell .master-heading{margin-top:12px}
+ @media(max-width:760px){.master-shell .master-header{padding:0}.master-shell .master-heading{margin:10px 0 4px}.master-shell .master-navigation{margin-bottom:8px;padding:6px 0}.master-shell .master-status{margin:4px 0}.master-shell .master-tabs button{min-height:36px;padding:6px 9px}}
  .master-header,.master-heading,.master-status,.master-navigation,.master-content{min-width:0}
  .master-heading{margin:24px 0 8px}.master-heading h1{font-size:clamp(32px,4vw,46px)}
  .master-navigation{padding:12px 0 16px;margin:0 0 20px;scroll-margin-top:8px}
  .master-navigation .master-tabs{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}
  .master-shell .master-tabs button{min-height:44px;padding:10px 14px;white-space:normal;line-height:1.25;gap:7px}
- .master-content{display:block;overflow:visible;min-height:0;padding:0;scrollbar-gutter:auto}
+ .master-content{display:block;overflow:auto;min-height:0;padding:0 2px 20px;scrollbar-gutter:stable;overflow-anchor:none;overscroll-behavior:contain}
  .master-content>[data-master-panel]{margin:0 0 20px;min-width:0}
  .master-shell .master-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
  .master-shell .master-secondary{grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr))}
@@ -154,8 +159,9 @@ window.W6MasterDashboard={mount(){
    .master-shell .master-menu-toggle{min-height:34px;padding:6px 8px;font-size:12px}
  }
  `;document.head.append(style);
+ const editorScript=document.createElement('script');editorScript.src='../management/listing-editor.js?v=1';document.head.append(editorScript);
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=20';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=21';document.head.append(platformScript);
  const commandTab=document.createElement('button');commandTab.type='button';commandTab.dataset.masterTab='command';commandTab.setAttribute('aria-pressed','false');commandTab.textContent='Command center';root.querySelector('.master-tabs').append(commandTab);
  const commandPanel=document.createElement('section');commandPanel.dataset.masterPanel='command';commandPanel.hidden=true;commandPanel.id='w6-command-panel';root.querySelector('.master-shell').append(commandPanel);
  const exportTab=document.createElement('button');exportTab.type='button';exportTab.dataset.masterTab='exports';exportTab.setAttribute('aria-pressed','false');exportTab.textContent='Reports & export';root.querySelector('.master-tabs').append(exportTab);

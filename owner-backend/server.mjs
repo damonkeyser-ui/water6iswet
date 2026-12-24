@@ -105,7 +105,7 @@ const getListings = createListingCache(__dirname);
 registerReportExport(app,{insights,getListings,serverMonitor,db,storage,requireAuth});
 registerSupportMail(app,{db,storage,saveDb});
 const getAllListings = createListingCache(__dirname,true);
-registerMasterListings(app, db, saveDb, requireAuth, getAllListings);
+registerMasterListings(app, db, async()=>{saveDb();await storage.flush();}, requireAuth, getAllListings);
 if (!db.analyticsCounts) {
   db.analyticsCounts = {};
   for (const row of db.analytics) {
@@ -186,7 +186,7 @@ app.get('/api/ops/insights',async(req,res,next)=>{
   let range=null;
   if(req.query.start||req.query.end){try{range=resolveReportRange(req.query.start,req.query.end)}catch(error){return res.status(400).json({error:error.message})}}
   try{const listings=await getListings(),base=insights.snapshot(req.query.days,listings,range);
-    return res.json({...base,provinceAnalytics:provinceSnapshot(db.users,db.insightMetrics?.memberDays||{},base.series.map(d=>d.date)),advanced:advanced.snapshot(base.series.map(d=>d.date),listings),experience:experience.snapshot(base.series.map(d=>d.date),await getAllListings())});
+    return res.json({...base,provinceAnalytics:provinceSnapshot(db.users,db.insightMetrics?.memberDays||{},base.series.map(d=>d.date)),advanced:advanced.snapshot(base.series.map(d=>d.date),listings),experience:experience.snapshot(base.series.map(d=>d.date),new Map([...(await getAllListings())].map(([id,s])=>[id,{...s,...db.listingOverrides?.[id]}]).filter(([,s])=>!s.removed)))});
   }catch(error){return next(error);}
 });
 app.get('/api/ops/overview', (req,res) => {
