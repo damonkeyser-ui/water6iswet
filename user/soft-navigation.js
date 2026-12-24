@@ -4,6 +4,13 @@
   var script = document.currentScript;
   if (!script) return;
   var base = new URL('../', script.src).href, mode = script.dataset.w6Navigation;
+  // Opt out of cross-document view transitions in supporting browsers.
+  if (!document.getElementById('w6-no-page-transition')) {
+    var noTransition = document.createElement('style');
+    noTransition.id = 'w6-no-page-transition';
+    noTransition.textContent = '@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}';
+    document.head.appendChild(noTransition);
+  }
   var rt = window.__w6SoftRuntime;
   if (!rt) {
     var timers = new Set(), intervals = new Set(), frames = new Set();
@@ -27,7 +34,7 @@
     };
     window.cancelAnimationFrame = function (id) { frames.delete(id); cancel(id); };
     rt = window.__w6SoftRuntime = {
-      cache:new Map(), serial:0,
+      cache:new Map(), serial:0, previous:[],
       clear:function () {
         timers.forEach(clearT); intervals.forEach(clearI); frames.forEach(cancel);
         timers.clear(); intervals.clear(); frames.clear();
@@ -48,7 +55,14 @@
   function isDashboard(url) { return key(url) === 'user/dashboard'; }
   function absolute(url) { return new URL(url, location.href).href; }
   function historyTo(url, options) {
-    if (!options.pop) history[options.replace ? 'replaceState' : 'pushState']({w6Soft:true}, '', url);
+    if (options.pop || url === location.href) return;
+    if (!options.replace) {
+      rt.previous.push(location.href);
+      if (rt.previous.length > 30) rt.previous.shift();
+    }
+    // Internal screens share one browser history entry. Safari can animate
+    // history traversal even when the document has not changed.
+    history.replaceState({w6Soft:true}, '', url);
   }
   async function html(url) {
     var u = new URL(url), cacheKey = u.origin + u.pathname;
@@ -60,11 +74,14 @@
     rt.cache.set(cacheKey, text); return text;
   }
   var mount = null, ownedStyles = [], observer = null, mapUrl = location.href, serial = 0;
+  var readyListener = null, loadingTimer = null;
   if (mode === 'map' && !document.querySelector('base')) {
     var baseTag = document.createElement('base'); baseTag.href = base;
     document.head.prepend(baseTag);
   }
   function removeDashboard() {
+    if (readyListener) { window.removeEventListener('w6-dashboard-ready', readyListener); readyListener = null; }
+    if (loadingTimer !== null) { clearTimeout(loadingTimer); loadingTimer = null; }
     if (observer) { observer.disconnect(); observer = null; }
     if (mount) {
       window.dispatchEvent(new Event('w6-dashboard-dispose'));
@@ -113,7 +130,26 @@
     mount = document.createElement('div'); mount.id = 'w6-dashboard-mount';
     mount.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#0b120e;color:#e8f0e9';
     mount.setAttribute('aria-label', 'Account dashboard');
+    mount.setAttribute('data-w6-loading', '');
+    mount.setAttribute('aria-busy', 'true');
+    mount.inert = true;
     mount.innerHTML = doc.body.innerHTML;
+    var loadingStyle = document.createElement('style');
+    loadingStyle.textContent = '#w6-dashboard-mount[data-w6-loading] > *{opacity:0!important;pointer-events:none!important}';
+    addStyle(loadingStyle);
+    var currentMount = mount;
+    readyListener = function () {
+      if (mount !== currentMount) return;
+      window.removeEventListener('w6-dashboard-ready', readyListener); readyListener = null;
+      if (loadingTimer !== null) { clearTimeout(loadingTimer); loadingTimer = null; }
+      currentMount.removeAttribute('data-w6-loading');
+      currentMount.removeAttribute('aria-busy'); currentMount.inert = false;
+    };
+    window.addEventListener('w6-dashboard-ready', readyListener);
+    loadingTimer = setTimeout(function () {
+      if (mount !== currentMount || !currentMount.hasAttribute('data-w6-loading')) return;
+      failed(url);
+    }, 30000);
     document.body.append(mount); document.body.classList.add('user-dashboard-theme');
     observer = new MutationObserver(function (records) {
       records.forEach(function (record) { record.addedNodes.forEach(function (node) {
@@ -122,14 +158,22 @@
       }); });
     });
     observer.observe(document.head, {childList:true});
+    var styleLoads = [];
     styles.forEach(function (node) {
       if (node.tagName === 'LINK') {
         var link = document.createElement('link'); link.rel = 'stylesheet';
-        link.href = new URL(node.getAttribute('href'), url).href; addStyle(link);
+        link.href = new URL(node.getAttribute('href'), url).href;
+        styleLoads.push(new Promise(function (resolve, reject) {
+          var timer = setTimeout(function () { reject(Error('Dashboard styles timed out')); }, 10000);
+          link.onload = function () { clearTimeout(timer); resolve(); };
+          link.onerror = function () { clearTimeout(timer); reject(Error('Dashboard styles unavailable')); };
+        }));
+        addStyle(link);
       } else {
         var style = document.createElement('style'); style.textContent = node.textContent; addStyle(style);
       }
     });
+    await Promise.all(styleLoads);
     // Shared map scripts have already run. Dashboard scripts execute in dependency order.
     for (var i = 0; i < scripts.length; i++) {
       if (ticket !== serial) return;
@@ -188,8 +232,9 @@
     var a = event.target && event.target.closest && event.target.closest('a[href]');
     if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
     var url = absolute(a.href), route = key(url);
-    if (a.hasAttribute('data-w6-back') && history.state && history.state.w6Soft && history.length > 1) {
-      event.preventDefault(); event.stopImmediatePropagation(); history.back(); return;
+    if (a.hasAttribute('data-w6-back') && route !== null) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      go(rt.previous.pop() || url, {replace:true}); return;
     }
     if (route === null || (new URL(url).pathname === location.pathname &&
         new URL(url).search === location.search && new URL(url).hash)) return;

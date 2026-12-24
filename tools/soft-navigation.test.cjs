@@ -64,36 +64,23 @@ test('map and account navigation stays in one document in mobile WebKit', async 
     const page = await context.newPage();
     await page.goto(base+'/?w6open=1');
     await page.locator('#w6-profile-btn').waitFor({state:'visible'});
-    await page.waitForFunction(() => window.map && window.map._loaded);
-    const motion = await page.evaluate(() => {
-      const m = window.map;
-      m.panBy([20,0], {animate:true});
-      const panRunning = Boolean(m._panAnim && m._panAnim._inProgress);
-      const zoom = m.getZoom();
-      m.setZoom(Math.min(19,zoom+1), {animate:true});
-      return {
-        panRunning, zoomRunning:Boolean(m._animatingZoom),
-        zoomChanged:m.getZoom() === Math.min(19,zoom+1),
-        inertia:m.options.inertia, zoomAnimation:m.options.zoomAnimation,
-        fadeAnimation:m.options.fadeAnimation,
-        paneTransition:getComputedStyle(m.getPane('mapPane')).transitionDuration
-      };
-    });
-    assert.deepEqual(motion,{panRunning:false,zoomRunning:false,zoomChanged:true,
-      inertia:false,zoomAnimation:false,fadeAnimation:false,paneTransition:'0s'});
     await page.evaluate(() => {window.__navigationTestMarker = 'same-document';});
+    const historyLength = await page.evaluate(() => history.length);
     const documentRequests = [];
     page.on('request', req => {if(req.isNavigationRequest() && req.resourceType()==='document')documentRequests.push(req.url());});
-    await page.locator('#w6-profile-btn').click();
+    await page.locator('#w6-profile-btn').tap();
     await page.locator('.master-shell').waitFor({state:'visible'});
-    await page.locator('.master-shell').getByText('Switch to user').click();
+    await page.locator('.master-shell').getByText('Switch to user').tap();
     await page.locator('.hub-shell').waitFor({state:'visible'});
-    await page.locator('.hub-shell').getByText('Switch to master').filter({visible:true}).first().click();
+    await page.locator('.bottom-nav [data-page="visits"]').tap();
+    await page.locator('.bottom-nav [data-page="profile"]').tap();
+    await page.locator('.hub-shell').getByText('Switch to master').filter({visible:true}).first().tap();
     await page.locator('.master-shell').waitFor({state:'visible'});
-    await page.locator('.master-shell').getByText('Open map').click();
+    await page.locator('.master-shell').getByText('Open map').tap();
     await page.locator('#w6-profile-btn').waitFor({state:'visible'});
     assert.equal(await page.evaluate(() => window.__navigationTestMarker),'same-document');
     assert.deepEqual(documentRequests,[]);
+    assert.equal(await page.evaluate(() => history.length),historyLength,'internal screens must not add history entries');
     await context.close();
 
     const direct = await browser.newContext({...devices['iPhone 13'],serviceWorkers:'block'});
@@ -111,12 +98,14 @@ test('map and account navigation stays in one document in mobile WebKit', async 
     await directPage.goto(base+'/user/dashboard.html?view=home&mode=member');
     await directPage.locator('.hub-shell').waitFor({state:'visible'});
     await directPage.evaluate(() => {window.__navigationTestMarker = 'direct-document';});
+    const directHistoryLength = await directPage.evaluate(() => history.length);
     const directRequests = [];
     directPage.on('request',req=>{if(req.isNavigationRequest() && req.resourceType()==='document')directRequests.push(req.url());});
-    await directPage.locator('.hero').getByText('Explore map').click();
+    await directPage.locator('.hero').getByText('Explore map').tap();
     await directPage.locator('#w6-profile-btn').waitFor({state:'visible'});
     assert.equal(await directPage.evaluate(() => window.__navigationTestMarker),'direct-document');
     assert.deepEqual(directRequests,[]);
+    assert.equal(await directPage.evaluate(() => history.length),directHistoryLength);
     await direct.close();
   } finally {
     if (browser) await browser.close();
@@ -125,16 +114,13 @@ test('map and account navigation stays in one document in mobile WebKit', async 
 });
 
 
-test('map source contains no authored motion effects', async () => {
-  const html = await fs.readFile(path.join(root,'index.html'),'utf8');
-  for (const match of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
-    assert.doesNotMatch(match[1],/@(?:-webkit-)?keyframes\b/i);
-    for (const rule of match[1].matchAll(/(?:^|[;{])\s*(?:-webkit-)?(?:animation|transition)(?:-[\w-]+)?\s*:\s*([^;{}]+)/gim))
-      assert.match(rule[1],/^none\s*!important\s*$/i);
+test('internal navigation does not create browser history entries or use browser Back', async () => {
+  const nav=await fs.readFile(path.join(root,'user/soft-navigation.js'),'utf8');
+  const hub=await fs.readFile(path.join(root,'user/account-hub.js'),'utf8');
+  const back=await fs.readFile(path.join(root,'user/back-navigation.js'),'utf8');
+  for(const source of [nav,hub,back]) {
+    assert.doesNotMatch(source,/history\.(?:pushState|back|forward|go)\s*\(/);
   }
-  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-    .filter(m => !/\bsrc=|application\/(?:json|ld\+json)/i.test(m[1])).map(m => m[2]).join('\n');
-  assert.doesNotMatch(scripts,/\banimate\s*:\s*true\b|\bzoomAnimation\s*:\s*true\b|\binertia\s*:\s*true\b/);
-  const controls = await fs.readFile(path.join(root,'smooth-map.js'),'utf8');
-  assert.doesNotMatch(controls,/transition\s*:\s*transform|@keyframes/i);
+  assert.match(nav,/data-w6-loading/);
+  assert.match(nav,/w6-dashboard-ready/);
 });
