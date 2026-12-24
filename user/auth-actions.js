@@ -25,7 +25,7 @@
    const path=mode==='register'?'/api/auth/register':'/api/account/'+mode;
    if(mode==='verify'||mode==='reset')d.token=hash.get(mode);
    const r=await W6Auth.request(path,{method:'POST',body:d});
-   if(mode==='verify'){W6Auth.setSession(r.token,r.user);history.replaceState(null,'',location.pathname);location.replace('plans.html');return}
+   if(mode==='verify'){W6Auth.setSession(r.token,r.user);history.replaceState(null,'',location.pathname);window.W6SoftNav?W6SoftNav.go(new URL('plans.html',location.href).href,{replace:true}):location.replace('plans.html');return}
    if(mode==='reset'){history.replaceState(null,'',location.pathname);result.textContent='Password updated. You can sign in now.'}
    else if(mode==='register')result.textContent='Check your email to confirm your account.';
    else result.textContent='If the account exists, an email has been sent.';

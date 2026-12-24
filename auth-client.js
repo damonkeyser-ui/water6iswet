@@ -137,12 +137,12 @@
   function goAfterLogin(user) {
     // Prefer map as home after login; account via profile icon
     try { sessionStorage.setItem('w6_just_logged_in', '1'); } catch (_) {}
-    location.href = mapUrl();
+    if(global.W6SoftNav)global.W6SoftNav.go(mapUrl());else location.href = mapUrl();
   }
 
   function goMap() {
     try { sessionStorage.setItem('w6_open_map', '1'); } catch (_) {}
-    location.href = mapUrl();
+    if(global.W6SoftNav)global.W6SoftNav.go(mapUrl());else location.href = mapUrl();
   }
 
   // Visible signed-in activity supports aggregate audience and retention analytics.

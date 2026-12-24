@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="./soft-navigation.js?v=1" data-w6-navigation="page"></script>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0f0c">
@@ -38,8 +40,8 @@
     if(new URLSearchParams(location.search).get('deleted')==='1'){document.getElementById('deleted-notice').hidden=false;const url=new URL(location.href);url.searchParams.delete('deleted');history.replaceState({},'',url)}
     const busy=(form,on)=>{const button=form.querySelector('button[type="submit"]');button.disabled=on;button.classList.toggle('busy',on)};
     function showError(message){error.textContent=message;error.hidden=false}
-    async function complete(user){const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/')&&!next.startsWith('//')){location.replace(next);return}let target=window.W6Auth.dashboardForRole(user?.role)||'dashboard.html';if(user?.role!=='master'){try{const access=await W6Auth.request('/api/billing/access');target=access.access?W6Auth.mapUrl():'plans.html'}catch{target='plans.html'}}location.replace(target+(target.includes('?')?'&':'?')+'fresh='+Date.now())}
-    forms.login.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.login,true);const data=new FormData(event.currentTarget);try{const user=await W6Auth.login(data.get('email'),data.get('password'));complete(user)}catch(ex){showError(ex.message||'Unable to sign in. Please try again.');if(ex.data?.code==='EMAIL_UNVERIFIED')location.href='auth-actions.html?mode=resend'}finally{busy(forms.login,false)}});
+    async function complete(user){const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/')&&!next.startsWith('//')){window.W6SoftNav?W6SoftNav.go(next,{replace:true}):location.replace(next);return}let target=window.W6Auth.dashboardForRole(user?.role)||'dashboard.html';if(user?.role!=='master'){try{const access=await W6Auth.request('/api/billing/access');target=access.access?W6Auth.mapUrl():'plans.html'}catch{target='plans.html'}}const url=new URL(target+(target.includes('?')?'&':'?')+'fresh='+Date.now(),location.href).href;window.W6SoftNav?W6SoftNav.go(url,{replace:true}):location.replace(url)}
+    forms.login.addEventListener('submit',async event=>{event.preventDefault();error.hidden=true;busy(forms.login,true);const data=new FormData(event.currentTarget);try{const user=await W6Auth.login(data.get('email'),data.get('password'));complete(user)}catch(ex){showError(ex.message||'Unable to sign in. Please try again.');if(ex.data?.code==='EMAIL_UNVERIFIED')(window.W6SoftNav?W6SoftNav.go(new URL('auth-actions.html?mode=resend',location.href).href):location.assign('auth-actions.html?mode=resend'))}finally{busy(forms.login,false)}});
     W6Auth.me().then(user=>{if(user)complete(user)});
   })();
   </script>

@@ -740,5 +740,5 @@
   root.addEventListener('w6-services',()=>{signals();if(tab==='revenue')render()});
   root.addEventListener('w6-platform',()=>{signals();if(['security','operations','reliability'].includes(tab)&&data&&!document.querySelector('dialog[open]')&&!$('content').contains(document.activeElement))render()});
   window.addEventListener('w6-listings-changed',load);
-  controls();document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:tab}));load();setInterval(()=>{if(!document.hidden&&root.getClientRects().length&&tab!=='reports')load()},60000);
+  controls();document.dispatchEvent(new CustomEvent('w6-insight-view',{detail:tab}));load();const timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);window.removeEventListener('w6-listings-changed',load);return}if(!document.hidden&&root.getClientRects().length&&tab!=='reports')load()},60000);
 })();

@@ -1,4 +1,7 @@
 (async function(){
+ const lifecycle=new AbortController();
+ const navigate=(path,replace=false)=>{const url=new URL(path,location.href).href;if(window.W6SoftNav)W6SoftNav.go(url,{replace});else location[replace?'replace':'assign'](url)};
+ window.addEventListener('w6-dashboard-dispose',()=>lifecycle.abort(),{once:true,signal:lifecycle.signal});
  const $=id=>document.getElementById(id), panels=[...document.querySelectorAll('[data-panel]')];
  const message=(text)=>{const el=$('hub-message');el.textContent=text;el.hidden=!text};
  const browserDialog=$('bleaf-browser-dialog'),browserButton=document.querySelector('[data-bleaf-browser]');
@@ -31,11 +34,12 @@
    const text=document.createElement('p');text.textContent='Your session could not be checked. Please retry.';
    const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=()=>location.reload();box.append(text,retry);
    document.querySelector('.hub-shell')?.remove();document.querySelector('.bottom-nav')?.remove();
-   document.body.append(box);document.documentElement.classList.remove('account-pending');return;
+   (document.getElementById('w6-dashboard-mount')||document.body).append(box);document.documentElement.classList.remove('account-pending');window.dispatchEvent(new Event('w6-dashboard-ready'));return;
  }
- if(!user){location.replace('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+location.search));return}
+ if(lifecycle.signal.aborted)return;
+ if(!user){const url=new URL('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+location.search),location.href).href;if(window.W6SoftNav)W6SoftNav.go(url,{replace:true});else location.replace(url);return}
  window.w6HubIdentity=String(user.id||'')+':'+user.role;
- const reveal=()=>document.documentElement.classList.remove('account-pending');
+ const reveal=()=>{document.documentElement.classList.remove('account-pending');window.dispatchEvent(new Event('w6-dashboard-ready'))};
  const params=new URLSearchParams(location.search);
  if(user.role==='master'){
    const key='w6_dashboard_mode_'+user.id;
@@ -55,23 +59,23 @@
  const aliases={visited:'visits',dashboard:'home',admin:'manage',owner:'home'};
  function page(name,push=true){
    name=aliases[name]||name;
-   if(user.role==='master'&&name==='manage'){location.assign('dashboard.html?view=home&mode=master');return}
+   if(user.role==='master'&&name==='manage'){window.W6SoftNav?W6SoftNav.go(new URL('dashboard.html?view=home&mode=master',location.href).href):location.assign('dashboard.html?view=home&mode=master');return}
    if(!names[name]||name==='studio'||(name==='manage'&&user.role!=='master'))name='home';
    $('back-overview').hidden=name==='home';
    panels.forEach(p=>p.hidden=p.dataset.panel!==name);
    document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===name));
    $('page-title').textContent=names[name];message('');
-   if(push){const url=new URL(location.href);url.searchParams.set('view',name);if(user.role==='master')url.searchParams.set('mode','member');history.pushState({},'',url)}
-   if(push)window.scrollTo({top:0,left:0,behavior:'instant'});
+   if(push){const url=new URL(location.href);url.searchParams.set('view',name);if(user.role==='master')url.searchParams.set('mode','member');history.pushState({w6Soft:true},'',url)}
+   if(push)(document.getElementById('w6-dashboard-mount')||window).scrollTo({top:0,left:0,behavior:'instant'});
    const heading=document.querySelector('[data-panel="'+name+'"] h1');
    if(push&&heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}
    
  }
  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
- window.addEventListener('popstate',()=>page(new URLSearchParams(location.search).get('view')||'home',false));
+ window.addEventListener('popstate',()=>page(new URLSearchParams(location.search).get('view')||'home',false),{signal:lifecycle.signal});
  $('profile-button').onclick=()=>page('profile');
  $('back-overview').onclick=()=>{page('home');$('greeting').setAttribute('tabindex','-1');$('greeting').focus({preventScroll:true})};
- async function logout(){if(!guest)await W6Auth.logout();location.replace('index.html')}
+ async function logout(){if(!guest)await W6Auth.logout();navigate('index.html',true)}
  $('logout-side').onclick=logout;$('logout-profile').onclick=logout;
  $('greeting').textContent='Welcome back, '+(user.name||'friend').split(/\s+/)[0];
 
@@ -96,7 +100,7 @@
      if(!result?.ok)throw Error('Deletion was not confirmed. Please try again.');
      deletion.reset();W6Auth.setSession(null,null);
      try{localStorage.removeItem('w6_user')}catch(_){}
-     location.replace('index.html?deleted=1');
+     navigate('index.html?deleted=1',true);
    }catch(err){deletion.elements.password.value='';deleteError.textContent=err.message||'Could not delete your account. Please try again.';deleteError.hidden=false}
    finally{button.disabled=false}
  };
@@ -132,7 +136,7 @@
    items.forEach(item=>{
      const row=document.createElement('article');row.className='place';const copy=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
      title.textContent=item.name||'Place';meta.textContent=item.city||'';copy.append(title,meta);row.append(copy);
-     const key=item.storeId||item.id;if(/^\d+$/.test(String(key||''))){const a=document.createElement('a');a.href='../index.html?w6open=1&mode=member&store='+encodeURIComponent(key);a.textContent='Open on map ↗';row.append(a)}
+     const key=item.storeId||item.id;if(/^\d+$/.test(String(key||''))){const a=document.createElement('a');a.href=new URL('../index.html?w6open=1&mode=member&store='+encodeURIComponent(key),location.href).href;a.textContent='Open on map ↗';row.append(a)}
      box.append(row);
    });
  }
@@ -157,7 +161,7 @@
    const box=$('visit-list'),search=$('visit-search');if(!box||!search)return;
    const visits=(data.visited||[]).slice().reverse();
    W6VisitRegions.render(box,visits,{query:search.value,
-     hrefFor:id=>'../index.html?w6open=1&mode=member&store='+encodeURIComponent(id)});
+     hrefFor:id=>new URL('../index.html?w6open=1&mode=member&store='+encodeURIComponent(id),location.href).href});
    if(visits.length&&!visitLookupRequested){
      visitLookupRequested=true;
      W6VisitRegions.load().then(()=>renderVisitHistory()).catch(()=>{visitLookupRequested=false});
@@ -177,9 +181,9 @@
    try{data=guest?W6Auth.guestData():await W6Auth.getUserData();renderPlaces()}catch(err){message('Could not refresh visits. Please try again.')}
    finally{refreshingPlaces=false}
  }
- window.addEventListener('pageshow',event=>{if(event.persisted)refreshPlaces()});
- window.addEventListener('storage',event=>{if(event.key==='w6_profile_updated')refreshPlaces()});
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshPlaces()});
+ window.addEventListener('pageshow',event=>{if(event.persisted)refreshPlaces()},{signal:lifecycle.signal});
+ window.addEventListener('storage',event=>{if(event.key==='w6_profile_updated')refreshPlaces()},{signal:lifecycle.signal});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshPlaces()},{signal:lifecycle.signal});
  try{
    data=guest?W6Auth.guestData():await W6Auth.getUserData();renderPlaces();
    access=guest?{plan:'free',status:'Guest',endsAt:null}:await W6Auth.request('/api/billing/access');
@@ -195,7 +199,7 @@
  $('membership-checkout').onclick=async()=>{
    const b=$('membership-checkout');
    if(user.role==='master'){message('Your master account already has access.');return}
-   if(guest){location.href='index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+'?view=membership');return}
+   if(guest){navigate('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+'?view=membership'));return}
    b.disabled=true;message('Opening secure checkout…');
    try{const r=await W6Auth.request('/api/billing/checkout',{method:'POST',body:{plan:'member'}});if(!r.url)throw Error('Checkout is unavailable.');location.assign(r.url)}
    catch(err){message(err.message)}finally{b.disabled=false}

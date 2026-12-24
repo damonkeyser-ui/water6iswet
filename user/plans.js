@@ -8,13 +8,13 @@
  if(new URLSearchParams(location.search).get('checkout')==='success'){
    message.textContent='Confirming your payment…';
    for(let i=0;i<15;i++){
-     try{const a=await W6Auth.request('/api/billing/access');if(a.access){location.replace(W6Auth.mapUrl());return}}catch{}
+     try{const a=await W6Auth.request('/api/billing/access');if(a.access){window.W6SoftNav?W6SoftNav.go(W6Auth.mapUrl(),{replace:true}):location.replace(W6Auth.mapUrl());return}}catch{}
      await new Promise(resolve=>setTimeout(resolve,2000));
    }
    message.textContent='Payment is still being confirmed. Check again shortly.';
  }
  document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=async()=>{
-   if(!user){location.href='index.html?next='+encodeURIComponent(W6Auth.sitePath('user/plans.html'));return}
+   if(!user){(window.W6SoftNav?W6SoftNav.go(new URL('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/plans.html')),location.href).href):location.assign('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/plans.html'))));return}
    if(user.role==='master'){message.textContent='Your master account already has access.';return}
    b.disabled=true;message.textContent='Opening checkout…';
    try{const d=await W6Auth.request('/api/billing/checkout',{method:'POST',body:{plan:'member'}});location.assign(d.url)}catch(e){message.textContent=e.message;b.disabled=false}
