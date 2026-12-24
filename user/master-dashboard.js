@@ -172,7 +172,7 @@ window.W6MasterDashboard={mount(){
    .master-shell .master-navigation .master-tabs button{flex:none;white-space:nowrap}
    .master-shell .master-content{overscroll-behavior:contain}
  }
- `;document.head.append(style);
+ `;if(!document.getElementById('w6-master-inline-style')){style.id='w6-master-inline-style';document.head.append(style)}
  root.querySelectorAll('a[href]').forEach(a=>{a.href=new URL(a.getAttribute('href'),location.href).href});
  
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();window.W6SoftNav?W6SoftNav.go(new URL('index.html',location.href).href,{replace:true}):location.replace('index.html')};
@@ -277,15 +277,15 @@ window.W6MasterDashboard={mount(){
  document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateMenu()},{signal:lifecycle.signal});
  updateMenu();
  const exportScript=document.createElement('script');exportScript.src=new URL('../management/report-export.js?v=3',location.href).href;
- exportScript.onload=()=>window.W6ReportExport?.mount(exportPanel);
- exportScript.onerror=()=>{exportPanel.textContent='Report export could not be loaded. Refresh to retry.'};document.head.append(exportScript);
+ exportScript.onload=()=>!lifecycle.signal.aborted&&window.W6ReportExport?.mount(exportPanel);
+ exportScript.onerror=()=>{exportPanel.textContent='Report export could not be loaded. Refresh to retry.'};if(window.W6ReportExport)exportScript.onload();else document.head.append(exportScript);
  const commandScript=document.createElement('script');commandScript.src=new URL('../management/command-center.js?v=2',location.href).href;
- commandScript.onload=()=>window.W6CommandCenter?.mount({host:commandPanel,quick:shortcuts,navigate:goTo});
- commandScript.onerror=()=>{commandPanel.textContent='Command center could not be loaded. Refresh to retry.'};document.head.append(commandScript);
+ commandScript.onload=()=>!lifecycle.signal.aborted&&window.W6CommandCenter?.mount({host:commandPanel,quick:shortcuts,navigate:goTo});
+ commandScript.onerror=()=>{commandPanel.textContent='Command center could not be loaded. Refresh to retry.'};if(window.W6CommandCenter)commandScript.onload();else document.head.append(commandScript);
  const briefingScript=document.createElement('script');briefingScript.src=new URL('../management/daily-briefing.js?v=2',location.href).href;
- briefingScript.onload=()=>window.W6DailyBriefing?.mount(briefing,view=>openInsight(view));
+ briefingScript.onload=()=>!lifecycle.signal.aborted&&window.W6DailyBriefing?.mount(briefing,view=>openInsight(view));
  briefingScript.onerror=()=>{briefing.textContent='Daily briefing could not be loaded. Refresh the dashboard to retry.'};
- document.head.append(briefingScript);
+ if(window.W6DailyBriefing)briefingScript.onload();else document.head.append(briefingScript);
  let reportLoaded=false,reportBusy=false;
  async function loadReports(){
    if(reportBusy)return;reportBusy=true;
@@ -335,8 +335,8 @@ function renderInsights(data){
  for(const [id,key] of [['bleaf-daily','bleaf'],['trend-pins','pin_open'],['trend-bleaf','bleaf'],['break-directions','directions'],['break-websites','website']])dailyChart(id,data.daily,key);
 }
  async function loadInsights(){
-   try{const data=await W6Auth.request('/api/admin/insights');extendedInsights=true;renderInsights(data)}
-   catch{for(const id of ['trend-pins','break-directions','break-websites'])document.getElementById(id).textContent='Available after the backend insights update is enabled.'}
+   try{const data=await W6Auth.request('/api/admin/insights');if(lifecycle.signal.aborted)return;extendedInsights=true;renderInsights(data)}
+   catch{if(lifecycle.signal.aborted)return;for(const id of ['trend-pins','break-directions','break-websites'])document.getElementById(id).textContent='Available after the backend insights update is enabled.'}
  }
  const colors=['#338653','#38bdf8','#a78bfa','#f5b942'];
  function drawMix(counts){
@@ -418,11 +418,11 @@ function renderBleaf(n,total){
    if(busy)return;busy=true;
    const status=document.getElementById('master-status'),grid=document.getElementById('master-grid');
    try{
-     const data=await W6Auth.request('/api/admin/site-analytics');grid.replaceChildren();const secondary=document.getElementById('master-secondary');secondary.replaceChildren();
+     const data=await W6Auth.request('/api/admin/site-analytics');if(lifecycle.signal.aborted)return;grid.replaceChildren();const secondary=document.getElementById('master-secondary');secondary.replaceChildren();
      for(const [key,label] of labels){const tile=el('article','master-tile'),icon=metricIcon(key);tile.dataset.metric=key;tile.append(icon,el('span','',label),el('strong','',Number(data[key]??data.counts?.[key]??0).toLocaleString()));(grid.children.length<4?grid:secondary).append(tile)}
      const linkTile=el('article','master-tile');linkTile.dataset.metric='bleaf';linkTile.append(metricIcon('bleaf'),el('span','','B-Leaf link clicks'),el('strong','','—'));secondary.append(linkTile);
      W6Auth.request('/api/analytics/summary?storeId=999999999').then(result=>{
-       const n=Number(result.counts?.website||0);linkTile.lastElementChild.textContent=n.toLocaleString();renderBleaf(n,Number(data.counts?.website||0));if(!extendedInsights)renderRecentBleaf(result.recent||[]);
+       if(lifecycle.signal.aborted)return;const n=Number(result.counts?.website||0);linkTile.lastElementChild.textContent=n.toLocaleString();renderBleaf(n,Number(data.counts?.website||0));if(!extendedInsights)renderRecentBleaf(result.recent||[]);
      }).catch(()=>{document.getElementById('bleaf-analytics').textContent='Referral data unavailable.'});
      if(Array.isArray(data.series)){trendLine('overview-activity',data.series,'actions');trendLine('overview-members',data.series,'registrations');bars('actions-chart',data.series,'actions');bars('members-chart',data.series,'registrations')}
      drawMix(data.counts||{});breakdown(data.counts||{});breakdown(data.counts||{},'overview-breakdown');renderRatios(data);status.textContent='Live · Updated '+new Date(data.updatedAt).toLocaleTimeString();

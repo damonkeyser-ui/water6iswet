@@ -30,13 +30,19 @@ test('map and account navigation stays in one document in mobile '+engine, async
   ]);
   const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
   const user = {id:1, name:'Test Master', email:'test@example.com', role:'master', plan:'free'};
+  let holdAccountData=true, authChecks=0;
+  const waiting=[];
+  const release=()=>{holdAccountData=false;waiting.splice(0).forEach(resolve=>resolve())};
   const server = http.createServer(async (req,res) => {
     try {
       const url = new URL(req.url,'http://localhost');
       if (url.pathname.startsWith('/api/')) {
+        if(url.pathname==='/api/auth/me')authChecks++;
+        if(holdAccountData && (url.pathname==='/api/user/data' || (url.pathname==='/api/billing/access'&&!url.searchParams.has('source'))))
+          await new Promise(resolve=>waiting.push(resolve));
         const data = url.pathname === '/api/auth/me' ? {user} :
           url.pathname === '/api/user/data' ? {saved:[],visited:[]} :
-          url.pathname === '/api/billing/access' ? {access:true} :
+          url.pathname === '/api/billing/access' ? {access:true,plan:'free',status:'active',endsAt:null} :
           {counts:{},series:[],recent:[],services:{},alerts:[],updatedAt:new Date().toISOString()};
         res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(data));return;
       }
@@ -67,6 +73,16 @@ test('map and account navigation stays in one document in mobile '+engine, async
     const page = await context.newPage();
     await page.goto(base+'/?w6open=1');
     await page.locator('#w6-profile-btn').waitFor({state:'visible'});
+    async function assertMapVisible(p){
+      await p.waitForFunction(()=>{
+        const map=document.querySelector('#map'),app=document.querySelector('#app');
+        const rect=map?.getBoundingClientRect();
+        return !!(window.map && app?.classList.contains('on') && rect?.width>0 && rect?.height>0 &&
+          map.querySelector('.leaflet-map-pane') && !document.querySelector('#w6-dashboard-mount') &&
+          getComputedStyle(map).visibility!=='hidden');
+      },null,{timeout:20000});
+    }
+    await assertMapVisible(page);
     await page.evaluate(() => {window.__navigationTestMarker = 'same-document';});
     const historyLength = await page.evaluate(() => history.length);
     const documentRequests = [];
@@ -81,12 +97,22 @@ test('map and account navigation stays in one document in mobile '+engine, async
       bottom:document.querySelectorAll('.bottom-nav').length,
       pages:[...document.querySelectorAll('[data-page]')].map(x=>x.dataset.page).slice(0,12)
     })));
+    assert.ok(holdAccountData,'account API remains deliberately pending');
+    const checksBefore=authChecks;
     await page.locator('[data-page="visits"]:visible').first().tap();
     await page.locator('[data-page="profile"]:visible').first().tap();
     await page.locator('.hub-shell').getByText('Switch to master').filter({visible:true}).first().tap();
     await page.locator('.master-shell').waitFor({state:'visible'});
+    assert.equal(authChecks,checksBefore,'switching reuses the verified session');
+    await page.locator('.master-shell').getByText('Switch to user').tap();
+    await page.locator('.hub-shell').waitFor({state:'visible'});
+    await page.locator('.hub-shell').getByText('Switch to master').filter({visible:true}).first().tap();
+    await page.locator('.master-shell').waitFor({state:'visible'});
+    assert.equal(authChecks,checksBefore,'repeated switching does not recheck the session');
+    release();
     await page.locator('.master-shell').getByText('Open map').tap();
     await page.locator('#w6-profile-btn').waitFor({state:'visible'});
+    await assertMapVisible(page);
     assert.equal(await page.evaluate(() => window.__navigationTestMarker),'same-document');
     assert.deepEqual(documentRequests,[]);
     assert.equal(await page.evaluate(() => history.length),historyLength,'internal screens must not add history entries');
@@ -112,11 +138,11 @@ test('map and account navigation stays in one document in mobile '+engine, async
     directPage.on('request',req=>{if(req.isNavigationRequest() && req.resourceType()==='document')directRequests.push(req.url());});
     await directPage.locator('.hero').getByText('Explore map').tap();
     await directPage.locator('#w6-profile-btn').waitFor({state:'visible'});
-    assert.equal(await directPage.evaluate(() => window.__navigationTestMarker),'direct-document');
-    assert.deepEqual(directRequests,[]);
-    assert.equal(await directPage.evaluate(() => history.length),directHistoryLength);
+    await assertMapVisible(directPage);
+    assert.ok(directRequests.length>=1,'standalone dashboard loads the real map document');
     await direct.close();
   } finally {
+    release();
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));
   }
@@ -130,6 +156,8 @@ test('internal navigation does not create browser history entries or use browser
   for(const source of [nav,hub,back]) {
     assert.doesNotMatch(source,/history\.(?:pushState|back|forward|go)\s*\(/);
   }
-  assert.match(nav,/data-w6-loading/);
-  assert.match(nav,/w6-dashboard-ready/);
+  assert.doesNotMatch(nav,/document\.(?:open|write|close)\s*\(/);
+  assert.doesNotMatch(nav,/window\.(?:setTimeout|setInterval|requestAnimationFrame)\s*=/);
+  assert.match(nav,/setDashboardStyles\(false\)/);
+  assert.match(hub,/W6Auth\.me\(true,true\)/);
 });

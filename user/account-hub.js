@@ -1,4 +1,4 @@
-(async function(){
+window.W6MountAccountHub = async function(){
  const lifecycle=new AbortController();
  const navigate=(path,replace=false)=>{const url=new URL(path,location.href).href;if(window.W6SoftNav)W6SoftNav.go(url,{replace});else location[replace?'replace':'assign'](url)};
  window.addEventListener('w6-dashboard-dispose',()=>lifecycle.abort(),{once:true,signal:lifecycle.signal});
@@ -28,7 +28,7 @@
  }
  const guest=new URLSearchParams(location.search).get('guest')==='1';
  let user;
- try{user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',province:W6Auth.guestData().prefs?.province||'',email:'',role:'guest'}:await W6Auth.me(true)}
+ try{user=guest?{name:W6Auth.guestData().prefs?.name||'Guest',province:W6Auth.guestData().prefs?.province||'',email:'',role:'guest'}:await W6Auth.me(true,true)}
  catch(err){
    const box=document.createElement('div');box.style.cssText='padding:24px;color:#e8f0e9;font:16px system-ui';
    const text=document.createElement('p');text.textContent='Your session could not be checked. Please retry.';
@@ -184,17 +184,6 @@
  window.addEventListener('pageshow',event=>{if(event.persisted)refreshPlaces()},{signal:lifecycle.signal});
  window.addEventListener('storage',event=>{if(event.key==='w6_profile_updated')refreshPlaces()},{signal:lifecycle.signal});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshPlaces()},{signal:lifecycle.signal});
- try{
-   data=guest?W6Auth.guestData():await W6Auth.getUserData();renderPlaces();
-   access=guest?{plan:'free',status:'Guest',endsAt:null}:await W6Auth.request('/api/billing/access');
-   $('plan-name').textContent=user.role==='master'?'Master':access.plan==='free'?'No plan':access.plan;
-   $('membership-title').textContent=user.role==='master'?'Master access':access.plan==='free'?'No active membership':access.plan+' membership';
-   $('membership-status').textContent=user.role==='master'?'Your master account includes access.':access.status+' · '+(access.endsAt?'Until '+new Date(access.endsAt).toLocaleDateString():'No renewal date');
-   $('membership-checkout').hidden=user.role==='master'||(access.plan!=='free'&&!!access.endsAt);
-   $('billing-portal').hidden=!access.endsAt||user.role==='master';
-   $('cancel-subscription').hidden=!access.endsAt||user.role==='master';
-
- }catch(err){message('Account data could not be loaded. Please refresh.')}
  if(guest){$('logout-side').textContent='Sign in';$('logout-profile').textContent='Sign in';$('membership-status').textContent='Guest profile · saved on this device';$('billing-portal').hidden=true}
  $('membership-checkout').onclick=async()=>{
    const b=$('membership-checkout');
@@ -212,4 +201,20 @@
  $('billing-portal').onclick=async()=>{try{const r=await W6Auth.request('/api/billing/portal',{method:'POST'});location.assign(r.url)}catch(err){message(err.message)}};
  page(new URLSearchParams(location.search).get('view')||'home',false);
  reveal();
-})();
+ // Fetch account data independently after the shell is interactive.
+ (guest?Promise.resolve(W6Auth.guestData()):W6Auth.getUserData()).then(result=>{
+   if(lifecycle.signal.aborted)return;
+   data=result;renderPlaces();
+ }).catch(()=>{if(!lifecycle.signal.aborted)message('Could not load saved places. Please refresh.')});
+ (guest?Promise.resolve({plan:'free',status:'Guest',endsAt:null}):W6Auth.request('/api/billing/access')).then(result=>{
+   if(lifecycle.signal.aborted)return;
+   access=result;
+   $('plan-name').textContent=user.role==='master'?'Master':access.plan==='free'?'No plan':access.plan;
+   $('membership-title').textContent=user.role==='master'?'Master access':access.plan==='free'?'No active membership':access.plan+' membership';
+   $('membership-status').textContent=guest?'Guest profile · saved on this device':user.role==='master'?'Your master account includes access.':access.status+' · '+(access.endsAt?'Until '+new Date(access.endsAt).toLocaleDateString():'No renewal date');
+   $('membership-checkout').hidden=user.role==='master'||(access.plan!=='free'&&!!access.endsAt);
+   $('billing-portal').hidden=!access.endsAt||user.role==='master';
+   $('cancel-subscription').hidden=!access.endsAt||user.role==='master';
+ }).catch(()=>{if(!lifecycle.signal.aborted)message('Could not load membership details. Please refresh.')});
+};
+if(!document.currentScript?.dataset.w6DeferredMount)window.W6MountAccountHub();

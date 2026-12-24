@@ -1,47 +1,25 @@
-/* Same-document navigation for the map, account and sign-in pages. */
+/* Instant account navigation. Keep the map alive underneath the account view. */
 (function () {
   'use strict';
   var script = document.currentScript;
   if (!script) return;
   var base = new URL('../', script.src).href, mode = script.dataset.w6Navigation;
-  // Opt out of cross-document view transitions in supporting browsers.
+  var rt = window.__w6SoftRuntime = window.__w6SoftRuntime || {
+    cache:new Map(), scripts:new Map(), styles:new Map(), previous:[], serial:0
+  };
+  var mount = null, mapUrl = location.href, dashboardStyles = [];
+  function setDashboardStyles(active) {
+    dashboardStyles.forEach(function (el) { el.media = active ? 'all' : 'not all'; });
+  }
   if (!document.getElementById('w6-no-page-transition')) {
-    var noTransition = document.createElement('style');
-    noTransition.id = 'w6-no-page-transition';
-    noTransition.textContent = '@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}';
-    document.head.appendChild(noTransition);
+    var css = document.createElement('style');
+    css.id = 'w6-no-page-transition';
+    css.textContent = '@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}';
+    document.head.append(css);
   }
-  var rt = window.__w6SoftRuntime;
-  if (!rt) {
-    var timers = new Set(), intervals = new Set(), frames = new Set();
-    var timeout = window.setTimeout.bind(window), interval = window.setInterval.bind(window);
-    var clearT = window.clearTimeout.bind(window), clearI = window.clearInterval.bind(window);
-    var raf = window.requestAnimationFrame.bind(window), cancel = window.cancelAnimationFrame.bind(window);
-    window.setTimeout = function (fn, delay) {
-      var args = Array.prototype.slice.call(arguments, 2), id;
-      id = timeout(typeof fn === 'function' ? function () { timers.delete(id); fn.apply(window, args); } : fn, delay);
-      timers.add(id); return id;
-    };
-    window.setInterval = function (fn, delay) {
-      var args = Array.prototype.slice.call(arguments, 2);
-      var id = interval(function () { if (typeof fn === 'function') fn.apply(window, args); }, delay);
-      intervals.add(id); return id;
-    };
-    window.clearTimeout = function (id) { timers.delete(id); intervals.delete(id); clearT(id); };
-    window.clearInterval = function (id) { timers.delete(id); intervals.delete(id); clearI(id); };
-    window.requestAnimationFrame = function (fn) {
-      var id = raf(function (time) { frames.delete(id); fn(time); }); frames.add(id); return id;
-    };
-    window.cancelAnimationFrame = function (id) { frames.delete(id); cancel(id); };
-    rt = window.__w6SoftRuntime = {
-      cache:new Map(), serial:0, previous:[],
-      clear:function () {
-        timers.forEach(clearT); intervals.forEach(clearI); frames.forEach(cancel);
-        timers.clear(); intervals.clear(); frames.clear();
-      }
-    };
+  if (mode === 'map' && !document.querySelector('base')) {
+    var tag = document.createElement('base'); tag.href = base; document.head.prepend(tag);
   }
-  rt.previous = rt.previous || [];
   function key(input) {
     var u;
     try { u = new URL(input, location.href); } catch (_) { return null; }
@@ -52,144 +30,110 @@
     if (p === 'user/index') p = 'user';
     return ['', 'user/dashboard', 'user', 'user/auth-actions', 'user/plans'].includes(p) ? p : null;
   }
-  function isMap(url) { return key(url) === ''; }
-  function isDashboard(url) { return key(url) === 'user/dashboard'; }
-  function absolute(url) { return new URL(url, location.href).href; }
   function historyTo(url, options) {
     if (options.pop || url === location.href) return;
     if (!options.replace) {
       rt.previous.push(location.href);
       if (rt.previous.length > 30) rt.previous.shift();
     }
-    // Internal screens share one browser history entry. Safari can animate
-    // history traversal even when the document has not changed.
     history.replaceState({w6Soft:true}, '', url);
   }
   async function html(url) {
-    var u = new URL(url), cacheKey = u.origin + u.pathname;
-    if (rt.cache.has(cacheKey)) return rt.cache.get(cacheKey);
-    var response = await fetch(url, {credentials:'same-origin'});
-    if (!response.ok || !/text\/html/i.test(response.headers.get('content-type') || '') || key(response.url) !== key(url))
-      throw Error('Page unavailable');
-    var text = await response.text();
-    rt.cache.set(cacheKey, text); return text;
-  }
-  var mount = null, ownedStyles = [], observer = null, mapUrl = location.href, serial = 0;
-  var readyListener = null, loadingTimer = null;
-  if (mode === 'map' && !document.querySelector('base')) {
-    var baseTag = document.createElement('base'); baseTag.href = base;
-    document.head.prepend(baseTag);
-  }
-  function removeDashboard() {
-    if (readyListener) { window.removeEventListener('w6-dashboard-ready', readyListener); readyListener = null; }
-    if (loadingTimer !== null) { clearTimeout(loadingTimer); loadingTimer = null; }
-    if (observer) { observer.disconnect(); observer = null; }
-    if (mount) {
-      window.dispatchEvent(new Event('w6-dashboard-dispose'));
-      mount.remove(); mount = null;
+    var u = new URL(url), k = u.origin + u.pathname;
+    if (!rt.cache.has(k)) {
+      var promise = fetch(url, {credentials:'same-origin'}).then(function (r) {
+        if (!r.ok || !(r.headers.get('content-type') || '').toLowerCase().includes('text/html') || key(r.url) !== key(url)) throw Error('Page unavailable');
+        return r.text();
+      }).catch(function (e) { rt.cache.delete(k); throw e; });
+      rt.cache.set(k, promise);
     }
-    ownedStyles.forEach(function (node) { node.remove(); }); ownedStyles = [];
-    document.body.classList.remove('user-dashboard-theme', 'w6-master-view');
+    return rt.cache.get(k);
   }
-  function addStyle(node) {
-    ownedStyles.push(node); document.head.append(node);
-  }
-  function loadScript(src, rerun) {
-    var path = new URL(src, base).pathname;
-    if (!rerun && Array.from(document.scripts).some(function (s) {
-      return s.src && new URL(s.src).pathname === path && s.dataset.w6Loaded === '1';
-    })) return Promise.resolve();
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement('script'); s.src = src;
-      s.onload = function () { s.dataset.w6Loaded = '1'; resolve(); };
-      s.onerror = reject; document.head.append(s);
+  function loadStyle(node, url) {
+    var k = node.tagName === 'LINK' ? new URL(node.getAttribute('href'), url).href : node.textContent;
+    if (rt.styles.has(k)) return rt.styles.get(k);
+    var promise = new Promise(function (resolve, reject) {
+      var el;
+      if (node.tagName === 'LINK') {
+        var existing = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(function (s) { return s.href === k; });
+        if (existing) { resolve(); return; }
+        el = document.createElement('link'); el.rel = 'stylesheet'; el.href = k; el.media = 'not all';
+        el.onload = resolve;
+        el.onerror = function () { el.remove(); rt.styles.delete(k); reject(Error('Styles unavailable')); };
+      } else {
+        var same = node.id && document.getElementById(node.id);
+        if (same) { resolve(); return; }
+        el = document.createElement('style'); el.media = 'not all'; el.textContent = node.textContent;
+      }
+      dashboardStyles.push(el); document.head.append(el);
+      if (node.tagName !== 'LINK') resolve();
     });
+    rt.styles.set(k, promise); return promise;
+  }
+  function loadScript(src) {
+    var name = new URL(src).pathname.split('/').pop();
+    if (name === 'soft-navigation.js') return Promise.resolve();
+    if (name === 'account-hub.js' && window.W6MountAccountHub) return Promise.resolve();
+    var k = new URL(src).pathname;
+    if (rt.scripts.has(k)) return rt.scripts.get(k);
+    var existing = Array.from(document.scripts).some(function (s) {
+      return s.src && new URL(s.src).pathname === k;
+    });
+    if (existing) return Promise.resolve();
+    var promise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script'); s.src = src;
+      s.dataset.w6DeferredMount = '1';
+      s.onload = resolve;
+      s.onerror = function () { s.remove(); rt.scripts.delete(k); reject(Error('Script unavailable')); };
+      document.head.append(s);
+    });
+    rt.scripts.set(k, promise); return promise;
   }
   function resolveAttributes(root, url) {
     root.querySelectorAll('[href],[src],[action]').forEach(function (el) {
       ['href','src','action'].forEach(function (attr) {
-        if (!el.hasAttribute(attr)) return;
         var value = el.getAttribute(attr);
         if (!value || value[0] === '#') return;
         try { el.setAttribute(attr, new URL(value, url).href); } catch (_) {}
       });
     });
   }
-  async function dashboard(url, options) {
-    var ticket = ++serial, source = await html(url);
-    if (ticket !== serial) return;
+  function dispose() {
+    window.dispatchEvent(new Event('w6-dashboard-dispose'));
+    if (mount) { mount.remove(); mount = null; }
+    document.body.classList.remove('user-dashboard-theme', 'w6-master-view');
+  }
+  async function dashboard(url, options, ticket) {
+    var source = await html(url);
+    if (ticket !== rt.serial) return;
     var doc = new DOMParser().parseFromString(source, 'text/html');
     if (!doc.querySelector('.hub-shell')) throw Error('Dashboard unavailable');
+    var styles = Array.from(doc.querySelectorAll('head link[rel="stylesheet"],head style'));
     var scripts = Array.from(doc.querySelectorAll('head script[src]')).map(function (s) {
       return new URL(s.getAttribute('src'), url).href;
     });
-    var styles = Array.from(doc.querySelectorAll('head link[rel="stylesheet"],head style'));
     resolveAttributes(doc.body, url);
+    // Prepare assets while the current screen remains visible.
+    await Promise.all(styles.map(function (s) { return loadStyle(s, url); }));
+    for (var i = 0; i < scripts.length; i++) {
+      if (ticket !== rt.serial) return;
+      await loadScript(scripts[i]);
+    }
+    if (ticket !== rt.serial) return;
     if (mode === 'map' && !mount) mapUrl = location.href;
-    removeDashboard();
+    dispose();
     historyTo(url, options);
     mount = document.createElement('div'); mount.id = 'w6-dashboard-mount';
     mount.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#0b120e;color:#e8f0e9';
-    mount.setAttribute('aria-label', 'Account dashboard');
-    mount.setAttribute('data-w6-loading', '');
-    mount.setAttribute('aria-busy', 'true');
-    mount.inert = true;
+    mount.setAttribute('aria-label','Account dashboard');
     mount.innerHTML = doc.body.innerHTML;
-    var loadingStyle = document.createElement('style');
-    loadingStyle.textContent = '#w6-dashboard-mount[data-w6-loading] > *{opacity:0!important;pointer-events:none!important}';
-    addStyle(loadingStyle);
-    var currentMount = mount;
-    readyListener = function () {
-      if (mount !== currentMount) return;
-      window.removeEventListener('w6-dashboard-ready', readyListener); readyListener = null;
-      if (loadingTimer !== null) { clearTimeout(loadingTimer); loadingTimer = null; }
-      currentMount.removeAttribute('data-w6-loading');
-      currentMount.removeAttribute('aria-busy'); currentMount.inert = false;
-    };
-    window.addEventListener('w6-dashboard-ready', readyListener);
-    loadingTimer = setTimeout(function () {
-      if (mount !== currentMount || !currentMount.hasAttribute('data-w6-loading')) return;
-      failed(url);
-    }, 30000);
-    document.body.append(mount); document.body.classList.add('user-dashboard-theme');
-    observer = new MutationObserver(function (records) {
-      records.forEach(function (record) { record.addedNodes.forEach(function (node) {
-        if (node.nodeType === 1 && (node.tagName === 'STYLE' ||
-            (node.tagName === 'LINK' && node.rel === 'stylesheet'))) ownedStyles.push(node);
-      }); });
-    });
-    observer.observe(document.head, {childList:true});
-    var styleLoads = [];
-    styles.forEach(function (node) {
-      if (node.tagName === 'LINK') {
-        var link = document.createElement('link'); link.rel = 'stylesheet';
-        link.href = new URL(node.getAttribute('href'), url).href;
-        styleLoads.push(new Promise(function (resolve, reject) {
-          var timer = setTimeout(function () { reject(Error('Dashboard styles timed out')); }, 10000);
-          link.onload = function () { clearTimeout(timer); resolve(); };
-          link.onerror = function () { clearTimeout(timer); reject(Error('Dashboard styles unavailable')); };
-        }));
-        addStyle(link);
-      } else {
-        var style = document.createElement('style'); style.textContent = node.textContent; addStyle(style);
-      }
-    });
-    await Promise.all(styleLoads);
-    // Shared map scripts have already run. Dashboard scripts execute in dependency order.
-    for (var i = 0; i < scripts.length; i++) {
-      if (ticket !== serial) return;
-      var src = scripts[i], name = new URL(src).pathname.split('/').pop();
-      if (['soft-navigation.js','owner-config.js','auth-client.js','shop-feature.js','site-tools.js'].includes(name)) continue;
-      await loadScript(src, name === 'account-hub.js');
-    }
-  }
-  async function swap(url, options) {
-    var ticket = ++serial, source = await html(url);
-    if (ticket !== serial) return;
-    historyTo(url, options);
-    window.dispatchEvent(new Event('w6-document-dispose'));
-    removeDashboard(); rt.clear();
-    document.open(); document.write(source); document.close();
+    if (mode === 'dashboard') document.body.replaceChildren(mount);
+    else document.body.append(mount);
+    setDashboardStyles(true);
+    document.body.classList.add('user-dashboard-theme');
+    document.documentElement.classList.remove('account-pending');
+    if (!window.W6MountAccountHub) throw Error('Account dashboard unavailable');
+    window.W6MountAccountHub();
   }
   function failed(url) {
     var dialog = document.createElement('dialog');
@@ -197,42 +141,39 @@
     var text = document.createElement('p'); text.textContent = 'This page could not be loaded. Please try again.';
     var retry = document.createElement('button'); retry.textContent = 'Retry';
     var close = document.createElement('button'); close.textContent = 'Close';
-    [retry, close].forEach(function (button) {
-      button.style.cssText = 'background:#183c25;color:#e8f0e9;border:0;border-radius:8px;padding:9px 14px;margin-right:8px;font:inherit;cursor:pointer';
-    });
     retry.onclick = function () { dialog.close(); go(url, {replace:true}); };
-    close.onclick = function () {
-      dialog.close();
-      if (mode === 'map' && mount) go(mapUrl, {replace:true});
-    };
+    close.onclick = function () { dialog.close(); };
     dialog.addEventListener('close', function () { dialog.remove(); }, {once:true});
-    dialog.append(text, retry, close); document.body.append(dialog); dialog.showModal();
+    dialog.append(text,retry,close); document.body.append(dialog); dialog.showModal();
   }
   function go(target, options) {
     options = options || {};
-    var url = absolute(target), route = key(url);
-    if (route === null) { location[options.replace ? 'replace' : 'assign'](url); return; }
-    if (mode === 'map' && isDashboard(url)) {
-      dashboard(url, options).catch(function () { failed(url); }); return;
+    var url = new URL(target, location.href).href, route = key(url), ticket = ++rt.serial;
+    if ((mode === 'map' || mode === 'dashboard') && route === 'user/dashboard') {
+      dashboard(url, options, ticket).catch(function () { if (ticket === rt.serial) failed(url); });
+      return;
     }
-    if (mode === 'map' && isMap(url)) {
-      ++serial; removeDashboard(); historyTo(url, options); mapUrl = url;
+    if (mode === 'map' && route === '') {
+      dispose(); setDashboardStyles(false); historyTo(url, options); mapUrl = url;
       if (typeof window.showView === 'function') window.showView('map');
-      if (window.map && window.map.invalidateSize) window.map.invalidateSize({pan:false});
+      if (window.__w6AccessResult && window.__w6AccessResult.allowed) {
+        if (!document.getElementById('app')?.classList.contains('on') && typeof window.enterSite === 'function') window.enterSite();
+        if (window.map && window.map.invalidateSize) window.map.invalidateSize({pan:false});
+      } else if (typeof window.__w6RequestEntry === 'function') window.__w6RequestEntry();
       window.dispatchEvent(new Event('w6-navigation-resume')); return;
     }
-    swap(url, options).catch(function () { failed(url); });
+    // A standalone account or sign-in page has no map instance to resume.
+    // Load the real map document instead of replacing the current document in place.
+    location.replace(url);
   }
   history.replaceState(Object.assign({}, history.state || {}, {w6Soft:true}), '', location.href);
-  window.W6SoftNav = {
-    go:go, isMounted:function () { return !!mount; },
-    url:function (relative) { return new URL(relative, location.href).href; }
-  };
+  window.W6SoftNav = {go:go, isMounted:function () { return !!mount; },
+    url:function (relative) { return new URL(relative, location.href).href; }};
   document.addEventListener('click', function (event) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     var a = event.target && event.target.closest && event.target.closest('a[href]');
     if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
-    var url = absolute(a.href), route = key(url);
+    var url = new URL(a.href, location.href).href, route = key(url);
     if (a.hasAttribute('data-w6-back') && route !== null) {
       event.preventDefault(); event.stopImmediatePropagation();
       go(rt.previous.pop() || url, {replace:true}); return;
@@ -242,9 +183,7 @@
     event.preventDefault(); event.stopImmediatePropagation(); go(url);
   }, true);
   window.addEventListener('popstate', function (event) {
-    if (!event.state || !event.state.w6Soft) return;
-    var url = location.href;
-    if (key(url) === null) return;
-    event.stopImmediatePropagation(); go(url, {pop:true});
+    if (!event.state || !event.state.w6Soft || key(location.href) === null) return;
+    event.stopImmediatePropagation(); go(location.href, {pop:true});
   }, true);
 })();
