@@ -6,7 +6,7 @@ dialog.w6-insight-dialog,dialog.ph-dialog,dialog.w6-listing-editor{
   --master-raised:#16291c;
   --master-selected:#19482a;
   --master-line:#2b4232;
-  --master-accent:#338653;
+  --master-accent:#22c55e;
   --master-text:#e1eae3;
   --master-muted:#a1b5a6;
   color:var(--master-text);
@@ -25,10 +25,10 @@ dialog.w6-insight-dialog,dialog.ph-dialog,dialog.w6-listing-editor{
 .w6-brief-kicker,.w6-command .w6-command-muted{
   color:#abcab3!important;
 }
-#insight-studio{--is-green:#338653!important;--is-bg:#0b140e!important;--is-line:#2b4232!important}
-#server-overview{--p-green:#338653!important;--p-bg:#0b140e!important;--p-line:#2b4232!important}
+#insight-studio{--is-green:#22c55e!important;--is-bg:#0b140e!important;--is-line:#2b4232!important}
+#server-overview{--p-green:#22c55e!important;--p-bg:#0b140e!important;--p-line:#2b4232!important}
 .master-shell :is(.master-bar,.master-fill),#insight-studio .is-track i,
-.w6-command-bar i{background:#338653!important}
+.w6-command-bar i{background:#22c55e!important}
 .master-shell :is(.master-track,.master-bars),#insight-studio .is-track{border-color:#2b4232!important}
 .master-shell :is(.master-tabs button,.master-menu-toggle,.master-menu-link,.master-explore,.master-header>div a,.master-header button),
 #insight-studio button:not(.is-tile),#server-overview button,
