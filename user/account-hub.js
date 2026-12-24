@@ -64,8 +64,12 @@ window.W6MountAccountHub = async function(){
      if(chosen==='member'||chosen==='master')localStorage.setItem(key,chosen);
      remembered=localStorage.getItem(key)||'master';
    }catch(_){}
-   const mode=params.get('mode')||remembered;
-   if(mode!=='member'&&params.get('view')!=='profile'){
+   const requested=params.get('mode');
+   const mode=requested==='member'||requested==='master'?requested:
+     (params.get('view')==='profile'?'member':remembered);
+   try{localStorage.setItem(key,mode)}catch(_){}
+   window.w6SetMapMode?.(mode);
+   if(mode==='master'){
      window.W6MasterDashboard.mount();reveal();return
    }
  }
@@ -131,18 +135,6 @@ window.W6MountAccountHub = async function(){
      reportForm.reset();status.textContent='Your report was sent privately to site support.';
    }catch(err){status.textContent=err.message}
    finally{button.disabled=false}
- };
- const inboxButton=$('report-inbox');
- if(inboxButton) inboxButton.onclick=async()=>{
-   const status=$('report-status');
-   if(!reportForm.reportValidity())return;
-   if(guest){status.textContent='Sign in to use the private support inbox.';return}
-   inboxButton.disabled=true;status.textContent='Saving…';
-   try{
-     await W6Auth.request('/api/support/reports',{method:'POST',body:{category:reportForm.elements.category.value,title:reportForm.elements.title.value,details:reportForm.elements.details.value}});
-     reportForm.reset();status.textContent='Saved to the owner’s private support inbox. No email was sent.';
-   }catch(err){status.textContent=err.message}
-   finally{inboxButton.disabled=false}
  };
 
  function places(id,items){
@@ -224,9 +216,9 @@ window.W6MountAccountHub = async function(){
  (guest?Promise.resolve({plan:'free',status:'Guest',endsAt:null}):W6Auth.request('/api/billing/access')).then(result=>{
    if(lifecycle.signal.aborted)return;
    access=result;
-   $('plan-name').textContent=user.role==='master'?'Master':access.plan==='free'?'No plan':access.plan;
-   $('membership-title').textContent=user.role==='master'?'Master access':access.plan==='free'?'No active membership':access.plan+' membership';
-   $('membership-status').textContent=guest?'Guest profile · saved on this device':user.role==='master'?'Your master account includes access.':access.status+' · '+(access.endsAt?'Until '+new Date(access.endsAt).toLocaleDateString():'No renewal date');
+   $('plan-name').textContent=user.role==='master'?'Included':access.plan==='free'?'No plan':access.plan;
+   $('membership-title').textContent=user.role==='master'?'Access included':access.plan==='free'?'No active membership':access.plan+' membership';
+   $('membership-status').textContent=guest?'Guest profile · saved on this device':user.role==='master'?'Map access is included for this account.':access.status+' · '+(access.endsAt?'Until '+new Date(access.endsAt).toLocaleDateString():'No renewal date');
    $('membership-checkout').hidden=user.role==='master'||(access.plan!=='free'&&!!access.endsAt);
    $('billing-portal').hidden=!access.endsAt||user.role==='master';
    $('cancel-subscription').hidden=!access.endsAt||user.role==='master';

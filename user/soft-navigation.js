@@ -195,6 +195,7 @@
     }
     if (mode === 'map' && route === '') {
       dispose(); setDashboardStyles(false); historyTo(url, options); mapUrl = url;
+      if(window.w6SetMapMode)window.w6SetMapMode(new URL(url).searchParams.get('mode'));
       if (typeof window.showView === 'function') window.showView('map');
       if (window.__w6AccessResult && window.__w6AccessResult.allowed) {
         if (!document.getElementById('app')?.classList.contains('on') && typeof window.enterSite === 'function') window.enterSite();
