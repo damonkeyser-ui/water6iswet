@@ -7,7 +7,7 @@
   var rt = window.__w6SoftRuntime = window.__w6SoftRuntime || {
     cache:new Map(), scripts:new Map(), styles:new Map(), previous:[], serial:0
   };
-  var mount = null, mapUrl = location.href, dashboardStyles = [];
+  var mount = null, mapUrl = location.href, dashboardStyles = [], readyListener = null;
   function setDashboardStyles(active) {
     dashboardStyles.forEach(function (el) { el.media = active ? 'all' : 'not all'; });
   }
@@ -19,6 +19,23 @@
   }
   if (mode === 'map' && !document.querySelector('base')) {
     var tag = document.createElement('base'); tag.href = base; document.head.prepend(tag);
+  }
+  function stylesReady(ticket) {
+    // A stylesheet load event can precede its application in mobile Safari.
+    // Check real computed styles before allowing any dashboard content to paint.
+    return new Promise(function (resolve, reject) {
+      var deadline = Date.now() + 12000;
+      function check() {
+        if (ticket !== undefined && ticket !== rt.serial) { reject(Error('Navigation cancelled')); return; }
+        var css = getComputedStyle(document.documentElement);
+        if (['--w6-hub-css-ready','--w6-theme-css-ready','--w6-master-css-ready'].every(function (p) {
+          return css.getPropertyValue(p).trim() === '1';
+        })) { resolve(); return; }
+        if (Date.now() >= deadline) { reject(Error('Dashboard styles unavailable')); return; }
+        setTimeout(check, 32);
+      }
+      check();
+    });
   }
   function key(input) {
     var u;
@@ -99,6 +116,9 @@
     });
   }
   function dispose() {
+    if (readyListener) {
+      window.removeEventListener('w6-dashboard-ready', readyListener); readyListener = null;
+    }
     window.dispatchEvent(new Event('w6-dashboard-dispose'));
     if (mount) { mount.remove(); mount = null; }
     document.body.classList.remove('user-dashboard-theme', 'w6-master-view');
@@ -120,18 +140,38 @@
       await loadScript(scripts[i]);
     }
     if (ticket !== rt.serial) return;
+    // Verify identity and applied styles before replacing the current screen.
+    if (window.W6Auth?.getToken() && new URL(url).searchParams.get('guest') !== '1')
+      await W6Auth.me(true, true);
+    if (ticket !== rt.serial) return;
+    setDashboardStyles(true);
+    try { await stylesReady(ticket); }
+    catch (e) {
+      if (ticket === rt.serial && mode === 'map' && !mount) setDashboardStyles(false);
+      throw e;
+    }
+    if (ticket !== rt.serial) return;
     if (mode === 'map' && !mount) mapUrl = location.href;
     dispose();
     historyTo(url, options);
     mount = document.createElement('div'); mount.id = 'w6-dashboard-mount';
-    mount.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#0b120e;color:#e8f0e9';
+    mount.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#0b120e;color:#e8f0e9;opacity:0!important;pointer-events:none!important';
     mount.setAttribute('aria-label','Account dashboard');
+    mount.setAttribute('aria-busy','true'); mount.inert = true;
     mount.innerHTML = doc.body.innerHTML;
     if (mode === 'dashboard') document.body.replaceChildren(mount);
     else document.body.append(mount);
     setDashboardStyles(true);
     document.body.classList.add('user-dashboard-theme');
-    document.documentElement.classList.remove('account-pending');
+    var prepared = mount;
+    readyListener = function () {
+      if (mount !== prepared) return;
+      window.removeEventListener('w6-dashboard-ready', readyListener); readyListener = null;
+      prepared.style.removeProperty('opacity'); prepared.style.removeProperty('pointer-events');
+      prepared.removeAttribute('aria-busy'); prepared.inert = false;
+      document.documentElement.classList.remove('account-pending');
+    };
+    window.addEventListener('w6-dashboard-ready', readyListener);
     if (!window.W6MountAccountHub) throw Error('Account dashboard unavailable');
     window.W6MountAccountHub();
   }
@@ -167,7 +207,7 @@
     location.replace(url);
   }
   history.replaceState(Object.assign({}, history.state || {}, {w6Soft:true}), '', location.href);
-  window.W6SoftNav = {go:go, isMounted:function () { return !!mount; },
+  window.W6SoftNav = {go:go, stylesReady:stylesReady, isMounted:function () { return !!mount; },
     url:function (relative) { return new URL(relative, location.href).href; }};
   document.addEventListener('click', function (event) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

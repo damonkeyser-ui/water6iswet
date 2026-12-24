@@ -30,7 +30,10 @@ test('map and account navigation stays in one document in mobile '+engine, async
   ]);
   const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
   const user = {id:1, name:'Test Master', email:'test@example.com', role:'master', plan:'free'};
-  let holdAccountData=true, authChecks=0;
+  let holdAccountData=true, authChecks=0, holdStyles=true, releaseStyles, notifyStyle;
+  const styleRequested=new Promise(resolve=>{notifyStyle=resolve});
+  const styleGate=new Promise(resolve=>{releaseStyles=()=>{holdStyles=false;resolve()}});
+
   const waiting=[];
   const release=()=>{holdAccountData=false;waiting.splice(0).forEach(resolve=>resolve())};
   const server = http.createServer(async (req,res) => {
@@ -45,6 +48,9 @@ test('map and account navigation stays in one document in mobile '+engine, async
           url.pathname === '/api/billing/access' ? {access:true,plan:'free',status:'active',endsAt:null} :
           {counts:{},series:[],recent:[],services:{},alerts:[],updatedAt:new Date().toISOString()};
         res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(data));return;
+      }
+      if(holdStyles && url.pathname==='/user/dashboard-theme.css'){
+        notifyStyle();await styleGate;
       }
       let pathname = decodeURIComponent(url.pathname);
       if (pathname.endsWith('/')) pathname += 'index.html';
@@ -83,14 +89,30 @@ test('map and account navigation stays in one document in mobile '+engine, async
       },null,{timeout:20000});
     }
     await assertMapVisible(page);
+    const zoom=await page.evaluate(()=>({zoom:window.map.getZoom(),animated:window.map.options.zoomAnimation,threshold:window.map.options.zoomAnimationThreshold}));
+    assert.equal(zoom.animated,true,'map zoom animation is enabled');
+    assert.equal(zoom.threshold,6);
+    await page.locator('#zoom-in').tap();
+    await page.waitForFunction(z=>window.map.getZoom()>z && !window.map.getContainer().classList.contains('leaflet-zoom-anim'),zoom.zoom);
+    await page.locator('#zoom-out').tap();
+    await page.waitForFunction(z=>window.map.getZoom()===z && !window.map.getContainer().classList.contains('leaflet-zoom-anim'),zoom.zoom);
     await page.evaluate(() => {window.__navigationTestMarker = 'same-document';});
     const historyLength = await page.evaluate(() => history.length);
     const documentRequests = [];
     page.on('request', req => {if(req.isNavigationRequest() && req.resourceType()==='document')documentRequests.push(req.url());});
     await page.locator('#w6-profile-btn').tap();
+    await Promise.race([styleRequested,new Promise((_,reject)=>setTimeout(()=>reject(Error('Styles not requested')),10000))]);
+    assert.equal(await page.locator('.hub-shell:visible').count(),0,'unstyled account UI must not appear while styles load');
+    await assertMapVisible(page);
+    releaseStyles();
     await page.locator('.master-shell').waitFor({state:'visible'});
     await page.locator('.master-shell').getByText('Switch to user').tap();
     await page.locator('#w6-dashboard-mount:not([data-w6-loading]) .hub-shell').waitFor({state:'visible'});
+    assert.deepEqual(await page.evaluate(()=>{
+      const s=getComputedStyle(document.documentElement),icon=document.querySelector('.hub-shell .hub-icon');
+      return [s.getPropertyValue('--w6-hub-css-ready').trim(),s.getPropertyValue('--w6-theme-css-ready').trim(),
+        s.getPropertyValue('--w6-master-css-ready').trim(),icon?getComputedStyle(icon).width:null];
+    }),['1','1','1','20px'],'dashboard is styled before it becomes visible');
     console.log('USER NAV STATE',await page.evaluate(()=>({
       path:location.pathname,view:new URL(location.href).searchParams.get('view'),
       mode:new URL(location.href).searchParams.get('mode'),
@@ -142,7 +164,7 @@ test('map and account navigation stays in one document in mobile '+engine, async
     assert.ok(directRequests.length>=1,'standalone dashboard loads the real map document');
     await direct.close();
   } finally {
-    release();
+    releaseStyles(); release();
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));
   }

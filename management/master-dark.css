@@ -233,3 +233,6 @@ dialog.w6-insight-dialog button,dialog.ph-dialog button,dialog.w6-listing-editor
 @media(max-width:340px){
   #insight-studio .is-tiles,#server-overview .ph-kpis{grid-template-columns:1fr}
 }
+
+/* Used to prevent unstyled account screens during navigation. */
+:root{--w6-master-css-ready:1}

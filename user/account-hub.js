@@ -1,5 +1,21 @@
 window.W6MountAccountHub = async function(){
  const lifecycle=new AbortController();
+ const reveal=()=>{
+   Promise.resolve(window.W6SoftNav?.stylesReady?.()).then(()=>{
+     if(lifecycle.signal.aborted)return;
+     document.documentElement.classList.remove('account-pending');
+     window.dispatchEvent(new Event('w6-dashboard-ready'));
+   }).catch(()=>{
+     if(lifecycle.signal.aborted)return;
+     const root=document.getElementById('w6-dashboard-mount')||document.body;
+     const box=document.createElement('div');box.style.cssText='padding:24px;background:#101913;color:#e8f0e9;font:16px/1.5 system-ui';
+     const p=document.createElement('p');p.textContent='The dashboard styles could not be loaded. Please retry.';
+     const retry=document.createElement('button');retry.textContent='Retry';retry.style.cssText='padding:10px 18px;background:#22c55e;color:#092011;border:0;border-radius:8px;font:inherit';
+     retry.onclick=()=>location.reload();box.append(p,retry);root.replaceChildren(box);
+     document.documentElement.classList.remove('account-pending');
+     window.dispatchEvent(new Event('w6-dashboard-ready'));
+   });
+ };
  const navigate=(path,replace=false)=>{const url=new URL(path,location.href).href;if(window.W6SoftNav)W6SoftNav.go(url,{replace});else location[replace?'replace':'assign'](url)};
  window.addEventListener('w6-dashboard-dispose',()=>lifecycle.abort(),{once:true,signal:lifecycle.signal});
  const $=id=>document.getElementById(id), panels=[...document.querySelectorAll('[data-panel]')];
@@ -34,12 +50,11 @@ window.W6MountAccountHub = async function(){
    const text=document.createElement('p');text.textContent='Your session could not be checked. Please retry.';
    const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=()=>{if(window.W6SoftNav)W6SoftNav.go(location.href,{replace:true});else box.textContent='Please reopen your dashboard to retry.'};box.append(text,retry);
    document.querySelector('.hub-shell')?.remove();document.querySelector('.bottom-nav')?.remove();
-   (document.getElementById('w6-dashboard-mount')||document.body).append(box);document.documentElement.classList.remove('account-pending');window.dispatchEvent(new Event('w6-dashboard-ready'));return;
+   (document.getElementById('w6-dashboard-mount')||document.body).append(box);reveal();return;
  }
  if(lifecycle.signal.aborted)return;
  if(!user){const url=new URL('index.html?next='+encodeURIComponent(W6Auth.sitePath('user/dashboard.html')+location.search),location.href).href;if(window.W6SoftNav)W6SoftNav.go(url,{replace:true});else location.replace(url);return}
  window.w6HubIdentity=String(user.id||'')+':'+user.role;
- const reveal=()=>{document.documentElement.classList.remove('account-pending');window.dispatchEvent(new Event('w6-dashboard-ready'))};
  const params=new URLSearchParams(location.search);
  if(user.role==='master'){
    const key='w6_dashboard_mode_'+user.id;
