@@ -236,6 +236,6 @@
     #server-overview .ph-health-status.critical{background:#482822;color:#ffad98}
     #server-overview :is(button,input):focus-visible{outline:2px solid #338653;outline-offset:2px}
   `;
-  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=18';document.head.append(studio);
-  $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
+  const studio=document.createElement('script');studio.src=new URL('../management/insight-studio.js?v=18',location.href).href;document.head.append(studio);
+  $('refresh').onclick=refresh;drawControls();refresh();const timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);return}if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();

@@ -1,0 +1,40 @@
+name: Mobile navigation checks
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'user/**'
+      - 'auth-client.js'
+      - 'management/**'
+      - 'sw.js'
+      - 'tools/soft-navigation.test.cjs'
+      - '.github/workflows/soft-navigation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'user/**'
+      - 'auth-client.js'
+      - 'management/**'
+      - 'sw.js'
+      - 'tools/soft-navigation.test.cjs'
+      - '.github/workflows/soft-navigation.yml'
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/w6-browser" --no-save playwright@1.56.1 leaflet@1.9.4 leaflet.markercluster@1.5.3
+          "$RUNNER_TEMP/w6-browser/node_modules/.bin/playwright" install --with-deps webkit
+      - name: Check mobile navigation
+        env:
+          NODE_PATH: ${{ runner.temp }}/w6-browser/node_modules
+        run: node --test tools/soft-navigation.test.cjs

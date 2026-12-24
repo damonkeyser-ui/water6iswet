@@ -1,5 +1,6 @@
 window.W6MasterDashboard={mount(){
- const root=document.body;root.classList.add('w6-master-view');
+ const lifecycle=new AbortController();window.addEventListener('w6-dashboard-dispose',()=>lifecycle.abort(),{once:true,signal:lifecycle.signal});
+ const root=document.getElementById('w6-dashboard-mount')||document.body;document.body.classList.add('w6-master-view');root.classList.add('w6-master-view');
  root.innerHTML="<main class=\"master-shell\"><header class=\"master-header\"><a class=\"master-brand map-wordmark\" href=\"../index.html?w6open=1&amp;mode=master\">water<span class=\"map-brand-six\">6</span>iswet</a><div><a href=\"../index.html?w6open=1&amp;mode=master\">Open map</a><a href=\"dashboard.html?view=profile\">👤 Profile</a><a href=\"dashboard.html?view=home&mode=member\">👤 Switch to user</a><button id=\"master-logout\">Sign out</button></div></header><section class=\"master-heading\"><span>MANAGEMENT</span><h1>Dashboard</h1></section><div class=\"master-status\" role=\"status\" id=\"master-status\">Loading analytics…</div><nav class=\"master-tabs\" aria-label=\"Analytics sections\"><button data-master-tab=\"overview\" aria-pressed=\"true\">Overview</button><button data-master-tab=\"trends\" aria-pressed=\"false\">Trends</button><button data-master-tab=\"breakdown\" aria-pressed=\"false\">Breakdown</button><button data-master-tab=\"platform\" aria-pressed=\"false\">Analytics studio</button><button data-master-tab=\"reports\" aria-pressed=\"false\">Site reports</button></nav><section class=\"master-grid\" id=\"master-grid\" data-master-panel=\"overview\" aria-label=\"Site overview\"></section><section class=\"master-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Activity over 7 days</h2><p>Recorded map actions</p><div id=\"overview-activity\"></div></article><article class=\"master-chart\"><h2>Activity mix</h2><p>Recorded action types</p><div class=\"master-mix\" id=\"overview-mix\"></div></article></section><section class=\"master-grid master-secondary\" id=\"master-secondary\" data-master-panel=\"overview\" aria-label=\"More site activity\"></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Member growth</h2><p>New registered members · last 7 days</p><div id=\"overview-members\"></div></article><article class=\"master-chart\"><h2>Interaction breakdown</h2><p>All recorded map actions by type</p><div id=\"overview-breakdown\"></div></article></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>Member engagement</h2><p>Recorded collections across accounts</p><div id=\"engagement-ratios\"></div></article><article class=\"master-chart\"><h2>B-Leaf referrals</h2><p>Tracked clicks to B-Leaf online</p><div id=\"bleaf-analytics\">Loading…</div></article></section><section class=\"master-charts master-extra-charts\" data-master-panel=\"overview\"><article class=\"master-chart\"><h2>B-Leaf clicks · 30 days</h2><p>Daily tracked referral clicks</p><div id=\"bleaf-daily\">Loading…</div></article></section><section class=\"master-charts\" data-master-panel=\"trends\" hidden><article class=\"master-chart\"><h2>Map activity</h2><p>Recorded actions · last 7 days</p><div id=\"actions-chart\"></div></article><article class=\"master-chart\"><h2>New members</h2><p>Registrations · last 7 days</p><div id=\"members-chart\"></div></article><article class=\"master-chart\"><h2>Map interactions · 30 days</h2><p>Daily pin opens</p><div id=\"trend-pins\">Loading…</div></article><article class=\"master-chart\"><h2>B-Leaf referrals · 30 days</h2><p>Daily website clicks</p><div id=\"trend-bleaf\">Loading…</div></article></section><section data-master-panel=\"breakdown\" hidden><article class=\"master-chart\"><h2>Activity breakdown</h2><p>All recorded map actions</p><div id=\"breakdown\"></div></article><div class=\"master-charts\"><article class=\"master-chart\"><h2>Directions · 30 days</h2><div id=\"break-directions\">Loading…</div></article><article class=\"master-chart\"><h2>Website clicks · 30 days</h2><div id=\"break-websites\">Loading…</div></article></div></section><section data-master-panel=\"platform\" hidden><div id=\"server-overview\"></div></section><section data-master-panel=\"reports\" hidden><article class=\"master-chart\"><h2>Site reports inbox</h2><p>Private messages submitted through water6iswet.</p><div class=\"master-tabs\"><button id=\"refresh-reports\">Refresh inbox</button></div><div id=\"report-list\" role=\"status\">Open this tab to load reports.</div></article></section><p class=\"master-note\">Active members are signed-in map visitors seen in the last 5 minutes. Charts use retained records. Dates use South African time.</p></main>";
  const style=document.createElement('style');style.textContent=`
  .master-shell{overflow-anchor:none;max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
@@ -172,9 +173,10 @@ window.W6MasterDashboard={mount(){
    .master-shell .master-content{overscroll-behavior:contain}
  }
  `;document.head.append(style);
+ root.querySelectorAll('a[href]').forEach(a=>{a.href=new URL(a.getAttribute('href'),location.href).href});
  
- document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=25';document.head.append(platformScript);
+ document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();window.W6SoftNav?W6SoftNav.go(new URL('index.html',location.href).href,{replace:true}):location.replace('index.html')};
+ const platformScript=document.createElement('script');platformScript.src=new URL('../management/server-overview.js?v=25',location.href).href;document.head.append(platformScript);
  const commandTab=document.createElement('button');commandTab.type='button';commandTab.dataset.masterTab='command';commandTab.setAttribute('aria-pressed','false');commandTab.textContent='Command center';root.querySelector('.master-tabs').append(commandTab);
  const commandPanel=document.createElement('section');commandPanel.dataset.masterPanel='command';commandPanel.hidden=true;commandPanel.id='w6-command-panel';root.querySelector('.master-shell').append(commandPanel);
  const exportTab=document.createElement('button');exportTab.type='button';exportTab.dataset.masterTab='exports';exportTab.setAttribute('aria-pressed','false');exportTab.textContent='Reports & export';root.querySelector('.master-tabs').append(exportTab);
@@ -265,22 +267,22 @@ window.W6MasterDashboard={mount(){
  }
  toggle.onclick=()=>{if(!pop.hidden){closeMenu();return}search.value='';renderMenuGroups();filterMenu();pop.hidden=false;pop.scrollTop=0;toggle.setAttribute('aria-expanded','true')};
  search.addEventListener('input',filterMenu);
- document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!menuWrap.contains(e.target))closeMenu()});
+ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!menuWrap.contains(e.target))closeMenu()},{signal:lifecycle.signal});
  document.addEventListener('keydown',e=>{
    if(e.key==='Escape'&&!pop.hidden){e.preventDefault();closeMenu(true)}
    else if(e.key==='/'&&pop.hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&!document.activeElement?.isContentEditable){
      e.preventDefault();toggle.click();search.focus({preventScroll:true})
    }
- });
- document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateMenu()});
+ },{signal:lifecycle.signal});
+ document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateMenu()},{signal:lifecycle.signal});
  updateMenu();
- const exportScript=document.createElement('script');exportScript.src='../management/report-export.js?v=3';
+ const exportScript=document.createElement('script');exportScript.src=new URL('../management/report-export.js?v=3',location.href).href;
  exportScript.onload=()=>window.W6ReportExport?.mount(exportPanel);
  exportScript.onerror=()=>{exportPanel.textContent='Report export could not be loaded. Refresh to retry.'};document.head.append(exportScript);
- const commandScript=document.createElement('script');commandScript.src='../management/command-center.js?v=2';
+ const commandScript=document.createElement('script');commandScript.src=new URL('../management/command-center.js?v=2',location.href).href;
  commandScript.onload=()=>window.W6CommandCenter?.mount({host:commandPanel,quick:shortcuts,navigate:goTo});
  commandScript.onerror=()=>{commandPanel.textContent='Command center could not be loaded. Refresh to retry.'};document.head.append(commandScript);
- const briefingScript=document.createElement('script');briefingScript.src='../management/daily-briefing.js?v=2';
+ const briefingScript=document.createElement('script');briefingScript.src=new URL('../management/daily-briefing.js?v=2',location.href).href;
  briefingScript.onload=()=>window.W6DailyBriefing?.mount(briefing,view=>openInsight(view));
  briefingScript.onerror=()=>{briefing.textContent='Daily briefing could not be loaded. Refresh the dashboard to retry.'};
  document.head.append(briefingScript);
@@ -427,5 +429,6 @@ function renderBleaf(n,total){
    }catch(e){status.textContent=e.status===401?'Session expired. Sign in again.':'Analytics unavailable. Retrying…'}
    finally{busy=false}
  }
- refresh();loadInsights();setInterval(refresh,15000);setInterval(loadInsights,60000);
+ refresh();loadInsights();const refreshTimer=setInterval(refresh,15000),insightTimer=setInterval(loadInsights,60000);
+ window.addEventListener('w6-dashboard-dispose',()=>{clearInterval(refreshTimer);clearInterval(insightTimer)},{once:true});
 }};
