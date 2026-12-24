@@ -89,6 +89,7 @@
       card.onclick=()=>{
         const dialog=node('dialog','ph-dialog'),close=node('button','','Close ✕');close.type='button';
         dialog.append(node('h3','',label),node('div','ph-number',value),node('p','ph-muted',detail));
+        window.W6DetailGuide?.render(dialog,label,detail,'Platform health');
         if(series){const chart=node('div','ph-chart');chart.append(spark(d.hourly,series));dialog.append(chart)}
         if(series){const inspect=node('button','','Open hourly chart');inspect.type='button';inspect.onclick=()=>{
           const rows=node('div','ph-health-guide');rows.append(node('strong','',series==='averageMs'?'Hourly average response time (ms)':'Hourly breakdown'));
@@ -235,6 +236,6 @@
     #server-overview .ph-health-status.critical{background:#482822;color:#ffad98}
     #server-overview :is(button,input):focus-visible{outline:2px solid #22c55e;outline-offset:2px}
   `;
-  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=16';document.head.append(studio);
+  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=17';document.head.append(studio);
   $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();

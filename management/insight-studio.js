@@ -474,6 +474,7 @@
     tiles.append(tile('Map listings',fmt(q.total),'Current full map'),tile('Missing address',fmt(q.missingAddress),'Needs review'),tile('Missing coordinates',fmt(q.missingCoordinates),'Needs review'),tile('No contact',fmt(q.missingContact),'No phone or website'),tile('Possible duplicates',fmt(q.duplicateNames),'Same name and city'));content.append(tiles);
     const p=panel('Listing review queue','Search, compare and edit listings. Removed listings can be restored.');
     const manage=el('button','','Manage all listings');manage.type='button';manage.onclick=()=>window.W6ListingEditor?.search();p.append(manage);
+    const discover=el('button','','🔎 Search new stores');discover.type='button';discover.onclick=()=>window.W6StoreDiscovery?.open();p.append(discover);
     const controls=el('div','is-queue-controls'),search=el('input'),filter=el('select'),sort=el('select');
     search.type='search';search.placeholder='Search name, city or ID';search.value=qualityQuery;search.setAttribute('aria-label','Search review queue');
     filter.setAttribute('aria-label','Filter issue');for(const v of ['All','Address','Coordinates','Contact','Possible duplicate']){const o=el('option','',v);o.value=v;filter.append(o)}filter.value=qualityIssue;
@@ -513,10 +514,28 @@
     const head=el('div','is-detail-head'),title=el('div'),close=el('button','','Close ✕');close.type='button';
     title.append(el('div','is-kicker','DATA QUALITY'),el('h3','',label));head.append(title,close);
     d.append(head,el('div','is-value',value));
+    window.W6DetailGuide?.render(d,label,'','Data quality');
     const input=el('input');input.type='search';input.placeholder='Search name, city or ID';input.setAttribute('aria-label','Search matching listings');
     const list=el('div','is-quality-detail-list'),pager=el('div','is-detail-controls');
-    let page=0;const rows=(data?.experience?.quality?.review||[]).filter(r=>issue==='All'||r.issues.includes(issue));
-    const note=el('p','is-muted',issue==='All'?'Review flagged listings below. Use Manage all listings for the complete map.':'Select a listing to compare its details with Google and edit or remove it.');
+    let page=0;let rows=(data?.experience?.quality?.review||[]).filter(r=>issue==='All'||r.issues.includes(issue));
+    if(issue==='All'){
+      (async()=>{
+        try{
+          const response=await fetch(window.W6Auth.sitePath('index.html'),{cache:'no-cache'});
+          if(!response.ok)throw Error();
+          const page=new DOMParser().parseFromString(await response.text(),'text/html');
+          const listings=JSON.parse(page.getElementById('w6-stores')?.textContent||'null');
+          if(!Array.isArray(listings))throw Error();
+          const overrides=await window.W6Auth.request('/api/map/listing-overrides').then(r=>r.overrides||{}).catch(()=>({}));
+          const issues=new Map(rows.map(r=>[String(r.id),r.issues]));
+          rows=listings.map(r=>({...r,...overrides[r.id]})).filter(r=>!r.removed).map(r=>({
+            id:r.id,name:r.name,city:r.city,issues:issues.get(String(r.id))||[]
+          }));
+          note.textContent='Full map inventory. Select a listing to inspect, edit or remove it.';renderRows();
+        }catch{note.textContent='Full inventory unavailable. Showing flagged listings only.'}
+      })();
+    }
+    const note=el('p','is-muted',issue==='All'?'Loading the full listing inventory…':'Select a listing to compare its details with Google and edit or remove it.');
     function renderRows(){
       const query=input.value.trim().toLowerCase(),matches=rows.filter(r=>!query||[r.name,r.city,r.id].join(' ').toLowerCase().includes(query));
       const pages=Math.max(1,Math.ceil(matches.length/10));page=Math.min(page,pages-1);
@@ -525,7 +544,7 @@
       for(const r of matches.slice(page*10,page*10+10)){
         const b=el('button','is-queue-row');b.type='button';
         const left=el('span');left.append(el('strong','',r.name||'Unnamed listing'),el('span','is-muted',[r.city,'ID '+r.id].filter(Boolean).join(' · ')));
-        b.append(left,el('span','is-tag',r.issues.join(', ')+' ↗'));
+        b.append(left,el('span','is-tag',(r.issues.join(', ')||'No flagged issues')+' ↗'));
         b.onclick=()=>{d.close();window.W6ListingEditor.open(r.id)};list.append(b);
       }
       const prev=el('button','','←'),next=el('button','','→');prev.type=next.type='button';
@@ -559,17 +578,7 @@
     const top=el('div','is-detail-head'),heading=el('div'),close=el('button','','Close ✕');close.type='button';
     heading.append(el('div','is-kicker','DATA DETAIL'),el('h3','',label));top.append(heading,close);
     d.append(top,el('div','is-value',value),el('p','is-muted',detail));
-    const descriptions={
-      'New accounts':'Accounts created during the selected period.',
-      'Active accounts':'Distinct signed-in accounts seen during the selected period.',
-      'Map actions':'Recorded interactions with the map during the selected period.',
-      'B-Leaf clicks':'Recorded clicks from Water6iswet to the B-Leaf website.',
-      'Pin opens':'Times a map listing was opened.',
-      'Directions':'Direction requests from listing cards.',
-      'Website clicks':'Website links opened from listing cards.',
-      'Phone taps':'Phone links tapped from listing cards.'
-    };
-    if(descriptions[label])d.append(el('p','is-muted',descriptions[label]));
+    window.W6DetailGuide?.render(d,label,detail,tab);
     const related={'Open reports':'support','Current favourites':'engagement','Current visits':'engagement',
       'Day 1 return':'audience','Day 7 return':'audience','Activated':'revenue','Canceled':'revenue',
       'Cancellation ratio':'revenue','API success · 60m':'reliability','Error budget used':'reliability',
