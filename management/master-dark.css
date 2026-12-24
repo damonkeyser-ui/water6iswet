@@ -70,3 +70,166 @@ dialog.w6-listing-editor :is(button,input,select,textarea,a):focus-visible{
   outline:2px solid #8eb99a!important;outline-offset:2px!important;
 }
 .master-shell .is-alert.warn,#insight-studio .is-alert.warn{border-color:#a52830!important}
+
+/* Shared spacing and type scale for the master workspace and detail dialogs. */
+body.user-dashboard-theme .master-shell,#server-overview,#insight-studio,
+dialog.w6-insight-dialog,dialog.ph-dialog,dialog.w6-listing-editor{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+body.user-dashboard-theme .master-shell{
+  box-sizing:border-box;
+  padding:clamp(14px,2.5vw,30px)!important;
+  padding-top:max(clamp(14px,2.5vw,30px),env(safe-area-inset-top))!important;
+  padding-bottom:max(14px,env(safe-area-inset-bottom))!important;
+}
+body.user-dashboard-theme .master-shell :is(button,input,select,textarea,a),
+#insight-studio :is(button,input,select,textarea),#server-overview :is(button,input,select),
+dialog.w6-insight-dialog :is(button,input),dialog.ph-dialog button,dialog.w6-listing-editor :is(button,input,select,textarea){
+  font-family:inherit!important;
+}
+body.user-dashboard-theme .master-shell .master-header{
+  display:flex;align-items:center;justify-content:space-between;gap:10px 16px;
+  padding:0 0 12px!important;
+}
+body.user-dashboard-theme .master-shell .master-brand{font-size:18px!important;line-height:1.2}
+body.user-dashboard-theme .master-shell .master-header>div{
+  display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px!important;
+}
+body.user-dashboard-theme .master-shell .master-header>div :is(a,button){
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:36px;padding:7px 11px!important;font-size:13px!important;line-height:1.25!important;
+  font-weight:600;white-space:normal!important;text-align:center;
+}
+body.user-dashboard-theme .master-shell .master-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:16px 0 4px!important;
+}
+body.user-dashboard-theme .master-shell .master-heading h1{
+  margin:2px 0 0!important;font-size:clamp(27px,3.2vw,38px)!important;
+  font-weight:750;line-height:1.16;letter-spacing:-.035em;
+}
+body.user-dashboard-theme .master-shell .master-heading span{
+  font-size:11px;line-height:1.3;letter-spacing:.11em;
+}
+body.user-dashboard-theme .master-shell .master-status{
+  font-size:13px;line-height:1.4;margin:4px 0 9px!important;
+}
+body.user-dashboard-theme .master-shell .master-navigation{
+  padding:5px 0 10px!important;margin:0 0 14px!important;min-width:0;
+}
+body.user-dashboard-theme .master-shell .master-navigation .master-tabs{
+  display:flex;gap:6px!important;align-items:center;min-width:0;
+}
+body.user-dashboard-theme .master-shell .master-navigation .master-tabs button,
+body.user-dashboard-theme .master-shell .master-menu-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px!important;
+  min-height:38px;padding:8px 12px!important;font-size:13px!important;
+  font-weight:600;line-height:1.25!important;white-space:nowrap!important;
+}
+body.user-dashboard-theme .master-shell .master-tabs button span{
+  display:inline-grid;place-items:center;flex:none;width:18px;height:18px;
+  font-size:15px!important;line-height:1;
+}
+body.user-dashboard-theme .master-shell .master-menu-pop{
+  padding:14px!important;box-sizing:border-box;text-align:left;
+}
+body.user-dashboard-theme .master-shell .master-menu-groups{gap:12px!important}
+body.user-dashboard-theme .master-shell .master-menu-link{
+  display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:8px;
+  min-height:36px;padding:7px 9px!important;font-size:13px!important;line-height:1.35;
+}
+body.user-dashboard-theme .master-shell .master-menu-link span{display:inline-grid;place-items:center;flex:none;width:19px}
+body.user-dashboard-theme .master-shell .master-content{
+  padding:0 3px 24px 0!important;scrollbar-gutter:stable;
+}
+body.user-dashboard-theme .master-shell :is(.master-grid,.master-charts){
+  gap:12px!important;align-items:stretch;
+}
+body.user-dashboard-theme .master-shell :is(.master-tile,.master-chart){
+  box-sizing:border-box;min-width:0;padding:clamp(12px,1.8vw,18px)!important;
+  overflow-wrap:break-word;line-height:1.45;
+}
+body.user-dashboard-theme .master-shell .master-tile{display:grid;align-content:start;gap:5px!important}
+body.user-dashboard-theme .master-shell .master-tile strong,
+#insight-studio .is-value,#server-overview .ph-number,.w6-command-number{
+  font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.18;
+}
+body.user-dashboard-theme .master-shell :is(.master-chart h2,.master-tile strong){
+  line-height:1.25;letter-spacing:-.025em;
+}
+body.user-dashboard-theme .master-shell .master-chart p{
+  font-size:13px;line-height:1.45;margin:4px 0 12px!important;
+}
+#insight-studio :is(.is-tiles,.is-layout),#server-overview :is(.ph-kpis,.ph-layout),
+.w6-command .w6-command-grid{gap:12px!important}
+#insight-studio .is-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+#insight-studio button.is-tile{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  gap:5px;min-width:0;padding:14px!important;text-align:left;line-height:1.4;
+}
+#insight-studio :is(.is-tile-label,.is-tile-hint,.is-muted),#server-overview .ph-muted{
+  line-height:1.45;overflow-wrap:break-word;
+}
+#insight-studio .is-tile-label,#server-overview .ph-muted{font-size:13px}
+#insight-studio .is-tile-hint{font-size:12px;margin-top:auto}
+#insight-studio .is-value,#server-overview .ph-number{font-size:clamp(22px,2.5vw,30px)}
+#insight-studio .is-panel,#server-overview .ph-card{min-width:0}
+#insight-studio .is-section-head,#server-overview .ph-row,.w6-brief-head{
+  align-items:center;gap:10px 14px;flex-wrap:wrap;
+}
+dialog.w6-insight-dialog,dialog.ph-dialog,dialog.w6-listing-editor{
+  box-sizing:border-box;max-height:calc(100dvh - 24px);padding:clamp(14px,3vw,22px)!important;
+  overflow:auto;overflow-wrap:break-word;
+}
+dialog.w6-insight-dialog .is-detail-head,dialog.w6-listing-editor header{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+}
+dialog.w6-insight-dialog h3,dialog.ph-dialog h3,dialog.w6-listing-editor h2{
+  font-size:clamp(19px,2.5vw,24px);line-height:1.25;letter-spacing:-.025em;margin:0;
+}
+dialog.w6-insight-dialog button,dialog.ph-dialog button,dialog.w6-listing-editor button{
+  line-height:1.35;min-height:36px;
+}
+.w6-detail-guide{gap:10px!important;padding:12px 14px!important}
+.w6-detail-guide div{gap:2px!important}
+.w6-detail-guide strong{font-size:13px!important;line-height:1.4!important}
+.w6-detail-guide p{font-size:14px!important;line-height:1.5!important}
+@media(max-width:760px){
+  body.user-dashboard-theme .master-shell{
+    padding:10px 12px!important;
+    padding-top:max(10px,env(safe-area-inset-top))!important;
+    padding-bottom:max(10px,env(safe-area-inset-bottom))!important;
+  }
+  body.user-dashboard-theme .master-shell .master-header{justify-content:flex-start;gap:8px 12px;padding-bottom:8px!important}
+  body.user-dashboard-theme .master-shell .master-header>div{justify-content:flex-start;gap:5px!important}
+  body.user-dashboard-theme .master-shell .master-header>div :is(a,button){
+    min-height:34px;padding:6px 8px!important;font-size:12px!important;
+  }
+  body.user-dashboard-theme .master-shell .master-heading{margin:10px 0 3px!important}
+  body.user-dashboard-theme .master-shell .master-heading h1{font-size:27px!important}
+  body.user-dashboard-theme .master-shell .master-navigation{padding:4px 0 8px!important;margin:0 0 9px!important}
+  body.user-dashboard-theme .master-shell .master-navigation .master-tabs{
+    flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#34543d transparent;
+    padding-bottom:3px;gap:5px!important;
+  }
+  body.user-dashboard-theme .master-shell .master-navigation .master-tabs button{
+    flex:none;min-height:34px;padding:6px 8px!important;font-size:12px!important;gap:4px!important;
+  }
+  body.user-dashboard-theme .master-shell .master-tabs button span{width:15px;height:15px;font-size:13px!important}
+  body.user-dashboard-theme .master-shell .master-menu-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.user-dashboard-theme .master-shell .master-content{scrollbar-gutter:auto;padding-right:0!important}
+  body.user-dashboard-theme .master-shell :is(.master-grid,.master-charts){gap:8px!important}
+  #insight-studio .is-tiles,#server-overview .ph-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+  #insight-studio button.is-tile,#server-overview .ph-card{padding:10px!important}
+  #insight-studio .is-value,#server-overview .ph-number{font-size:22px}
+}
+@media(max-width:380px){
+  body.user-dashboard-theme .master-shell .master-header{display:grid;grid-template-columns:1fr}
+  body.user-dashboard-theme .master-shell .master-menu-groups{grid-template-columns:1fr}
+}
+@media(max-width:340px){
+  #insight-studio .is-tiles,#server-overview .ph-kpis{grid-template-columns:1fr}
+}

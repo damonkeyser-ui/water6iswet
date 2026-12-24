@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('master dashboard scripts parse',()=>{
@@ -37,4 +37,11 @@ test('master and details load the forest green theme',()=>{
   const css=read('management/master-dark.css');
   assert.match(css,/dialog\.w6-insight-dialog/);
   assert.match(css,/--master-selected:#19482a/);
+});
+
+test('obsolete public assets are excluded from the build',()=>{
+  for(const path of ['user/preview-auth.js','shared/auth-client.js','shared/owner-config.js','RESTORE_MAP.txt']){
+    assert.equal(existsSync(new URL('../'+path,import.meta.url)),false,path);
+  }
+  assert.ok(read('tools/build-pages.mjs').includes("const publicDirectories = ['user','management'];"));
 });

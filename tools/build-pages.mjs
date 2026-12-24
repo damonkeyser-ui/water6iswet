@@ -10,7 +10,7 @@ const rootFiles = [
   'shop-feature.css','shop-feature.js','shop-preview.html','site-tools.js',
   'site.webmanifest','smooth-map.js','sw.js','stores.json'
 ];
-const publicDirectories = ['user','management','shared'];
+const publicDirectories = ['user','management'];
 const extensions = new Set(['.html','.js','.css','.svg','.png','.jpg','.jpeg','.webp','.ico','.webmanifest','.woff','.woff2']);
 const secretPatterns = [
   /\bbk_(?:us1|eu1)_[A-Za-z0-9_-]{20,}/,
