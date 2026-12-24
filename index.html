@@ -7014,14 +7014,20 @@ function fillProvinces() {
         function doBtnZoom(dir, e) {
           if (e) { try { e.preventDefault(); e.stopPropagation(); } catch (err) {} }
           if (!map || zBusy) return;
+          var next = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + dir));
+          if (next === map.getZoom()) return;
           zBusy = true;
+          var finished = false, fallback;
+          function finishZoom() {
+            if (finished) return;
+            finished = true; zBusy = false;
+            map.off('zoomend', finishZoom); clearTimeout(fallback);
+          }
+          map.once('zoomend', finishZoom);
           try {
-            var next = map.getZoom() + dir;
-            if (next < map.getMinZoom()) next = map.getMinZoom();
-            if (next > map.getMaxZoom()) next = map.getMaxZoom();
             map.setZoom(next, { animate: true });
-          } catch (err) {}
-          setTimeout(function(){ zBusy = false; }, 420);
+            if (!finished) fallback = setTimeout(finishZoom, 800);
+          } catch (err) { finishZoom(); }
         }
         var zi = document.getElementById('zoom-in');
         var zo = document.getElementById('zoom-out');
