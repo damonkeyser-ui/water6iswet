@@ -5,9 +5,9 @@ window.W6MasterDashboard={mount(){
  .master-shell{overflow-anchor:none;max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px);color:#e8f0e9}
  .master-header,.master-header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
  .master-header{padding-bottom:18px;border-bottom:1px solid #243028}.master-brand{font-size:18px;font-weight:750}
- .master-brand .map-brand-six{color:#22c55e}
+ .master-brand .map-brand-six{color:#338653}
  .master-header button,.master-header>div a{padding:9px 14px;border:1px solid #243028;background:#121a14;color:#e8f0e9;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600}
- .master-heading{margin:30px 0 16px}.master-heading span{font-size:11px;letter-spacing:.12em;color:#22c55e;font-weight:700}
+ .master-heading{margin:30px 0 16px}.master-heading span{font-size:11px;letter-spacing:.12em;color:#338653;font-weight:700}
  .master-heading h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:6px 0}
  .master-heading p,.master-status,.master-note,.master-tile span,.master-chart p{color:#8fa894}
  .master-status,.master-note{font-size:13px;margin:12px 0}.master-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}
@@ -17,10 +17,10 @@ window.W6MasterDashboard={mount(){
  .master-chart h2{font-size:19px;letter-spacing:-.02em;margin:0 0 4px}.master-chart p{font-size:13px;margin:0 0 16px}
  .master-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:160px;border-bottom:1px solid #243028}
  .master-bar-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;gap:4px}
- .master-bar{width:70%;max-width:32px;min-height:0;background:#22c55e;border-radius:5px 5px 0 0}
+ .master-bar{width:70%;max-width:32px;min-height:0;background:#338653;border-radius:5px 5px 0 0}
  .master-bar-value,.master-bar-date{font-size:11px;color:#8fa894}.master-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:7px}
  .master-break{display:grid;gap:10px}.master-break-row{display:grid;grid-template-columns:minmax(85px,1fr) 2fr auto;align-items:center;gap:8px;font-size:13px;color:#e8f0e9}
- .master-track{height:8px;background:#121a14;border:1px solid #243028;border-radius:9px;overflow:hidden}.master-fill{height:100%;background:#22c55e;border-radius:9px}
+ .master-track{height:8px;background:#121a14;border:1px solid #243028;border-radius:9px;overflow:hidden}.master-fill{height:100%;background:#338653;border-radius:9px}
  .master-shell{max-width:1200px;padding:clamp(12px,2.5vw,26px)}
  .master-header{padding-bottom:10px}.master-heading{margin:14px 0 2px}.master-heading h1{font-size:clamp(25px,3vw,34px);margin:2px 0}
  .master-status{margin:4px 0 10px}.master-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -28,12 +28,12 @@ window.W6MasterDashboard={mount(){
  .master-tile strong{font-size:24px}.master-tile span{font-size:12px}
  .master-tabs{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
  .master-tabs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;justify-content:center;border:1px solid #243028;background:#121a14;color:#8fa894;border-radius:9px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:650;cursor:pointer}
- .master-tabs button[aria-pressed=true]{color:#22c55e;border-color:#365640;background:#14291c}
+ .master-tabs button[aria-pressed=true]{color:#338653;border-color:#365640;background:#14291c}
  .master-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
  .master-explore,.master-tabs button{font-family:inherit;color:#66dc91;background:#0b100d;border:1px solid #24442e;border-radius:10px;cursor:pointer}
  .master-explore{min-height:42px;padding:9px 14px;font-size:14px;font-weight:650}
- .master-explore:hover,.master-tabs button:hover,.master-explore[aria-pressed=true],.master-tabs button[aria-pressed=true]{color:#4ade80;background:#101b13;border-color:#22c55e;box-shadow:inset 0 -2px 0 #22c55e,0 0 10px #22c55e25}
- .master-explore:focus-visible,.master-tabs button:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
+ .master-explore:hover,.master-tabs button:hover,.master-explore[aria-pressed=true],.master-tabs button[aria-pressed=true]{color:#abcab3;background:#101b13;border-color:#338653;box-shadow:inset 0 -2px 0 #338653,0 0 10px #33865325}
+ .master-explore:focus-visible,.master-tabs button:focus-visible{outline:2px solid #abcab3;outline-offset:3px}
  .master-tabs button span{display:inline-grid;place-items:center;width:20px;height:22px;line-height:1;font-size:16px}
  @media(max-width:560px){.master-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.master-tabs button{padding:8px;min-width:0}}
  .master-charts{margin-top:0;gap:8px}.master-chart p{margin-bottom:8px}.master-bars{height:120px}
@@ -51,8 +51,8 @@ window.W6MasterDashboard={mount(){
  .master-navigation .master-tabs{display:flex;gap:6px;margin:0;flex-wrap:wrap}
  .master-shell .master-tabs button,.master-shell .master-menu-toggle,.master-shell .master-menu-link{background:#111914;color:#c4d4c8;border:0;box-shadow:none;min-height:42px;border-radius:11px;padding:9px 14px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer}
  .master-shell .master-tabs button:hover,.master-shell .master-menu-toggle:hover,.master-shell .master-menu-link:hover{background:#1a2a1e;color:#e8f0e9;box-shadow:none}
- .master-shell .master-tabs button[aria-pressed=true],.master-shell .master-menu-toggle[aria-expanded=true],.master-shell .master-menu-link[aria-current=page]{background:#22c55e;color:#052e16;border:0;box-shadow:none}
- .master-shell button:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
+ .master-shell .master-tabs button[aria-pressed=true],.master-shell .master-menu-toggle[aria-expanded=true],.master-shell .master-menu-link[aria-current=page]{background:#338653;color:#052e16;border:0;box-shadow:none}
+ .master-shell button:focus-visible{outline:2px solid #abcab3;outline-offset:3px}
  .master-menu-wrap{position:relative;flex:none}
  .master-shell .master-menu-toggle{display:inline-flex;align-items:center;gap:9px}
  .master-menu-icon{display:inline-flex;flex-direction:column;gap:4px;width:17px}
@@ -136,7 +136,7 @@ window.W6MasterDashboard={mount(){
  }
 
  .master-brand.map-wordmark{display:inline-flex;align-items:center;gap:0;text-decoration:none;color:#fff;font-size:18px;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
- .master-brand .map-brand-six{display:inline;color:#22c55e}
+ .master-brand .map-brand-six{display:inline;color:#338653}
  @media(max-width:760px){
    .master-shell .master-header{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:12px;padding-bottom:14px}
    .master-shell .master-header>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;justify-content:stretch}
@@ -174,7 +174,7 @@ window.W6MasterDashboard={mount(){
  `;document.head.append(style);
  
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=24';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=25';document.head.append(platformScript);
  const commandTab=document.createElement('button');commandTab.type='button';commandTab.dataset.masterTab='command';commandTab.setAttribute('aria-pressed','false');commandTab.textContent='Command center';root.querySelector('.master-tabs').append(commandTab);
  const commandPanel=document.createElement('section');commandPanel.dataset.masterPanel='command';commandPanel.hidden=true;commandPanel.id='w6-command-panel';root.querySelector('.master-shell').append(commandPanel);
  const exportTab=document.createElement('button');exportTab.type='button';exportTab.dataset.masterTab='exports';exportTab.setAttribute('aria-pressed','false');exportTab.textContent='Reports & export';root.querySelector('.master-tabs').append(exportTab);
@@ -274,13 +274,13 @@ window.W6MasterDashboard={mount(){
  });
  document.addEventListener('w6-insight-view',e=>{insightView=e.detail;updateMenu()});
  updateMenu();
- const exportScript=document.createElement('script');exportScript.src='../management/report-export.js?v=2';
+ const exportScript=document.createElement('script');exportScript.src='../management/report-export.js?v=3';
  exportScript.onload=()=>window.W6ReportExport?.mount(exportPanel);
  exportScript.onerror=()=>{exportPanel.textContent='Report export could not be loaded. Refresh to retry.'};document.head.append(exportScript);
- const commandScript=document.createElement('script');commandScript.src='../management/command-center.js?v=1';
+ const commandScript=document.createElement('script');commandScript.src='../management/command-center.js?v=2';
  commandScript.onload=()=>window.W6CommandCenter?.mount({host:commandPanel,quick:shortcuts,navigate:goTo});
  commandScript.onerror=()=>{commandPanel.textContent='Command center could not be loaded. Refresh to retry.'};document.head.append(commandScript);
- const briefingScript=document.createElement('script');briefingScript.src='../management/daily-briefing.js?v=1';
+ const briefingScript=document.createElement('script');briefingScript.src='../management/daily-briefing.js?v=2';
  briefingScript.onload=()=>window.W6DailyBriefing?.mount(briefing,view=>openInsight(view));
  briefingScript.onerror=()=>{briefing.textContent='Daily briefing could not be loaded. Refresh the dashboard to retry.'};
  document.head.append(briefingScript);
@@ -336,7 +336,7 @@ function renderInsights(data){
    try{const data=await W6Auth.request('/api/admin/insights');extendedInsights=true;renderInsights(data)}
    catch{for(const id of ['trend-pins','break-directions','break-websites'])document.getElementById(id).textContent='Available after the backend insights update is enabled.'}
  }
- const colors=['#22c55e','#38bdf8','#a78bfa','#f5b942'];
+ const colors=['#338653','#38bdf8','#a78bfa','#f5b942'];
  function drawMix(counts){
    const host=document.getElementById('overview-mix');host.replaceChildren();
    const entries=[['pin_open','Pin opens'],['directions','Directions'],['website','Website clicks'],['phone','Phone taps']];
@@ -359,9 +359,9 @@ function renderInsights(data){
    for(let y=15;y<=115;y+=25)svg.append(make('line',{x1:8,x2:342,y1:y,y2:y,stroke:'#29382f','stroke-width':1}));
    const max=Math.max(1,...points.map(p=>Number(p[key])||0)),coords=points.map((p,j)=>[10+j*330/Math.max(1,points.length-1),115-(Number(p[key])||0)/max*95]);
    const line=coords.map(([x,y],j)=>(j?'L':'M')+x+','+y).join(' ');
-   svg.append(make('path',{d:line+' L'+coords.at(-1)[0]+',115 L'+coords[0][0]+',115 Z',fill:'#22c55e','fill-opacity':'.13'}));
-   svg.append(make('path',{d:line,fill:'none',stroke:'#4ade80','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
-   coords.forEach(([x,y],j)=>{const dot=make('circle',{cx:x,cy:y,r:3,fill:'#4ade80'});const title=make('title',{});title.textContent=points[j].date+': '+(Number(points[j][key])||0);dot.append(title);svg.append(dot)});
+   svg.append(make('path',{d:line+' L'+coords.at(-1)[0]+',115 L'+coords[0][0]+',115 Z',fill:'#338653','fill-opacity':'.13'}));
+   svg.append(make('path',{d:line,fill:'none',stroke:'#abcab3','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+   coords.forEach(([x,y],j)=>{const dot=make('circle',{cx:x,cy:y,r:3,fill:'#abcab3'});const title=make('title',{});title.textContent=points[j].date+': '+(Number(points[j][key])||0);dot.append(title);svg.append(dot)});
    const dates=el('div','master-line-dates');points.forEach(p=>dates.append(el('span','',String(p.date).slice(5))));host.append(svg,dates);
  }
 

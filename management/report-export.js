@@ -27,7 +27,7 @@ function mount(host){
  '.w6-export{display:grid;gap:14px}.w6-export h2,.w6-export p{margin:0}.w6-export p{line-height:1.5;color:#9ab09f;font-size:14px}'+
  '.w6-export-card{border:1px solid #243028;background:#0d1612;border-radius:15px;padding:clamp(14px,2.5vw,22px);display:grid;gap:14px;min-width:0}'+
  '.w6-export-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.w6-export button,.w6-export select{font:600 14px system-ui;border:0;border-radius:10px;padding:10px 13px;min-height:42px;background:#18271d;color:#e8f0e9}'+
- '.w6-export button{cursor:pointer}.w6-export button:disabled{opacity:.5;cursor:default}.w6-export button:focus-visible,.w6-export textarea:focus-visible{outline:2px solid #4ade80;outline-offset:2px}'+
+ '.w6-export button{cursor:pointer}.w6-export button:disabled{opacity:.5;cursor:default}.w6-export button:focus-visible,.w6-export textarea:focus-visible{outline:2px solid #abcab3;outline-offset:2px}'+
  '.w6-export textarea{box-sizing:border-box;width:100%;min-height:270px;resize:vertical;background:#0b120e;color:#e8f0e9;border:1px solid #304437;border-radius:10px;padding:12px;font:13px/1.5 monospace}';
  document.head.append(style);host.classList.add('w6-export');
  const card=el('div',undefined,'w6-export-card');host.append(card);

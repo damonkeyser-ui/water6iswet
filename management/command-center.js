@@ -9,14 +9,14 @@ function mount({host,quick,navigate}){
  '.w6-quick h2{font-size:15px;color:#9ab09f}.w6-quick-links,.w6-command-actions,.w6-command-tabs{display:flex;gap:8px;flex-wrap:wrap}'+
  '.w6-quick button,.w6-command button{border:0;border-radius:10px;background:#18251c;color:#d9e9dc;padding:10px 13px;font:600 14px/1.3 inherit;cursor:pointer;min-height:40px}'+
  '.w6-quick button,.w6-command button{font-family:inherit;font-size:14px;font-weight:650}.w6-quick button:hover,.w6-command button:hover{background:#22372a}'+
- '.w6-command button[aria-pressed=true]{background:#22c55e;color:#052e16}.w6-quick button:focus-visible,.w6-command button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}'+
+ '.w6-command button[aria-pressed=true]{background:#338653;color:#052e16}.w6-quick button:focus-visible,.w6-command button:focus-visible{outline:2px solid #abcab3;outline-offset:2px}'+
  '.w6-command-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.w6-command-head h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.04em}'+
  '.w6-command-muted{font-size:13px;color:#9ab09f;line-height:1.5}.w6-command-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}'+
  '.w6-command-card{background:#0d1612;border:1px solid #243028;border-radius:14px;padding:16px;min-width:0;display:grid;align-content:start;gap:9px}'+
  '.w6-command-card h3{font-size:17px}.w6-command-number{font-size:28px;font-weight:750;letter-spacing:-.04em;overflow-wrap:anywhere}.w6-command-card[data-level=warning]{border-left:3px solid #eab308}'+
  '.w6-command-card[data-level=critical]{border-left:3px solid #ef4444}.w6-command-list{display:grid;gap:8px}.w6-command-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #243028;overflow-wrap:anywhere}'+
  '.w6-command-row:last-child{border:0}.w6-command-row strong{flex-shrink:0}.w6-command select{background:#152119;color:#e8f0e9;border:1px solid #304437;border-radius:9px;padding:9px;font:inherit;min-height:40px}'+
- '.w6-command-list-scroll{max-height:300px;overflow:auto}.w6-command-wide{grid-column:1/-1}.w6-command-bar{height:7px;background:#243028;border-radius:10px;overflow:hidden}.w6-command-bar i{display:block;height:100%;background:#22c55e;border-radius:10px}';
+ '.w6-command-list-scroll{max-height:300px;overflow:auto}.w6-command-wide{grid-column:1/-1}.w6-command-bar{height:7px;background:#243028;border-radius:10px;overflow:hidden}.w6-command-bar i{display:block;height:100%;background:#338653;border-radius:10px}';
  document.head.append(style);
  const btn=(text,fn)=>{const b=el('button','',text);b.type='button';b.onclick=fn;return b};
  const links=[['🧭 Command center','command'],['📈 Trends','trends'],['🌿 B-Leaf','platform','business'],['🖥️ Platform health','platform','platform'],['🛠️ Site reports','reports'],['📥 Reports & export','exports']];
