@@ -171,6 +171,16 @@ test('map and account navigation stays in one document in mobile '+engine, async
     const checksBefore=authChecks;
     await page.locator('[data-page="visits"]:visible').first().tap();
     await page.locator('[data-page="profile"]:visible').first().tap();
+    const danger=page.locator('#account-deletion');
+    await danger.waitFor({state:'visible'});
+    assert.equal(await danger.evaluate(el=>getComputedStyle(el).borderTopColor),'rgb(239, 68, 68)');
+    await danger.locator('summary').tap();
+    assert.equal(await danger.locator('.danger-submit').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(220, 38, 38)');
+    await danger.locator('#cancel-delete').tap();
+    const reportNav=page.locator('.bottom-nav button[data-page="report"]');
+    await reportNav.hover();
+    assert.equal(await reportNav.locator('span').last().evaluate(el=>getComputedStyle(el).color),'rgb(232, 240, 233)','hover label remains light');
+    assert.equal(await reportNav.evaluate(el=>getComputedStyle(el,'::before').content),'none','no second navigation border');
     await page.locator('.hub-shell').getByText('Switch to master').filter({visible:true}).first().tap();
     await page.locator('.master-shell').waitFor({state:'visible'});
     assert.equal(authChecks,checksBefore,'switching reuses the verified session');
