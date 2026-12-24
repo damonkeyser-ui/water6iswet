@@ -41,6 +41,7 @@
       }
     };
   }
+  rt.previous = rt.previous || [];
   function key(input) {
     var u;
     try { u = new URL(input, location.href); } catch (_) { return null; }
@@ -124,8 +125,8 @@
     });
     var styles = Array.from(doc.querySelectorAll('head link[rel="stylesheet"],head style'));
     resolveAttributes(doc.body, url);
+    if (mode === 'map' && !mount) mapUrl = location.href;
     removeDashboard();
-    if (mode === 'map') mapUrl = location.href;
     historyTo(url, options);
     mount = document.createElement('div'); mount.id = 'w6-dashboard-mount';
     mount.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#0b120e;color:#e8f0e9';
