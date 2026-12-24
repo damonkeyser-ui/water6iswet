@@ -104,7 +104,14 @@
   `;
   document.head.append(navigationStyle);
   const detailStyle=document.createElement('style');detailStyle.textContent=`
-    .w6-insight-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:#0d1612;color:#e8f0e9;border:1px solid #365640;border-radius:16px;padding:18px;font:14px/1.45 system-ui;box-shadow:0 18px 70px #0008}
+    .w6-insight-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;color-scheme:dark!important;background:#0d1612!important;color:#e8f0e9!important;-webkit-text-fill-color:currentColor!important;border:1px solid #365640!important;border-radius:16px;padding:18px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif!important;box-shadow:0 18px 70px #0008}
+    .w6-insight-dialog :is(h3,p,span,div){font-family:inherit;-webkit-text-fill-color:currentColor}
+    .w6-insight-dialog .is-detail-controls{display:flex;align-items:center;gap:8px;margin:10px 0}
+    .w6-insight-dialog .is-chart{margin:12px 0}
+    .w6-insight-dialog button{color:#b6efbf!important;-webkit-text-fill-color:currentColor!important;background:#142119!important}
+    .w6-insight-dialog button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
+    .w6-insight-dialog input[type=range]{accent-color:#22c55e!important;background:transparent;border:0;padding:4px}
+    .w6-insight-dialog .is-read{color:#4ade80;font-weight:600}
     .w6-insight-dialog::backdrop{background:#060d09bb}
     .w6-insight-dialog .is-detail-head,.w6-insight-dialog .is-detail-controls,.w6-insight-dialog .is-queue-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
     .w6-insight-dialog h3{font-size:19px;margin:0}.w6-insight-dialog p{margin:8px 0}.w6-insight-dialog .is-muted{color:#9bb0a0;font-size:13px}
@@ -548,7 +555,7 @@
   }
   function showDetail(label,value,detail,customRows){
     const previous=document.activeElement,rows=customRows||dailyFor(label);
-    const d=el('dialog','is-detail');d.setAttribute('aria-label',label+' details');
+    const d=el('dialog','is-detail w6-insight-dialog');d.setAttribute('aria-label',label+' details');
     const top=el('div','is-detail-head'),heading=el('div'),close=el('button','','Close ✕');close.type='button';
     heading.append(el('div','is-kicker','DATA DETAIL'),el('h3','',label));top.append(heading,close);
     d.append(top,el('div','is-value',value),el('p','is-muted',detail));

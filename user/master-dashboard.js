@@ -174,7 +174,7 @@ window.W6MasterDashboard={mount(){
  `;document.head.append(style);
  
  document.getElementById('master-logout').onclick=async()=>{await W6Auth.logout();location.replace('index.html')};
- const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=23';document.head.append(platformScript);
+ const platformScript=document.createElement('script');platformScript.src='../management/server-overview.js?v=24';document.head.append(platformScript);
  const commandTab=document.createElement('button');commandTab.type='button';commandTab.dataset.masterTab='command';commandTab.setAttribute('aria-pressed','false');commandTab.textContent='Command center';root.querySelector('.master-tabs').append(commandTab);
  const commandPanel=document.createElement('section');commandPanel.dataset.masterPanel='command';commandPanel.hidden=true;commandPanel.id='w6-command-panel';root.querySelector('.master-shell').append(commandPanel);
  const exportTab=document.createElement('button');exportTab.type='button';exportTab.dataset.masterTab='exports';exportTab.setAttribute('aria-pressed','false');exportTab.textContent='Reports & export';root.querySelector('.master-tabs').append(exportTab);

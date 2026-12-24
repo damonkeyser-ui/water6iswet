@@ -235,6 +235,6 @@
     #server-overview .ph-health-status.critical{background:#482822;color:#ffad98}
     #server-overview :is(button,input):focus-visible{outline:2px solid #22c55e;outline-offset:2px}
   `;
-  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=15';document.head.append(studio);
+  const studio=document.createElement('script');studio.src='../management/insight-studio.js?v=16';document.head.append(studio);
   $('refresh').onclick=refresh;drawControls();refresh();setInterval(()=>{if(!document.hidden && root.getClientRects().length)refresh()},60000);
 })();

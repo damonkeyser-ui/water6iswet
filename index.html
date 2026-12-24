@@ -139,7 +139,7 @@
     /* Page chrome dark; age-gate shows water6iswet immediately */
     /* w6-boot-glitch-fix: no white flash on open (light or dark system) */
     html, body { background: #0b0f0c !important; color: #e8f0e9 !important; }
-    html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map #chips [data-f="Facilities"]{display:none!important}
+    html.w6-limited-map #route-stops-btn,html.w6-limited-map #route-strip,html.w6-limited-map #add-store-btn,html.w6-limited-map #coverage-btn,html.w6-limited-map #add-store-modal,html.w6-limited-map #cov-panel,html.w6-limited-map #bulk-bar,html.w6-limited-map #event-upcoming-only,html.w6-limited-map #chips [data-f="Facilities"]{display:none!important}
     html.w6-limited-map .edit-section,html.w6-limited-map .visit-note-box,html.w6-limited-map .dup-banner{display:none!important}
     html.w6-limited-map .badge.vis,html.w6-limited-map .badge.uns,html.w6-limited-map .closed-badge{display:none!important}
     #age-gate:not(.hidden) { display: flex !important; background: #0b0f0c !important; }
@@ -3319,6 +3319,11 @@ html.w6-limited-map #master-visited-content{display:none!important}
   #app #w6-profile-btn{width:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important}
 }
 </style>
+<style id="w6-shop-rating">
+#modal-box .shop-title-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;margin-bottom:5px}
+#modal-box .shop-title-line .shop-name{margin:0;min-width:0;overflow-wrap:anywhere}
+#modal-box .shop-rating{display:inline-flex;align-items:center;white-space:nowrap;font-size:.76rem;font-weight:700;color:#86efac;background:#173523;border:1px solid #2e5038;border-radius:20px;padding:2px 7px;line-height:1.5}
+</style>
 <style id="w6-readable-hours">
   #modal-box .w6-hours{margin:.65rem 0 .75rem;padding:.65rem .75rem;border:1px solid #29372e;border-radius:10px;background:#111b15;color:#e1ebe3;min-width:0}
   #modal-box .w6-hours-title{font-weight:750;font-size:.83rem;color:#b9d9c2;margin-bottom:.35rem}
@@ -3336,7 +3341,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
 #app .header .bleaf-link:hover{background:#1b3423!important}
 @media(max-width:420px){#app .header .bleaf-link{height:36px!important;min-height:36px!important;min-width:36px!important;padding:0 5px!important}#app .header .bleaf-link span{font-size:15px}}
 </style>
-<script src="user/map-transition.js?v=2"></script></head>
+<script src="user/map-transition.js?v=3"></script></head>
 <body style="background:#0b0f0c!important;color:#e8f0e9!important;margin:0;padding:0;min-height:100%;min-height:100dvh;overflow:hidden">
   <script>
   /* Early boot: age-gate works before the 700KB store data finishes parsing */
@@ -5881,6 +5886,7 @@ html.w6-limited-map #master-visited-content{display:none!important}
     /* ONE route list (routeStopIds, max 10). The old separate "route mode" list was merged into it. */
     const ROUTE_MAX = 10;
     function toggleRoutePick(id) {
+      if(!window.w6CanManageMap)return null;
       id = Number(id);
       var has = routeStopIds.some(function(x){ return Number(x) === id; });
       if (has) {
@@ -7677,6 +7683,7 @@ function clearRouteStopsAndNear(keepNear) {
         '<button type="button" class="rs-del" data-act="del" title="Remove from route">✕</button></li>';
     }
     function renderRouteStrip(opts) {
+      if(!window.w6CanManageMap){var strip=document.getElementById("route-strip");if(strip)strip.hidden=true;return;}
       opts = opts || {};
       // Only drop missing/hidden shops. Success/Failure never rewrite the route list —
       // only the Route button and per-stop Route/✕ controls change membership.
@@ -7788,6 +7795,7 @@ function clearRouteStopsAndNear(keepNear) {
       }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
     };
     function toggleRouteStops() {
+      if(!window.w6CanManageMap)return;
       if (window._w6RouteToggleLock) return;
       window._w6RouteToggleLock = true;
       setTimeout(function(){ window._w6RouteToggleLock = false; }, 450);
@@ -7956,7 +7964,9 @@ function clearRouteStopsAndNear(keepNear) {
 
     window.clearRouteStopsAndNear = clearRouteStopsAndNear;
 
+    window.addEventListener("w6-role-ready",function(){if(window.w6CanManageMap)bindRouteStrip()});
     function bindRouteStrip() {
+      if(!window.w6CanManageMap)return;
       loadRouteStops();
       if (routeStopIds.length) renderRouteStrip();
       else clearRouteStopsAndNear();
@@ -8734,7 +8744,8 @@ function clearRouteStopsAndNear(keepNear) {
         '<div class="shop-detail" data-store-id="' + s.id + '">' +
         '<button class="modal-close" type="button" onclick="closeModal()">×</button>' +
         '<div class="shop-head">' +
-          '<h2 class="shop-name">' + esc(s.name) + '</h2>' +
+          '<div class="shop-title-line"><h2 class="shop-name">' + esc(s.name) + '</h2>' +
+          (Number.isFinite(Number(s.rating)) && Number(s.rating)>0 ? '<span class="shop-rating" aria-label="Rating ' + esc(String(s.rating)) + ' out of 5">★ ' + esc(String(s.rating)) + '</span>' : '') + '</div>' +
           '<div class="shop-badges">' +
             '<span class="badge ' + badgeClass(s.type, s.tags, s.name) + '">' + esc(badgeLabel(s.type, s.tags, s.name)) + '</span>' +
             (s.isCustom ? ' <span class="badge" style="background:rgba(34,197,94,0.15);color:var(--primary)">Custom</span>' : '') +
@@ -8764,7 +8775,6 @@ function clearRouteStopsAndNear(keepNear) {
           renderShopHours(s) +
         '</div>' +
         (isOnlineStore(s) ? '<p style="color:#e5e7eb;font-size:0.78rem;margin:0 0 0.65rem;font-weight:600">Online store — may not have a walk-in shopfront</p>' : '') +
-        (s.rating != null ? '<div class="status-line"><span>★ ' + esc(String(s.rating)) + '</span></div>' : '') +
         (s.description ? '<p style="font-size:0.84rem;color:var(--muted);margin:0 0 0.75rem;line-height:1.4">' + esc(s.description) + '</p>' : '') +
         (isDeadWeb(s.id) ? '<p class="dead-flag">⚠ Website marked down</p>' : '') +
         '<div class="edit-section addr-edit-box" data-store-id="' + s.id + '">' +
@@ -10304,6 +10314,7 @@ function clearRouteStopsAndNear(keepNear) {
     };
 
     function openRouteListBehindCard() {
+      if(!window.w6CanManageMap)return;
       /* Show My route in the list panel while the shop card stays open on top */
       try {
         var sb = document.getElementById('sidebar');
@@ -10341,6 +10352,7 @@ function clearRouteStopsAndNear(keepNear) {
       } catch (e4) {}
     }
     function addToRoute(id) {
+      if(!window.w6CanManageMap)return;
       var on = toggleRoutePick(id);
       if (on === null) return;
       showVisitedToast(on ? ('Added to route (' + routeStopIds.length + '/' + ROUTE_MAX + ')') : 'Removed from route', on, 'info');
