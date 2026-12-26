@@ -10,6 +10,7 @@ import { registerBilling, entitled } from './billing.mjs';
 import { registerAccountFlows } from './account-flows.mjs';
 import { registerMasterListings } from './master-listings.mjs';
 import { installSecurity } from './security.mjs';
+import { createLoginGuard } from './login-guard.mjs';
 import { createServerMonitor } from './server-monitor.mjs';
 import { createServiceInsights } from './service-insights.mjs';
 import { registerPrivacy } from './privacy.mjs';
@@ -241,12 +242,25 @@ app.get('/api/health', (req, res) => res.json({ ok: true, auth: true, storage: s
 
 registerAccountFlows(app, db, saveDb, {hashPassword,checkPassword,newToken,publicUser,requireAuth});
 registerPrivacy(app, db, saveDb, requireAuth, storage);
-app.post('/api/auth/login', (req, res) => {
+const loginGuard = createLoginGuard();
+setInterval(() => loginGuard.prune(Date.now()), 60000).unref();
+app.post('/api/auth/login', async (req, res, next) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
   if (email.length > 254 || password.length > 256) return res.status(401).json({error:'Invalid email or password'});
   const user = db.users.find((u) => u.email === email);
-  if (!user || !checkPassword(password, user.passwordHash)) return res.status(401).json({ error: 'Invalid email or password' });
+  let result;
+  try { result = await loginGuard.verify({ ip: req.ip, email, password, stored: user?.passwordHash }); }
+  catch (error) { return next(error); }
+  if (result.limited) {
+    res.setHeader('Retry-After', result.retryAfter);
+    return res.status(429).json({ error: 'Too many attempts. Try again later.' });
+  }
+  if (result.busy) {
+    res.setHeader('Retry-After', '2');
+    return res.status(503).json({ error: 'Sign-in is busy. Please try again.' });
+  }
+  if (!user || !result.valid) return res.status(401).json({ error: 'Invalid email or password' });
   if (user.role!=='master' && !user.emailVerified) return res.status(403).json({error:'Confirm your email before signing in.',code:'EMAIL_UNVERIFIED'});
   refreshSubscription(user);
   const token = newToken();
